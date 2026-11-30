@@ -541,7 +541,7 @@ body{font-family:'Open Sans',Arial,sans-serif;color:#333;line-height:1.6;margin:
 <p><a href='https://daanfoundation.in' style='color:#F97316;'>daanfoundation.in</a></p>
 </div>
 <div class='footer'>
-<p>Daan Foundation (Registered Trust) | Reg. No. 149/11-20/302 (Tehsil Amroha) | PAN: AAETD5465E</p>
+<p>" . esc_html( daan_org_line() ) . "</p>
 <p>Katkoi Plot No. 145, Amroha District, Uttar Pradesh, India 244221</p>
 </div>
 </div>
@@ -756,7 +756,7 @@ body{font-family:'Open Sans',Arial,sans-serif;color:#111111;background:#F3F4F6;m
 <img src="<?php echo esc_url( (string) get_option( 'woocommerce_email_header_image' ) ); ?>" alt="Daan Foundation">
 <h1>Daan Foundation</h1>
 <h2>Donation Receipt</h2>
-<p>Daan Foundation (Registered Trust) | Reg. No. 149/11-20/302 (Tehsil Amroha) | PAN: AAETD5465E</p>
+<p><?php echo esc_html( daan_org_line() ); ?></p>
 </div>
 
 <div class="content">

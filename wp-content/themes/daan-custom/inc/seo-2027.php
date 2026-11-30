@@ -248,6 +248,7 @@ add_shortcode( 'daan_trust', function () {
 	$meal  = function_exists( 'daan_meal_price' ) ? daan_hub_money( daan_meal_price() ) : '₹60';
 	$items = array(
 		array( 'Registered Trust', 'Reg. No. 149/11-20/302 (Tehsil Amroha)' ),
+		array( 'NGO Darpan ID', ( function_exists( 'daan_org_ids' ) ? daan_org_ids()['darpan'] : 'UP/2024/0462835' ) . ' (NITI Aayog NGO Darpan)' ),
 		array( 'PAN', 'AAETD5465E (shown on every receipt)' ),
 		array( 'Since 2020', 'Founded in Ramadan 2020 in Amroha, Uttar Pradesh' ),
 		array( '100–120 people every day', 'Community Kitchen meals, ' . $meal . ' per meal' ),

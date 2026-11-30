@@ -201,10 +201,8 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'How Daan Foundation Uses Zakat',
 					'items'   => array(
 						array( 'icon' => 'utensils', 'title' => 'Community Kitchen', 'desc' => 'A full plate of food handed to each eligible person as their own' ),
-						array( 'icon' => 'package', 'title' => 'Ration Kits', 'desc' => 'Food supplies given to eligible families as their own' ),
-						array( 'icon' => 'shirt', 'title' => 'Clothing Support', 'desc' => 'Clothing given to eligible recipients' ),
-						array( 'icon' => 'heart-pulse', 'title' => 'Medical Assistance', 'desc' => 'Medical help given to, or on behalf of, eligible recipients' ),
-						array( 'icon' => 'book', 'title' => 'Educational Support', 'desc' => 'School supplies and fees for eligible children' ),
+						array( 'icon' => 'moon', 'title' => 'Iftar Kits', 'desc' => 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s own; we request Sadaqah for iftar' ),
+						array( 'icon' => 'package', 'title' => 'Ration Kits', 'desc' => 'Kits go to families based on need and are not kept separately by head; which head you give under is your decision (see About this Ration Kit)' ),
 					)
 				),
 				array(
@@ -230,17 +228,6 @@ function daan_get_page_data( $slug ) {
 					'paragraphs' => array(
 						'Sadaqat al-Fitr (Fitrana) is a separate obligation, due on Eid al-Fitr at the end of Ramadan, so that people in need can also celebrate Eid with dignity. Through Daan Foundation, Fitrana is ' . $fitra . ' per person (wheat, the minimum), and we accept it only as complete ration kits.',
 						'Visit our Zakat al-Fitr page to learn who must pay it and to contribute.'
-					)
-				),
-				array(
-					'type'    => 'grid',
-					'heading' => 'Supporting Humanity Beyond Food',
-					'items'   => array(
-						array( 'icon' => 'graduation-cap', 'title' => 'Education', 'desc' => 'Sponsoring education for underprivileged children' ),
-						array( 'icon' => 'stethoscope', 'title' => 'Medical', 'desc' => 'Healthcare access for those who cannot afford it' ),
-						array( 'icon' => 'tshirt', 'title' => 'Clothing', 'desc' => 'Providing warm clothes and basic apparel' ),
-						array( 'icon' => 'ring', 'title' => 'Marriage', 'desc' => 'Supporting marriage expenses for orphaned girls' ),
-						array( 'icon' => 'briefcase', 'title' => 'Livelihood', 'desc' => 'Skills training and livelihood support' ),
 					)
 				),
 				array(
@@ -312,12 +299,11 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'grid',
 					'heading' => 'How Daan Foundation Uses Sadaqah',
 					'items'   => array(
-						array( 'icon' => 'utensils', 'title' => 'Community Kitchen', 'desc' => 'Daily meals for the hungry and underprivileged' ),
+						array( 'icon' => 'utensils', 'title' => 'Community Kitchen', 'desc' => 'Daily meals for people in need, outside Ramadan' ),
 						array( 'icon' => 'moon', 'title' => 'Ramadan Iftar', 'desc' => 'Iftar meals during the blessed month of Ramadan' ),
 						array( 'icon' => 'package', 'title' => 'Ration Kits', 'desc' => 'Essential food supplies for families facing food insecurity' ),
-						array( 'icon' => 'heart-pulse', 'title' => 'Medical Aid', 'desc' => 'Healthcare and medical expense support' ),
-						array( 'icon' => 'book', 'title' => 'Education', 'desc' => 'School supplies and educational sponsorship' ),
-						array( 'icon' => 'shirt', 'title' => 'Clothing', 'desc' => 'New clothes for children and families in need' ),
+						array( 'icon' => 'shirt', 'title' => 'Winter Appeal', 'desc' => 'Warm clothes and blankets for families in the cold' ),
+						array( 'icon' => 'gift', 'title' => 'Eid Gifts', 'desc' => 'Eid gifts so that families in need can celebrate with dignity' ),
 					)
 				),
 				array(
@@ -329,15 +315,21 @@ function daan_get_page_data( $slug ) {
 					)
 				),
 				array(
-					'type'    => 'grid',
-					'heading' => 'More Than Food Support',
-					'items'   => array(
-						array( 'icon' => 'graduation-cap', 'title' => 'Education', 'desc' => 'Giving the gift of knowledge and opportunity' ),
-						array( 'icon' => 'stethoscope', 'title' => 'Medical', 'desc' => 'Healthcare that heals bodies and gives hope' ),
-						array( 'icon' => 'tshirt', 'title' => 'Clothing', 'desc' => 'Warmth and dignity through proper clothing' ),
-						array( 'icon' => 'ring', 'title' => 'Marriage', 'desc' => 'Helping orphans start their married life with dignity' ),
-						array( 'icon' => 'briefcase', 'title' => 'Livelihood', 'desc' => 'Empowering people to earn their own livelihood' ),
-					)
+					'type'    => 'text',
+					'heading' => 'Kinds of Sadaqah',
+					'paragraphs' => array(
+						'Sadaqah is not only money. Giving food, clothes or help to someone in need is Sadaqah. A kind word, removing harm from a path, and helping a person with their work are also Sadaqah, as the Prophet ﷺ said: "Every act of goodness is Sadaqah." (Sahih Muslim 1005)',
+						'Sadaqah can be given at any time and in any amount, openly or in secret, to Muslims and to people of other faiths. Some Sadaqah gives benefit once, such as a meal; Sadaqah Jariyah gives benefit that lasts.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'The Virtues of Sadaqah',
+					'paragraphs' => array(
+						'Allah says that those who spend in His way are like a grain that grows seven ears, with a hundred grains in each ear, and Allah multiplies for whom He wills (Qur\'an 2:261).',
+						'Giving openly is good, and giving in secret to the poor is better for you (Qur\'an 2:271).',
+						'The Prophet ﷺ said: "Charity does not decrease wealth." (Sahih Muslim 2588) He also said: "Protect yourself from the Fire, even with half a date given in charity." (Sahih al-Bukhari 1417)',
+					),
 				),
 				array(
 					'type'    => 'text',
@@ -359,12 +351,15 @@ function daan_get_page_data( $slug ) {
 						array( 'q' => 'What is the difference between Sadaqah and Zakat?', 'a' => 'Zakat is an obligatory annual charity calculated at 2.5% of wealth, while Sadaqah is voluntary charity that can be given at any time in any amount.' ),
 						array( 'q' => 'What is Sadaqah Jariyah?', 'a' => 'Sadaqah Jariyah is charity whose benefit continues over time, such as a well, a mosque or lasting facilities that keep serving people, so its reward continues even after death. At Daan Foundation, your Sadaqah Jariyah supports the lasting needs of our Community Kitchen, such as utensils, stoves and storage. When these needs are met, it supports the kitchen\'s work of feeding people.' ),
 						array( 'q' => 'Can Sadaqah be given to non-Muslims?', 'a' => 'Yes. Voluntary Sadaqah can help anyone in need. Zakat and Fitrana, however, can be given only to eligible Muslims.' ),
+						array( 'q' => 'Sadaqah kab de sakte hain?', 'a' => 'At any time and in any amount. Many people give more in Ramadan, but Sadaqah is not limited to any month.' ),
+						array( 'q' => 'Kya chhupa kar sadaqah dena behtar hai?', 'a' => 'Giving openly is good, and giving in secret to the poor is better for you (Qur\'an 2:271).' ),
+						array( 'q' => 'Daan Foundation me sadaqah kahan lagta hai?', 'a' => 'In our Community Kitchen (outside Ramadan), Ramadan iftar, ration kits for families, the Winter Appeal and Eid gifts.' ),
 					),
 				),
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Every Act of Kindness Counts',
-					'description' => 'Give Sadaqah today and be the reason someone smiles. Your voluntary charity can provide meals, education, medical aid, and hope to those who need it most.',
+					'description' => 'Give Sadaqah today and be the reason someone smiles. Your voluntary charity provides meals, iftar and ration kits to those who need them most.',
 					'button_text' => 'Give Sadaqah Now',
 					'button_url'  => '/donate/?cause=sadaqah',
 				),
@@ -390,6 +385,48 @@ function daan_get_page_data( $slug ) {
 						'Fidya is a charitable compensation for Muslims who are unable to fast during Ramadan due to a lasting reason such as old age or a chronic illness with no hope of recovery. If recovery is possible later, the missed fasts should be made up instead.',
 						'One fast\'s Fidyah equals Sadaqat al-Fitr (about 1.75 kg of wheat or its value), currently ' . $fitra . '. It is given to people in need as ration or cash that they own. An Iftar kit is not Fidyah. Daan Foundation is no longer accepting Fidyah donations. For guidance on paying your fidya, please ask a qualified mufti.'
 					)
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'Who Pays Fidya, and Who Makes Up Fasts',
+					'paragraphs' => array(
+						'Fidya is for a person who cannot fast because of old age, or because of a lasting illness with no hope of recovery. For such a person, fidya is given for each fast they cannot keep.',
+						'A person who misses fasts for a temporary reason, such as an illness they can recover from or a journey, does not pay fidya. They make up the missed fasts on other days (qaza), as the Qur\'an says: "a number of other days" (Qur\'an 2:184). For questions about timing and special situations, please ask a qualified mufti.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'How Much Is Fidya?',
+					'paragraphs' => array(
+						'One fast\'s fidya equals Sadaqat al-Fitr: half a sa\' of wheat (about 1.75 kg) or its value. This year that is ' . $fitra . ' per fast (wheat, the minimum).',
+						'So if a person cannot keep 30 fasts, the fidya is 30 × ' . $fitra . ' = ' . '₹' . number_format( 30 * ( function_exists( 'daan_fitrana_rate' ) ? daan_fitrana_rate() : 90 ) ) . '.',
+						'Fidya is given to people in need as ration or cash that they own. An Iftar kit is not fidya, and one iftar, or an iftar plus one meal, is not fidya.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'Qaza, Fidya and Kaffarah: The Difference',
+					'paragraphs' => array(
+						'Qaza: making up a missed fast later, one day for each day missed (Qur\'an 2:184).',
+						'Fidya: for a person who cannot fast at all because of old age or a lasting illness, as explained above.',
+						'Kaffarah: an expiation for deliberately breaking a Ramadan fast without a valid reason, or for breaking a sworn oath. See our Kaffarah page.',
+					),
+				),
+				array(
+					'type'    => 'notice',
+					'heading' => 'Please Note',
+					'content' => $scholar,
+				),
+				array(
+					'type'    => 'faq',
+					'heading' => 'Fidya: Aapke Sawaal (FAQ)',
+					'items'   => array(
+						array( 'q' => 'Ek roze ka fidya kitna hai?', 'a' => 'One fast\'s fidya equals Sadaqat al-Fitr (about 1.75 kg of wheat or its value), currently ' . $fitra . '.' ),
+						array( 'q' => 'Fidya kis par hai?', 'a' => 'On a person who cannot fast because of old age or a lasting illness with no hope of recovery. A person who can recover makes up the fasts later instead.' ),
+						array( 'q' => 'Kya iftar kit fidya hai?', 'a' => 'No. An Iftar kit is not fidya.' ),
+						array( 'q' => 'Fidya kise dena chahiye?', 'a' => 'To people in need, as ration or cash that they own.' ),
+						array( 'q' => 'Kya Daan Foundation fidya leta hai?', 'a' => 'No. Daan Foundation is no longer accepting Fidyah or Kaffarah donations. Our kitchen serves food at only one time of the day, and we are not able to serve at two separate times. If you wish, you can give Sadaqah through the options below; they are not Fidyah or Kaffarah.' ),
+					),
 				),
 				array(
 					'type'    => 'quote',
@@ -432,6 +469,56 @@ function daan_get_page_data( $slug ) {
 					)
 				),
 				array(
+					'type'    => 'text',
+					'heading' => 'Kaffarah for a Broken Oath (Qasam)',
+					'paragraphs' => array(
+						'If a person swears an oath by Allah to do, or not to do, something in the future and then breaks that oath, kaffarah becomes due. The Qur\'an sets it out clearly: feeding ten needy people from the average food you give your own family, or clothing them, or freeing a slave; and whoever cannot do any of these must fast three days (Qur\'an 5:89).',
+						'When the kaffarah is given as food, each of the ten needy people must be fed two full meals at two separate times of the day, such as morning and evening. One meal for each person is not enough, and feeding one person a single meal does not fulfil the kaffarah.',
+						'The oath must be a real oath about the future. For questions about whether a particular sentence counts as an oath, or about the clothing option, please ask a qualified mufti.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'Kaffarah for Breaking a Ramadan Fast',
+					'paragraphs' => array(
+						'If a person deliberately breaks a Ramadan fast without a valid reason, the kaffarah is fasting 60 consecutive days. Only if a person is unable to fast continuously, the kaffarah is feeding 60 poor and needy people two full meals each, at two separate times of the day.',
+						'The basis is the hadith of the man who came to the Prophet ﷺ after breaking his fast in Ramadan, and was told of the kaffarah in this order (Sahih al-Bukhari 1936).',
+						'A fast that is missed or broken for a valid reason, such as illness, travel or pregnancy, does not need kaffarah. It only needs to be made up later (qaza).',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'Qaza, Fidya and Kaffarah: The Difference',
+					'paragraphs' => array(
+						'Qaza: making up a missed Ramadan fast later, one day for each day missed (Qur\'an 2:184).',
+						'Fidya: for a person who cannot fast because of old age or a lasting illness with no hope of recovery. One fast\'s fidya equals Sadaqat al-Fitr (about 1.75 kg of wheat or its value), currently ' . $fitra . '.',
+						'Kaffarah: an expiation for deliberately breaking a Ramadan fast without a valid reason, or for breaking a sworn oath, as explained above.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'Why Daan Foundation No Longer Accepts Kaffarah',
+					'paragraphs' => array(
+						'Kaffarah through feeding requires two full meals at two separate times of the day. Our Community Kitchen has served food at one time of the day, and we are not able to serve at two separate times. So that no one\'s kaffarah is left unfulfilled, Daan Foundation no longer accepts Kaffarah donations.',
+					),
+				),
+				array(
+					'type'    => 'notice',
+					'heading' => 'Please Note',
+					'content' => $scholar,
+				),
+				array(
+					'type'    => 'faq',
+					'heading' => 'Kaffarah: Aapke Sawaal (FAQ)',
+					'items'   => array(
+						array( 'q' => 'Qasam ka kaffara kya hai?', 'a' => 'Feeding ten needy people two full meals each at two separate times of the day, or clothing ten needy people; whoever cannot do either fasts three days (Qur\'an 5:89).' ),
+						array( 'q' => 'Roza todne ka kaffara kya hai?', 'a' => 'Fasting 60 consecutive days. Only if a person is unable to fast continuously: feeding 60 poor and needy people two full meals each at two separate times of the day (Sahih al-Bukhari 1936).' ),
+						array( 'q' => 'Kya ek waqt ka khana kaffara ke liye kaafi hai?', 'a' => 'No. Each person must be fed two full meals at two separate times of the day.' ),
+						array( 'q' => 'Kaffara aur fidya me kya farq hai?', 'a' => 'Kaffarah is for deliberately breaking a fast or an oath. Fidya is for a person who cannot fast at all because of old age or a lasting illness.' ),
+						array( 'q' => 'Kya Daan Foundation kaffara leta hai?', 'a' => 'No. Daan Foundation is no longer accepting Fidyah or Kaffarah donations. Our kitchen serves food at only one time of the day, and we are not able to serve at two separate times. If you wish, you can give Sadaqah through the options below; they are not Fidyah or Kaffarah.' ),
+					),
+				),
+				array(
 					'type'        => 'cta',
 					'heading'     => 'Donate Iftar This Ramadan',
 					'description' => 'Iftar donation is general charity (Sadaqah), not Fidyah or Kaffarah.',
@@ -464,6 +551,48 @@ function daan_get_page_data( $slug ) {
 					),
 				),
 				array(
+					'type'    => 'text',
+					'heading' => 'What Is Interest Money?',
+					'paragraphs' => array(
+						'Many savings accounts and fixed deposits add interest (riba) to your balance, often without you asking for it. This money is not permissible to keep or to use for yourself, your family or your own needs.',
+						'Because it is not yours to use, it is given away, and it is given without any intention of reward. It is not Sadaqah given for reward, and it is not Zakat.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'Why We Use Interest Money Only for Ration Kits',
+					'paragraphs' => array(
+						'Interest money should reach people in need in a way that they own it. A ration kit does exactly that: each family receives the complete kit as their own.',
+						'Your entire interest amount goes into the kit items. The cost of transport and our website is paid by Daan Foundation from its general funds, so none of your interest money is used for delivery. Interest money is kept separate: it is never mixed with Fitrana kits or general ration kits, and it is not used for cooked meals or iftar.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'How to Give Your Interest Money',
+					'paragraphs' => array(
+						'1. Check the interest credited to your account in your passbook or bank statement.',
+						'2. Choose the number of ration kits on the Ration Kit (Interest Money) page. One kit is ' . '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 ) . '.',
+						'3. Pay by UPI. We accept donations only from within India.',
+						'4. Your receipt shows the cause "Ration Kit (Interest Money)", so you know exactly where it went.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'Interest Money Is Kept Apart',
+					'paragraphs' => array(
+						'Interest money is recorded under its own cause, "Ration Kit (Interest Money)", from the moment you give it. It is not counted as Zakat, it is not added to general donations, and it is never mixed with Fitrana kits or general ration kits.',
+						'It is also never used for staff salaries, buildings, transport, packing or any running cost. Daan Foundation pays the cost of transport and the website from its general funds, so that the whole interest amount reaches the family as kit items.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'If Your Interest Is Less Than One Kit',
+					'paragraphs' => array(
+						'Kits are given in whole units, because a family receives a complete kit. If the interest in your account is less than the price of one kit, you can keep it aside until more interest is added and then give a full kit, or you can give the amount yourself to a person in need, without any intention of reward.',
+						'If you are unsure about your own situation, please ask a qualified mufti.',
+					),
+				),
+				array(
 					'type'    => 'shortcode',
 					'heading' => '',
 					'code'    => '<p><strong>Each kit: [daan_kit_price]. What is in one kit:</strong></p>[daan_kit_items]',
@@ -483,6 +612,9 @@ function daan_get_page_data( $slug ) {
 						array( 'q' => 'Can I give interest money to charity?', 'a' => 'Interest money must be given away to people in need, without any intention of reward. Through Daan Foundation it goes only into ration kits.' ),
 						array( 'q' => 'Is interest money counted as Zakat?', 'a' => 'No. Interest money is not counted as Zakat.' ),
 						array( 'q' => 'Who pays for transport and delivery?', 'a' => 'Your entire interest amount goes into the kit items; the cost of transport and our website is paid by Daan Foundation from its general funds.' ),
+						array( 'q' => 'Kya sood ka paisa iftar ya pake khane me lag sakta hai?', 'a' => 'No. Through Daan Foundation, interest money goes only into ration kits that families own, not into cooked meals or iftar.' ),
+						array( 'q' => 'Kya sood ka paisa Fitrana kit me milaya jaata hai?', 'a' => 'No. Interest money and Fitrana are kept completely separate and are never mixed.' ),
+						array( 'q' => 'Receipt me kya likha hoga?', 'a' => 'Your receipt shows the cause "Ration Kit (Interest Money)" and our PAN.' ),
 					),
 				),
 				array(
@@ -810,6 +942,39 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'text',
+					'heading' => 'Examples from the Sunnah',
+					'paragraphs' => array(
+						'The Prophet ﷺ described the good deeds that keep reaching a believer after death: knowledge he taught and spread, a righteous child he left behind, a copy of the Qur\'an he left, a mosque he built, a house he built for travellers, a canal he dug, or charity he gave from his wealth while he was healthy and alive (Sunan Ibn Majah 242, graded Hasan).',
+						'He ﷺ also said: "There is no Muslim who plants a tree or sows a crop, and then a bird, a person or an animal eats from it, except that it is counted as Sadaqah for him." (Sahih al-Bukhari 2320)',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'Sadaqah and Sadaqah Jariyah: The Difference',
+					'paragraphs' => array(
+						'Ordinary Sadaqah meets a need once: a meal is eaten, a kit is used. Sadaqah Jariyah creates something that keeps serving people over time, such as a well, a mosque, a book of knowledge, or lasting equipment.',
+						'Both are good and both are rewarded. Sadaqah Jariyah is for those who wish their charity to keep benefiting people for a long time.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'What the Lasting Needs of a Kitchen Are',
+					'paragraphs' => array(
+						'A kitchen that cooks every day needs things that last for years: large cooking vessels and serving utensils, stoves and burners, and storage for grain, rations and supplies. These are used again and again, meal after meal.',
+						'Your Sadaqah Jariyah supports these lasting needs of our Community Kitchen. When these needs are met, it supports the kitchen\'s work of feeding people. We do not call the daily meals themselves Sadaqah Jariyah.',
+					),
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'How to Give Sadaqah Jariyah',
+					'paragraphs' => array(
+						'Choose "Sadaqah Jariyah" on our donation page, enter the amount you wish to give, and pay by UPI. We accept donations only from within India.',
+						'Every confirmed donation gets a receipt by email showing our registration details and PAN. Your gift is recorded under Sadaqah Jariyah and used as described above.',
+						'Make your intention for the sake of Allah. Sadaqah Jariyah does not need to be large; what matters is that its benefit lasts.',
+					),
+				),
+				array(
+					'type'    => 'text',
 					'heading' => 'Why It Is Important',
 					'paragraphs' => array(
 						'Sadaqah Jariyah is among the most rewarding forms of charity because its benefit lasts. For those who wish to leave a lasting legacy of goodness, it is a way to keep benefiting people even after one is no longer able to perform good deeds oneself.'
@@ -842,6 +1007,18 @@ function daan_get_page_data( $slug ) {
 					'description' => 'Support the lasting needs of our Community Kitchen, such as utensils, stoves and storage.',
 					'button_text' => 'Give Ongoing Charity',
 					'button_url'  => '/donate/?cause=sadaqah-jariyah',
+				),
+				array(
+					'type'    => 'faq',
+					'heading' => 'Sadaqah Jariyah: Aapke Sawaal (FAQ)',
+					'items'   => array(
+						array( 'q' => 'Sadaqah jariyah kya hai?', 'a' => 'Charity whose benefit continues over time, so that its reward continues even after death (Sahih Muslim 1631).' ),
+						array( 'q' => 'Sadaqah jariyah ki misaalein kya hain?', 'a' => 'A well or water source, a mosque, beneficial knowledge, a copy of the Qur\'an, a house for travellers, planting a tree (Sunan Ibn Majah 242; Sahih al-Bukhari 2320).' ),
+						array( 'q' => 'Kya roz ka khana sadaqah jariyah hai?', 'a' => 'We do not call our daily meals Sadaqah Jariyah. Your Sadaqah Jariyah supports the lasting needs of our Community Kitchen, such as utensils, stoves and storage. When these needs are met, it supports the kitchen\'s work of feeding people.' ),
+						array( 'q' => 'Kya chhoti rakam se sadaqah jariyah ho sakti hai?', 'a' => 'Yes. Sadaqah Jariyah does not need to be large. Many donors together can support a lasting need such as a cooking vessel or a stove.' ),
+						array( 'q' => 'Kya sadaqah jariyah ki receipt milegi?', 'a' => 'Yes. Every confirmed donation gets a receipt by email showing our registration details and PAN. Daan Foundation is not registered under Section 80G.' ),
+						array( 'q' => 'Sadaqah aur sadaqah jariyah me kya farq hai?', 'a' => 'Ordinary Sadaqah meets a need once, such as a meal. Sadaqah Jariyah creates something that keeps serving people over time, such as a well, a mosque, knowledge or lasting equipment.' ),
+					),
 				),
 			),
 		),

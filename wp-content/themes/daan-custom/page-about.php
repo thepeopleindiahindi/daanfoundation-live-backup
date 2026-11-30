@@ -45,7 +45,45 @@ get_header();
 				<div>
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Story</h2>
 					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;text-align:justify;">Daan Foundation was founded in 2020 with a simple yet powerful belief: <strong>No person should sleep hungry.</strong> What began as a humble 15-day Ramadan Iftar effort quickly revealed the overwhelming need in our community. Seeing thousands of daily wage earners and their families struggling without food, a small group of dedicated individuals came together to do more.</p>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;text-align:justify;">That short-term Iftar program evolved into a daily Community Kitchen that has never stopped serving. Today, Daan Foundation runs multiple programs addressing hunger, healthcare, education, and emergency relief — all driven by the principle that every human life matters and deserves dignity.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;text-align:justify;">That short-term Iftar program evolved into a daily Community Kitchen that has never stopped serving. Today, Daan Foundation runs a Community Kitchen (outside Ramadan), Ramadan iftar and ration kits for families in need — all driven by the principle that every human life matters and deserves dignity.</p>
+				</div>
+
+				<?php
+				// D-044 (owner, 2026-11-30): team, today's work, head office, registration. Facts: D-037a, D-043, D-012, D-029, D-008/D-009, footer.
+				$daan_o     = function_exists( 'daan_org_ids' ) ? daan_org_ids() : array( 'reg' => '149/11-20/302 (Tehsil Amroha)', 'darpan' => 'UP/2024/0462835', 'pan' => 'AAETD5465E' );
+				$daan_meal  = '₹' . number_format( function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60 );
+				$daan_iftar = '₹' . number_format( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
+				$daan_kit   = '₹' . number_format( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 );
+				$daan_p     = 'font-size:1rem;color:#475569;line-height:1.625;margin:0 0 14px;';
+				$daan_h     = 'font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;';
+				$daan_a     = 'color:#C2410C;font-weight:600;text-decoration:underline;';
+				?>
+				<div>
+					<h2 style="<?php echo esc_attr( $daan_h ); ?>">The Team Behind Daan Foundation</h2>
+					<p style="<?php echo esc_attr( $daan_p ); ?>">Daan Foundation was founded in 2020. The people who started it, and who run it today, bring 12–15 years of experience in community service in and around Amroha. The Foundation itself is young; the experience behind it is not. That experience shapes how we work: we stay close to the people we serve, we keep our promises small and concrete, and we tell donors plainly what their money does.</p>
+				</div>
+
+				<div>
+					<h2 style="<?php echo esc_attr( $daan_h ); ?>">What We Do Today</h2>
+					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Community Kitchen (outside Ramadan).</strong> Every day outside Ramadan, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need, and many more on special days. It is open to people of every faith, community and background. One meal costs <?php echo esc_html( $daan_meal ); ?>. <a href="/community-kitchen/" style="<?php echo esc_attr( $daan_a ); ?>">About the Community Kitchen</a></p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ramadan iftar.</strong> During Ramadan, our Community Kitchen is closed. In its place, we serve iftar to fasting people every day, 200–300 people a day, after Asr at the kitchen. One Iftar kit is <?php echo esc_html( $daan_iftar ); ?>. <a href="/ramadan/" style="<?php echo esc_attr( $daan_a ); ?>">Iftar donation</a></p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ration kits.</strong> All year, we pack complete ration kits of 18 essential items at our head office in Amroha and give them to families in need, as their own. One kit is <?php echo esc_html( $daan_kit ); ?>. Separate kits are used for Fitrana and for bank interest money. <a href="/ration-kit-distribution-india/" style="<?php echo esc_attr( $daan_a ); ?>">Ration kit donation</a></p>
+				</div>
+
+				<div>
+					<h2 style="<?php echo esc_attr( $daan_h ); ?>">Where We Work</h2>
+					<p style="<?php echo esc_attr( $daan_p ); ?>">Our head office and Community Kitchen are in Amroha, Uttar Pradesh (Katkoi Plot No. 145, Amroha District, Uttar Pradesh, India 244221). Our work is based here, among the families and workers we know. We work only in India and accept donations only from within India (UPI).</p>
+				</div>
+
+				<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:24px;">
+					<h2 style="<?php echo esc_attr( $daan_h ); ?>">Registration and Transparency</h2>
+					<ul style="margin:0 0 14px;padding-left:20px;color:#334155;line-height:1.8;">
+						<li><strong>Registered Trust:</strong> Reg. No. <?php echo esc_html( $daan_o['reg'] ); ?></li>
+						<li><strong>NGO Darpan ID:</strong> <?php echo esc_html( $daan_o['darpan'] ); ?> (NITI Aayog NGO Darpan)</li>
+						<li><strong>PAN:</strong> <?php echo esc_html( $daan_o['pan'] ); ?></li>
+					</ul>
+					<p style="<?php echo esc_attr( $daan_p ); ?>">Every confirmed donation gets a receipt by email that shows these details. Daan Foundation is not registered under Section 80G, so donations do not give an 80G tax benefit. We do not hold FCRA registration and do not accept foreign contributions.</p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>">Zakat is kept in a separate account and given only to eligible Muslim recipients, in a way that makes them its owner. Zakat is never used for staff salaries, gas, packing, rent, transport or any other running cost. For most donations, we email you a short update after your donation has been put to use.</p>
 				</div>
 
 				<!-- 3. Important Notice -->
@@ -90,7 +128,7 @@ get_header();
 				<!-- 5. Community Kitchen - Our Core Mission -->
 				<div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Community Kitchen — Our Core Mission</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 20px;text-align:justify;">The Community Kitchen is the heart of Daan Foundation. Every evening, we serve free, nutritious meals to anyone in need — no questions asked. Labourers, elderly, widows, orphans, homeless individuals, poor families, travellers, and anyone who is hungry is welcome.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 20px;text-align:justify;">The Community Kitchen is the heart of Daan Foundation. Every evening outside Ramadan, we serve free, nutritious meals to anyone in need — no questions asked. Labourers, elderly, widows, orphans, homeless individuals, poor families, travellers, and anyone who is hungry is welcome.</p>
 					<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
 						<?php
 						$beneficiaries = array( 'Labourers', 'Elderly', 'Widows', 'Orphans', 'Homeless', 'Poor families', 'Travellers', 'Anyone in need' );
@@ -98,7 +136,7 @@ get_header();
 							<span style="background:#FED7AA;color:#9A3412;border-radius:9999px;padding:6px 14px;font-size:0.8125rem;font-weight:600;"><?php echo esc_html( $b ); ?></span>
 						<?php endforeach; ?>
 					</div>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 8px;text-align:justify;">Meals include dal-roti, rice, vegetables, and seasonal items. During Ramadan, we serve special Iftar meals.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 8px;text-align:justify;">Meals include dal-roti, rice, vegetables, and seasonal items. During Ramadan, the Community Kitchen is closed and we serve iftar to fasting people every day instead.</p>
 					<p style="font-size:1.125rem;font-weight:700;color:#C2410C;margin:0;"><strong>100–120 people fed every day · Since 2020 — <?php echo esc_html( '₹' . number_format( function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60 ) ); ?> per meal</strong></p>
 				</div>
 

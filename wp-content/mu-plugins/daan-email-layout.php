@@ -5,9 +5,25 @@
  */
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Registration details: the one place for footer, receipt, e-mails, trust boxes and schema
+ * (owner, 2026-11-30, D-044). NGO Darpan: ngodarpan.gov.in, Active, generated 08-11-2024.
+ */
+function daan_org_ids() {
+	return array(
+		'reg'    => '149/11-20/302 (Tehsil Amroha)',
+		'darpan' => 'UP/2024/0462835',
+		'pan'    => 'AAETD5465E',
+	);
+}
+function daan_org_line() {
+	$o = daan_org_ids();
+	return 'Daan Foundation (Registered Trust) | Reg. No. ' . $o['reg'] . ' | NGO Darpan ID: ' . $o['darpan'] . ' | PAN: ' . $o['pan'];
+}
+
 /** The footer of every Daan e-mail. Registration line as printed on the receipt. */
 function daan_email_footer_lines() {
-	return 'Daan Foundation (Registered Trust) | Reg. No. 149/11-20/302 (Tehsil Amroha) | PAN: AAETD5465E<br>Contact: +91 95282 06525 | <a href="mailto:daanfoundationindia@gmail.com" style="color:#C2410C;">daanfoundationindia@gmail.com</a>';
+	return esc_html( daan_org_line() ) . '<br>Contact: +91 95282 06525 | <a href="mailto:daanfoundationindia@gmail.com" style="color:#C2410C;">daanfoundationindia@gmail.com</a>';
 }
 
 add_filter( 'wp_mail', function ( $args ) {
