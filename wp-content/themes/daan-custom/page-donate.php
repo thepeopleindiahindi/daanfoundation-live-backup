@@ -14,10 +14,15 @@ $fk_link_held  = 'Fidyah & Kaffarah' === $preset_cause && daan_fk_hold_on();
 if ( $fk_link_held ) {
     $preset_cause = '';
 }
+// D-043: Community Kitchen closed in Ramadan: a link for it shows the notice and selects Ramadan Iftar.
+$ck_link_closed = 'Community Kitchen' === $preset_cause && function_exists( 'daan_ramadan_now' ) && daan_ramadan_now();
+if ( $ck_link_closed ) {
+    $preset_cause = in_array( 'Ramadan Iftar', $causes, true ) ? 'Ramadan Iftar' : '';
+}
 // Fixed-price causes (meals, kits): chosen as a number; amount = number × price from the settings (server checks it).
 $fixed_causes  = function_exists( 'daan_fixed_causes' ) ? daan_fixed_causes() : array();
 $preset_qty    = isset( $_GET['qty'] ) ? max( 1, min( 100000, intval( $_GET['qty'] ) ) ) : 1;
-if ( '' !== $preset_cause && ! in_array( $preset_cause, $causes, true ) ) {
+if ( '' !== $preset_cause && ! in_array( $preset_cause, $causes, true ) && in_array( $preset_cause, daan_donation_causes(), true ) ) {
     $causes[] = $preset_cause; // A valid cause without its own line on the form, reached from a link.
 }
 get_header();
@@ -81,6 +86,7 @@ get_header();
 
 			<h3 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 16px;">Choose a Cause</h3>
 			<?php if ( $fk_link_held ) { echo daan_fk_notice_html(); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<?php if ( $ck_link_closed ) { echo daan_ck_closed_notice_html(); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px;">
 				<?php foreach ( $causes as $cause ) :
 					$is_selected = $cause === $preset_cause; ?>

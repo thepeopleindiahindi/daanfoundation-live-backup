@@ -141,6 +141,13 @@ function daan_get_faq_data() {
 				array( 'Can I give Sadaqah to non-Muslims?', 'Yes, Sadaqah can be given to anyone in need regardless of their faith. The key is the intention to help those who are struggling.' ),
 			),
 		),
+		array( // D-043 (owner, 2026-11-28)
+			'topic' => 'Community Kitchen & Iftar',
+			'faqs'  => array(
+				array( 'Is the Community Kitchen open during Ramadan?', function_exists( 'daan_ck_closed_line' ) ? daan_ck_closed_line() : 'During Ramadan, our Community Kitchen is closed. In its place, we serve iftar to fasting people every day.' ),
+				array( 'What is in an Iftar kit?', ( function_exists( 'daan_iftar_kit_items_text' ) ? rtrim( daan_iftar_kit_items_text(), '.' ) . '. ' : '' ) . 'Served after Asr at our Community Kitchen in Amroha; people may take the kit home.' ),
+			),
+		),
 		array(
 			'topic' => 'Fidya & Kaffarah',
 			'faqs'  => array(

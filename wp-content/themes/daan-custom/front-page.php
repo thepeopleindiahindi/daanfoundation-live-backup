@@ -261,6 +261,7 @@ get_header();
                     <span class="daan-emergency-tag">Urgent</span>
                     <h3>Community Kitchen</h3>
                     <p>Every day, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need.</p>
+                    <p class="daan-ck-ramadan-line" style="font-size:0.875rem;opacity:0.95;"><?php echo esc_html( daan_ck_closed_line() ); ?></p>
                     <p class="daan-emergency-price"><?php echo esc_html( daan_menu_price( 'daan_meal_price', 60 ) ); ?> per meal</p>
                     <a class="daan-emergency-btn" href="<?php echo esc_url( home_url( '/product/community-kitchen/' ) ); ?>">Donate</a>
                 </div>

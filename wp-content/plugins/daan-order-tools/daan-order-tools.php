@@ -1139,7 +1139,7 @@ function daan_iftar_kit_price() {
 
 function daan_iftar_kit_items_text() {
 	$text = trim( (string) get_option( 'daan_iftar_kit_items', '' ) );
-	return '' !== $text ? $text : 'A full plate of veg biryani, 2 dates, 1 banana or seasonal fruit, 1 egg and 1 soft drink (sometimes 2 eggs instead of the drink).';
+	return '' !== $text ? $text : 'Veg Biryani (full plate) · 2 Dates · 1 Banana or seasonal fruit · 1 Egg · 1 Soft drink (when a soft drink is not available, an extra egg is given instead — 2 eggs in total)';
 }
 
 add_shortcode( 'daan_iftar_kit_price', function () {

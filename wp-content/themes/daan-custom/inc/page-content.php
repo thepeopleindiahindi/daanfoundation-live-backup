@@ -33,9 +33,9 @@ function daan_get_page_data( $slug ) {
 	$all_welcome = 'Our kitchen serves everyone in need, of every faith, community and background, and turns no one away. Meals for those who are not eligible for Zakat are funded from Sadaqah and general donations, never from Zakat. Zakat is kept in a separate account.';
 	// Iftar kit price and items: settings in plugin daan-order-tools (D-012). ₹91 iftar is never the ₹90 Fitrana rate.
 	$iftar_price = '₹' . number_format( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
-	$iftar_items = function_exists( 'daan_iftar_kit_items_text' ) ? daan_iftar_kit_items_text() : 'A full plate of veg biryani, 2 dates, 1 banana or seasonal fruit, 1 egg and 1 soft drink (sometimes 2 eggs instead of the drink).';
+	$iftar_items = function_exists( 'daan_iftar_kit_items_text' ) ? daan_iftar_kit_items_text() : 'Veg Biryani (full plate) · 2 Dates · 1 Banana or seasonal fruit · 1 Egg · 1 Soft drink (when a soft drink is not available, an extra egg is given instead — 2 eggs in total)';
 	$kit_iftar_url = function_exists( 'daan_kit_url' ) ? daan_kit_url( 'iftar' ) : '/product/ramadan-iftar/';
-	$iftar_kit   = 'Each Iftar kit is ' . $iftar_price . '. ' . $iftar_items . ' Iftar kits are handed out at our Community Kitchen after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.';
+	$iftar_kit   = 'Each Iftar kit is ' . $iftar_price . '. ' . rtrim( $iftar_items, '.' ) . '. Iftar kits are handed out at our Community Kitchen after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.';
 	$iftar_zakat = 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s property. However, we request that you give for Iftar as Sadaqah rather than Zakat. Our Iftar programme is generally funded by Sadaqah, so that it can reach as many fasting people as possible.';
 	$scholar     = 'This page gives general information based on Hanafi fiqh, with reference to rulings of Darul Uloom Deoband. It is not a fatwa. For your own situation, please consult a qualified mufti.';
 
@@ -50,6 +50,11 @@ function daan_get_page_data( $slug ) {
 			'button_url'        => '#donate',
 			'default_cause'     => 'community-kitchen',
 			'sections'      => array(
+				array( // D-043 (owner, 2026-11-28): kitchen closed in Ramadan.
+					'type'    => 'shortcode',
+					'heading' => '',
+					'code'    => function_exists( 'daan_ramadan_now' ) ? ( daan_ramadan_now() ? daan_ck_closed_notice_html() : daan_ck_note_html() ) : '',
+				),
 				array(
 					'type'    => 'text',
 					'heading' => 'A Daily Mission Against Hunger',
@@ -492,7 +497,7 @@ function daan_get_page_data( $slug ) {
 			'title'         => 'Donate Iftar in India This Ramadan',
 			'subtitle'      => 'Give Iftar kits to fasting people in need in Amroha, Uttar Pradesh. Each kit is given as the person\'s own, after Asr at our Community Kitchen.',
 			'gradient'      => 'from-violet-600 to-purple-700',
-			'image'         => '/images/iftaar-distribution.jpg',
+			'image'         => '/images/hero-p-ramadan-iftar.webp',
 			'default_cause' => 'ramadan-iftar',
 			'sections'      => array(
 				array(
@@ -505,7 +510,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Iftar Donation in India: What, Where, When and How Much',
 					'paragraphs' => array(
-						'What: an Iftar donation with Daan Foundation pays for one Iftar kit for a fasting person in need. ' . $iftar_items,
+						'What: an Iftar donation with Daan Foundation pays for one Iftar kit for a fasting person in need: ' . rtrim( $iftar_items, '.' ) . '.',
 						'Where: at our Community Kitchen in Amroha, Uttar Pradesh. The same kitchen serves 100–120 people every day of the year.',
 						'When: every day of Ramadan, after Asr. Ramadan 2027 is expected to begin around February 2027, depending on the moon sighting. If you give before Ramadan, your kits are kept for Ramadan 2027.',
 						'How much: one Iftar kit is ' . $iftar_price . '. You can give one kit or many; the total is worked out for you.',
@@ -570,8 +575,13 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'What Is in an Iftar Kit',
 					'paragraphs' => array(
-						$iftar_kit,
+						'Each Iftar kit is ' . $iftar_price . '. Iftar kits are handed out at our Community Kitchen after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.',
 					)
+				),
+				array( // D-043: iftar kit component (items from the setting).
+					'type'    => 'shortcode',
+					'heading' => '',
+					'code'    => '[daan_iftar_kit_list]',
 				),
 				array(
 					'type'    => 'text',
@@ -906,7 +916,7 @@ function daan_get_page_data( $slug ) {
 			'title'         => 'Fitrana (Zakat al-Fitr) 2027',
 			'subtitle'      => 'The charity of Eid al-Fitr, so that everyone can celebrate Eid with dignity.',
 			'gradient'      => 'from-indigo-600 to-purple-700',
-			'image'         => '/images/iftaar-distribution.jpg',
+			'image'         => '/images/hero-p-ramadan-iftar.webp',
 			'default_cause' => 'fitrana-kit',
 			'sections'      => array(
 				array(
