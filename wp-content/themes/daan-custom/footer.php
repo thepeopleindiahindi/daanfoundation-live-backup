@@ -87,10 +87,14 @@
                         <li><a href="<?php echo esc_url( home_url( '/our-work/history/' ) ); ?>">History</a></li>
                         <li><a href="<?php echo esc_url( home_url( '/our-work/annual-report/' ) ); ?>">Annual Report</a></li>
                         <li><a href="<?php echo esc_url( home_url( '/our-work/serving-with-dignity/' ) ); ?>">Serving With Dignity</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/our-work/supporting-women/' ) ); ?>">Supporting Women</a></li>
                         <li><a href="<?php echo esc_url( home_url( '/our-work/donation-is-trust/' ) ); ?>">Donation Is a Trust</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/our-work/empowering-livelihoods/' ) ); ?>">Empowering Livelihoods</a></li>
                         <li><a href="<?php echo esc_url( home_url( '/our-work/why-transparency/' ) ); ?>">Why Transparency Matters</a></li>
+                    </ul>
+                    <h4 style="margin-top:1.25rem;">Future Projects (Planned)</h4>
+                    <ul>
+                        <li><a href="<?php echo esc_url( home_url( '/our-work/supporting-women/' ) ); ?>">Supporting Women (Planned)</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/our-work/empowering-livelihoods/' ) ); ?>">Empowering Livelihoods (Planned)</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/orphan-sponsorship/' ) ); ?>">Orphan Sponsorship (Planned)</a></li>
                     </ul>
                 </div>
 
@@ -134,10 +138,7 @@
                     <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
                     <a href="<?php echo esc_url( home_url( '/terms-conditions/' ) ); ?>">Terms of Use</a>
                 </div>
-                <!-- Social icons removed (M1/audit) -- pointed at generic platform homepages
-                     since Daan Foundation has no real social accounts set up yet. An icon
-                     promising a destination it can't deliver is worse than no icon; re-add
-                     once real profile URLs exist. -->
+                <?php echo function_exists( 'daan_social_icons_html' ) ? daan_social_icons_html() : ''; // D-045: official profiles only (Instagram slot empty until owner gives URL). ?>
             </div>
         </div>
     </footer>

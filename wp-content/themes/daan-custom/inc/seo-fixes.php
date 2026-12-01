@@ -41,7 +41,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 			'sadaqah-jariyah'    => 'Ongoing charity that continues benefiting people, even after the donor has passed away.',
 			'where-most-needed'  => 'Your donation reaches the most urgent humanitarian needs across India.',
 			'where-we-work'      => 'Daan Foundation: serving vulnerable communities across India with compassion and dignity.',
-			'orphan-sponsorship' => "Change a child's life with your monthly support — sponsor an orphan's education, food, and care through Daan Foundation.",
+			'orphan-sponsorship' => 'Orphan sponsorship is a planned future project of Daan Foundation, not active yet; no donations are taken for it. Our current work: Community Kitchen, Iftar, Ration Kits.',
 			'water'              => "Provide clean water to families in need and reduce waterborne disease — support Daan Foundation's Water for Life project.",
 			'eid-gifts'          => "Supporting Children with Love & Dignity — Daan Foundation's Eid Gift Initiative.",
 			'contact'            => "We're here to help. Reach out to us with any questions, feedback, or inquiries.",

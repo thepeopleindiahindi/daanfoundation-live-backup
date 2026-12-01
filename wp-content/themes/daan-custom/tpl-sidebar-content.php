@@ -45,6 +45,8 @@ $page_data = daan_get_page_data( $page_slug );
 
 		daan_sidebar_page_start( $page_data['default_cause'] ?? 'where-needed' ); ?>
 
+		<?php if ( ! empty( $page_data['planned'] ) && function_exists( 'daan_planned_note_html' ) ) { echo daan_planned_note_html(); } // D-045 ?>
+
 		<?php if ( ! empty( $page_data['sections'] ) ) :
 			foreach ( $page_data['sections'] as $section ) :
 				$type = $section['type'] ?? '';

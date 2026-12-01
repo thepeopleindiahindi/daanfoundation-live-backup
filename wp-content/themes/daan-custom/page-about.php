@@ -116,8 +116,6 @@ get_header();
 							'🌙 Ramadan Iftar Programs',
 							'📦 Ration Kit Distribution',
 							'👕 Clothing Support',
-							'🏥 Medical Assistance',
-							'📚 Educational Support',
 						);
 						foreach ( $journey_items as $item ) : ?>
 							<div style="background:#F9FAFB;border-radius:12px;padding:16px;text-align:center;font-size:0.9375rem;font-weight:600;color:#334155;border:1px solid #E5E7EB;"><?php echo $item; ?></div>
@@ -144,12 +142,32 @@ get_header();
 				<div style="background:#F8FAFC;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Mission</h2>
 					<p style="font-size:1.25rem;font-weight:600;color:#C2410C;margin:0 0 16px;">"Ensuring that no one sleeps hungry."</p>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;text-align:justify;">Our primary mission is to feed the hungry every single day. Beyond food, we are committed to:</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;text-align:justify;">Our primary mission is to feed the hungry. Our current work:</p>
+					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0 0 28px;">
+						<?php
+						$current = array(
+							array( '🍽️ Community Kitchen', 'Outside Ramadan, 100–120 people every day', '/community-kitchen/' ),
+							array( '🌙 Ramadan Iftar', '200–300 people every day in Ramadan', '/ramadan/' ),
+							array( '📦 Ration Kits', 'Monthly ration for families in need', '/ration-kit-distribution-india/' ),
+						);
+						foreach ( $current as $c ) : ?>
+							<a href="<?php echo esc_url( home_url( $c[2] ) ); ?>" style="display:block;background:#fff;border-radius:12px;padding:12px 16px;font-size:0.9375rem;font-weight:600;color:#334155;border:1px solid #E5E7EB;text-align:center;text-decoration:none;"><?php echo esc_html( $c[0] ); ?><span style="display:block;font-size:0.8125rem;font-weight:400;color:#64748B;margin-top:4px;"><?php echo esc_html( $c[1] ); ?></span></a>
+						<?php endforeach; ?>
+					</div>
+					<h3 style="font-size:1.375rem;font-weight:700;color:#111827;margin:0 0 8px;">Future Projects (planned)</h3>
+					<p style="font-size:0.9375rem;color:#475569;line-height:1.6;margin:0 0 16px;">These projects are not active yet, and we are not accepting donations for them.</p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;">
 						<?php
-						$missions = array( '🍽️ Daily Meals', '🏥 Healthcare Support', '📚 Education', '👩 Women Support', '💍 Marriage Support', '🚨 Emergency Relief', '💼 Livelihood Support' );
-						foreach ( $missions as $m ) : ?>
-							<div style="background:#fff;border-radius:12px;padding:12px 16px;font-size:0.9375rem;font-weight:600;color:#334155;border:1px solid #E5E7EB;text-align:center;"><?php echo $m; ?></div>
+						$future = array(
+							array( '🏥 Healthcare Support', 'Starting soon' ),
+							array( '📚 Education', 'Planned' ),
+							array( '👩 Women Support', 'Planned' ),
+							array( '💍 Marriage Support', 'Planned' ),
+							array( '💼 Livelihood Support', 'Planned' ),
+						);
+						foreach ( $future as $f ) :
+							$soon = ( 'Starting soon' === $f[1] ); ?>
+							<div style="background:#fff;border-radius:12px;padding:12px 16px;font-size:0.9375rem;font-weight:600;color:#334155;border:1px dashed #CBD5E1;text-align:center;"><?php echo esc_html( $f[0] ); ?><span style="display:block;margin:6px auto 0;width:max-content;border-radius:9999px;padding:2px 10px;font-size:0.75rem;font-weight:700;<?php echo $soon ? 'background:#DCFCE7;color:#166534;' : 'background:#F1F5F9;color:#475569;'; ?>"><?php echo esc_html( $f[1] ); ?></span></div>
 						<?php endforeach; ?>
 					</div>
 				</div>
@@ -196,7 +214,7 @@ get_header();
 							'✅ Regular food and ration distribution drives',
 							'✅ Ongoing support for widows and the elderly',
 							'✅ Helping poor children and families',
-							'✅ A completely volunteer-driven community effort',
+							'✅ Run by a dedicated team of staff and volunteers.',
 						);
 						foreach ( $achievements as $a ) : ?>
 							<div style="display:flex;align-items:center;gap:12px;font-size:1rem;color:#065F46;"><?php echo $a; ?></div>
@@ -249,7 +267,7 @@ get_header();
 						</svg>
 						<div>
 							<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 12px;">Serving With Dignity</h2>
-							<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;text-align:justify;">At Daan Foundation, we believe that every person deserves to be treated with respect and care. Whether we are serving a meal, providing medical aid, or distributing clothing, we ensure that every interaction preserves the dignity of those we serve. Our beneficiaries are not just recipients — they are our community, our neighbours, our family.</p>
+							<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;text-align:justify;">At Daan Foundation, we believe that every person deserves to be treated with respect and care. Whether we are serving a meal, handing over an iftar kit or delivering a ration kit, we ensure that every interaction preserves the dignity of those we serve. Our beneficiaries are not just recipients — they are our community, our neighbours, our family.</p>
 						</div>
 					</div>
 				</div>
@@ -264,8 +282,9 @@ get_header();
 							'🌟 Expand Community Kitchen to more areas',
 							'🌍 Reach more underserved communities',
 							'📦 Strengthen ration distribution programs',
-							'📚 Increase education and healthcare support',
-							'💼 Promote livelihood opportunities',
+							'🏥 Start healthcare support (starting soon)',
+							'📚 Begin education support (planned)',
+							'💼 Begin livelihood support (planned)',
 							'🤝 Build stronger partnerships for greater impact',
 						);
 						foreach ( $goals as $g ) : ?>

@@ -24,17 +24,18 @@ get_header();
 	<div style="position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:80px 16px;">
 		<div style="max-width:640px;">
 			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Sponsor an Orphan</h1>
-			<p style="font-size:1.25rem;color:rgba(255,255,255,0.9);margin:0 0 16px;">Change a child's life with your monthly support</p>
+			<p style="font-size:1.25rem;color:rgba(255,255,255,0.9);margin:0 0 16px;">A planned future project of Daan Foundation — not active yet</p>
 			<blockquote style="font-size:1rem;font-weight:500;color:rgba(255,255,255,0.8);font-style:italic;margin:0 0 24px;padding:0 0 0 16px;border-left:4px solid #F97316;">"I and the one who looks after an orphan will be like this in Paradise," and he held his index and middle fingers together. <cite style="display:block;font-size:0.8125rem;font-weight:400;color:rgba(255,255,255,0.6);margin-top:4px;font-style:normal;">— Sahih al-Bukhari 5304</cite></blockquote>
-			<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Start Sponsoring — ₹1,000/month →</a>
+			<a href="/ramadan/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">See Our Current Work →</a>
 		</div>
 	</div>
 </section>
 
-<!-- What Your Sponsorship Provides -->
+<!-- What Sponsorship Will Provide (planned, D-045) -->
 <section style="padding:48px 16px;">
 	<div style="max-width:1280px;margin:0 auto;">
-		<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 32px;text-align:center;">What Your Sponsorship Provides</h2>
+		<?php echo function_exists( 'daan_planned_note_html' ) ? daan_planned_note_html() : ''; ?>
+		<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 32px;text-align:center;">What Sponsorship Will Provide (Planned)</h2>
 		<div style="display:grid;grid-template-columns:1fr;gap:24px;">
 			<style>@media (min-width:640px){.sponsor-grid{grid-template-columns:repeat(2,1fr)!important;}}@media (min-width:1024px){.sponsor-grid{grid-template-columns:repeat(4,1fr)!important;}}</style>
 			<div class="sponsor-grid" style="display:grid;grid-template-columns:1fr;gap:24px;">
@@ -85,7 +86,7 @@ get_header();
 	<div style="max-width:1280px;margin:0 auto;">
 		<div style="display:grid;grid-template-columns:1fr;gap:24px;text-align:center;">
 			<style>@media (min-width:640px){.orphan-stats-grid{grid-template-columns:repeat(3,1fr)!important;}}</style>
-			<p style="margin:0;color:#fff;font-size:1.125rem;font-weight:600;">We support orphaned children and their families in Amroha with care and dignity.</p>
+			<p style="margin:0;color:#fff;font-size:1.125rem;font-weight:600;">Orphan sponsorship has not started yet. Today, orphaned children and their families can receive meals and ration kits through our current work in Amroha.</p>
 			</div>
 		</div>
 </section>
@@ -96,7 +97,7 @@ get_header();
 		<div style="background:linear-gradient(135deg,#F59E0B,#F97316);border-radius:16px;padding:48px 32px;text-align:center;">
 			<blockquote style="font-size:1.125rem;font-weight:500;color:#fff;font-style:italic;margin:0 0 16px;">"I and the one who looks after an orphan will be like this in Paradise," and he held his index and middle fingers together.</blockquote>
 			<p style="font-size:1rem;color:rgba(255,255,255,0.9);margin:0 0 32px;">— Sahih al-Bukhari 5304</p>
-			<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Sponsor Now →</a>
+			<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Donate to Our Current Work →</a>
 		</div>
 	</div>
 </section>
