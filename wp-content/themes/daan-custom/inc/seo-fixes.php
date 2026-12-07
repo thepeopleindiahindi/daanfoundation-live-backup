@@ -141,6 +141,12 @@ function daan_get_faq_data() {
 				array( 'Can I give Sadaqah to non-Muslims?', 'Yes, Sadaqah can be given to anyone in need regardless of their faith. The key is the intention to help those who are struggling.' ),
 			),
 		),
+		array( // D-046 (owner, 2026-12-07): India only.
+			'topic' => 'Donating From India',
+			'faqs'  => array(
+				array( 'Can I donate from outside India?', defined( 'DAAN_IN_STANDARD_LINE' ) ? DAAN_IN_STANDARD_LINE : 'Daan Foundation is an India-only charity. We work only in India, serve people in India, and accept donations only from donors in India through Indian payment methods. We do not accept foreign contributions.' ),
+			),
+		),
 		array( // D-043 (owner, 2026-11-28)
 			'topic' => 'Community Kitchen & Iftar',
 			'faqs'  => array(

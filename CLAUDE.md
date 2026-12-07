@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 > **URL rule (owner, 2026-11-21):** Purane URLs aur unki Google ranking hamari property hain. Koi bhi purana URL redirect, delete, draft ya slug change karne se pehle owner se poochho. **Apvaad D-036 (owner, 2026-11-23):** 2024 site ke jin pages/products ka current barabar page saaf tha, unhe 301 (.htaccess, ek hop) kiya gaya (list: docs/fiqh/decisions.md D-036). Aage ke har naye redirect ke liye phir bhi pehle owner se poochho.
 
+> **India-only rule (owner, 2026-12-07, PERMANENT — D-046):** Daan Foundation sirf Bharat me kaam karta hai aur sirf Bharat ke donors se, Indian UPI se, daan leta hai (FCRA nahi). Kahin bhi NRI / videsh se daan / foreign currency / PayPal-Stripe / "donate from abroad" / doosre deshon wala text, keyword ya page nahi. Checkout aur /donate/ ke India niyam (country IN, mobile 6–9 + 10 ank, State code, PIN↔state) `inc/d046.php` me hain — inhe kamzor mat karo. STANDARD_LINE ek page par max 1 baar. Qur'an/hadith/fatwa ke shabd kabhi mat badlo.
+
 ## What this repo is
 
 The website for Daan Foundation (daanfoundation.in), an India-based nonprofit. It is currently **three overlapping things in one tree**, at different stages of a migration:

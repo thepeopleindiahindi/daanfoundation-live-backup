@@ -377,10 +377,17 @@ function daan_place_order() {
     if ( ! in_array( $frequency, array( 'one-time', 'monthly' ), true ) ) {
         wp_send_json_error( array( 'message' => 'Please choose one-time or monthly.' ) );
     }
-    foreach ( array( 'city' => $city, 'state' => $state ) as $label => $place ) {
-        if ( ! preg_match( "/^[\\p{L}\\p{M}][\\p{L}\\p{M} .,'&()-]{1,99}$/u", $place ) ) {
-            wp_send_json_error( array( 'message' => 'Please enter a valid ' . $label . '.' ) );
+    if ( ! preg_match( "/^[\\p{L}\\p{M}][\\p{L}\\p{M} .,'&()-]{1,99}$/u", $city ) ) {
+        wp_send_json_error( array( 'message' => 'Please enter a valid city.' ) );
+    }
+    // D-046: India only. State saved as its WooCommerce code; PIN must be 6 digits and fit the state.
+    if ( function_exists( 'daan_in_address_error' ) ) {
+        $pincode = preg_replace( '/\s+/', '', $pincode );
+        $in_err  = daan_in_address_error( 'IN', $state, $pincode );
+        if ( $in_err ) {
+            wp_send_json_error( array( 'message' => $in_err ) );
         }
+        $state = daan_in_state_code( $state );
     }
 
     if ( ! $first_name || ! $last_name || ! $email ) {
@@ -664,7 +671,7 @@ function daan_generate_donation_receipt_page() {
                     'cause'      => daan_receipt_cause( $order ),
                     'frequency'  => $order->get_meta( '_daan_donation_frequency' ) ?: 'one-time',
                     'city'       => $billing['city'],
-                    'state'      => $billing['state'],
+                    'state'      => function_exists( 'daan_in_state_name' ) ? daan_in_state_name( $billing['state'] ) : $billing['state'],
                     'pincode'    => $billing['postcode'],
                     'date'       => $created ? $created->date_i18n( 'F j, Y' ) : '',
                     'payment_id' => '',

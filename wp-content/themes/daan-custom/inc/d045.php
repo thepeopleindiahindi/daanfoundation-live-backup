@@ -9,7 +9,7 @@
 function daan_social_urls() {
 	return array(
 		'facebook'  => 'https://www.facebook.com/profile.php?id=61572036906613',
-		'instagram' => '', // Owner will give the URL later.
+		'instagram' => 'https://www.instagram.com/daan_foundation_amroha/', // D-046: owner gave @daan_foundation_amroha.
 	);
 }
 

@@ -27,7 +27,7 @@ get_header();
 				<div>
 					<h1 style="font-size:2.25rem;font-weight:800;color:#111827;line-height:1.1;margin:0 0 16px;">Water for Life</h1>
 					<blockquote style="font-size:1.125rem;font-weight:600;color:#C2410C;font-style:italic;margin:0 0 16px;padding:0 0 0 16px;border-left:4px solid #F97316;">The Prophet ﷺ was asked which charity is best, and he said: "Water." <cite style="display:block;font-size:0.875rem;font-weight:400;color:#64748B;margin-top:4px;font-style:normal;">— Sunan Abi Dawud 1679 (graded Hasan by al-Albani)</cite></blockquote>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">Millions of people around the world lack access to clean, safe drinking water. Your donation can build a well, provide water filtration, and save lives. A well or water system that keeps serving people is a lasting benefit for communities for generations.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">Many families in India still lack access to clean, safe drinking water. Your donation can build a well, provide water filtration, and save lives. A well or water system that keeps serving people is a lasting benefit for communities for generations.</p>
 					<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#C2410C;padding:16px 32px;font-weight:700;color:#fff;text-decoration:none;box-shadow:0 20px 25px -5px rgba(249,115,22,0.3);transition:background 0.2s,transform 0.2s;"
 					   onmouseover="this.style.background='#9A3412';this.style.transform='scale(1.02)'" onmouseout="this.style.background='#C2410C';this.style.transform='scale(1)'">
 					   Build a Well <span style="font-size:1.25rem;">→</span>

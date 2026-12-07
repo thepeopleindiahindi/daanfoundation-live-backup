@@ -163,6 +163,16 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Serving Humanity Since 2020',
 					'content' => 'Daan Foundation\'s Community Kitchen in Amroha has been serving free meals with dignity and compassion since our founding in Ramadan 2020: 100–120 people fed every day, and many more on special days and occasions.',
 				),
+				array( // D-046: our process and rules, live price.
+					'type'    => 'shortcode',
+					'heading' => 'How It Works',
+					'code'    => '[daan_kitchen_steps]',
+				),
+				array(
+					'type'    => 'shortcode',
+					'heading' => 'Rules',
+					'code'    => '[daan_rules type="kitchen"]',
+				),
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Join This Mission of Humanity',
@@ -778,6 +788,11 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'notice',
 					'heading' => 'Serving Since 2020',
 					'content' => 'Daan Foundation was born in Ramadan 2020 with a simple iftar distribution. Today, our Community Kitchen in Amroha feeds 100–120 people every day, and during Ramadan we serve iftar to 200–300 people every day.',
+				),
+				array( // D-046: our own rules (not fiqh), live price.
+					'type'    => 'shortcode',
+					'heading' => 'Rules',
+					'code'    => '[daan_rules type="iftar"]',
 				),
 				array(
 					'type'        => 'cta',
@@ -1452,7 +1467,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Our Commitment to Communities',
 					'paragraphs' => array(
-						'Daan Foundation may not operate like large international humanitarian organizations, but it remains deeply committed to helping vulnerable people through transparent and community-focused charitable work. The foundation believes in:'
+						'Daan Foundation is a small, community-based organisation in Amroha, and it remains deeply committed to helping vulnerable people through transparent and community-focused charitable work. The foundation believes in:'
 					)
 				),
 				array(
@@ -1982,7 +1997,7 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'    => 'text',
 					'paragraphs' => array(
-						'While the intention behind this question is understandable and sincere, the reality of humanitarian work is more practical and complex. Like many responsible charities around the world, Daan Foundation believes that a strict "100% donation policy" is neither fully practical nor sustainable for long-term humanitarian service. Instead, we focus on an even more important question:'
+						'While the intention behind this question is understandable and sincere, the reality of humanitarian work is more practical and complex. Like many responsible charities, Daan Foundation believes that a strict "100% donation policy" is neither fully practical nor sustainable for long-term humanitarian service. Instead, we focus on an even more important question:'
 					)
 				),
 				array(

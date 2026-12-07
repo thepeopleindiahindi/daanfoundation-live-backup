@@ -99,6 +99,7 @@ get_header();
 								<li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9375rem;color:#92400E;">✓ We do <strong>not</strong> have any foreign operations or offices.</li>
 								<li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9375rem;color:#92400E;">✓ We do <strong>not</strong> operate any international projects.</li>
 								<li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9375rem;color:#92400E;">✓ We do <strong>not</strong> accept foreign donations (FCRA).</li>
+								<li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9375rem;color:#92400E;"><?php echo esc_html( defined( 'DAAN_IN_STANDARD_LINE' ) ? DAAN_IN_STANDARD_LINE : '' ); ?></li>
 								<li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9375rem;color:#92400E;">✓ Our focus and operations are entirely <strong>India-focused</strong>.</li>
 							</ul>
 						</div>

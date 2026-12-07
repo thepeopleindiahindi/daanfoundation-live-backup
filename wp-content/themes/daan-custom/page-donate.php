@@ -128,7 +128,8 @@ get_header();
 	<!-- STEP 2: Details -->
 	<div id="step-2" style="display:none;">
 		<div style="background:#fff;border-radius:16px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);padding:32px;">
-			<h3 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 24px;">Your Details</h3>
+			<h3 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 16px;">Your Details</h3>
+			<?php echo function_exists( 'daan_in_notice_html' ) ? daan_in_notice_html() : ''; // D-046 ?>
 
 			<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
 				<div>
@@ -147,8 +148,8 @@ get_header();
 			</div>
 
 			<div style="margin-bottom:16px;">
-				<label for="donor-phone" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Mobile Number *</label>
-				<input type="tel" id="donor-phone" required autocomplete="tel" inputmode="tel" aria-describedby="donor-phone-error" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
+				<label for="donor-phone" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Mobile Number (+91) *</label>
+				<input type="tel" id="donor-phone" required autocomplete="tel-national" inputmode="numeric" maxlength="14" placeholder="10-digit mobile number" aria-describedby="donor-phone-error" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
 				<div id="donor-phone-error" role="alert" style="display:none;color:#B91C1C;font-size:0.875rem;margin-top:6px;"></div>
 			</div>
 
@@ -209,8 +210,8 @@ get_header();
 			</div>
 
 			<div style="margin-bottom:24px;">
-				<label style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Pincode *</label>
-				<input type="text" id="donor-pincode" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
+				<label style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">PIN code *</label>
+				<input type="text" id="donor-pincode" maxlength="6" inputmode="numeric" pattern="[1-9][0-9]{5}" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
 			</div>
 
 			<div style="display:flex;gap:12px;">
@@ -423,7 +424,11 @@ get_header();
 		if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
 		if (!city) { alert('Please enter your city.'); return; }
 		if (!state) { alert('Please select your state.'); return; }
-		if (!pincode || pincode.length !== 6 || !/^\d+$/.test(pincode)) { alert('Please enter a valid 6-digit pincode.'); return; }
+		if (!/^[1-9]\d{5}$/.test(pincode)) { alert('Please enter a valid 6-digit Indian PIN code.'); return; }
+		var daanPinMap = <?php echo wp_json_encode( function_exists( 'daan_in_pin_map' ) ? daan_in_pin_map() : array() ); ?>;
+		var daanStateCode = <?php echo wp_json_encode( function_exists( 'daan_in_state_code' ) ? array_filter( array_combine( $daan_state_names = array( 'Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry' ), array_map( 'daan_in_state_code', $daan_state_names ) ) ) : array() ); ?>;
+		var pinStates = daanPinMap[pincode.slice(0, 2)];
+		if (pinStates && daanStateCode[state] && pinStates.indexOf(daanStateCode[state]) === -1) { alert('This PIN code does not match the selected state. Please check both.'); return; }
 		if (!phoneOk) { document.getElementById('donor-phone').focus(); return; }
 		if (!panOk) { document.getElementById('donor-pan').focus(); return; }
 		goToStep(3);
