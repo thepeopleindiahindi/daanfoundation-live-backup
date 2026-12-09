@@ -494,3 +494,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: unit 21/21; HTTP 12/12 (10 expected failures, 2 passes: orders 7533/7534 IN/UP/244221/9876543210/UPI QR, thank-you QR, mails captured not sent, both trashed, temp mail-block removed); scan type-A before -> after 0; STANDARD_LINE visible 1 per page; 10 pages x 360/375/414 overflow 0 JS 0; 36 redirects 1 hop 200; JSON-LD bad 0; images broken 0; smoke 14 URLs 200.
 - Owner actions: Phase 5 GSC + keyword positions (next prompt); decide Terms 38.2 "unless specifically permitted"; Request indexing for 7 changed key pages.
 - Risks / notes: rollback: remove require of inc/d046.php (checkout back to old rules) and restore files from d:\claude\daan-backups\d046-20261207\theme.tgz; posts from db-before/*.html. Backups now kept outside the repo (owner rule 4).
+
+## 2026-12-09 (window: execution, Full Guard — Phase 1-3 re-check)
+- Done: owner fixes: Terms 693 §38.2 clause "unless specifically permitted under applicable Indian law through a separate authorised arrangement" removed (content + _elementor_data); post 6767 "Word Count: 1,148 words" removed. PREFERRED_WORDS: post 7432 "product page" -> "Ration Kit page" (x2), post 7446 "separate product" -> "separate cause", "buy anything" -> "arrange anything". Report: reports/full-guard-2026-12-09/phase1-3.md.
+- Verified: HTTP 12/12 (10 rejected, 2 passes: orders 7545/7546, owner test email, mails blocked, trashed, temp mu-plugin removed); unit 22/22; live scan 84 URLs: type-A 0, all foreign/80G hits are India-only / not-80G denials; D-045 labels live; Terms + 6767 live 0.
+- Owner actions: decide 6767 "Category:/Tags:" lines.
+- Risks / notes: server ~/backups is shared with Qurbani Easy; its retention cron (qe_backup_retention.sh) deletes anything there older than 15 days, Daan backups included. PC copy: d:\claude\daan-backups\2026-12-09_full-guard\.
