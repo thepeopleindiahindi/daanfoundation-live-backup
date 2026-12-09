@@ -542,6 +542,7 @@ body{font-family:'Open Sans',Arial,sans-serif;color:#333;line-height:1.6;margin:
 <p>Your donation receipt serves as a record for your contribution.</p>
 
 <p>Note: Daan Foundation is not registered under Section 80G; this donation is not eligible for tax deduction.</p>
+" . ( function_exists( 'daan_d048_receipt_line' ) && daan_d048_receipt_line( $cause ) ? '<p>' . esc_html( daan_d048_receipt_line( $cause ) ) . '</p>' : '' ) . "
 
 " . ( daan_receipt_url( $order_id ) ? "<p><a href='" . esc_url( daan_receipt_url( $order_id ) ) . "' style='color:#C2410C;'>View or print your receipt</a></p>" : "" ) . "
 
@@ -791,6 +792,7 @@ body{font-family:'Open Sans',Arial,sans-serif;color:#111111;background:#F3F4F6;m
 <div class="footer">
 <p>This is a computer-generated receipt and does not require a physical signature.</p>
 <p>For verification, please contact: <strong>daanfoundationindia@gmail.com</strong></p>
+<?php if ( function_exists( 'daan_d048_receipt_line' ) && daan_d048_receipt_line( $donor_cause ) ) : ?><p><?php echo esc_html( daan_d048_receipt_line( $donor_cause ) ); ?></p><?php endif; ?>
 <p style="margin-top:12px;"><em>Note: Daan Foundation is not registered under Section 80G; this donation is not eligible for tax deduction.</em></p>
 </div>
 

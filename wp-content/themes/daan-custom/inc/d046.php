@@ -164,7 +164,7 @@ add_action( 'woocommerce_store_api_checkout_update_order_from_request', function
 
 /** The India-only notice box (theme orange tokens, wraps on mobile). */
 function daan_in_notice_html() {
-	return '<div class="daan-india-notice" role="note" style="background:#FFF7ED;border:1px solid #FED7AA;border-left:4px solid #EA580C;border-radius:12px;padding:12px 16px;margin:0 0 16px;color:#7C2D12;font-size:0.9375rem;line-height:1.55;overflow-wrap:anywhere;">' . esc_html( DAAN_IN_NOTICE ) . '</div>';
+	return '<div class="daan-india-notice" role="note" style="background:#FFF7ED;border:1px solid #FED7AA;border-left:4px solid #EA580C;border-radius:12px;padding:12px 16px;margin:0 0 16px;color:#7C2D12;font-size:0.9375rem;line-height:1.55;overflow-wrap:anywhere;">' . esc_html( DAAN_IN_NOTICE ) . ( defined( 'DAAN_D048_GC_LINE' ) ? '<br>' . esc_html( DAAN_D048_GC_LINE ) : '' ) . '</div>'; // D-048: general-charity line
 }
 add_action( 'woocommerce_before_checkout_billing_form', function () {
 	echo daan_in_notice_html(); // phpcs:ignore WordPress.Security.EscapeOutput

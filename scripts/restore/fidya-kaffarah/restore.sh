@@ -17,6 +17,7 @@ if [ "$MODE" = "--dry-run" ]; then
   exit 0
 fi
 [ "$MODE" = "--apply" ] || { echo "use --dry-run or --apply"; exit 2; }
+[ "$SCOPE" = "core" ] || { echo "Refused: owner rule 2026-12-09 — restore only the Fidya/Kaffarah parts (no --all)."; exit 4; }
 [ "${RFK_CONFIRM:-}" = "Fidya Kaffarah restore karo" ] || { echo "Refused: owner confirmation missing (RFK_CONFIRM)."; exit 3; }
 echo "== backup current theme files + DB on server =="
 TS=$(date +%Y%m%d-%H%M%S)

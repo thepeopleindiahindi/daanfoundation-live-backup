@@ -30,6 +30,8 @@ function daan_get_page_data( $slug ) {
 	// Core texts, the same wording on every page (docs/fiqh/decisions.md D-007 to D-010).
 	$zakat_use   = 'Your Zakat is given only to eligible Muslim recipients, and always in a way that makes them its owner. In our Community Kitchen, meals are not served at a shared table: each person receives a full plate of food, or has their own container filled, and takes it as their own. Zakat is never used for staff salaries, gas, packing, rent, transport or any other running cost.';
 	$zakat_who   = 'Zakat can be given only to a Muslim who is genuinely in need, meaning someone who does not own wealth equal to the Nisab beyond their basic needs, and who is not from the family of the Prophet ﷺ (Sayyid / Banu Hashim). Being a widow, an orphan or elderly does not by itself make a person eligible; they must also be in need.';
+	$kitchen_use = 'In our Community Kitchen, meals are not served at a shared table: each person receives a full plate of food, or has their own container filled, and takes it as their own. We receive every donation as general charity.';
+	$open_all    = 'Our kitchen serves everyone in need, of every faith, community, religion and caste, and turns no one away.';
 	$all_welcome = 'Our kitchen serves everyone in need, of every faith, community and background, and turns no one away. Meals for those who are not eligible for Zakat are funded from Sadaqah and general donations, never from Zakat. Zakat is kept in a separate account.';
 	// Iftar kit price and items: settings in plugin daan-order-tools (D-012). ₹91 iftar is never the ₹90 Fitrana rate.
 	$iftar_price = '₹' . number_format( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
@@ -37,7 +39,7 @@ function daan_get_page_data( $slug ) {
 	$kit_iftar_url = function_exists( 'daan_kit_url' ) ? daan_kit_url( 'iftar' ) : '/product/ramadan-iftar/';
 	$iftar_kit   = 'Each Iftar kit is ' . $iftar_price . '. ' . rtrim( $iftar_items, '.' ) . '. Iftar kits are handed out at our Community Kitchen after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.';
 	// D-048 A-3 (owner text, verbatim; price from the setting).
-	$honest_giving = 'We receive every donation as general charity, and we do not sort gifts into religious categories. That choice belongs to you, and you are welcome to seek guidance from a scholar you trust. Our responsibility is simple: every ' . $iftar_price . ' you give becomes one Iftar kit, delivered to a fasting person in need.';
+	$honest_giving = 'We receive every donation as general charity, and we do not sort gifts into religious categories. That choice belongs to you, and you are welcome to seek guidance from a scholar you trust. Our responsibility is simple: every ' . $iftar_price . ' you give becomes one Iftar kit, delivered to a fasting person in need. We do not accept Zakat.';
 	$iftar_zakat = 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s property. However, we request that you give for Iftar as Sadaqah rather than Zakat. Our Iftar programme is generally funded by Sadaqah, so that it can reach as many fasting people as possible.';
 	$scholar     = 'This page gives general information based on Hanafi fiqh, with reference to rulings of Darul Uloom Deoband. It is not a fatwa. For your own situation, please consult a qualified mufti.';
 
@@ -95,10 +97,10 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'text',
-					'heading' => 'How Your Zakat and Sadaqah Are Used Here',
+					'heading' => 'How Your Donation Is Used Here',
 					'paragraphs' => array(
-						$zakat_use,
-						$all_welcome,
+						$kitchen_use,
+						$open_all,
 					)
 				),
 				array(
@@ -192,6 +194,10 @@ function daan_get_page_data( $slug ) {
 			'image'         => '/images/community-queue.jpg',
 			'default_cause' => 'zakat',
 			'sections'      => array(
+				array( // D-048 (owner, 2026-12-09)
+					'type'    => 'notice',
+					'content' => DAAN_D048_ZAKAT_PAGE_NOTE,
+				),
 				array(
 					'type'    => 'text',
 					'heading' => 'What is Zakat?',
@@ -559,7 +565,7 @@ function daan_get_page_data( $slug ) {
 					'heading'    => 'Bank Interest',
 					'paragraphs' => array(
 						'Interest (riba) earned in a bank account is not permissible to keep or use. Scholars advise giving it away to people in need without any intention of reward (Darul Ifta, Darul Uloom Deoband).',
-						'Interest money must be given away, without any intention of reward, to people in need. Daan Foundation uses it only for ration kits, which each family receives and owns. Your entire interest amount goes into the kit items; the cost of transport and our website is paid by Daan Foundation from its general funds. It is not counted as Zakat and is never used for staff, buildings or running costs.',
+						'Interest money must be given away, without any intention of reward, to people in need. Daan Foundation uses it only for ration kits, which each family receives and owns. Your entire interest amount goes into the kit items; the cost of transport and our website is paid by Daan Foundation from its general funds. It is never used for staff, buildings or running costs.',
 					),
 				),
 				array(
@@ -567,7 +573,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'What Is Interest Money?',
 					'paragraphs' => array(
 						'Many savings accounts and fixed deposits add interest (riba) to your balance, often without you asking for it. This money is not permissible to keep or to use for yourself, your family or your own needs.',
-						'Because it is not yours to use, it is given away, and it is given without any intention of reward. It is not Sadaqah given for reward, and it is not Zakat.',
+						'Because it is not yours to use, it is given away, and it is given without any intention of reward.',
 					),
 				),
 				array(
@@ -575,7 +581,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Why We Use Interest Money Only for Ration Kits',
 					'paragraphs' => array(
 						'Interest money should reach people in need in a way that they own it. A ration kit does exactly that: each family receives the complete kit as their own.',
-						'Your entire interest amount goes into the kit items. The cost of transport and our website is paid by Daan Foundation from its general funds, so none of your interest money is used for delivery. Interest money is kept separate: it is never mixed with Fitrana kits or general ration kits, and it is not used for cooked meals or iftar.',
+						'Your entire interest amount goes into the kit items. The cost of transport and our website is paid by Daan Foundation from its general funds, so none of your interest money is used for delivery. Interest money is kept separate: it is never mixed with general ration kits, and it is not used for cooked meals or iftar.',
 					),
 				),
 				array(
@@ -592,7 +598,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Interest Money Is Kept Apart',
 					'paragraphs' => array(
-						'Interest money is recorded under its own cause, "Ration Kit (Interest Money)", from the moment you give it. It is not counted as Zakat, it is not added to general donations, and it is never mixed with Fitrana kits or general ration kits.',
+						'Interest money is recorded under its own cause, "Ration Kit (Interest Money)", from the moment you give it. It is not added to general donations, and it is never mixed with general ration kits.',
 						'It is also never used for staff salaries, buildings, transport, packing or any running cost. Daan Foundation pays the cost of transport and the website from its general funds, so that the whole interest amount reaches the family as kit items.',
 					),
 				),
@@ -622,7 +628,6 @@ function daan_get_page_data( $slug ) {
 					'items'   => array(
 						array( 'q' => 'Sood ka paisa kisko dena chahiye? (Who should receive interest money?)', 'a' => 'To people in need, without any intention of reward (Darul Ifta, Darul Uloom Deoband). Daan Foundation uses it only for ration kits that each family receives and owns.' ),
 						array( 'q' => 'Can I give interest money to charity?', 'a' => 'Interest money must be given away to people in need, without any intention of reward. Through Daan Foundation it goes only into ration kits.' ),
-						array( 'q' => 'Is interest money counted as Zakat?', 'a' => 'No. Interest money is not counted as Zakat.' ),
 						array( 'q' => 'Who pays for transport and delivery?', 'a' => 'Your entire interest amount goes into the kit items; the cost of transport and our website is paid by Daan Foundation from its general funds.' ),
 						array( 'q' => 'Kya sood ka paisa iftar ya pake khane me lag sakta hai?', 'a' => 'No. Through Daan Foundation, interest money goes only into ration kits that families own, not into cooked meals or iftar.' ),
 						array( 'q' => 'Kya sood ka paisa Fitrana kit me milaya jaata hai?', 'a' => 'No. Interest money and Fitrana are kept completely separate and are never mixed.' ),
@@ -1106,6 +1111,10 @@ function daan_get_page_data( $slug ) {
 			'image'         => '/images/hero-p-ramadan-iftar.webp',
 			'default_cause' => 'fitrana-kit',
 			'sections'      => array(
+				array( // D-048 (owner, 2026-12-09)
+					'type'    => 'notice',
+					'content' => DAAN_D048_ZAKAT_PAGE_NOTE,
+				),
 				array(
 					'type'    => 'text',
 					'heading' => 'What is Zakat al-Fitr?',
@@ -1317,7 +1326,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => '2025 — Iftar Every Day in Ramadan',
 					'paragraphs' => array(
 						'During Ramadan, we serve iftar to 200–300 people every day. In Ramadan 2025, this support reached fasting people through cooked meals, food distribution and ration assistance.',
-						'Outside Ramadan, the Community Kitchen continued to feed 100–120 people every day through the support of Zakat, Sadaqah, charity donations and community contributions.'
+						'Outside Ramadan, the Community Kitchen continued to feed 100–120 people every day through the support of charity donations and community contributions.'
 					)
 				),
 				array(
@@ -1371,7 +1380,7 @@ function daan_get_page_data( $slug ) {
 		'charity-in-action' => array(
 			'title'             => 'Your Charity in Action',
 			'subtitle'          => 'Every Donation Becomes a Meal, a Kit, a Moment of Relief',
-			'hero_description'  => 'See how your Zakat, Sadaqah, and charity are transformed into real, everyday support for families across India.',
+			'hero_description'  => 'See how your charity is transformed into real, everyday support for families across India.',
 			'gradient'          => 'from-amber-600 to-amber-700',
 			'image'             => '/images/food-distribution-ramadan.jpg',
 			'button_text'       => 'Donate Now',
@@ -1381,7 +1390,7 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'    => 'text',
 					'paragraphs' => array(
-						'Daan Foundation has been working continuously since 2020 to support vulnerable families through food assistance, Ramadan support, community welfare, and humanitarian services. What began as a small Ramadan initiative has grown into a regular community effort powered by the generosity of people who donate their Zakat, Sadaqah, charity, and other forms of support to help those in need.'
+						'Daan Foundation has been working continuously since 2020 to support vulnerable families through food assistance, Ramadan support, community welfare, and humanitarian services. What began as a small Ramadan initiative has grown into a regular community effort powered by the generosity of people who donate their charity and other forms of support to help those in need.'
 					)
 				),
 				array(
@@ -1403,8 +1412,6 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'    => 'checklist',
 					'items'   => array(
-						'Zakat',
-						'Sadaqah',
 						'Charity donations',
 						'Food donations',
 						'Community support initiatives',
@@ -1900,7 +1907,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Transparency & Responsibility',
 					'paragraphs' => array(
-						'Daan Foundation understands that donors place trust in the organization when they contribute through Zakat, Sadaqah, charity donations, food support, or community welfare contributions.',
+						'Daan Foundation understands that donors place trust in the organization when they contribute through charity donations, food support, or community welfare contributions.',
 						'Like every organization involved in regular charitable work, certain operational and management expenses are necessary to continue activities effectively and consistently — including transportation, food preparation, packaging, volunteer coordination, communication, community outreach, and basic operational support.',
 						'The organization believes honesty and transparency are more important than unrealistic promises.'
 					)
@@ -2040,13 +2047,6 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'text',
-					'heading' => 'Zakat Is the Exception',
-					'paragraphs' => array(
-						'One exception is Zakat. Islamic rulings do not allow Zakat to be spent on salaries, gas, packing, rent, transport or other running costs, so every rupee of Zakat goes to eligible recipients, who receive it as their own. Zakat is kept in a separate account. Our running costs are met only from general donations and Sadaqah.',
-					)
-				),
-				array(
-					'type'    => 'text',
 					'heading' => 'Transparency Matters More Than Slogans',
 					'paragraphs' => array(
 						'Sometimes organizations promote "100% donation" claims without clearly explaining how operational costs are actually managed. Daan Foundation believes donors deserve complete honesty regarding how charitable activities are carried out.',
@@ -2066,7 +2066,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'A Trust Built on Service',
 					'paragraphs' => array(
 						'The foundation continues its work through the trust of donors, volunteers, and supporters who believe in helping humanity sincerely and responsibly.',
-						'Every contribution — whether Zakat, Sadaqah, food support, ration assistance, or clothing — plays a role in bringing relief and hope to vulnerable families.'
+						'Every contribution — whether money, food support, ration assistance, or clothing — plays a role in bringing relief and hope to vulnerable families.'
 					)
 				),
 				array(
@@ -2093,9 +2093,14 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Committed to Transparency and Real Impact',
 					'paragraphs' => array(
-						'Since 2020, Daan Foundation has grown from a small Ramadan Iftar effort in Amroha, Uttar Pradesh into a continuous humanitarian mission: a Community Kitchen in Amroha (outside Ramadan), Ramadan iftar and ration kits, funded through Zakat, Sadaqah and general donations.',
+						'Since 2020, Daan Foundation has grown from a small Ramadan Iftar effort in Amroha, Uttar Pradesh into a continuous humanitarian mission: a Community Kitchen in Amroha (outside Ramadan), Ramadan iftar and ration kits, funded by donations from people across India.',
 						'This page brings together our impact, our history, how we handle every donation, and the people whose lives your generosity supports directly.',
 					)
+				),
+				array(
+					'type'    => 'notice',
+					'heading' => 'Help for Everyone',
+					'content' => 'We serve everyone in need, regardless of religion, caste or gender.',
 				),
 				array(
 					'type'    => 'linkgrid',

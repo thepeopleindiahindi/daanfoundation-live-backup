@@ -120,9 +120,9 @@ get_header();
 							<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
 						</svg>
 					</div>
-					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Eid Gift Distribution</h3>
-					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">Spread joy this Eid with gifts for orphaned and underprivileged children.</p>
-					<a href="/eid-gifts/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;">Learn More →</a>
+					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Winter Appeal</h3>
+					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">Warm blankets and ration kits for families in need during the cold months.</p>
+					<a href="/winter-appeal/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;">Learn More →</a>
 				</div>
 				<div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05);">
 					<div style="width:56px;height:56px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
@@ -130,8 +130,8 @@ get_header();
 							<path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zM12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
 						</svg>
 					</div>
-					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Back to School</h3>
-					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">Help children return to school with books, uniforms, and supplies.</p>
+					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Back to School (Planned)</h3>
+					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">A planned future project: books, uniforms and supplies for children. Not active yet.</p>
 				</div>
 				<div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05);">
 					<div style="width:56px;height:56px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">

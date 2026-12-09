@@ -10,6 +10,10 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Slugs of closed products. */
+const DAAN_D048_GC_LINE = 'All donations are received as general charity. We do not accept Zakat.';
+const DAAN_D048_RECEIPT_LINE = 'Received as a general charitable donation (not Zakat).';
+const DAAN_D048_ZAKAT_PAGE_NOTE = 'Daan Foundation no longer accepts Zakat. Donations here are received as general charity only.';
+
 function daan_d048_closed_slugs() {
 	return array( 'zakat', 'sadaqah', 'sadaqah-jariyah', 'fitrana-ration-kit', 'fidyah-kaffarah', 'fidya-and-kaffara', 'sadqah' );
 }
@@ -56,7 +60,7 @@ function daan_d048_button() {
 // Product page of a closed cause: the site's existing WooCommerce info notice + a link to /donate/.
 add_action( 'woocommerce_single_product_summary', function () {
 	if ( daan_d048_is_closed( get_queried_object_id() ) ) {
-		echo '<div class="woocommerce-info">' . esc_html( DAAN_D048_CLOSED_MSG ) . '</div>' . daan_d048_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<div class="woocommerce-info">' . esc_html( 'zakat' === get_post_field( 'post_name', get_queried_object_id() ) ? DAAN_D048_ZAKAT_PAGE_NOTE : DAAN_D048_CLOSED_MSG ) . '</div>' . daan_d048_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }, 3 );
 
@@ -95,3 +99,68 @@ add_filter( 'woocommerce_shortcode_products_query', function ( $args ) {
 	$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), daan_d048_closed_ids() );
 	return $args;
 } );
+
+// Batch 2: no links to closed-cause posts from blog lists, recent-posts sidebar, or Previous/Next (posts stay live + in sitemap).
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( is_admin() || is_feed() ) {
+		return;
+	}
+	$is_list  = $q->is_main_query() && ( $q->is_home() || $q->is_category() || $q->is_tag() || $q->is_date() || $q->is_author() );
+	$is_recent = ! $q->is_main_query() && 5 === (int) $q->get( 'posts_per_page' ) && $q->get( 'post__not_in' ) && is_singular( 'post' );
+	if ( ( $is_list || $is_recent ) && ! $q->is_search() ) {
+		$q->set( 'post__not_in', array_merge( (array) $q->get( 'post__not_in' ), daan_d048_skip_post_ids() ) );
+	}
+} );
+foreach ( array( 'get_previous_post_where', 'get_next_post_where' ) as $daan_hook ) {
+	add_filter( $daan_hook, function ( $where ) {
+		$ids = array_map( 'intval', daan_d048_skip_post_ids() );
+		return $ids ? $where . ' AND p.ID NOT IN (' . implode( ',', $ids ) . ')' : $where;
+	} );
+}
+
+/** Receipt line (owner 2026-12-09). Not shown on old orders made for a closed religious head (A-8: that Zakat stays separate). */
+function daan_d048_receipt_line( $cause_text ) {
+	if ( preg_match( '/zakat|fitra|fidy|fidya|kaffar/i', (string) $cause_text ) ) {
+		return '';
+	}
+	return DAAN_D048_RECEIPT_LINE;
+}
+// WooCommerce customer e-mails (thank-you / on-hold / processing / completed): one line under the order table.
+add_action( 'woocommerce_email_after_order_table', function ( $order, $sent_to_admin ) {
+	if ( $sent_to_admin || ! $order instanceof WC_Order ) {
+		return;
+	}
+	$names = array();
+	foreach ( $order->get_items() as $it ) { $names[] = $it->get_name(); }
+	$names[] = (string) $order->get_meta( '_daan_donation_cause' );
+	$line = daan_d048_receipt_line( implode( ' ', $names ) );
+	if ( $line ) {
+		echo '<p>' . esc_html( $line ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+}, 20, 2 );
+
+/** The site's existing notice box (same classes as the page-content 'notice' section). */
+function daan_d048_notice_html() {
+	return '<section class="bg-orange-50 rounded-xl p-6 border border-orange-200" style="margin:0 0 24px;"><p class="text-sm text-orange-700" style="margin:0;">' . esc_html( DAAN_D048_ZAKAT_PAGE_NOTE ) . '</p></section>';
+}
+// Zakat posts (title has Zakat) and the Zakat drive post: the notice on top; the rest of the post unchanged.
+add_filter( 'the_content', function ( $html ) {
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $html;
+	}
+	$id = get_the_ID();
+	if ( preg_match( '/zakat/i', get_the_title( $id ) ) || 'zakat-distribution-drive-2027' === get_post_field( 'post_name', $id ) ) {
+		return daan_d048_notice_html() . $html;
+	}
+	return $html;
+}, 5 );
+
+// Post tags named after a closed head (Zakat/Sadaqah/…) are not shown on posts. Tags and their archive URLs stay as they are.
+add_filter( 'get_the_terms', function ( $terms, $post_id, $taxonomy ) {
+	if ( is_admin() || 'post_tag' !== $taxonomy || ! is_array( $terms ) || is_tag() ) {
+		return $terms;
+	}
+	return array_values( array_filter( $terms, function ( $t ) {
+		return ! preg_match( '/zakat|sadaq|sadqa|fidy|fidya|kaffar|fitra/i', $t->name );
+	} ) );
+}, 10, 3 );

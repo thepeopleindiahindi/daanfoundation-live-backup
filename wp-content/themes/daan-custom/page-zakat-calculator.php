@@ -30,6 +30,7 @@ get_header();
 
 <!-- Calculator -->
 <div style="max-width:768px;margin:0 auto;padding:48px 16px;">
+	<?php echo function_exists( 'daan_d048_notice_html' ) ? daan_d048_notice_html() : ''; // D-048 ?>
 	<div style="background:#fff;border-radius:16px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);padding:32px;">
 		<h2 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 24px;">Your Wealth</h2>
 

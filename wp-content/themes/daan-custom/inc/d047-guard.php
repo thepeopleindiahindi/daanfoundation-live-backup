@@ -101,6 +101,8 @@ function daan_guard_run( $send = true ) {
 			}
 		}
 		$vis = preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $body ), ENT_QUOTES, 'UTF-8' ) );
+		// Owner 2026-12-09: the "we do not accept Zakat" lines are wanted, not hits.
+		$vis = str_ireplace( array_filter( array( defined( 'DAAN_D048_GC_LINE' ) ? DAAN_D048_GC_LINE : '', defined( 'DAAN_D048_RECEIPT_LINE' ) ? DAAN_D048_RECEIPT_LINE : '', defined( 'DAAN_D048_ZAKAT_PAGE_NOTE' ) ? DAAN_D048_ZAKAT_PAGE_NOTE : '' ) ), ' ', $vis );
 		if ( preg_match_all( '/.{0,60}\b(zakat|sadaqah|sadqa|fidyah?|kaffarah?|fitrana|eid gifts?)\b.{0,60}/iu', $vis, $wm ) ) {
 			foreach ( array_unique( $wm[0] ) as $w ) {
 				$hits[] = array( 'live:' . $path, 'd048', 'word', trim( $w ) );

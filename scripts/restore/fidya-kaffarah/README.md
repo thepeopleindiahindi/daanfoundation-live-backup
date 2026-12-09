@@ -3,6 +3,8 @@
 Puts Fidyah & Kaffarah back to how they were **before D-048** (commit `7322059^`), if the owner ever decides so.
 **Never run `--apply` unless the owner says: "Fidya Kaffarah restore karo".** No passwords or donor data in this folder.
 
+> **Owner rule (2026-12-09):** a future restore brings back **only the Fidya/Kaffarah parts (core)** — never `--all`, so Zakat/Sadaqah lines do not come back. `restore.sh --apply --all` is refused.
+
 ## Where the data is (kept forever — outside the 15-day backup retention)
 - PC: `d:\claude\daan-backups\restore-fidya-kaffarah\`
 - Server: `~/backups-daan/restore-fidya-kaffarah/` (has `KEEP-NO-AUTO-DELETE.txt`; any retention script must skip `restore-*`)

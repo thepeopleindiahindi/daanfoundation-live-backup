@@ -2,7 +2,7 @@
 /**
  * Template Name: FAQ
  *
- * Frequently Asked Questions — Zakat, Sadaqah, Fidya & Kaffarah.
+ * Frequently Asked Questions.
  */
 get_header();
 ?>
@@ -23,7 +23,7 @@ get_header();
 	<div style="position:relative;max-width:1280px;margin:0 auto;padding:48px 16px;">
 		<div style="max-width:768px;">
 			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Frequently Asked Questions</h1>
-			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">Answers to common questions about Zakat, Sadaqah, Fidya, and Kaffarah.</p>
+			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">Answers to common questions about donating to Daan Foundation: ration kits, the Community Kitchen, Iftar kits, UPI and receipts.</p>
 		</div>
 	</div>
 </section>

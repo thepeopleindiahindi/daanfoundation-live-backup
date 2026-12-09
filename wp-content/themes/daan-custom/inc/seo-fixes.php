@@ -28,7 +28,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 
 		$fallbacks = array(
 			'donate'             => 'Your generosity transforms lives. Give by UPI from within India; every confirmed donation gets a receipt by email.',
-			'faq'                => 'Answers to common questions about Zakat, Sadaqah, Fidya, and Kaffarah.',
+			'faq'                => 'Answers to common questions about donating to Daan Foundation: ration kits, the Community Kitchen, Iftar kits, UPI and receipts.',
 			'about'              => 'Daan Foundation – Serving Humanity With Compassion Since 2020.',
 			'zakat-calculator'   => "Calculate your Zakat accurately with Daan Foundation's free online Zakat calculator, based on current Nisab and market rates.",
 			'our-work'           => 'See how Daan Foundation works — our impact, history, transparency, and the causes your donations support across India.',
@@ -121,24 +121,11 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
  */
 function daan_get_faq_data() {
 	return array(
-		array(
-			'topic' => 'Zakat',
+		array( // D-048 (owner, 2026-12-09): help for everyone; Zakat/Sadaqah sections removed.
+			'topic' => 'Who We Help',
 			'faqs'  => array(
-				array( 'What is Zakat?', "Zakat is one of the five pillars of Islam. It is a mandatory charitable contribution, typically 2.5% of a Muslim's total savings and wealth above a minimum amount known as the Nisab." ),
-				array( 'Who must pay Zakat?', 'Zakat is obligatory for every adult Muslim who owns wealth above the Nisab threshold for one lunar year. The wealth must be in excess of basic needs and debts.' ),
-				array( 'What is the Nisab?', 'The Nisab is the minimum amount of wealth a Muslim must possess before Zakat becomes obligatory. It is calculated based on the value of gold (87.48 grams) or silver (612.36 grams).' ),
-				array( 'How is Zakat calculated?', 'Zakat is calculated as 2.5% of your total zakatable assets minus any debts. Zakatable assets include cash, savings, investments, gold, silver, and business inventory.' ),
-				array( 'When should I pay Zakat?', 'Zakat is due once a full lunar year has passed since your wealth exceeded the Nisab. Many Muslims choose to pay during Ramadan for increased blessings.' ),
-				array( 'Who can receive Zakat?', 'Zakat can be given only to a Muslim who is genuinely in need, meaning someone who does not own wealth equal to the Nisab beyond their basic needs, and who is not a Sayyid. It is always given so that the recipient becomes its owner; in our Community Kitchen each eligible person receives a full plate of food, or has their own container filled, and takes it as their own.' ),
-			),
-		),
-		array(
-			'topic' => 'Sadaqah',
-			'faqs'  => array(
-				array( 'What is Sadaqah?', 'Sadaqah is a voluntary act of charity given out of compassion, love, or generosity. Unlike Zakat, there is no minimum amount and it can be given at any time.' ),
-				array( 'What is the difference between Sadaqah and Zakat?', 'Zakat is obligatory and has specific rules about amounts and recipients. Sadaqah is voluntary, can be any amount, and can be given to anyone in need.' ),
-				array( 'What is Sadaqah Jariyah?', "Sadaqah Jariyah means 'ongoing charity': charity whose benefit continues over time. Your Sadaqah Jariyah supports the lasting needs of our Community Kitchen, such as utensils, stoves and storage. When these needs are met, it supports the kitchen's work of feeding people." ),
-				array( 'Can I give Sadaqah to non-Muslims?', 'Yes, Sadaqah can be given to anyone in need regardless of their faith. The key is the intention to help those who are struggling.' ),
+				array( 'Does help reach everyone?', 'Yes. We help everyone in need, regardless of religion, caste or gender. Our Community Kitchen serves people of every faith, community and background, and turns no one away.' ),
+				array( 'Do you accept Zakat?', 'No. Daan Foundation accepts every donation as general charity only and does not accept Zakat, Fidya, Kaffarah or Fitrana.' ),
 			),
 		),
 		array( // D-046 (owner, 2026-12-07): India only.
@@ -152,16 +139,6 @@ function daan_get_faq_data() {
 			'faqs'  => array(
 				array( 'Is the Community Kitchen open during Ramadan?', function_exists( 'daan_ck_closed_line' ) ? daan_ck_closed_line() : 'During Ramadan, our Community Kitchen is closed. In its place, we serve iftar to fasting people every day.' ),
 				array( 'What is in an Iftar kit?', ( function_exists( 'daan_iftar_kit_items_text' ) ? rtrim( daan_iftar_kit_items_text(), '.' ) . '. ' : '' ) . 'Served after Asr at our Community Kitchen in Amroha; people may take the kit home.' ),
-			),
-		),
-		array(
-			'topic' => 'Fidya & Kaffarah',
-			'faqs'  => array(
-				array( 'Can I give Fidya or Kaffarah through Daan Foundation right now?', 'No. Daan Foundation is no longer accepting Fidyah or Kaffarah donations. Our kitchen serves food at only one time of the day, and Kaffarah for a broken oath needs two full meals at two separate times of the day for each of ten people. Our Iftar and Community Kitchen donations are not Fidyah or Kaffarah; Community Kitchen donations may be given as Zakat or as Sadaqah.' ),
-				array( 'What is Fidya?', 'Fidya is a donation made when someone cannot fast during Ramadan due to illness or old age and cannot make up the fasts later. For each missed fast, the fidya is equal to sadaqat-ul-fitr.' ),
-				array( 'How much is Fidya?', 'One sadaqat-ul-fitr per missed fast: about 1.75 kg of wheat, or its price. An Iftar meal, or an Iftar plus one meal, is not Fidya.' ),
-				array( 'What is Kaffarah?', 'Kaffarah is the expiation for deliberately breaking a Ramadan fast without a valid reason, or for breaking a sworn oath. For a broken oath it is feeding ten needy people two full meals each at two separate times of the day. For other details, please ask a qualified mufti.' ),
-				array( 'When should I pay Fidya vs Kaffarah?', 'Fidya is for someone who cannot fast due to long-term illness or old age. Kaffarah is for someone who deliberately broke a fast without valid excuse, or broke an oath.' ),
 			),
 		),
 	);
@@ -729,7 +706,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 		'page:ramadan'                       => 'Donate Iftar online for fasting people in Amroha, UP. One Iftar kit ' . $iftar . ': veg biryani, dates, fruit, egg and a soft drink. Give through Daan Foundation.',
 		'page:zakat-al-fitr'                 => 'Fitrana 2027: ' . $fitra . ' per person (wheat, the minimum). Give your family\'s Fitrana online as a ' . $kit . ' ration kit. Please pay at least 3 days before Eid.',
 		'page:donate'                        => 'Donate online to Daan Foundation by UPI from India: ration kits for families, Community Kitchen meals and Iftar kits. Help for everyone in need. Get a receipt.',
-		'page:bank-interest'                 => 'Interest money must be given away without any intention of reward. We use it only for ration kits (' . $kit . ') that families own. Not Zakat. Daan Foundation.',
+		'page:bank-interest'                 => 'Interest money must be given away without any intention of reward. We use it only for ration kits (' . $kit . ') that families own. Daan Foundation.',
 		'post:ration-kit-distribution-india' => 'Donate a ration kit (' . $kit . ') for a poor family: atta, rice, dal, oil and more. See the full kit list. Daan Foundation, Amroha, Uttar Pradesh.',
 		'product:fitrana-ration-kit'         => 'Give your family\'s Fitrana as a complete ration kit (' . $kit . ') for a family in need. Fitrana from ' . $fitra . ' per person, counted from the food items only.',
 		'product:ration-kit-donation'        => 'Donate a complete ration kit (' . $kit . ') to a poor family in India: 18 essential items including atta, rice, dal, oil and spices. Daan Foundation, Amroha.',
@@ -779,7 +756,6 @@ function daan_seo27_bank_interest_pairs() {
 	return array(
 		array( 'Sood ka paisa kisko dena chahiye? (Who should receive interest money?)', 'To people in need, without any intention of reward (Darul Ifta, Darul Uloom Deoband). Daan Foundation uses it only for ration kits that each family receives and owns.' ),
 		array( 'Can I give interest money to charity?', 'Interest money must be given away to people in need, without any intention of reward. Through Daan Foundation it goes only into ration kits.' ),
-		array( 'Is interest money counted as Zakat?', 'No. Interest money is not counted as Zakat.' ),
 		array( 'Who pays for transport and delivery?', 'Your entire interest amount goes into the kit items; the cost of transport and our website is paid by Daan Foundation from its general funds.' ),
 	);
 }
@@ -790,7 +766,6 @@ function daan_seo27_ration_pairs() {
 	return array_merge( array(
 		array( 'What is the ration kit price?', 'One ration kit is ' . $kit . '.' ),
 		array( 'Can I give interest money for ration kits?', 'Yes. Interest money is given without any intention of reward, only through the Ration Kit (Interest Money). Its delivery cost is paid by Daan Foundation from its general funds.' ),
-		array( 'Can I give my Fitrana as a ration kit?', 'Yes. Daan Foundation accepts Fitrana only as complete Fitrana Ration Kits; Fitrana is counted from the food items in the kit.' ),
 	), daan_ration_hinglish_pairs() );
 }
 /** Hinglish FAQ on the ration hub (D-038); also shown on the page (inc/seo-2027.php). */
