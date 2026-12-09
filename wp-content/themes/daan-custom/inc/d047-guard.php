@@ -1,0 +1,115 @@
+<?php
+/**
+ * D-047 Daily guard (READ-ONLY). Scans user-facing text for:
+ * foreign-donation / SENSITIVE words, country names, not-running programmes shown as running (D-045),
+ * known false figures, 80G/12A claims, donor-facing shop words (PREFERRED_WORDS).
+ * Clean -> silent. Hits -> one mail to DAAN_OT_ALERT_TO (same address as cron heartbeat) + log line.
+ * Never writes to posts/options except its own last-run option. Runs daily via WP-Cron (server cron hits wp-cron).
+ * Manual run: wp eval 'print_r( daan_guard_run( false ) );'
+ *
+ * @package daan-custom
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Rules: label => [ hit regex, sentence-level allow regex (if sentence matches this, it is not a hit) ]. */
+function daan_guard_rules() {
+	$neg = '/\b(not|no|never|only|cannot|can\'t|don\'t|does not|do not|india-only|without)\b/i';
+	$countries = 'Afghanistan|Australia|Bahrain|Bangladesh|Canada|China|Egypt|England|France|Germany|Indonesia|Iran|Iraq|Ireland|Italy|Japan|Jordan|Kenya|Kuwait|Malaysia|Maldives|Mauritius|Nepal|Netherlands|New Zealand|Nigeria|Oman|Pakistan|Qatar|Russia|Saudi|Singapore|South Africa|Sri Lanka|Sudan|Syria|Turkey|Emirates|United Kingdom|Britain|United States|America|Yemen|Europe|Middle East|Dubai|Abu Dhabi|Sharjah|Riyadh|Jeddah|Doha|Muscat|London|Birmingham|Manchester|New York|Chicago|Toronto|Sydney|Melbourne|Karachi|Lahore|Dhaka|Istanbul|Cairo|Paris|UAE|USA|U\.S\.A?\.?|U\.K\.';
+	return array(
+		'sensitive' => array( '/(\bNRIs?\b|non[- ]resident|foreign (donation|donor|contribution|card|currenc|fund)|overseas|international donor|from abroad|outside india|any country|diaspora|\bexpats?\b|\bpay ?pal\b|\bstripe\b|\bdollars?\b|\bdirhams?\b|\briyals?\b|\beuros?\b|\bpounds? sterling\b|£|€|\bgulf\b|videsh|विदेश|बाहर के मुल्क|bahar ke mulk|بیرون ملک|(relatives?|family|friends?|someone) in india (can|could|to|will) (donate|pay|give))/iu', '/(\?[\s.]*$|\b(not|no|never|only|cannot|don\'t|does not|do not|india-only)\b)/i' ),
+		'country'   => array( '/\b(' . $countries . ')\b/u', $neg ),
+		'planned'   => array( '/(sewing machines? (were |are )?(given|distributed|provided)|we (provide|offer|run|support|give)[^.]{0,40}\b(healthcare|medical (aid|camp|support)|education|scholarship|marriage|orphan|women)|(medical camps?|scholarships?|orphans?) (are|is) (supported|sponsored|provided)|currently (sponsor|support)[^.]{0,30}orphan)/i', '/(planned|future|starting soon|not active|not yet|will )/i' ),
+		'figure'    => array( '/(500,000|5,00,000|1,?000 meals a day|two meals a day|fitrana[^.]{0,30}(₹|rs\.? ?)\s?60\b)/iu', '/$^/' ),
+		'80g12a'    => array( '/\b(80 ?G|12 ?A)\b/', $neg ),
+		'preferred' => array( '/(\bcustomers?\b|\bproduct page\b|\bbuy (a|an|this|now|the kit)\b|\bpurchase (a|an|this|now)\b|\bshop now\b)/i', '/$^/' ),
+	);
+}
+
+/** Phrases that are always fine (history/hadith context, ALLOWED list). */
+function daan_guard_allowed( $sentence ) {
+	return (bool) preg_match( '/(Makkah|Mecca|Madinah|Madina|Medina|Jerusalem|Salahuddin|Muslims around the world|qurbanieasy|Sahih|Bukhari|Muslim\b|Tirmidhi|Abu Dawud|Nasa\'i|Ibn Majah)/i', $sentence ) && ! preg_match( '/\b(donat|pay|upi|contribut)/i', $sentence );
+}
+
+/** Scan one text. Returns list of [rule, word, snippet]. */
+function daan_guard_scan_text( $text ) {
+	if ( ! is_string( $text ) || '' === trim( $text ) ) {
+		return array();
+	}
+	$plain = html_entity_decode( wp_strip_all_tags( preg_replace( '/<(script|style)[^>]*>.*?<\/\1>/is', ' ', $text ) ), ENT_QUOTES, 'UTF-8' );
+	$plain = preg_replace( '/\s+/u', ' ', $plain );
+	$out   = array();
+	foreach ( preg_split( '/(?<=[.!?।])\s+/u', $plain ) as $s ) {
+		foreach ( daan_guard_rules() as $rule => $r ) {
+			if ( preg_match( $r[0], $s, $m ) && ! preg_match( $r[1], $s ) && ! daan_guard_allowed( $s ) ) {
+				$out[] = array( $rule, $m[0], mb_substr( $s, 0, 160 ) );
+			}
+		}
+	}
+	return $out;
+}
+
+/** Full read-only run. $send = mail on hits. Returns array of hits. */
+function daan_guard_run( $send = true ) {
+	global $wpdb;
+	$hits = array();
+	$add  = function ( $where, $text ) use ( &$hits ) {
+		foreach ( daan_guard_scan_text( $text ) as $h ) {
+			$hits[] = array_merge( array( $where ), $h );
+		}
+	};
+	$posts = $wpdb->get_results( "SELECT ID, post_type, post_status, post_title, post_excerpt, post_content FROM {$wpdb->posts} WHERE post_type IN ('post','page','product','wp_block','nav_menu_item') AND post_status IN ('publish','draft','pending','private','future')" );
+	foreach ( $posts as $p ) {
+		$w = $p->post_type . ':' . $p->ID . ( 'publish' === $p->post_status ? '' : '(' . $p->post_status . ')' );
+		$add( $w . ' title', $p->post_title );
+		$add( $w . ' excerpt', $p->post_excerpt );
+		$add( $w . ' content', $p->post_content );
+	}
+	$keys = "'rank_math_title','rank_math_description','rank_math_facebook_title','rank_math_facebook_description','rank_math_twitter_title','rank_math_twitter_description','_wp_attachment_image_alt'";
+	foreach ( $wpdb->get_results( "SELECT m.post_id, m.meta_key, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id WHERE m.meta_key IN ($keys) AND p.post_status NOT IN ('trash','auto-draft')" ) as $r ) {
+		$add( 'meta:' . $r->post_id . ' ' . $r->meta_key, $r->meta_value );
+	}
+	foreach ( $wpdb->get_results( "SELECT t.term_id, t.name, x.description FROM {$wpdb->terms} t JOIN {$wpdb->term_taxonomy} x ON x.term_id=t.term_id" ) as $t ) {
+		$add( 'term:' . $t->term_id, $t->name . '. ' . $t->description );
+	}
+	foreach ( array( 'blogname', 'blogdescription', 'woocommerce_email_footer_text', 'woocommerce_demo_store_notice', 'woocommerce_checkout_privacy_policy_text' ) as $o ) {
+		$add( 'option:' . $o, (string) get_option( $o ) );
+	}
+	foreach ( (array) glob( get_template_directory() . '/{*.php,inc/*.php,template-parts/*.php}', GLOB_BRACE ) as $f ) {
+		if ( false !== strpos( $f, 'd047-guard.php' ) ) {
+			continue;
+		}
+		$strs = array();
+		foreach ( token_get_all( file_get_contents( $f ) ) as $tk ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+			if ( is_array( $tk ) && in_array( $tk[0], array( T_CONSTANT_ENCAPSED_STRING, T_ENCAPSED_AND_WHITESPACE, T_INLINE_HTML ), true ) && false !== strpos( $tk[1], ' ' ) ) {
+				$strs[] = trim( $tk[1], '\'"' );
+			}
+		}
+		$add( 'theme:' . str_replace( get_template_directory() . '/', '', $f ), implode( '. ', $strs ) );
+	}
+	$hits = array_values( array_unique( $hits, SORT_REGULAR ) );
+	$home = preg_replace( '#/domains/.*#', '', ABSPATH );
+	$line = gmdate( 'c' ) . ' hits=' . count( $hits ) . ( $hits ? ' ' . implode( '; ', array_map( function ( $h ) { return $h[0] . ' [' . $h[1] . '] ' . $h[2]; }, array_slice( $hits, 0, 30 ) ) ) : '' ) . "\n";
+	@file_put_contents( $home . '/daan-guard.log', $line, FILE_APPEND ); // phpcs:ignore
+	update_option( 'daan_guard_last', array( 'time' => time(), 'hits' => count( $hits ) ), false );
+	if ( $send && $hits && defined( 'DAAN_OT_ALERT_TO' ) ) {
+		$rows = '';
+		foreach ( array_slice( $hits, 0, 100 ) as $h ) {
+			$rows .= '<tr><td>' . esc_html( $h[0] ) . '</td><td>' . esc_html( $h[1] ) . '</td><td><b>' . esc_html( $h[2] ) . '</b></td><td>' . esc_html( $h[3] ) . '</td></tr>';
+		}
+		wp_mail( DAAN_OT_ALERT_TO, 'Daan guard: ' . count( $hits ) . ' text hit(s) to check – daanfoundation.in', '<p style="font-family:Arial,sans-serif">Daily read-only scan found text that breaks site rules (India-only D-046, Future Projects D-045, figures, 80G, donor words). Nothing was changed.</p><table border="1" cellpadding="4" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px"><tr><th>Where</th><th>Rule</th><th>Word</th><th>Sentence</th></tr>' . $rows . '</table>', array( 'Content-Type: text/html; charset=UTF-8' ) );
+	}
+	return $hits;
+}
+
+add_action( 'daan_guard_daily', 'daan_guard_run' );
+add_action(
+	'init',
+	function () {
+		if ( ! wp_next_scheduled( 'daan_guard_daily' ) ) {
+			// 03:30 IST = 22:00 UTC.
+			$t = strtotime( 'today 22:00 UTC' );
+			wp_schedule_event( $t > time() ? $t : $t + DAY_IN_SECONDS, 'daily', 'daan_guard_daily' );
+		}
+	}
+);

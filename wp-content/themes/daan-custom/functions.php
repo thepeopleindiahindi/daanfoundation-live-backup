@@ -237,6 +237,7 @@ require_once get_template_directory() . '/inc/d043.php';
 require_once get_template_directory() . '/inc/d044.php';
 require_once get_template_directory() . '/inc/d045.php';
 require_once get_template_directory() . '/inc/d046.php';
+require_once get_template_directory() . '/inc/d047-guard.php';
 
 add_filter( 'woocommerce_checkout_fields', 'daan_make_phone_mandatory' );
 function daan_make_phone_mandatory( $fields ) {
