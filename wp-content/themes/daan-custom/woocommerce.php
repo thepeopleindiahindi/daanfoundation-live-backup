@@ -36,7 +36,11 @@ if ( $daan_is_product && function_exists( 'daan_product_cause' ) ) {
 
         <aside class="lg:col-span-1 mt-8 lg:mt-0">
           <div class="lg:sticky lg:top-24 space-y-6">
+            <?php if ( $daan_is_product && function_exists( 'daan_d048_is_closed' ) && daan_d048_is_closed( get_queried_object_id() ) ) : // D-048: closed cause, no amount widget ?>
+              <?php echo daan_d048_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            <?php else : ?>
             <?php get_template_part( 'template-parts/donation-sidebar' ); ?>
+            <?php endif; ?>
             <?php
             $daan_links = ( $daan_is_product && function_exists( 'daan_product_links' ) ) ? daan_product_links( get_queried_object_id() ) : array();
             if ( $daan_links ) : ?>

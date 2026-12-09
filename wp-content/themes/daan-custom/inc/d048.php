@@ -48,10 +48,15 @@ add_action( 'woocommerce_check_cart_items', function () {
 	}
 } );
 
+// Link styled like the sidebar's existing Donate button (same inline style).
+function daan_d048_button() {
+	return '<p style="margin:0 0 16px;"><a href="' . esc_url( home_url( '/donate/' ) ) . '" style="display:block;width:100%;text-align:center;border-radius:12px;background:#B45309;color:#fff;padding:14px 0;font-size:1.125rem;font-weight:700;text-decoration:none;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);">Donate to our current causes</a></p>';
+}
+
 // Product page of a closed cause: the site's existing WooCommerce info notice + a link to /donate/.
 add_action( 'woocommerce_single_product_summary', function () {
 	if ( daan_d048_is_closed( get_queried_object_id() ) ) {
-		echo '<div class="woocommerce-info">' . esc_html( DAAN_D048_CLOSED_MSG ) . ' <a href="' . esc_url( home_url( '/donate/' ) ) . '">Donate</a></div>';
+		echo '<div class="woocommerce-info">' . esc_html( DAAN_D048_CLOSED_MSG ) . '</div>' . daan_d048_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }, 3 );
 
