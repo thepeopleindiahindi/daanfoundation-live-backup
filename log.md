@@ -501,3 +501,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: decide 6767 "Category:/Tags:" lines.
 - Risks / notes: server ~/backups is shared with Qurbani Easy; its retention cron (qe_backup_retention.sh) deletes anything there older than 15 days, Daan backups included. PC copy: d:\claude\daan-backups\2026-12-09_full-guard\.
 - Phase 4 (sources): 0 foreign religious sources/links live, in DB (incl. drafts) or theme; only Indian authority named = Darul Uloom Deoband (9 places, "not a fatwa" wording). Nothing changed. reports/full-guard-2026-12-09/phase4.md.
+- Phase 5 (key pages): 6 key URLs title <=55, meta <=153, no price, no cannibalization (82 URLs), Rules + How it works present; 10 pages x 360/375/414 overflow 0, JS 0. Nothing changed. reports/full-guard-2026-12-09/phase5.md.
