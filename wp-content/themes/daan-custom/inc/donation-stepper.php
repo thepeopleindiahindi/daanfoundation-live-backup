@@ -279,12 +279,12 @@ add_action( 'wp_head', function () {
 	echo '<style id="daan-kit-list-css">.daan-kit-list{margin:12px 0 20px}.daan-kit-hl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:#FFF7ED;border:2px solid #FDBA74;color:#9A3412;font-weight:800;font-size:1.125rem}.daan-kit-grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:640px){.daan-kit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.daan-kit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.daan-kit-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px 16px}.daan-kit-card-h{margin:0 0 8px;font-weight:700;color:#111827}.daan-kit-card ul{list-style:none;margin:0;padding:0}.daan-kit-card li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #F1F5F9;font-size:.9375rem;color:#334155}.daan-kit-card li:first-child{border-top:0}.daan-kit-qty{color:#64748B;text-align:right;white-space:normal;max-width:55%}.daan-kit-note{margin:12px 0 0;color:#475569;font-size:.9375rem}</style>' . "\n";
 }, 6 );
 
-/* [daan_ration_about] (owner text, verbatim; D-040). On the Ration Kit product and the ration hub post. */
+/* [daan_ration_about] (owner text, verbatim; D-048 A-3, replaces the D-040 text). On the Ration Kit product and the ration hub post. */
 add_shortcode( 'daan_ration_about', function () {
 	return '<section id="ration-kit-note" class="daan-ration-about" style="border:2px solid #F97316;border-left-width:6px;background:#FFF7ED;border-radius:14px;padding:16px 18px;margin:0 0 20px;scroll-margin-top:110px;">'
 		. '<h2 style="margin:0 0 8px;font-size:1.25rem;color:#9A3412;">About this Ration Kit</h2>'
-		. '<p style="margin:0 0 10px;color:#334155;line-height:1.7;">Daan Foundation receives your donation and delivers a complete ration kit to a family in need. Our kits are given to families based on need, and we do not keep Zakat and Sadaqah kits separately.</p>'
-		. '<p style="margin:0;color:#334155;line-height:1.7;">Which head (Zakat, Sadaqah or any other) you give this under is a matter between you and Allah. Please consult a trusted Maulana or Mufti about whether it is suitable for your intention. Daan Foundation does not take responsibility for the head under which a donation is given; our responsibility is to deliver the kit to a family in need.</p>'
+		. '<p style="margin:0 0 10px;color:#334155;line-height:1.7;">Simple, honest giving. We receive every donation as general charity, and we do not sort gifts into religious categories.</p>'
+		. '<p style="margin:0;color:#334155;line-height:1.7;">That choice belongs to you, and you are welcome to seek guidance from a scholar you trust. Our responsibility is simple: every ' . esc_html( function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_kit_price', 1536 ) : '₹1,536' ) . ' you give becomes one ration kit, delivered to a family in need.</p>'
 		. '</section>';
 } );
 add_action( 'woocommerce_single_product_summary', function () {

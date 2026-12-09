@@ -36,6 +36,8 @@ function daan_get_page_data( $slug ) {
 	$iftar_items = function_exists( 'daan_iftar_kit_items_text' ) ? daan_iftar_kit_items_text() : 'Veg Biryani (full plate) · 2 Dates · 1 Banana or seasonal fruit · 1 Egg · 1 Soft drink (when a soft drink is not available, an extra egg is given instead — 2 eggs in total)';
 	$kit_iftar_url = function_exists( 'daan_kit_url' ) ? daan_kit_url( 'iftar' ) : '/product/ramadan-iftar/';
 	$iftar_kit   = 'Each Iftar kit is ' . $iftar_price . '. ' . rtrim( $iftar_items, '.' ) . '. Iftar kits are handed out at our Community Kitchen after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.';
+	// D-048 A-3 (owner text, verbatim; price from the setting).
+	$honest_giving = 'We receive every donation as general charity, and we do not sort gifts into religious categories. That choice belongs to you, and you are welcome to seek guidance from a scholar you trust. Our responsibility is simple: every ' . $iftar_price . ' you give becomes one Iftar kit, delivered to a fasting person in need.';
 	$iftar_zakat = 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s property. However, we request that you give for Iftar as Sadaqah rather than Zakat. Our Iftar programme is generally funded by Sadaqah, so that it can reach as many fasting people as possible.';
 	$scholar     = 'This page gives general information based on Hanafi fiqh, with reference to rulings of Darul Uloom Deoband. It is not a fatwa. For your own situation, please consult a qualified mufti.';
 
@@ -276,8 +278,8 @@ function daan_get_page_data( $slug ) {
 					'type'        => 'cta',
 					'heading'     => 'Ready to Pay Your Zakat?',
 					'description' => 'Fulfil your sacred obligation today and transform lives across India. Your Zakat is a powerful act of worship that brings barakah to your wealth and hope to those in need.',
-					'button_text' => 'Pay Your Zakat',
-					'button_url'  => '/donate/?cause=zakat',
+					'button_text' => 'Donate',
+					'button_url'  => '/donate/', // D-048
 				),
 			),
 		),
@@ -370,8 +372,8 @@ function daan_get_page_data( $slug ) {
 					'type'        => 'cta',
 					'heading'     => 'Every Act of Kindness Counts',
 					'description' => 'Give Sadaqah today and be the reason someone smiles. Your voluntary charity provides meals, iftar and ration kits to those who need them most.',
-					'button_text' => 'Give Sadaqah Now',
-					'button_url'  => '/donate/?cause=sadaqah',
+					'button_text' => 'Donate',
+					'button_url'  => '/donate/', // D-048
 				),
 			),
 		),
@@ -676,9 +678,9 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'text',
-					'heading' => 'Fitrana and Ration Kits This Ramadan',
+					'heading' => 'Ration Kits This Ramadan',
 					'paragraphs' => array(
-						'Alongside Iftar, you can give your Fitrana as complete ration kits (Zakat al-Fitr page), or give ration kits for poor families (Ration Kit Donation page). Iftar, Fitrana and ration kits are separate donations.',
+						'Alongside Iftar, you can give ration kits for poor families (Ration Kit Donation page). Iftar and ration kits are separate donations.',
 					)
 				),
 				array(
@@ -727,9 +729,9 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'text',
-					'heading' => 'Can I Give Zakat for Iftar?',
+					'heading' => 'Simple, Honest Giving',
 					'paragraphs' => array(
-						$iftar_zakat,
+						$honest_giving,
 					)
 				),
 				array(
@@ -744,7 +746,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Food Without Discrimination',
 					'paragraphs' => array(
-						'At Daan Foundation, we serve all community members without any discrimination of caste, creed, religion, gender, or background. Our iftar distributions and Community Kitchen are open to everyone who is in need. We believe that hunger knows no religion, and neither should compassion. Meals for those who are not eligible for Zakat are funded from Sadaqah and general donations, never from Zakat.',
+						'At Daan Foundation, we serve all community members without any discrimination of caste, creed, religion, gender, or background. Our iftar distributions and Community Kitchen are open to everyone who is in need. We believe that hunger knows no religion, and neither should compassion.',
 						'Our volunteers come from various backgrounds and faiths, united by the common goal of serving humanity. This spirit of unity and inclusivity is the true essence of Ramadan and the core value of Daan Foundation.'
 					)
 				),
@@ -763,13 +765,11 @@ function daan_get_page_data( $slug ) {
 						array( 'q' => 'How much does one Iftar kit cost?', 'a' => 'One Iftar kit is ' . $iftar_price . '. You can give as many kits as you like.' ),
 						array( 'q' => 'What is in the Iftar kit?', 'a' => $iftar_items ),
 						array( 'q' => 'Where and when are Iftar kits given?', 'a' => 'At our Community Kitchen in Amroha, Uttar Pradesh, after Asr during Ramadan. Each kit is given to the person as their own, and people may take it home. We do not provide Sehri.' ),
-						array( 'q' => 'Can I give Zakat for Iftar?', 'a' => $iftar_zakat ),
-						array( 'q' => 'Is an Iftar kit Fidyah or Fitrana?', 'a' => 'No. An Iftar kit is not Fidyah or Fitrana. Fitrana is given separately as complete ration kits on our Zakat al-Fitr page.' ),
+						array( 'q' => 'Is an Iftar kit Fidyah or Fitrana?', 'a' => 'No. An Iftar kit is not Fidyah or Fitrana.' ),
 						// Hinglish questions (D-038).
 						array( 'q' => 'Roza iftar karane ka sawab kya hai?', 'a' => 'The Prophet Muhammad (peace be upon him) said: "Whoever gives food to a fasting person to break his fast will have the same reward as him, without the fasting person\'s reward being reduced in the slightest." (Jami\' at-Tirmidhi 807, graded Sahih)' ),
 						array( 'q' => 'Iftar kit kitne ka hai?', 'a' => 'One Iftar kit is ' . $iftar_price . '. Choose any number of kits; the total is worked out for you.' ),
 						array( 'q' => 'Iftar kit me kya milta hai?', 'a' => $iftar_items ),
-						array( 'q' => 'Kya iftar ke liye zakat de sakte hain?', 'a' => $iftar_zakat ),
 						array( 'q' => 'Iftar kahan aur kab diya jata hai?', 'a' => 'At our Community Kitchen in Amroha, Uttar Pradesh, after Asr during Ramadan. During Ramadan, we serve iftar to 200–300 people every day.' ),
 						array( 'q' => 'Kya aap sehri bhi dete hain?', 'a' => 'No. We provide iftar only.' ),
 						// Round 4 (2026-11-28).
@@ -1015,8 +1015,8 @@ function daan_get_page_data( $slug ) {
 					'type'        => 'cta',
 					'heading'     => 'Give Sadaqah Jariyah Today',
 					'description' => 'Support the lasting needs of our Community Kitchen, such as utensils, stoves and storage.',
-					'button_text' => 'Give Ongoing Charity',
-					'button_url'  => '/donate/?cause=sadaqah-jariyah',
+					'button_text' => 'Donate',
+					'button_url'  => '/donate/', // D-048
 				),
 				array(
 					'type'    => 'faq',
@@ -1093,8 +1093,8 @@ function daan_get_page_data( $slug ) {
 					'type'        => 'cta',
 					'heading'     => 'Give the Gift of Eid Joy',
 					'description' => 'Donate today to provide Eid gifts to children in need. Your contribution gives a child the joy, dignity, and happiness they deserve.',
-					'button_text' => 'Donate for Eid Gifts',
-					'button_url'  => '/donate/?cause=eid-gifts',
+					'button_text' => 'Donate',
+					'button_url'  => '/donate/', // D-048
 				),
 			),
 		),
@@ -1183,8 +1183,8 @@ function daan_get_page_data( $slug ) {
 					'type'        => 'cta',
 					'heading'     => 'Give Your Fitrana',
 					'description' => 'Each Fitrana Ration Kit is ' . $kit_price . ' and can cover the Fitrana of several members of one family.',
-					'button_text' => 'Give Fitrana Ration Kits',
-					'button_url'  => $kit_fitrana_url,
+					'button_text' => 'Donate',
+					'button_url'  => '/donate/', // D-048
 				),
 			),
 		),

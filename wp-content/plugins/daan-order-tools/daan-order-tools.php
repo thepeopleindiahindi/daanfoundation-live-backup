@@ -1469,13 +1469,13 @@ function daan_old_product_html( $kind ) {
 	}
 	if ( 'iftar' === $kind ) {
 		return '<p>Our Iftar programme now gives Iftar kits. Each kit is ' . daan_rupees( daan_iftar_kit_price() ) . ': ' . esc_html( daan_iftar_kit_items_text() ) . '</p>'
-			. '<p>Iftar kits are handed out at our Community Kitchen in Amroha after Asr, and people may take them home. Iftar is Sadaqah; Zakat may be given, but we request Sadaqah for Iftar so that more fasting people can be reached.</p>'
+			. '<p>Iftar kits are handed out at our Community Kitchen in Amroha after Asr, and people may take them home. We receive every donation as general charity.</p>'
 			. $btn( daan_kit_url( 'iftar' ), 'Donate Iftar Kits (' . html_entity_decode( daan_rupees( daan_iftar_kit_price() ) ) . ' each)' );
 	}
 	if ( 'sadqah' === $kind ) {
-		$url = get_permalink( 6810 ) ?: home_url( '/product/sadaqah/' );
+		$url = home_url( '/donate/' ); // D-048: Sadaqah closed; donations are general charity.
 		return '<p>Sadaqah is voluntary charity given for the sake of Allah. Your Sadaqah through Daan Foundation supports our Community Kitchen, ration kits and help for families in need.</p>'
-			. $btn( $url, 'Give Sadaqah' );
+			. $btn( $url, 'Donate' );
 	}
 	if ( 'fidya' === $kind ) {
 		return '<p><strong>Fidyah &amp; Kaffarah donations are temporarily paused</strong> while we update this programme with our scholars. Iftar and Community Kitchen donations are not Fidyah or Kaffarah.</p>';

@@ -51,36 +51,28 @@
                                 ),
                             ),
                         ),
-                        'Ways to Give' => array(
-                            'href' => home_url( '/zakat/' ),
+                        'Ways to Give' => array( // D-048: Ration Kit featured; Islamic Giving group, Fitrana and Eid Gifts removed.
+                            'href' => home_url( '/donate/' ),
                             'featured' => array(
-                                'title' => 'Zakat Calculator',
-                                'desc'  => 'Calculate your Zakat obligation',
-                                'href'  => home_url( '/zakat-calculator/' ),
+                                'title' => 'Donate a Ration Kit',
+                                'desc'  => 'One kit, one family\'s month · ' . daan_menu_price( 'daan_kit_price', 1536 ),
+                                'href'  => home_url( '/product/ration-kit-donation/' ),
                                 'style' => 'background: linear-gradient(135deg, #F97316, #EA580C);',
                             ),
                             'columns' => array(
-                                'Islamic Giving' => array(
-                                    array( 'Zakat', '/zakat/' ),
-                                    array( 'Sadaqah', '/sadaqah/' ),
-                                    array( 'Sadaqah Jariyah', '/sadaqah-jariyah/' ),
-                                    array( 'Fidyah & Kaffarah: not accepted', '/fidya/' ), // D-039
-                                ),
                                 'Give by Kit or Meal' => array(
                                     array( 'Donate Ration Kit', '/product/ration-kit-donation/', daan_menu_price( 'daan_kit_price', 1536 ) ),
-                                    array( 'Iftar Kit', '/product/ramadan-iftar/', daan_menu_price( 'daan_iftar_kit_price', 91 ) ),
                                     array( 'Community Kitchen', '/donate/?cause=community-kitchen', daan_menu_price( 'daan_meal_price', 60 ) . '/meal' ),
-                                    array( 'Fitrana Kit', '/product/fitrana-ration-kit/' ),
+                                    array( 'Iftar Kit', '/product/ramadan-iftar/', daan_menu_price( 'daan_iftar_kit_price', 91 ) ),
                                     array( 'Bank Interest → Ration Kit', '/product/ration-kit-interest-money/' ),
                                 ),
                                 'Programs' => array(
                                     array( 'Community Kitchen', '/community-kitchen/' ),
-                                    array( 'Ramadan Iftar Program', '/ramadan/' ),
                                     array( 'Winter Relief', '/winter-appeal/' ),
-                                    array( 'Eid Gifts', '/eid-gifts/' ),
-                                    array( 'Where Most Needed', '/where-most-needed/' ),
-                                    array( 'Orphan Sponsorship (Planned)', '/orphan-sponsorship/' ),
                                     array( 'Water for Life', '/water/' ),
+                                    array( 'Where Most Needed', '/where-most-needed/' ),
+                                    array( 'Ramadan Iftar Program', '/ramadan/' ),
+                                    array( 'Orphan Sponsorship (Planned)', '/orphan-sponsorship/' ),
                                 ),
                             ),
                         ),

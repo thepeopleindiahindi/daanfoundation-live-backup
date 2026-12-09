@@ -14,7 +14,27 @@ get_header();
     <?php
     // Owner, 2026-11-23: new hero photo; text in HTML (not in the image). Price from the "Iftar kit price" setting.
     $daan_iftar_price = function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_iftar_kit_price', 91 ) : '₹91';
-    ?>
+    // D-048 (owner, 2026-12-09): ration hero all year; the Iftar hero only while daan_ramadan_now() (D-043 dates). Same markup and classes.
+    if ( ! ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) ) :
+        $daan_kit_price_txt = function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_kit_price', 1536 ) : '₹1,536';
+        $daan_rp            = function_exists( 'daan_ration_photo' ) ? daan_ration_photo() : array( 'alt' => 'Ration kits packed and ready for distribution' );
+        ?>
+    <picture class="hero-iftar-media">
+        <img class="hero-iftar-img" src="/images/hero-p-ration-warehouse-1200.webp" srcset="/images/hero-p-ration-warehouse-480.webp 480w, /images/hero-p-ration-warehouse-800.webp 800w, /images/hero-p-ration-warehouse-1200.webp 1200w" sizes="(min-width: 1024px) 62vw, 100vw" width="1200" height="751" fetchpriority="high" alt="<?php echo esc_attr( $daan_rp['alt'] ); ?>">
+    </picture>
+    <div class="hero-iftar-shade" aria-hidden="true"></div>
+    <div class="hero-iftar-text">
+        <div class="hero-iftar-inner">
+            <h1 id="hero-iftar-title">One ration kit, one family's month — for every community, every caste.</h1>
+            <p class="hero-iftar-sub">18 essential items for a family · Amroha, Uttar Pradesh · Since 2020</p>
+            <div class="hero-iftar-btns">
+                <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/ration-kit-donation/' ) ); ?>">Donate a Ration Kit (<?php echo esc_html( $daan_kit_price_txt ); ?>)</a>
+                <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/community-kitchen/' ) ); ?>">Community Kitchen</a>
+            </div>
+        </div>
+    </div>
+</section>
+    <?php else : ?>
     <picture class="hero-iftar-media">
         <img class="hero-iftar-img" src="/images/hero-r27-1536.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w, /images/hero-r27-1536.webp 1536w" sizes="(min-width: 1024px) 62vw, 100vw" width="1536" height="1024" fetchpriority="high" alt="Ramadan 2027: Bringing Smiles Through Free Iftar. A boy holding an iftar kit and a food container from Daan Foundation's Community Kitchen">
     </picture>
@@ -30,6 +50,7 @@ get_header();
         </div>
     </div>
 </section>
+    <?php endif; ?>
 
 <!-- ═══════════════════════════════════════════════════════════════════ -->
 <!-- DONATION WIDGET + QUICK ACTIONS — side-by-side on desktop (>=1024px) -->
@@ -74,18 +95,20 @@ get_header();
                     </svg>
                     Secure
                 </span>
+                <span class="trust-item">We help everyone in need, regardless of religion, caste or gender</span>
+                <span class="trust-item">Registered Trust · NGO Darpan</span>
             </div>
         </div>
     </div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════ -->
-<!-- QUICK ACTIONS — Maximise Your Reward -->
+<!-- QUICK ACTIONS — Choose How to Help -->
 <!-- ═══════════════════════════════════════════════════════════════════ -->
 <section class="section quick-actions-section">
     <div class="container">
         <div class="section-header">
-            <h2>Maximise Your Reward</h2>
+            <h2>Choose How to Help</h2>
             <p>Choose how you'd like to make a difference today</p>
         </div>
 
@@ -99,14 +122,17 @@ get_header();
                 'M4 2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2z M8 6h8 M8 10h8 M8 14h5 M16 14h1 M8 18h8 M16 18h1',
                 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
             );
+            // D-048: Ration Kit first; Iftar card only in Ramadan (D-043 dates). Prices from the settings.
             $qa_items = array(
-                array( 'Community Kitchen', 'Feed the hungry — ₹60 provides one meal', '/community-kitchen/', 'linear-gradient(135deg, #F59E0B, #EA580C)', 0 ),
-                array( 'Fidyah & Kaffarah', 'Fidyah & Kaffarah: not accepted · read the rules', '/fidya/', 'linear-gradient(135deg, #8B5CF6, #7C3AED)', 1 ),
-                array( 'Ramadan Iftar Appeal', 'Iftar meals for those fasting in need', '/ramadan/', 'linear-gradient(135deg, #F43F5E, #E11D48)', 2 ),
-                array( 'Donate Ration Kit', 'A complete ration kit for a family in need — ' . ( function_exists( 'daan_kit_price' ) ? '₹' . number_format_i18n( daan_kit_price() ) : '₹1,536' ) . ' per kit', '/product/ration-kit-donation/', 'linear-gradient(135deg, #06B6D4, #0D9488)', 3 ),
-                array( 'Zakat', 'Calculate and pay your Zakat accurately', '/zakat/', 'linear-gradient(135deg, #F97316, #EA580C)', 4 ),
-                array( 'Sadaqah', 'Earn ongoing rewards with voluntary charity', '/sadaqah/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 5 ),
+                array( 'Donate Ration Kit', 'A complete ration kit for a family in need — ' . daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit', '/product/ration-kit-donation/', 'linear-gradient(135deg, #06B6D4, #0D9488)', 3 ),
+                array( 'Community Kitchen', 'A hot meal for anyone in need — ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/community-kitchen/', 'linear-gradient(135deg, #F59E0B, #EA580C)', 0 ),
+                array( 'Bank Interest → Ration Kit', 'Give bank interest as a ration kit for a family', '/product/ration-kit-interest-money/', 'linear-gradient(135deg, #8B5CF6, #7C3AED)', 4 ),
+                array( 'Winter Appeal', 'Warm blankets and clothing for families in the cold', '/winter-appeal/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 1 ),
+                array( 'Where Most Needed', 'Let us use your gift where the need is greatest', '/where-most-needed/', 'linear-gradient(135deg, #F97316, #EA580C)', 5 ),
             );
+            if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) {
+                array_splice( $qa_items, 2, 0, array( array( 'Ramadan Iftar Appeal', 'Iftar meals for those fasting in need', '/ramadan/', 'linear-gradient(135deg, #F43F5E, #E11D48)', 2 ) ) );
+            }
             foreach ( $qa_items as $qa ) : ?>
                 <a href="<?php echo esc_url( home_url( $qa[2] ) ); ?>" class="qa-card">
                     <div class="qa-icon" style="background: <?php echo $qa[3]; ?>">
@@ -150,13 +176,12 @@ get_header();
             <?php
             // Owner, 2026-11-23 (D-037): only true facts; no raised/goal amounts or progress bars. Rates from the settings.
             $fk_paused = function_exists( 'daan_fk_hold_on' ) && daan_fk_hold_on();
+            // D-048: Zakat and Fidyah cards removed; Ration Kit first, Winter Appeal up.
             $campaigns = array(
-                array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/food-distribution-ramadan.jpg', '/community-kitchen/', '/product/community-kitchen/', 'Donate' ),
-                array( 'Ramadan Iftar', '200–300 people every day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
                 array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Donate' ),
-                array( 'Zakat', 'Given only to eligible Muslim families, as their own', '/images/aid-distribution-elderly.jpg', '/zakat/', '/product/zakat/', 'Donate' ),
+                array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/food-distribution-ramadan.jpg', '/community-kitchen/', '/product/community-kitchen/', 'Donate' ),
                 array( 'Winter Appeal', 'Warm blankets and clothing for families in the cold', '/images/community-queue.jpg', '/winter-appeal/', '/donate/?cause=winter-appeal', 'Donate' ),
-                array( 'Fidyah & Kaffarah', 'Fidyah & Kaffarah: not accepted. Read our update and the rules.', '/images/extra-2.jpg', '/fidya/', '/fidya/', $fk_paused ? 'Read the rules' : 'Learn more' ),
+                array( 'Ramadan Iftar', '200–300 people every day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
             );
             foreach ( $campaigns as $c ) : ?>
                 <div class="campaign-card">
@@ -314,21 +339,7 @@ get_header();
 </section>
 
 
-<!-- ═══════════════════════════════════════════════════════════════════ -->
-<!-- ZAKAT CALCULATOR — compact trigger; full calculator lives at /zakat-calculator -->
-<!-- ═══════════════════════════════════════════════════════════════════ -->
-<section class="section section-warm">
-    <div class="container" style="display:flex;justify-content:center;">
-        <a href="<?php echo esc_url( home_url( '/zakat-calculator/' ) ); ?>" class="zakat-compact-card">
-            <span class="zakat-compact-icon">
-                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#F97316">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                </svg>
-            </span>
-            <span class="zakat-compact-label">Zakat Calculator</span>
-        </a>
-    </div>
-</section>
+<!-- D-048: Zakat Calculator trigger removed from the homepage (/zakat-calculator/ stays live, unlinked). -->
 
 <!-- ═══════════════════════════════════════════════════════════════════ -->
 <!-- IMPACT STORIES -->
@@ -357,6 +368,7 @@ get_header();
                 'category_name'  => 'blog',
                 'orderby'        => 'date',
                 'order'          => 'DESC',
+                'post__not_in'   => function_exists( 'daan_d048_skip_post_ids' ) ? daan_d048_skip_post_ids() : array(), // D-048 A9
             ) );
             $story_ids              = wp_list_pluck( $story_posts, 'ID' );
             $story_fallback_images  = array(
@@ -413,7 +425,7 @@ get_header();
                 'category_name'  => 'blog',
                 'orderby'        => 'date',
                 'order'          => 'DESC',
-                'post__not_in'   => $story_ids,
+                'post__not_in'   => array_merge( $story_ids, function_exists( 'daan_d048_skip_post_ids' ) ? daan_d048_skip_post_ids() : array() ), // D-048 A9
             ) );
             $news_fallback_images = array(
                 '/images/news-1.jpg',

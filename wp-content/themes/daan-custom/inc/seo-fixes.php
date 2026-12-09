@@ -728,7 +728,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 	$map   = array(
 		'page:ramadan'                       => 'Donate Iftar online for fasting people in Amroha, UP. One Iftar kit ' . $iftar . ': veg biryani, dates, fruit, egg and a soft drink. Give through Daan Foundation.',
 		'page:zakat-al-fitr'                 => 'Fitrana 2027: ' . $fitra . ' per person (wheat, the minimum). Give your family\'s Fitrana online as a ' . $kit . ' ration kit. Please pay at least 3 days before Eid.',
-		'page:donate'                        => 'Donate online to Daan Foundation by UPI: Community Kitchen meals, Iftar kits, Zakat, Sadaqah and ration kits for families in need in India.',
+		'page:donate'                        => 'Donate online to Daan Foundation by UPI from India: ration kits for families, Community Kitchen meals and Iftar kits. Help for everyone in need. Get a receipt.',
 		'page:bank-interest'                 => 'Interest money must be given away without any intention of reward. We use it only for ration kits (' . $kit . ') that families own. Not Zakat. Daan Foundation.',
 		'post:ration-kit-distribution-india' => 'Donate a ration kit (' . $kit . ') for a poor family: atta, rice, dal, oil and more. See the full kit list. Daan Foundation, Amroha, Uttar Pradesh.',
 		'product:fitrana-ration-kit'         => 'Give your family\'s Fitrana as a complete ration kit (' . $kit . ') for a family in need. Fitrana from ' . $fitra . ' per person, counted from the food items only.',
@@ -800,9 +800,7 @@ function daan_ration_hinglish_pairs() {
 		array( 'Rashan kit kitne ka hai?', 'One complete ration kit is ' . $kit . ', including transport and our website costs.' ),
 		array( 'Rashan kit me kya kya milta hai?', '18 essential items: aata, chawal, five dals, kala chana, aaloo, refined oil, cheeni, namak, haldi, lal mirch, dhaniya, garam masala, chai patti and surf. The full list with quantities is on this page.' ),
 		array( 'Rashan kit kaise de?', 'Open the Ration Kit page, choose how many kits, and pay by UPI. We deliver each kit to a family in need.' ),
-		array( 'Kya zakat se rashan kit de sakte hain?', 'Our kits are given to families based on need, and we do not keep Zakat and Sadaqah kits separately. Which head you give under is a matter between you and Allah; please consult a trusted Maulana or Mufti.' ),
 		array( 'Kya sood ka paisa rashan kit me de sakte hain?', 'Yes, only through the Ration Kit (Interest Money), without any intention of reward. It is kept separate from other kits.' ),
-		array( 'Kya fitrana rashan kit ke roop me de sakte hain?', 'Yes, through the Fitrana Ration Kit. Please give at least 3 days before Eid.' ),
 	);
 }
 

@@ -230,7 +230,8 @@ add_action( 'wp_ajax_nopriv_daan_place_order', 'daan_place_order' );
 
 /** Causes the /donate/ form may send: the live causes. */
 function daan_donation_causes() {
-    $c = array( 'Where Most Needed', 'Community Kitchen', 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit', 'Zakat', 'Sadaqah', 'Sadaqah Jariyah', 'Fidyah & Kaffarah', 'Eid Gifts', 'Winter Appeal', 'General' );
+    // D-048 (owner, 2026-12-09): Zakat, Sadaqah, Sadaqah Jariyah, Fidyah & Kaffarah, Fitrana and Eid Gifts closed for good (server rejects them; old orders unchanged).
+    $c = array( 'Ration Kit', 'Community Kitchen', 'Ration Kit (Interest Money)', 'Ramadan Iftar', 'Winter Appeal', 'Where Most Needed', 'General' );
     // Education Aid removed (owner, 2026-11-28: programme not running; old orders unchanged).
     if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) { // D-043: kitchen closed in Ramadan
         $c = array_values( array_diff( $c, array( 'Community Kitchen' ) ) );
@@ -240,7 +241,7 @@ function daan_donation_causes() {
 
 /** Causes shown as choices on the /donate/ form. */
 function daan_donate_form_causes() {
-    $causes = array( 'Where Most Needed', 'Community Kitchen', 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit', 'Zakat', 'Sadaqah', 'Fidyah & Kaffarah', 'Eid Gifts', 'Winter Appeal' );
+    $causes = array( 'Ration Kit', 'Community Kitchen', 'Ration Kit (Interest Money)', 'Ramadan Iftar', 'Winter Appeal', 'Where Most Needed' ); // D-048
     if ( ! function_exists( 'daan_fixed_causes' ) ) { // Plugin off: the fixed-price causes cannot be priced.
         $causes = array_values( array_diff( $causes, array( 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit' ) ) );
     }

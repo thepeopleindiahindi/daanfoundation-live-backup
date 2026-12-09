@@ -6,7 +6,7 @@
             <div class="container newsletter-inner">
                 <div>
                     <h3>Join Our Newsletter</h3>
-                    <p>Stay updated on our campaigns, impact stories, and Islamic giving opportunities.</p>
+                    <p>Stay updated on our ration kits, Community Kitchen and stories from the families we serve.</p>
                 </div>
                 <!-- Plugin shortcode placeholders (uncomment when plugin is configured) -->
                 <!-- Mailchimp for WP: <?php echo do_shortcode('[mc4wp_form id="NEWSLETTER_FORM_ID"]'); ?> -->
@@ -67,13 +67,11 @@
                 <!-- Ways to Give -->
                 <div class="footer-col">
                     <h4>Ways to Give</h4>
-                    <ul>
-                        <li><a href="<?php echo esc_url( home_url( '/zakat/' ) ); ?>">Zakat</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/sadaqah/' ) ); ?>">Sadaqah</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/sadaqah-jariyah/' ) ); ?>">Sadaqah Jariyah</a></li>
+                    <ul><!-- D-048 -->
                         <li><a href="<?php echo esc_url( home_url( '/product/ration-kit-donation/' ) ); ?>">Donate Ration Kit</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/product/ramadan-iftar/' ) ); ?>">Iftar Kit</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/fidya/' ) ); ?>">Fidyah &amp; Kaffarah: not accepted</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/donate/?cause=community-kitchen' ) ); ?>">Sponsor a Meal</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/where-most-needed/' ) ); ?>">Where Most Needed</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Give to Charity</a></li>
                     </ul>
                 </div>
 
@@ -120,6 +118,7 @@
                     <p class="upi-card-id"><span class="upi-card-label">UPI ID:</span> <span class="upi-card-value" id="footer-upi-id">sbibhim.instant90923460741799790@sbipay</span> <button type="button" class="upi-copy-btn" data-copy="sbibhim.instant90923460741799790@sbipay" aria-label="Copy UPI ID">Copy</button></p>
                     <p class="upi-card-contact">Contact: <a href="tel:+919528206525">+91 95282 06525</a></p>
                     <p class="upi-card-contact">We accept donations only from within India (UPI).</p>
+                    <p class="upi-card-contact">We serve everyone in need, regardless of religion, caste or gender.</p>
                 </div>
             </div>
         </div>

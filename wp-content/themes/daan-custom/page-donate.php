@@ -115,7 +115,7 @@ get_header();
 				<p id="donate-qty-unit" style="margin:0 0 14px;color:#475569;font-size:0.9375rem;"></p>
 				<style>#donate-qty-stepper .daan-stepper-label{display:none}</style>
 				<div id="donate-qty-stepper"></div>
-				<p id="donate-rk-note" style="display:none;margin:10px 0 0;font-size:0.9375rem;"><a href="/product/ration-kit-donation/#ration-kit-note" style="color:#9A3412;font-weight:600;text-decoration:underline;">Please read: which head you give under is your decision</a></p>
+				<p id="donate-rk-note" style="display:none;margin:10px 0 0;font-size:0.9375rem;"><a href="/product/ration-kit-donation/#ration-kit-note" style="color:#9A3412;font-weight:600;text-decoration:underline;">Please read: we receive every donation as general charity</a></p>
 			</div>
 
 			<button type="button" onclick="goToStep(2)" style="width:100%;border-radius:12px;background:#C2410C;color:#fff;padding:16px 0;font-size:1.125rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s;">

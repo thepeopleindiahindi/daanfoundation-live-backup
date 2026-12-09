@@ -87,6 +87,26 @@ function daan_guard_run( $send = true ) {
 		}
 		$add( 'theme:' . str_replace( get_template_directory() . '/', '', $f ), implode( '. ', $strs ) );
 	}
+	// D-048: header, footer, home, /donate/ and checkout must have no closed-cause word or link (live HTML).
+	foreach ( array( '/', '/donate/', '/checkout/' ) as $path ) {
+		$res = wp_remote_get( home_url( $path ) . '?guard=' . time(), array( 'timeout' => 30 ) );
+		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
+			$hits[] = array( 'live:' . $path, 'd048', 'fetch failed', '' );
+			continue;
+		}
+		$body = preg_replace( '/<(script|style|noscript)[^>]*>.*?<\/\1>/is', ' ', wp_remote_retrieve_body( $res ) );
+		if ( preg_match_all( '#href=["\'](?:https?://(?:www\.)?daanfoundation\.in)?/(?:zakat|zakat-calculator|zakat-al-fitr|sadaqah|sadaqah-jariyah|fidya|kaffarah|eid-gifts|product/(?:zakat|sadaqah|sadaqah-jariyah|fidyah-kaffarah|fitrana-ration-kit))/?["\']#i', $body, $lm ) ) {
+			foreach ( array_unique( $lm[0] ) as $l ) {
+				$hits[] = array( 'live:' . $path, 'd048', 'link', $l );
+			}
+		}
+		$vis = preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $body ), ENT_QUOTES, 'UTF-8' ) );
+		if ( preg_match_all( '/.{0,60}\b(zakat|sadaqah|sadqa|fidyah?|kaffarah?|fitrana|eid gifts?)\b.{0,60}/iu', $vis, $wm ) ) {
+			foreach ( array_unique( $wm[0] ) as $w ) {
+				$hits[] = array( 'live:' . $path, 'd048', 'word', trim( $w ) );
+			}
+		}
+	}
 	$hits = array_values( array_unique( $hits, SORT_REGULAR ) );
 	$home = preg_replace( '#/domains/.*#', '', ABSPATH );
 	$line = gmdate( 'c' ) . ' hits=' . count( $hits ) . ( $hits ? ' ' . implode( '; ', array_map( function ( $h ) { return $h[0] . ' [' . $h[1] . '] ' . $h[2]; }, array_slice( $hits, 0, 30 ) ) ) : '' ) . "\n";

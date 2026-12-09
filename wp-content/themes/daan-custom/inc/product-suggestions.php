@@ -59,8 +59,8 @@ function daan_other_ways_items() {
 		array( 'ramadan-iftar', 'Iftar Kit', 'Iftar for those fasting in need: ₹' . number_format_i18n( $iftar ) . ' per kit', '/product/ramadan-iftar/', 'linear-gradient(135deg, #F43F5E, #E11D48)', 'M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z' ),
 		array( 'ration-kit-donation', 'Ration Kit Donation', 'A complete ration kit for a family in need: ₹' . number_format_i18n( $kit ) . ' per kit', '/product/ration-kit-donation/', 'linear-gradient(135deg, #06B6D4, #0D9488)', 'M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z M3 6h18 M16 10a4 4 0 01-8 0' ),
 		array( 'community-kitchen', 'Community Kitchen', 'Feed the hungry: ₹' . number_format_i18n( $meal ) . ' provides one meal', '/product/community-kitchen/', 'linear-gradient(135deg, #F59E0B, #EA580C)', 'M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2 M7 2v20 M14 2v20h4a2 2 0 002-2V2' ),
-		array( 'zakat', 'Zakat', 'Calculate and pay your Zakat accurately', '/product/zakat/', 'linear-gradient(135deg, #F97316, #EA580C)', 'M4 2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2z M8 6h8 M8 10h8 M8 14h5 M16 14h1 M8 18h8 M16 18h1' ),
-		array( 'sadaqah', 'Sadaqah', 'Voluntary charity for families in need', '/product/sadaqah/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z' ),
+		array( 'ration-kit-interest-money', 'Bank Interest → Ration Kit', 'Give bank interest as a ration kit for a family', '/product/ration-kit-interest-money/', 'linear-gradient(135deg, #F97316, #EA580C)', 'M4 2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2z M8 6h8 M8 10h8 M8 14h5 M16 14h1 M8 18h8 M16 18h1' ),
+		array( 'where-most-needed', 'Where Most Needed', 'Let us use your gift where the need is greatest', '/donate/?cause=where-most-needed', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z' ),
 	);
 }
 

@@ -138,7 +138,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 		array( 'Iftar kit kitne ka hai?', 'One Iftar kit is ' . $price . '. Choose any number of kits; the total is worked out for you.' ),
 		array( 'Iftar kit me kya milta hai?', function_exists( 'daan_iftar_kit_items_text' ) ? daan_iftar_kit_items_text() : '' ),
 		array( 'Iftar kab aur kahan diya jata hai?', 'After Asr during Ramadan, at our Community Kitchen in Amroha, Uttar Pradesh. People may take the kit home. We do not provide Sehri.' ),
-		array( 'Kya ye iftar kit fidya ya fitrana hai?', 'No. An Iftar kit is not Fidyah or Fitrana. Fitrana is given separately as a complete ration kit on our Zakat al-Fitr page.' ),
+		array( 'Kya ye iftar kit fidya ya fitrana hai?', 'No. An Iftar kit is not Fidyah or Fitrana.' ),
 		array( 'Ramadan se pehle donate karein to?', 'Your kits are kept for Ramadan 2027 (expected around February 2027, by moon sighting).' ),
 	);
 	echo '<section class="daan-iftar-more" style="max-width:1280px;margin:32px auto 0;padding:0 16px;"><h2 style="font-size:1.5rem;font-weight:800;color:#111827;margin:0 0 12px;">What Is in One Iftar Kit</h2>' . do_shortcode( '[daan_iftar_kit_list]' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
