@@ -513,3 +513,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: answer O1–O5 (D-048 wording, products not purchasable, /ramadan/ Zakat FAQ, Ramadan 2027 dates, hero line + photo); GSC export before Batch 1; 80G status.
 - Open / next: Batch 0 (backup + baseline, no live change) prompt given; Batches 1–3 after the owner's answers. Paused Full-guard Phase 6/7 (donor CSV on server should be deleted soon).
 - Risks / notes: nothing changed live or in the theme by this window. Untracked root files (hero-iftar WebP, favicon-307.png, universal-skills/) are not part of this work.
+
+## 2026-12-09 (window: execution, Secular project Batch 0 — backup + baseline, no live change)
+- Done: backup theme + mu-plugins + full DB to PC d:\claude\daan-backups\secular-2026-12-09\ and server ~/backups-daan/secular-2026-12-09/ (Daan's own folder; sha256 db 0ce35c99…, theme-mu c0e4ea24… match). Per-URL live HTML + post_content/_elementor_data/Rank Math meta for the 24 section-F URLs (incl. 5 products). Internal links: live header 8 + footer 4 unique, bodies 216, /ramadan/ 0, theme 43 path strings, DB 50. Products: Zakat 5921 (purchasable, on-hold 4), Sadaqah 6810 / Sadaqah Jariyah 6811 / Fitrana 7350 purchasable with 0 orders, Fidyah 6812 + old 5922 not purchasable (5922 on-hold 19); no Eid product. Theme Islamic-giving word lines 548. Existing components for A4/C3/D5 named. /ramadan/ md5 a56c624c3cc9c7ff80c555be73e97c02. D-048 draft + list of old decisions it replaces. Report: reports/secular-2026-12-09/BATCH0.md (gitignored).
+- Verified: all 24 URLs 200 and in sitemap; nothing changed on the live site.
+- Owner actions: O2–O5 + D-048 wording, then Batch 1.
+- Risks / notes: secular project source = Claude Docs report claude.ai/artifact/BNrGjX4eK5GiFVPm7nzABq (section F). /ramadan/ md5 is of cached HTML.
