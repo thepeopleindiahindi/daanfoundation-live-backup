@@ -1,0 +1,44 @@
+# Daan Foundation — Final Verification (2026-12-09)
+
+Phase reports: reports/full-guard-2026-12-09/ (phase1-3, phase4, phase5, phase6-plan, phase7-inventory, phase8, phase9). Decision: docs/fiqh/decisions.md D-047.
+
+## Scorecard
+| # | Item | Status | Check | Count |
+|---|---|---|---|---|
+| 1 | Checkout + /donate/ India rules | ✅ | HTTP tests | 12/12 (10 rejected, 2 passed; test orders trashed) + unit 22/22 |
+| 2 | Foreign / SENSITIVE text | ✅ | live crawl 84 URLs + daily guard on DB/theme | 0 type-A (hits are only India-only denials) |
+| 3 | PREFERRED_WORDS (donor text) | ✅ | crawl + guard | 3 fixed (7432 x2, 7446 x2 phrases), now 0 |
+| 4 | Band programmes shown as running (D-045) | ✅ | crawl + guard; labels live | 0; "(Planned)" header/footer, note box on 3 pages |
+| 5 | False figures / 80G-12A claim | ✅ | crawl + guard | 0 (all 80G lines say "not registered") |
+| 6 | Foreign religious sources | ✅ | live links + DB (incl. drafts) + theme | 0; only Darul Uloom Deoband (9 places) |
+| 7 | Source links official | ✅ | external links in content | none to religious sites; Deoband named in text, no link |
+| 8 | Hukm-darja spot check | ⚠️ | not re-verified against source pages this round | 0 new religious text written |
+| 9 | Key pages SEO | ✅ | title ≤60, desc ≤160, no price, no cannibalization | 6/6 |
+| 10 | Key pages mobile | ✅ | 10 pages x 360/375/414 | overflow 0, JS errors 0 |
+| 11 | FAQ / schema | ✅ | FAQ blocks in edited posts; /faq/ schema = visible | 0 broken |
+| 12 | Redirects 1 hop → 200 | ✅ | sitemap old-slug URLs + key URLs | 2 old slugs → 1 hop → 200 |
+| 13 | Sitemap only 200 + indexable | ✅ | 82 URLs after Rank Math cache clear | 2 stale old-slug entries removed by cache clear; /category/blog/ noindex (archive) |
+| 14 | Broken internal links / images | ✅ | 10 key pages | 70 checked, 0 broken |
+| 15 | Versions + PHP errors | ⚠️ | plan only (OWNER STOP) | 7 updates pending incl. WP 7.2; error_log 0 new lines since 2026-11-20 |
+| 16 | Template overrides | ⚠️ | version compare | 2 outdated (email-addresses.php, order-details.php) — in plan |
+| 17 | Order-key test | ✅ | real order, no key / wrong key | no details shown |
+| 18 | Security basics | ✅ | XML-RPC 403, debug off, file edit off, sensitive files 403, 1 admin, 0 SSH keys | — |
+| 19 | New full backup | ✅ | server + PC, sha256 | db 76 tables + files 226 MB |
+| 20 | Retention automatic run | ❌ | waits for owner "haan" (Phase 7) | — |
+| 21 | Daily guard + alert test | ✅ | fake draft → 3 hits + mail; draft deleted; cron set | next run 2026-12-09 22:00 UTC |
+| 22 | Search Console (Phase 9) | ❌ | Chrome extension not connected | owner export needed |
+| 23 | Docs + log + commits | ✅ | log.md, D-047, reports | pushed to backup main |
+
+## NAHI HUA (honest list)
+- Phase 6 updates, template override port — waiting for owner "haan".
+- Phase 7 deletions + retention automation (server + PC Task Scheduler) — waiting for owner "haan". (Only 2 expired transients were removed as part of the normal cache clear.)
+- Phase 9 Search Console: foreign queries, 6 keywords (impr/click/position), 404s with impressions — needs owner export or a connected Chrome.
+- Hukm-darja re-check against Deoband pages not repeated (no religious text changed).
+- llms.txt does not exist (404); nothing created.
+
+## Found, not touched (owner decision)
+- Slugs of post 6544 (→ /how-60-rupees-feeds-a-hungry-person/) and 6767 (→ /islamic-charity-ngo-zakat-iftar-india/) were changed on 2026-12-03 outside this work and not recorded in log/decisions; old URLs 301 → new in 1 hop (200). Keep or revert = owner.
+- 11 non-key URLs with description >160 or title >65 (list in phase9.md).
+
+## Phase 1–3 re-scan at the end
+Live crawl after all changes: type-A 0, SENSITIVE (own text) 0, PREFERRED_WORDS 0, band-programme claims 0; guard run 0 hits.
