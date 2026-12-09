@@ -500,3 +500,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: HTTP 12/12 (10 rejected, 2 passes: orders 7545/7546, owner test email, mails blocked, trashed, temp mu-plugin removed); unit 22/22; live scan 84 URLs: type-A 0, all foreign/80G hits are India-only / not-80G denials; D-045 labels live; Terms + 6767 live 0.
 - Owner actions: decide 6767 "Category:/Tags:" lines.
 - Risks / notes: server ~/backups is shared with Qurbani Easy; its retention cron (qe_backup_retention.sh) deletes anything there older than 15 days, Daan backups included. PC copy: d:\claude\daan-backups\2026-12-09_full-guard\.
+- Phase 4 (sources): 0 foreign religious sources/links live, in DB (incl. drafts) or theme; only Indian authority named = Darul Uloom Deoband (9 places, "not a fatwa" wording). Nothing changed. reports/full-guard-2026-12-09/phase4.md.
