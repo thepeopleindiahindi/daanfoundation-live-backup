@@ -135,6 +135,7 @@
                     <span class="sep">&bull;</span>
                     <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
                     <a href="<?php echo esc_url( home_url( '/terms-conditions/' ) ); ?>">Terms of Use</a>
+                    <a href="<?php echo esc_url( home_url( '/inclusion-policy/' ) ); ?>">Inclusion Policy</a>
                 </div>
                 <?php echo function_exists( 'daan_social_icons_html' ) ? daan_social_icons_html() : ''; // D-045: official profiles only (Instagram slot empty until owner gives URL). ?>
             </div>

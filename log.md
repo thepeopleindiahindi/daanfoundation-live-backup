@@ -595,3 +595,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: both 200, BlogPosting, in sitemap, FAQ/JSON-LD 0 errors, 375/1366 overflow 0 JS 0, guard 0.
 - Owner actions: Request indexing for both URLs.
 - Risks: inc/d043.php live differs from git HEAD (drift, not touched).
+- Done (thinking window, owner OK on preview v2): Inclusion Policy page live https://daanfoundation.in/inclusion-policy/ (ID 7645, page-legal.php, Rank Math title/meta/focus "inclusion policy"); footer bottom-bar link added (footer.php, deployed by SFTP; live md5 = repo b1acd72a…). Backups: d:\claude\daan-backups\inclusion-20261210\ + server ~/backups-daan/footer.php.before-inclusion-20261210. D-052 recorded.
+- Verified: page 200, title/meta OK, in page-sitemap; footer link on /, /about/, /donate/, /community-kitchen/, /ramadan/; PHP lint OK; cache purged; 0 Zakat/Sadaqah/80G on page.
+- Also: GSC drilldowns checked (404 10 = all fine/301; noindex 42 = tags/feeds/login/cart; crawled-not-indexed 19 = 2 real posts → refreshed by execution window cb0c41c, owner requested indexing). Google Business Profile filled (verification on hold). OWNER-TODO updated.
