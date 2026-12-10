@@ -151,15 +151,15 @@ function daan_upd_message( $order, $key ) {
 		case 'rk2':
 			return array( 'Your ration kit is scheduled for distribution – Donation #' . $no, array( $lead, 'Your ration kit has been scheduled for distribution to a family in need.' ) );
 		case 'rk3':
-			return array( 'Your ration kit has been delivered – Donation #' . $no, array( $lead, 'Alhamdulillah, your ration kit has been distributed to a family in need. May Allah accept your donation.' ) );
+			return array( 'Your ration kit has been delivered – Donation #' . $no, array( $lead, 'Thank you for your kindness. Your ration kit has reached a family in need. Your support means a full month of meals for them.' ) );
 	}
 	if ( 'iftar' === daan_upd_kind( $order ) && ! daan_upd_in_ramadan( $order ) ) {
-		return array( 'Your iftar kits are reserved for Ramadan 2027 – Donation #' . $no, array( $lead, "Your iftar kits are reserved for Ramadan 2027. We will serve them to fasting people during Ramadan, insha'Allah." ) );
+		return array( 'Your iftar kits are reserved for Ramadan 2027 – Donation #' . $no, array( $lead, "Your iftar kits are reserved for Ramadan 2027. We will serve them to fasting people during Ramadan. Thank you for your kindness." ) );
 	}
 	if ( 0 === stripos( $cause, 'community kitchen' ) ) { // unchanged Community Kitchen text
-		return array( 'Your donation has reached those in need', array( $lead, 'By the grace of Allah, your contribution has been used in our food distribution work, helping provide meals to people in need.', 'May Allah accept your donation and reward you for your generosity.' ) );
+		return array( 'Your donation has reached those in need', array( $lead, 'Thank you for your kindness. Your contribution has been used in our Community Kitchen, helping provide hot meals to people in need.', 'Your support means a warm meal for someone who needed it.' ) );
 	}
-	return array( 'Your donation has reached those in need', array( $lead, 'By the grace of Allah, your contribution has been put to use for people in need. May Allah accept your donation.' ) );
+	return array( 'Your donation has reached those in need', array( $lead, 'Thank you for your kindness. Your contribution has been put to use for people in need.' ) );
 }
 
 /** Same design as the execution mail (the site-wide e-mail layout wraps it). */

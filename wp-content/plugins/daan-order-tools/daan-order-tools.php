@@ -495,8 +495,8 @@ function daan_ot_exec_html( $order ) {
 	$p     = '<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F2937;margin:0 0 14px;">';
 	return $p . 'Dear ' . esc_html( '' !== $first ? $first : 'Donor' ) . ',</p>'
 		. $p . 'Thank you for your donation of ' . wp_kses_post( wc_price( $scope['amount'], array( 'currency' => $order->get_currency() ) ) ) . ' to ' . esc_html( implode( ' and ', $scope['causes'] ) ) . ' (Donation #' . esc_html( $order->get_order_number() ) . ').</p>'
-		. $p . 'By the grace of Allah, your contribution has been used in our food distribution work, helping provide meals to people in need.</p>'
-		. $p . 'May Allah accept your donation and reward you for your generosity.</p>'
+		. $p . 'Your contribution has been used in our food distribution work, helping provide meals to people in need.</p>'
+		. $p . 'Your support makes a real difference to families in need.</p>'
 		. $p . 'Team Daan Foundation</p>';
 }
 
