@@ -24,7 +24,7 @@ function daan_guard_rules() {
 		'80g12a'    => array( '/\b(80 ?G|12 ?A)\b/', $neg ),
 		'preferred' => array( '/(\bcustomers?\b|\bproduct page\b|\bbuy (a|an|this|now|the kit)\b|\bpurchase (a|an|this|now)\b|\bshop now\b)/i', '/$^/' ),
 		// D-048 (owner 2026-12-10): a closed head offered as a way to give to Daan. Denials ("we do not accept Zakat") are fine.
-		'd048'      => array( '/(\b(donat\w*|give|giving|pay|paying|send|contribut\w*|calculate and give)\b[^.]{0,50}\b(zakat|zakaat|sadaqah|sadqah|sadqa|fidyah?|fidya|kaffarah?|fitrana|zakat al-fitr)\b|\b(zakat|zakaat|sadaqah|sadqah|sadqa|fidyah?|kaffarah?|fitrana)\b[^.]{0,50}\b(online|by upi|via upi|to daan|with daan|through daan|on this website|donate now))/iu', '/\b(not|no longer|never|do not|does not|don\'t|closed|paused|cannot|general charity|scholar|your own decision|donor\'s own|institution that collects it separately)\b/i' ),
+		'd048'      => array( '/(\b(donat\w*|give|giving|pay|paying|send|contribut\w*|calculate and give)\b[^.]{0,50}\b(zakat|zakaat|sadaqah|sadqah|sadqa|fidyah?|fidya|kaffarah?|fitrana|zakat al-fitr)\b|\b(zakat|zakaat|sadaqah|sadqah|sadqa|fidyah?|kaffarah?|fitrana)\b[^.]{0,50}\b(online|by upi|via upi|to daan|with daan|through daan|on this website|donate now)|\b(through|via|with|using)\s+(your\s+)?(zakat|zakaat|sadaqah|sadqah|sadqa|kaffarah?|kaffara|fidyah?|fidya|fitrana)\b)/iu', '/\b(not|no longer|never|do not|does not|don\'t|closed|paused|cannot|general charity|scholar|your own decision|donor\'s own|institution that collects it separately)\b/i' ),
 		// D-051 (owner 2026-12-10): Water / Education / Livelihood shown as running work.
 		'd051'      => array( '/(\bwe (provide|offer|run|build|install|dig|support|give|fund)\b[^.]{0,40}\b(clean water|wells?|hand ?pumps?|education|schools?|scholarships?|livelihoods?|sewing machines?)\b|\bwells? (are|were|have been) (built|dug|installed)\b|\b(build|donate|sponsor) a (well|hand ?pump)\b|\byour donation (can|will) build a well\b)/i', '/(planned|future|starting soon|not active|not yet|no longer|closed|will be|when this project)/i' ),
 	);
@@ -44,6 +44,18 @@ function daan_guard_band_ids() {
 		$ids   = array_map( 'intval', $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('page','product','post') AND ( post_name IN ($slugs) OR ( post_type='post' AND post_title REGEXP 'zakat|sadaq|sadqa|fidy|fidya|kaffar|fitra|eid gift' ) )" ) );
 	}
 	return $ids;
+}
+
+/** An image used only on closed pages/products (featured image or in their content), never on a kept page: its alt text is closed-page text. Unused images are still checked. */
+function daan_guard_band_only_image( $att_id ) {
+	global $wpdb;
+	$file = (string) get_post_meta( $att_id, '_wp_attached_file', true );
+	$base = '' !== $file ? preg_replace( '/\.[a-z0-9]+$/i', '', basename( $file ) ) : '';
+	$used = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key='_thumbnail_id' AND meta_value=%s", (string) $att_id ) ) );
+	$like = '%' . $wpdb->esc_like( 'wp-image-' . $att_id ) . '%';
+	$sql  = "SELECT ID FROM {$wpdb->posts} WHERE post_status='publish' AND post_type IN ('post','page','product') AND ( post_content LIKE %s" . ( '' !== $base ? ' OR post_content LIKE %s' : '' ) . ' )';
+	$used = array_merge( $used, array_map( 'intval', $wpdb->get_col( '' !== $base ? $wpdb->prepare( $sql, $like, '%' . $wpdb->esc_like( $base ) . '%' ) : $wpdb->prepare( $sql, $like ) ) ) );
+	return ! empty( $used ) && ! array_diff( array_unique( $used ), daan_guard_band_ids() );
 }
 
 /** Donor mail wording (owner 2026-12-10, D-048-M). Checked only in mail code, never in posts (hadith text stays). */
@@ -93,7 +105,8 @@ function daan_guard_run( $send = true ) {
 	}
 	$keys = "'rank_math_title','rank_math_description','rank_math_facebook_title','rank_math_facebook_description','rank_math_twitter_title','rank_math_twitter_description','_wp_attachment_image_alt'";
 	foreach ( $wpdb->get_results( "SELECT m.post_id, m.meta_key, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id WHERE m.meta_key IN ($keys) AND p.post_status NOT IN ('trash','auto-draft')" ) as $r ) {
-		$add( 'meta:' . $r->post_id . ' ' . $r->meta_key, $r->meta_value, in_array( (int) $r->post_id, $band, true ) ? array( 'd048', 'd051' ) : array() );
+		$sk = ( in_array( (int) $r->post_id, $band, true ) || ( '_wp_attachment_image_alt' === $r->meta_key && daan_guard_band_only_image( (int) $r->post_id ) ) ) ? array( 'd048', 'd051' ) : array();
+		$add( 'meta:' . $r->post_id . ' ' . $r->meta_key, $r->meta_value, $sk );
 	}
 	foreach ( $wpdb->get_results( "SELECT t.term_id, t.name, x.description FROM {$wpdb->terms} t JOIN {$wpdb->term_taxonomy} x ON x.term_id=t.term_id" ) as $t ) {
 		$add( 'term:' . $t->term_id, $t->name . '. ' . $t->description );
