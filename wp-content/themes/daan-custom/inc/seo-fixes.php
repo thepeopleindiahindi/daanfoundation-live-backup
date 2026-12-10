@@ -541,7 +541,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 		'zakat-distribution-drive-2027' => 'Daan Foundation\'s Zakat Distribution Drive 2027 channels Zakat directly to eligible families in India, with full transparency on every rupee.',
 		'reliable-ramadan-iftar-donation-websites' => 'Looking for a trustworthy Ramadan donation website? Learn what makes an Iftar platform reliable, and how Daan Foundation reaches fasting families.',
 		'why-no-one-should-sleep-hungry-daan-foundations-food-mission' => 'Daan Foundation\'s food mission: no one should sleep hungry. See how our Community Kitchen and relief work reach vulnerable families across India.',
-		'behind-the-scenes-how-we-cook-1000-meals-a-day' => 'A behind-the-scenes look at how Daan Foundation\'s Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need every day.',
+		'behind-the-scenes-how-we-cook-1000-meals-a-day' => 'Behind the scenes at our community kitchen: how we plan, cook and serve a hot meal to 100–120 people a day, and what your donation pays for.',
 		'feeding-the-poor-daily-life-inside-a-community-kitchen' => 'An inside look at daily life in Daan Foundation\'s Community Kitchen -- how meals are planned, cooked, and distributed to families in need every day.',
 		'where-does-your-iftar-donation-go' => 'See exactly where your iftar donation goes: a ' . "\u{20B9}" . ( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 ) . ' Iftar kit, tracked from payment to a fasting person at Daan Foundation, Amroha.',
 		'kaffara-missed-ramadan-fast' => 'What is kaffara for a missed Ramadan fast? Daan Foundation explains the rule. Daan Foundation no longer accepts Kaffarah donations.',
@@ -688,7 +688,7 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 		'product:ration-kit-donation'        => 'Donate Ration Kit for Poor Families in India | ' . $kit,
 		// Quick wins (owner, 2026-11-23, D-038): high impressions, low CTR.
 		'page:home'                          => 'Daan Foundation – Iftar Kits, Ration Kits & Community Kitchen, Amroha',
-		'post:volunteers-speak-serving-food-changed-my-life' => 'Volunteers Speak: Serving Food at Our Amroha Community Kitchen',
+		'post:volunteers-speak-serving-food-changed-my-life' => 'Volunteers Speak: Serving Food at Our Community Kitchen',
 		'post:zakat-distribution-drive-2027' => 'Zakat 2027 with Daan Foundation – How Your Zakat Is Used | Amroha',
 		'page:about'                         => 'About Daan Foundation – Community Kitchen in Amroha Since 2020',
 		'post:what-is-a-community-kitchen-and-how-does-it-work-in-india' => 'Community Kitchen Meaning & How It Works in India | Daan Foundation',
@@ -713,7 +713,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 		'product:ramadan-iftar'              => 'Sponsor Iftar kits for fasting people in need. Each kit ' . $iftar . ': veg biryani, dates, fruit, egg and a soft drink. Handed out at our Amroha kitchen.',
 		// Quick wins (owner, 2026-11-23, D-038).
 		'page:home'                          => 'Daan Foundation (founded 2020) runs a Community Kitchen in Amroha, UP, feeding 100–120 people every day. Donate an Iftar kit (' . $iftar . ') or a ration kit (' . $kit . ') by UPI.',
-		'post:volunteers-speak-serving-food-changed-my-life' => 'Volunteers share what serving food at Daan Foundation\'s Community Kitchen in Amroha means to them. The kitchen feeds 100–120 people every day.',
+		'post:volunteers-speak-serving-food-changed-my-life' => 'Volunteers share, in their own words, what serving food at our Amroha community kitchen means to them, and how you can volunteer or sponsor meals.',
 		'post:zakat-distribution-drive-2027' => 'Zakat with Daan Foundation in 2027: given only to eligible Muslim recipients as their own, never used for running costs. Calculate and give your Zakat.',
 		'page:about'                         => 'Daan Foundation was founded in 2020 in Amroha, UP, by a team with 12–15 years of community service. Our Community Kitchen feeds 100–120 people every day.',
 		'page:kaffarah'                      => 'What is Kaffarah? The rules for a broken fast and a broken oath (feed 10 poor people two full meals each at two separate times of the day). Daan Foundation no longer accepts Kaffarah donations.',
