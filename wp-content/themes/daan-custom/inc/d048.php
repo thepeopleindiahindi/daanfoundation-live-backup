@@ -164,3 +164,48 @@ add_filter( 'get_the_terms', function ( $terms, $post_id, $taxonomy ) {
 		return ! preg_match( '/zakat|sadaq|sadqa|fidy|fidya|kaffar|fitra/i', $t->name );
 	} ) );
 }, 10, 3 );
+
+/* ---- Batch 3 (owner, 2026-12-10): SEO on kept pages only. No price in titles; band pages and /ramadan/ untouched. ---- */
+function daan_d048_seo() {
+	return array(
+		'page:home'  => array( 'Daan Foundation Amroha: Ration Kits & Community Kitchen for All', 'Daan Foundation, Amroha (UP): ration kits for poor families and a Community Kitchen feeding 100–120 people a day, for every community and caste.' ),
+		'page:about' => array( 'About Daan Foundation: Food Relief in Amroha Since 2020', 'Daan Foundation, founded in 2020 in Amroha, UP, gives ration kits to families in need and runs a Community Kitchen for people of every faith and caste.' ),
+	);
+}
+function daan_d048_seo_now( $i ) {
+	$k = is_front_page() ? 'page:home' : ( function_exists( 'daan_seo27_key' ) ? daan_seo27_key() : '' );
+	$m = daan_d048_seo();
+	return ( $k && isset( $m[ $k ][ $i ] ) ) ? $m[ $k ][ $i ] : '';
+}
+foreach ( array( 'rank_math/frontend/title' => 0, 'rank_math/opengraph/facebook/og_title' => 0, 'rank_math/opengraph/twitter/twitter_title' => 0, 'rank_math/frontend/description' => 1, 'rank_math/opengraph/facebook/og_description' => 1, 'rank_math/opengraph/twitter/twitter_description' => 1 ) as $daan_h => $daan_i ) {
+	add_filter( $daan_h, function ( $v ) use ( $daan_i ) {
+		$n = daan_d048_seo_now( $daan_i );
+		return $n ? $n : $v;
+	}, 210 );
+}
+/** OG image: an existing ration photo on the main pages (instead of the logo / an old Sadqah photo). */
+function daan_d048_og_image() {
+	if ( is_front_page() || is_page( array( 'about', 'donate', 'faq', 'winter-appeal' ) ) ) {
+		return home_url( '/images/hero-p-ration-warehouse-1200.webp' );
+	}
+	return '';
+}
+foreach ( array( 'rank_math/opengraph/facebook/image', 'rank_math/opengraph/twitter/image' ) as $daan_h ) {
+	add_filter( $daan_h, function ( $v ) {
+		$n = daan_d048_og_image();
+		return $n ? $n : $v;
+	}, 210 );
+}
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! is_array( $data ) ) {
+		return $data;
+	}
+	foreach ( $data as $k => $node ) {
+		$t = isset( $node['@type'] ) ? (array) $node['@type'] : array();
+		if ( array_intersect( $t, array( 'Organization', 'NGO', 'NonprofitOrganization' ) ) ) {
+			$data[ $k ]['description'] = 'Daan Foundation is a registered charitable trust in Amroha, Uttar Pradesh, founded in 2020. Our work: ration distribution, a community kitchen feeding 100–120 people every day, and food relief, for people of every faith and caste.';
+			$data[ $k ]['knowsAbout']  = array( 'ration distribution', 'community kitchen', 'food relief' );
+		}
+	}
+	return $data;
+}, 110 );
