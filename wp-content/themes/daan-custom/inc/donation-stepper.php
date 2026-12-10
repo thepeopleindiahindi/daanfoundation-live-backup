@@ -313,7 +313,7 @@ function daan_ration_appeal() {
 
 /* srcset for /images/hero-p-*.webp (480/640/800, plus 1200 when that file exists; 2026-11-27). */
 function daan_hero_srcset( $image ) {
-	if ( ! preg_match( '#^(/images/hero-p-[a-z-]+)\.webp$#', $image, $m ) ) {
+	if ( ! preg_match( '#^(/images/(?:hero-p-[a-z-]+|community-kitchen-amroha-serving))\.webp$#', $image, $m ) ) {
 		return '';
 	}
 	$set = $m[1] . '-480.webp 480w, ' . $m[1] . '-640.webp 640w, ' . $image . ' 800w';
