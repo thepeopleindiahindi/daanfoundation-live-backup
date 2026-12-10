@@ -42,3 +42,18 @@ Phase reports: reports/full-guard-2026-12-09/ (phase1-3, phase4, phase5, phase6-
 
 ## Phase 1–3 re-scan at the end
 Live crawl after all changes: type-A 0, SENSITIVE (own text) 0, PREFERRED_WORDS 0, band-programme claims 0; guard run 0 hits.
+
+## Update 2026-12-10 (Part C + D-048-S/D-050/D-051)
+| # | Item | Status | Check | Count |
+|---|---|---|---|---|
+| 15 | Versions + PHP errors | ✅ | 6 plugins + UPI 1.7.2 + WordPress 7.2, one at a time; test after each | 0 PHP errors; UPI 1.8.0 skipped (UI only) |
+| 16 | Template overrides | ✅ | ported to core 11.3.x (commit 5b59527) | 0 outdated |
+| 17 | Order-key test | ✅ | after every update | no key / wrong key: QR 0, name 0 |
+| 19 | New full backup | ✅ | ~/backups-daan/2026-12-10_daan_full + c5u-20261210 (db, plugins, core; sha256) | rollback from backup tested (Elementor) |
+| 20 | Retention automatic run | ✅ (PC) / ⏳ (server) | PC Task Scheduler 2026-12-10 10:00, result 0 | PC: 68 old folders deleted; server: script tested, hPanel cron by owner |
+| 22 | Search Console (Phase 9) | ❌ | owner export still needed | — |
+| 24 | 80G claims (D-050) | ✅ | theme + mu-plugins + DB + Rank Math meta | 0 claims |
+| 25 | Closed-page titles/meta (D-048-S) | ✅ | 12 pages live | "information, no longer accepted" |
+| 26 | Water/Education/Livelihood links (D-051) | ✅ | header, footer, home, about, appeals, our-work | 0; Health "Starting soon" shown |
+| 27 | Mobile/desktop | ✅ | 13 pages × 375/1366 (full URLs) | overflow 0, JS 0 |
+| 28 | Guard | ✅ | daan_guard_run | 0 hits |

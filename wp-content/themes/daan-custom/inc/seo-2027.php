@@ -280,7 +280,7 @@ function daan_r4_seo_map() {
 		'post:where-does-your-iftar-donation-go' => array( 'From Payment to Plate: How Your Iftar Kit Reaches a Fasting Person', 'Follow one ' . $ift . ' Iftar kit from your UPI payment to a fasting person after Asr at our Community Kitchen in Amroha, step by step.' ),
 		'product:ramadan-iftar' => array( 'Sponsor an Iftar Kit (' . $ift . ') | Ramadan Iftar – Daan Foundation', '' ),
 		// Quick win: "community kitchen" (1,207 impressions, pos 7.9, CTR 0.08%).
-		'post:what-is-a-community-kitchen-and-how-does-it-work-in-india' => array( 'Community Kitchen: Meaning, How It Works & Our Amroha Kitchen', 'A community kitchen cooks free meals for anyone in need. Ours in Amroha serves a hot meal to 100–120 people every day, since 2020. ' . $meal . ' feeds one person.' ),
+		'post:what-is-a-community-kitchen-and-how-does-it-work-in-india' => array( 'Community Kitchen Meaning: What It Is & How It Works', 'Community kitchen meaning: a kitchen that cooks free meals for anyone in need. See how ours in Amroha feeds 100–120 people every day.' ),
 		'page:community-kitchen' => array( 'Community Kitchen in Amroha: Free Meals Daily, ' . $meal . ' a Meal | Daan Foundation', 'Our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need every day, since 2020, for every faith. ' . $meal . ' feeds one person.' ),
 	);
 }
