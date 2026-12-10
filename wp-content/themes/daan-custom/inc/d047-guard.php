@@ -23,6 +23,10 @@ function daan_guard_rules() {
 		'figure'    => array( '/(500,000|5,00,000|1,?000 meals a day|two meals a day|fitrana[^.]{0,30}(₹|rs\.? ?)\s?60\b)/iu', '/$^/' ),
 		'80g12a'    => array( '/\b(80 ?G|12 ?A)\b/', $neg ),
 		'preferred' => array( '/(\bcustomers?\b|\bproduct page\b|\bbuy (a|an|this|now|the kit)\b|\bpurchase (a|an|this|now)\b|\bshop now\b)/i', '/$^/' ),
+		// D-048 (owner 2026-12-10): a closed head offered as a way to give to Daan. Denials ("we do not accept Zakat") are fine.
+		'd048'      => array( '/(\b(donat\w*|give|giving|pay|paying|send|contribut\w*|calculate and give)\b[^.]{0,50}\b(zakat|zakaat|sadaqah|sadqah|sadqa|fidyah?|fidya|kaffarah?|fitrana|zakat al-fitr)\b|\b(zakat|zakaat|sadaqah|sadqah|sadqa|fidyah?|kaffarah?|fitrana)\b[^.]{0,50}\b(online|by upi|via upi|to daan|with daan|through daan|on this website|donate now))/iu', '/\b(not|no longer|never|do not|does not|don\'t|closed|paused|cannot|general charity|scholar|your own decision|donor\'s own|institution that collects it separately)\b/i' ),
+		// D-051 (owner 2026-12-10): Water / Education / Livelihood shown as running work.
+		'd051'      => array( '/(\bwe (provide|offer|run|build|install|dig|support|give|fund)\b[^.]{0,40}\b(clean water|wells?|hand ?pumps?|education|schools?|scholarships?|livelihoods?|sewing machines?)\b|\bwells? (are|were|have been) (built|dug|installed)\b|\b(build|donate|sponsor) a (well|hand ?pump)\b|\byour donation (can|will) build a well\b)/i', '/(planned|future|starting soon|not active|not yet|no longer|closed|will be|when this project)/i' ),
 	);
 }
 
@@ -31,16 +35,36 @@ function daan_guard_allowed( $sentence ) {
 	return (bool) preg_match( '/(Makkah|Mecca|Madinah|Madina|Medina|Jerusalem|Salahuddin|Muslims around the world|qurbanieasy|Sahih|Bukhari|Muslim\b|Tirmidhi|Abu Dawud|Nasa\'i|Ibn Majah)/i', $sentence ) && ! preg_match( '/\b(donat|pay|upi|contribut)/i', $sentence );
 }
 
+/** D-048/D-051: these posts keep their own old text (closed pages, /ramadan/, closed products); not hits there. */
+function daan_guard_band_ids() {
+	static $ids = null;
+	if ( null === $ids ) {
+		global $wpdb;
+		$slugs = "'zakat','zakat-calculator','zakat-al-fitr','fitrana','fidya','kaffarah','fidya-and-kaffara','fidyah-kaffarah','sadaqah','sadaqah-jariyah','sadqah','fitrana-ration-kit','eid-gifts','water','education-aid','ramadan'";
+		$ids   = array_map( 'intval', $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('page','product','post') AND ( post_name IN ($slugs) OR ( post_type='post' AND post_title REGEXP 'zakat|sadaq|sadqa|fidy|fidya|kaffar|fitra|eid gift' ) )" ) );
+	}
+	return $ids;
+}
+
+/** Donor mail wording (owner 2026-12-10, D-048-M). Checked only in mail code, never in posts (hadith text stays). */
+function daan_guard_mail_regex() {
+	return '/(alhamdu ?lillah|insha.?allah|in sha.?allah|may allah accept|by the grace of allah|jazak.?allah|may allah reward|ameen)/i';
+}
+
 /** Scan one text. Returns list of [rule, word, snippet]. */
-function daan_guard_scan_text( $text ) {
+function daan_guard_scan_text( $text, $only = null, $skip = array() ) {
 	if ( ! is_string( $text ) || '' === trim( $text ) ) {
 		return array();
 	}
+	$text  = preg_replace( '/<\/(p|li|h[1-6]|div|td|th|tr|section|figcaption|blockquote)>|<br\s*\/?>/i', '$0 ', $text ); // blocks must not glue into one sentence
 	$plain = html_entity_decode( wp_strip_all_tags( preg_replace( '/<(script|style)[^>]*>.*?<\/\1>/is', ' ', $text ) ), ENT_QUOTES, 'UTF-8' );
 	$plain = preg_replace( '/\s+/u', ' ', $plain );
 	$out   = array();
 	foreach ( preg_split( '/(?<=[.!?।])\s+/u', $plain ) as $s ) {
 		foreach ( daan_guard_rules() as $rule => $r ) {
+			if ( ( null !== $only && ! in_array( $rule, $only, true ) ) || in_array( $rule, $skip, true ) ) {
+				continue;
+			}
 			if ( preg_match( $r[0], $s, $m ) && ! preg_match( $r[1], $s ) && ! daan_guard_allowed( $s ) ) {
 				$out[] = array( $rule, $m[0], mb_substr( $s, 0, 160 ) );
 			}
@@ -53,21 +77,23 @@ function daan_guard_scan_text( $text ) {
 function daan_guard_run( $send = true ) {
 	global $wpdb;
 	$hits = array();
-	$add  = function ( $where, $text ) use ( &$hits ) {
-		foreach ( daan_guard_scan_text( $text ) as $h ) {
+	$band = daan_guard_band_ids();
+	$add  = function ( $where, $text, $skip = array(), $only = null ) use ( &$hits ) {
+		foreach ( daan_guard_scan_text( $text, $only, $skip ) as $h ) {
 			$hits[] = array_merge( array( $where ), $h );
 		}
 	};
 	$posts = $wpdb->get_results( "SELECT ID, post_type, post_status, post_title, post_excerpt, post_content FROM {$wpdb->posts} WHERE post_type IN ('post','page','product','wp_block','nav_menu_item') AND post_status IN ('publish','draft','pending','private','future')" );
 	foreach ( $posts as $p ) {
-		$w = $p->post_type . ':' . $p->ID . ( 'publish' === $p->post_status ? '' : '(' . $p->post_status . ')' );
-		$add( $w . ' title', $p->post_title );
-		$add( $w . ' excerpt', $p->post_excerpt );
-		$add( $w . ' content', $p->post_content );
+		$w  = $p->post_type . ':' . $p->ID . ( 'publish' === $p->post_status ? '' : '(' . $p->post_status . ')' );
+		$sk = in_array( (int) $p->ID, $band, true ) ? array( 'd048', 'd051' ) : array();
+		$add( $w . ' title', $p->post_title, $sk );
+		$add( $w . ' excerpt', $p->post_excerpt, $sk );
+		$add( $w . ' content', $p->post_content, $sk );
 	}
 	$keys = "'rank_math_title','rank_math_description','rank_math_facebook_title','rank_math_facebook_description','rank_math_twitter_title','rank_math_twitter_description','_wp_attachment_image_alt'";
 	foreach ( $wpdb->get_results( "SELECT m.post_id, m.meta_key, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id WHERE m.meta_key IN ($keys) AND p.post_status NOT IN ('trash','auto-draft')" ) as $r ) {
-		$add( 'meta:' . $r->post_id . ' ' . $r->meta_key, $r->meta_value );
+		$add( 'meta:' . $r->post_id . ' ' . $r->meta_key, $r->meta_value, in_array( (int) $r->post_id, $band, true ) ? array( 'd048', 'd051' ) : array() );
 	}
 	foreach ( $wpdb->get_results( "SELECT t.term_id, t.name, x.description FROM {$wpdb->terms} t JOIN {$wpdb->term_taxonomy} x ON x.term_id=t.term_id" ) as $t ) {
 		$add( 'term:' . $t->term_id, $t->name . '. ' . $t->description );
@@ -85,7 +111,31 @@ function daan_guard_run( $send = true ) {
 				$strs[] = trim( $tk[1], '\'"' );
 			}
 		}
-		$add( 'theme:' . str_replace( get_template_directory() . '/', '', $f ), implode( '. ', $strs ) );
+		// Theme strings also hold the closed pages' own data, so D-048/D-051 are checked on live pages below.
+		$add( 'theme:' . str_replace( get_template_directory() . '/', '', $f ), implode( '. ', $strs ), array( 'd048', 'd051' ) );
+	}
+	// D-048-M: donor mail code (plugin, mu-plugin, theme mail templates/snippets).
+	$mail_files = array_merge(
+		(array) glob( WP_PLUGIN_DIR . '/daan-order-tools/*.php' ),
+		(array) glob( WP_PLUGIN_DIR . '/upi-qr-payment/*.php' ),
+		(array) glob( WPMU_PLUGIN_DIR . '/daan-email-layout.php' ),
+		(array) glob( get_template_directory() . '/woocommerce/emails/*.php' ),
+		array( get_template_directory() . '/inc/snippets.php', get_template_directory() . '/inc/payment-instructions.php', get_template_directory() . '/inc/mail-reliability.php' )
+	);
+	foreach ( array_filter( $mail_files, 'is_file' ) as $f ) {
+		if ( preg_match_all( '/.{0,50}' . trim( daan_guard_mail_regex(), '/i' ) . '.{0,50}/i', file_get_contents( $f ), $mm ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+			foreach ( array_unique( $mm[0] ) as $x ) {
+				$hits[] = array( 'mail:' . basename( $f ), 'mail', 'religious wording', trim( $x ) );
+			}
+		}
+	}
+	// D-048/D-051 on the live kept pages (theme-rendered text).
+	foreach ( array( '/', '/about/', '/donate/', '/faq/', '/community-kitchen/', '/ration-kit-distribution-india/', '/our-work/', '/appeals/', '/winter-appeal/', '/where-most-needed/', '/terms-conditions/', '/privacy-policy/' ) as $path ) {
+		$res = wp_remote_get( home_url( $path ) . '?guardp=' . time(), array( 'timeout' => 30 ) );
+		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
+			continue;
+		}
+		$add( 'livepage:' . $path, preg_replace( '/<(header|footer|script|style|noscript)[^>]*>.*?<\/\1>/is', ' ', wp_remote_retrieve_body( $res ) ), array(), array( 'd048', 'd051' ) );
 	}
 	// D-048: header, footer, home, /donate/ and checkout must have no closed-cause word or link (live HTML).
 	foreach ( array( '/', '/donate/', '/checkout/' ) as $path ) {

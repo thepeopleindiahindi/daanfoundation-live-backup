@@ -57,3 +57,24 @@ Live crawl after all changes: type-A 0, SENSITIVE (own text) 0, PREFERRED_WORDS 
 | 26 | Water/Education/Livelihood links (D-051) | ✅ | header, footer, home, about, appeals, our-work | 0; Health "Starting soon" shown |
 | 27 | Mobile/desktop | ✅ | 13 pages × 375/1366 (full URLs) | overflow 0, JS 0 |
 | 28 | Guard | ✅ | daan_guard_run | 0 hits |
+
+## Final scorecard (2026-12-10, after secular Batch 0–3, Part C, D-048…D-051)
+| # | Item | Status | Check / count |
+|---|---|---|---|
+| S0 | Secular Batch 0 (backup + baseline) | ✅ | backups PC + ~/backups-daan, sha256; /ramadan/ md5 baseline |
+| S1 | Batch 1 (home/header/footer/donate/checkout, closed products) | ✅ | closed-cause words 0 on home/header/footer/donate; Zakat add-to-cart refused; tampered POST rejected |
+| S2 | Batch 2 (inner pages, FAQ, Terms, links) | ✅ | links to closed URLs from kept pages 75 → 0; FAQ schema = text (11 pages); quotes unchanged |
+| S3 | Batch 3 (SEO) | ✅ | JSON-LD valid, cannibalization 0, sitemap 200; brand titles without city |
+| D48 | D-048 + D-048-Z/R/S/M | ✅ | "We do not accept Zakat" lines live once each; closed pages title/meta "information"; restore pack (dry-run only); donor mails secular |
+| D49 | D-049 slugs 6544/6767 kept | ✅ | 6767 Category/Tags lines removed |
+| D50 | D-050 no 80G | ✅ | 80G claims 0 |
+| D51 | D-051 Water/Education/Livelihood out, Health "Starting soon" | ✅ | header/footer/home/about/appeals/our-work: 0; /water/ "Donate to our current causes" |
+| C1 | Donor CSV on server | ✅ | deleted |
+| C2 | Cleanup (revisions, server backups, repo clutter) | ✅ | 245 revisions; old server backups; repo clutter (cf9e192) |
+| C3 | Retention | ✅ PC / ⏳ server | PC automatic run 2026-12-10 10:00 (68 folders); server cron = owner (hPanel) |
+| C4 | 6767 lines | ✅ | — |
+| C5 | Updates + template overrides | ✅ | 6 plugins + UPI 1.7.2 + WP 7.2; tests after each; rollback from own backup tested |
+| C6 | Search Console | ❌ | owner export needed |
+| G | Guard (D-047 + D-048/D-051/mail rules) | ⚠️ | test: fake draft + fake mail file hit, denials not hit, cleaned up; 5 real hits left for owner (6910 excerpt, 7018 excerpt + meta, tags 52 and 58) |
+| A | Articles | ✅ | 7614, 7615, 7616, 7619 live; daily job stopped (owner writes new ones); refresh Mon/Thu; weekly check Mon |
+| M | Mobile/desktop | ✅ | 13 pages × 375/1366 overflow 0, JS 0 |
