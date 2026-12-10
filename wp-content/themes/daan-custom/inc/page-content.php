@@ -1256,7 +1256,7 @@ function daan_get_page_data( $slug ) {
 					'items'   => array(
 						'Distribution of ration kits',
 						'Providing old clothes and essential items',
-						'Planned for the future: healthcare support (starting soon), education, women support, livelihood and marriage support',
+						'Planned for the future: Health (starting soon): health camps, eye check-ups and glasses, help with treatment, and hygiene kits for women; marriage support (planned)',
 					)
 				),
 				array(
@@ -1675,7 +1675,7 @@ function daan_get_page_data( $slug ) {
 						array( 'title' => 'Expand Community Kitchens', 'desc' => 'Open additional community kitchen locations to serve more areas.' ),
 						array( 'title' => 'Increase Daily Capacity', 'desc' => 'Grow the number of meals prepared and distributed every evening.' ),
 						array( 'title' => 'Strengthen Ramadan Outreach', 'desc' => 'Expand our Ramadan iftar and ration distribution programmes.' ),
-						array( 'title' => 'Future Projects (Planned)', 'desc' => 'Healthcare support (starting soon); education, women support, livelihood and marriage support are planned.' ),
+						array( 'title' => 'Future Projects (Planned)', 'desc' => 'Health (starting soon): health camps, eye check-ups and glasses, help with treatment, and hygiene kits for women; marriage support is planned.' ),
 					)
 				),
 				array(
@@ -1890,11 +1890,8 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'    => 'checklist',
 					'items'   => array(
-						'Healthcare support (starting soon)',
-						'Education support for poor children (planned)',
+						'Health (starting soon): health camps, eye check-ups and glasses, help with treatment, and hygiene kits for women',
 						'Marriage support for poor families (planned)',
-						'Women support (planned)',
-						'Livelihood support, such as sewing machines (planned)',
 					)
 				),
 				array(
@@ -2112,9 +2109,7 @@ function daan_get_page_data( $slug ) {
 						array( 'title' => 'The History of Daan Foundation', 'desc' => 'From a 15-Day Ramadan Effort to a Lasting Humanitarian Mission', 'url' => '/our-work/history/' ),
 						array( 'title' => 'Annual Impact Report', 'desc' => 'A Transparent Look at Our Journey and Impact', 'url' => '/our-work/annual-report/' ),
 						array( 'title' => 'Serving With Dignity', 'desc' => 'Kindness, Respect, and Humanity for Every Person We Serve', 'url' => '/our-work/serving-with-dignity/' ),
-						array( 'title' => 'Supporting Women (Planned)', 'desc' => 'A planned future project, not active yet', 'url' => '/our-work/supporting-women/' ),
 						array( 'title' => 'Your Donation Is a Trust', 'desc' => 'An Amanah — Used Honestly, Carefully, Responsibly', 'url' => '/our-work/donation-is-trust/' ),
-						array( 'title' => 'Empowering Livelihoods (Planned)', 'desc' => 'A planned future project, not active yet', 'url' => '/our-work/empowering-livelihoods/' ),
 						array( 'title' => 'Why Transparency Matters', 'desc' => 'Honest About How Your Donation Is Used', 'url' => '/our-work/why-transparency/' ),
 					)
 				),

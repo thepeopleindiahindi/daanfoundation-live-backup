@@ -69,7 +69,6 @@
                                 'Programs' => array(
                                     array( 'Community Kitchen', '/community-kitchen/' ),
                                     array( 'Winter Relief', '/winter-appeal/' ),
-                                    array( 'Water for Life', '/water/' ),
                                     array( 'Where Most Needed', '/where-most-needed/' ),
                                     array( 'Ramadan Iftar Program', '/ramadan/' ),
                                     array( 'Orphan Sponsorship (Planned)', '/orphan-sponsorship/' ),
@@ -94,9 +93,7 @@
                                 ),
                                 'Stories & Values' => array(
                                     array( 'Serving With Dignity', '/our-work/serving-with-dignity/' ),
-                                    array( 'Supporting Women (Planned)', '/our-work/supporting-women/' ),
                                     array( 'Your Donation Is a Trust', '/our-work/donation-is-trust/' ),
-                                    array( 'Empowering Livelihoods (Planned)', '/our-work/empowering-livelihoods/' ),
                                     array( 'Why Transparency Matters', '/our-work/why-transparency/' ),
                                     array( 'Where We Work', '/where-we-work/' ),
                                 ),

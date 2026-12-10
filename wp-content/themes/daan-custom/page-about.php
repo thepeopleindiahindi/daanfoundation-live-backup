@@ -114,7 +114,7 @@ get_header();
 						<?php
 						$journey_items = array(
 							'🍲 Daily Cooked Meal Distribution',
-							'🌙 Ramadan Iftar Programs',
+							'Ramadan Iftar Programs',
 							'📦 Ration Kit Distribution',
 							'👕 Clothing Support',
 						);
@@ -148,7 +148,7 @@ get_header();
 						<?php
 						$current = array(
 							array( '🍽️ Community Kitchen', 'Outside Ramadan, 100–120 people every day', '/community-kitchen/' ),
-							array( '🌙 Ramadan Iftar', '200–300 people every day in Ramadan', '/ramadan/' ),
+							array( 'Ramadan Iftar', '200–300 people every day in Ramadan', '/ramadan/' ),
 							array( '📦 Ration Kits', 'Monthly ration for families in need', '/ration-kit-distribution-india/' ),
 						);
 						foreach ( $current as $c ) : ?>
@@ -156,15 +156,12 @@ get_header();
 						<?php endforeach; ?>
 					</div>
 					<h3 style="font-size:1.375rem;font-weight:700;color:#111827;margin:0 0 8px;">Future Projects (planned)</h3>
-					<p style="font-size:0.9375rem;color:#475569;line-height:1.6;margin:0 0 16px;">These projects are not active yet, and we are not accepting donations for them.</p>
+					<p style="font-size:0.9375rem;color:#475569;line-height:1.6;margin:0 0 16px;">These projects are not active yet, and we are not accepting donations for them. Health (starting soon): health camps, eye check-ups and glasses, help with treatment, and hygiene kits for women.</p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;">
 						<?php
 						$future = array(
-							array( '🏥 Healthcare Support', 'Starting soon' ),
-							array( '📚 Education', 'Planned' ),
-							array( '👩 Women Support', 'Planned' ),
+							array( '🏥 Health', 'Starting soon' ),
 							array( '💍 Marriage Support', 'Planned' ),
-							array( '💼 Livelihood Support', 'Planned' ),
 						);
 						foreach ( $future as $f ) :
 							$soon = ( 'Starting soon' === $f[1] ); ?>
@@ -284,9 +281,7 @@ get_header();
 							'🌟 Expand Community Kitchen to more areas',
 							'🌍 Reach more underserved communities',
 							'📦 Strengthen ration distribution programs',
-							'🏥 Start healthcare support (starting soon)',
-							'📚 Begin education support (planned)',
-							'💼 Begin livelihood support (planned)',
+							'🏥 Start health support (starting soon)',
 							'🤝 Build stronger partnerships for greater impact',
 						);
 						foreach ( $goals as $g ) : ?>

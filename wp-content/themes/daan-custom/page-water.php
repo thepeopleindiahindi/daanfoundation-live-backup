@@ -30,7 +30,7 @@ get_header();
 					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">Many families in India still lack access to clean, safe drinking water. Your donation can build a well, provide water filtration, and save lives. A well or water system that keeps serving people is a lasting benefit for communities for generations.</p>
 					<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#C2410C;padding:16px 32px;font-weight:700;color:#fff;text-decoration:none;box-shadow:0 20px 25px -5px rgba(249,115,22,0.3);transition:background 0.2s,transform 0.2s;"
 					   onmouseover="this.style.background='#9A3412';this.style.transform='scale(1.02)'" onmouseout="this.style.background='#C2410C';this.style.transform='scale(1)'">
-					   Build a Well <span style="font-size:1.25rem;">→</span>
+					   Donate to our current causes <span style="font-size:1.25rem;">→</span>
 					</a>
 				</div>
 				<div>
@@ -80,7 +80,7 @@ get_header();
 		<div style="background:linear-gradient(135deg,#2563EB,#4338CA);border-radius:16px;padding:48px 32px;text-align:center;">
 			<h2 style="font-size:1.875rem;font-weight:700;color:#fff;margin:0 0 16px;">Give the Gift of Clean Water</h2>
 			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0 0 32px;max-width:576px;margin-left:auto;margin-right:auto;">Your donation provides clean, safe drinking water to families in need.</p>
-			<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#2563EB;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Donate Now →</a>
+			<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#2563EB;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Donate to our current causes</a>
 		</div>
 	</div>
 </section>

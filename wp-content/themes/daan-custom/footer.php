@@ -90,8 +90,7 @@
                     </ul>
                     <h4 style="margin-top:1.25rem;">Future Projects (Planned)</h4>
                     <ul>
-                        <li><a href="<?php echo esc_url( home_url( '/our-work/supporting-women/' ) ); ?>">Supporting Women (Planned)</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/our-work/empowering-livelihoods/' ) ); ?>">Empowering Livelihoods (Planned)</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">Health (Starting soon)</a></li>
                         <li><a href="<?php echo esc_url( home_url( '/orphan-sponsorship/' ) ); ?>">Orphan Sponsorship (Planned)</a></li>
                     </ul>
                 </div>
