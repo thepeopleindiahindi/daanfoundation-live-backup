@@ -585,3 +585,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: guard 1 hit left — attachment 6393 (2025/03/mobile_slider2.jpg, not used anywhere) alt "Support Ramadan with your zakat donation…" → owner decision. Attachments 5657 (featured on closed product 5922) and 821 (on closed page 5849) are closed-page images → skipped.
 - Done (owner): attachment 6393 (2025/03/mobile_slider2.jpg, unused) alt "Support Ramadan with your zakat donation…" → "An elderly man holding a food packet at a Daan Foundation free food distribution" (what the photo shows; no volunteers serving visible). Photo not deleted. Backup d:\claude\daan-backups\alt6393-20261210\before.txt.
 - Verified: guard 0 hits.
+
+## 2026-12-10 (window: thinking) — SEO milestone
+- Done: GSC export (10 Dec; data to 2026-12-07, i.e. before secular changes) saved as baseline in reports/seo-milestone-2026-12-10/ (MILESTONE.md, pages-baseline.tsv, gsc/). Baseline: 28 days 179 clicks / 10,862 impr; indexed 78; closed pages = 37% of clicks (340/912). Request-indexing list + monthly comparison plan in MILESTONE.md.
+- Open / next: owner Request indexing (list §6); next comparison ~10 Jan 2027.
