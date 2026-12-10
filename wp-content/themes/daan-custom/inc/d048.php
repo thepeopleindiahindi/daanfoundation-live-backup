@@ -168,8 +168,8 @@ add_filter( 'get_the_terms', function ( $terms, $post_id, $taxonomy ) {
 /* ---- Batch 3 (owner, 2026-12-10): SEO on kept pages only. No price in titles; band pages and /ramadan/ untouched. ---- */
 function daan_d048_seo() {
 	return array(
-		'page:home'  => array( 'Daan Foundation Amroha: Ration Kits & Community Kitchen for All', 'Daan Foundation, Amroha (UP): ration kits for poor families and a Community Kitchen feeding 100–120 people a day, for every community and caste.' ),
-		'page:about' => array( 'About Daan Foundation: Food Relief in Amroha Since 2020', 'Daan Foundation, founded in 2020 in Amroha, UP, gives ration kits to families in need and runs a Community Kitchen for people of every faith and caste.' ),
+		'page:home'  => array( 'Daan Foundation: Ration Kits & Community Kitchen in India', 'Daan Foundation: ration kits for poor families and a Community Kitchen feeding 100–120 people a day, for every community and caste.' ),
+		'page:about' => array( 'About Daan Foundation: Food Relief Since 2020', 'Daan Foundation, founded in 2020, gives ration kits to families in need and runs a Community Kitchen for people of every faith and caste, in India.' ),
 	);
 }
 function daan_d048_seo_now( $i ) {
@@ -203,7 +203,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	foreach ( $data as $k => $node ) {
 		$t = isset( $node['@type'] ) ? (array) $node['@type'] : array();
 		if ( array_intersect( $t, array( 'Organization', 'NGO', 'NonprofitOrganization' ) ) ) {
-			$data[ $k ]['description'] = 'Daan Foundation is a registered charitable trust in Amroha, Uttar Pradesh, founded in 2020. Our work: ration distribution, a community kitchen feeding 100–120 people every day, and food relief, for people of every faith and caste.';
+			$data[ $k ]['description'] = 'Daan Foundation is a registered charitable trust in India, founded in 2020. Our work: ration distribution, a community kitchen feeding 100–120 people every day, and food relief, for people of every faith and caste.';
 			$data[ $k ]['knowsAbout']  = array( 'ration distribution', 'community kitchen', 'food relief' );
 		}
 	}
