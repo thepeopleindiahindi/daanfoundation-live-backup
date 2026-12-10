@@ -589,3 +589,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ## 2026-12-10 (window: thinking) — SEO milestone
 - Done: GSC export (10 Dec; data to 2026-12-07, i.e. before secular changes) saved as baseline in reports/seo-milestone-2026-12-10/ (MILESTONE.md, pages-baseline.tsv, gsc/). Baseline: 28 days 179 clicks / 10,862 impr; indexed 78; closed pages = 37% of clicks (340/912). Request-indexing list + monthly comparison plan in MILESTONE.md.
 - Open / next: owner Request indexing (list §6); next comparison ~10 Jan 2027.
+- Done: server retention cron live — hPanel forces the "/usr/bin/php /home/u772581407/" prefix, so added wrapper ~/daan_retention_cron.php (runs backups-daan/daan_backup_retention.sh, logs to backups-daan/cron_out.log); manual test rc=0, newest full kept. Owner set cron "0 0 * * *" and deleted the broken bash entry.
