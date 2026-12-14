@@ -266,6 +266,12 @@ get_header();
 				<?php endif; ?>
 			</div>
 
+			<label for="donate-terms" style="display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;font-size:0.9375rem;color:#334155;line-height:1.5;cursor:pointer;">
+				<input type="checkbox" id="donate-terms" required style="accent-color:#F97316;width:20px;height:20px;margin-top:2px;flex-shrink:0;">
+				<span><?php echo function_exists( 'daan_d055_label_html' ) ? daan_d055_label_html() : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+			</label>
+			<p id="donate-terms-error" role="alert" style="display:none;font-size:0.875rem;color:#B91C1C;margin:-8px 0 16px;"></p>
+
 			<button type="button" id="confirm-btn" onclick="confirmDonation()" style="width:100%;border-radius:12px;background:#C2410C;color:#fff;padding:16px 0;font-size:1.125rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s;margin-bottom:16px;">
 				Confirm Donation
 			</button>
@@ -454,6 +460,10 @@ get_header();
 		if (!causeText) { alert('Please choose a cause.'); return; }
 		if (selectedAmount > maxDonation) { alert(maxDonationText); return; }
 		if (!paymentMethod) { alert('Please select a payment method.'); return; }
+		var terms = document.getElementById('donate-terms');
+		var termsErr = document.getElementById('donate-terms-error');
+		if (terms && !terms.checked) { termsErr.textContent = 'Please tick the box to agree to the Terms & Conditions and Privacy Policy before you donate.'; termsErr.style.display = 'block'; terms.focus(); return; }
+		if (termsErr) { termsErr.style.display = 'none'; }
 
 		var processing = document.getElementById('donation-processing');
 		var btn = document.getElementById('confirm-btn');
@@ -482,6 +492,7 @@ get_header();
 		formData.append('frequency', givingType);
 		formData.append('daan_token', '<?php echo esc_js( wp_generate_uuid4() ); ?>');
 		formData.append('payment_method', paymentMethod.value);
+		formData.append('terms_agreed', terms && terms.checked ? 'yes' : '');
 
 		var aborter = new AbortController();
 		setTimeout(function() { aborter.abort(); }, 60000);

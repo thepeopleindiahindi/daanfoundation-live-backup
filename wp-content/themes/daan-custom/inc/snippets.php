@@ -330,6 +330,11 @@ function daan_place_order() {
     }
     set_transient( $ip_key, $tries + 1, 10 * MINUTE_IN_SECONDS );
 
+    // D-055: Terms & Privacy consent is required (checked here, not only in the browser).
+    if ( 'yes' !== ( $_POST['terms_agreed'] ?? '' ) ) {
+        wp_send_json_error( array( 'message' => defined( 'DAAN_D055_ERROR' ) ? DAAN_D055_ERROR : 'Please agree to the Terms & Conditions and Privacy Policy.' ) );
+    }
+
     $amount        = intval( $_POST['amount'] ?? 0 );
     // The form can send & as &amp; when the cause came from the page address.
     $cause          = html_entity_decode( sanitize_text_field( $_POST['cause'] ?? 'Where Most Needed' ), ENT_QUOTES, 'UTF-8' );
@@ -489,6 +494,9 @@ function daan_place_order() {
     $order->update_meta_data( '_daan_donation_cause', $saved_cause );
     $order->update_meta_data( '_daan_donation_frequency', $frequency );
     $order->update_meta_data( '_daan_donation_type', 'custom_form' );
+    if ( function_exists( 'daan_d055_stamp' ) ) {
+        daan_d055_stamp( $order ); // D-055
+    }
     if ( $pan ) {
         $order->update_meta_data( DAAN_OT_PAN_META, $pan );
     }
