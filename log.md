@@ -662,3 +662,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: none required. Option: /bank-interest/ body still has "How to Give Your Interest Money" steps under the notice (band-page text, left as-is).
 - Next: S3 refresh 7432 (its interest line already removed by D-058).
 - Backups: restore pack + ~/backups-daan/d058-20261214/ (posts, Terms).
+
+- D-058 owner follow-up (2026-12-14): owner says only the payment option should have gone; already-made SEO/article edits stay as they are, no further article changes. WP "Main Menu" item 5864 (Bank Interest) deleted (backup ~/backups-daan/d058-20261214/menu-item-5864.json). Main pages (home, donate, appeals, our-work, about, faq, contact, community-kitchen, winter-appeal, ration hub, shop) checked: 0 bank-interest links.
