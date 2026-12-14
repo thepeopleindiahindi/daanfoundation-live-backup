@@ -630,3 +630,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: 7527 live 200, FAQ schema 5/5 = visible text, JSON-LD parses, no raw shortcodes, 375/1366 overflow 0 JS 0, guard 0. D-055: /, /donate/, 6967 return 200; checkbox present on /donate/; 6967 FAQ count Rs.90/59/pilot = 0.
 - Open / next: D-055 tests still to run (2 rejected no-tick tests, ticked test order with mail-block probe then trash, admin meta line, 360/375/414/1366, JSON-LD, guard) and D-055 decisions.md entry. 6967 still shows a second FAQPage (5 Q) of which 2 questions ("Is bank interest used for Iftar meals?", "Is Iftar donation the same as Zakat?") are not visible text — source to be found. D-055 item 3 (caste/religion line): list made (footer line on ~90 pages + body lines), waiting for owner OK before changes. Next refresh: 7432.
 - Risks / notes: cdp.mjs was not found on disk; a new one was written in the session scratchpad (not in repo). Backups: d:\claude\daan-backups\d055-20261214\, refresh-20261214-7527\ (+ server ~/backups-daan/).
+
+## 2026-12-14 (window: execution) — D-056 Terms without Qurbani
+- Done: D-056 (decisions.md). Terms 693 https://daanfoundation.in/terms-conditions/ — Campaign/Programme Partner definitions, section 20 list and full section 39 (39–39.3) removed, numbering kept (38 → 40B), Last Updated December 14, 2026; content + Elementor both.
+- Verified: Terms 200; "Qurbani" on rendered page 0 (content 14→0, Elementor 14→0); Elementor text == content text (18,819 chars); JSON-LD parses (1 block, 7 nodes); guard 0.
+- Open / next: owner to decide on listed Qurbani mentions (history, impact, post 6986, DB-only 96/6797/6800/6806, tags 85/88) — nothing changed there. D-055 tests + item 3 still pending.
+- Backups: d:\claude\daan-backups\d056-20261214\ + ~/backups-daan/d056-20261214/.
