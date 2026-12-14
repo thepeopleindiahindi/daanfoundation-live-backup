@@ -33,7 +33,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 			'zakat-calculator'   => "Calculate your Zakat accurately with Daan Foundation's free online Zakat calculator, based on current Nisab and market rates.",
 			'our-work'           => 'See how Daan Foundation works — our impact, history, transparency, and the causes your donations support across India.',
 			'ramadan'            => 'Daan Foundation was born during the blessed month of Ramadan in 2020 through a simple humanitarian effort: providing Iftar meals to people in need.',
-			'winter-appeal'      => 'Warmth for Every Needy — Protecting Lives During Harsh Winters in India.',
+			'winter-appeal'      => 'Warmth for families in need this winter.',
 			'zakat-al-fitr'      => 'A compulsory charitable donation given before Eid prayer, ensuring everyone can celebrate Eid with dignity.',
 			'kaffarah'           => 'Feeding those in need through Daan Foundation — fulfil your Kaffarah with compassion.',
 			'fidya'              => 'A charitable compensation for those unable to fast during Ramadan due to valid long-term reasons.',

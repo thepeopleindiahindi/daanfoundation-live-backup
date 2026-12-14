@@ -139,7 +139,7 @@
             free.style.display = f ? 'none' : '';
             box.style.display = f ? 'block' : 'none';
             if (!f) return;
-            var max = Math.max(1, Math.floor(LIMIT / f.unit));
+            var max = f.max ? f.max : Math.max(1, Math.floor(LIMIT / f.unit));
             root.daanQty = 1;
             box.innerHTML = '';
             if (typeof window.daanStepper !== 'function') return;
@@ -170,7 +170,7 @@
         var cause = sel ? sel.value : 'Where Most Needed';
         var f = fixedFor(cause);
         if (f) {
-            var max = Math.max(1, Math.floor(LIMIT / f.unit));
+            var max = f.max ? f.max : Math.max(1, Math.floor(LIMIT / f.unit));
             var q = root.daanQty || 0;
             if (q < 1 || q > max) { alert('Please choose between 1 and ' + max + ' ' + f.many + '.'); return; }
             window.location.href = '/donate/?cause=' + encodeURIComponent(cause) + '&qty=' + q;

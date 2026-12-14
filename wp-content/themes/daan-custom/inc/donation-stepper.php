@@ -75,6 +75,7 @@ function daan_product_links( $id ) {
 		'ration-kit-interest-money' => $kits + array( '/bank-interest/' => 'Donate Bank Interest as Ration Kits' ),
 		'fitrana-ration-kit'        => $kits + array( '/zakat-al-fitr/' => 'Fitrana (Zakat al-Fitr)' ),
 		'community-kitchen'         => array( '/community-kitchen/' => 'Our Community Kitchen' ),
+		'lihaf-daan'                => array( '/winter-appeal/' => 'Winter Relief: why a lihaf' ),
 		'zakat'                     => array( '/zakat/' => 'Zakat', '/zakat-calculator/' => 'Zakat Calculator' ),
 		'sadaqah'                   => array( '/sadaqah/' => 'Sadaqah' ),
 		'sadaqah-jariyah'           => array( '/sadaqah-jariyah/' => 'Sadaqah Jariyah' ),
@@ -341,7 +342,7 @@ function daan_product_hero( $id ) {
 		'community-kitchen'         => array( $meal . ' per meal · 100–120 people fed every day', '/images/hero-p-community-kitchen.webp', 'Meals being served at Daan Foundation\'s Community Kitchen' ),
 		'fitrana-ration-kit'        => array( $kit . ' per kit · Give your family\'s Fitrana as a ration kit', '/images/hero-p-fitrana-kit.webp', 'Ration delivered to a family by Daan Foundation' ),
 		'ration-kit-interest-money' => array( $kit . ' per kit · Interest money goes only into ration kits', '/images/hero-p-interest-kit.webp', 'Packed ration kits ready for families' ),
-		'lihaf-daan'                => array( '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 ) . ' per lihaf · A warm cotton quilt for a family in winter', '/images/community-queue.jpg', 'People waiting at Daan Foundation in Amroha' ),
+		'lihaf-daan'                => array( '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 ) . ' per lihaf · A warm cotton quilt for a family in winter', '', '' ), // D-053a: no photo until the real lihaf photo
 	);
 	$h = $map[ $slug ] ?? array( '', '/images/community-queue.jpg', '' );
 	return array( 'subtitle' => $h[0], 'image' => $h[1], 'alt' => $h[2] );

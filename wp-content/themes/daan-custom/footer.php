@@ -59,7 +59,7 @@
                     <ul>
                         <li><a href="<?php echo esc_url( home_url( '/community-kitchen/' ) ); ?>">Community Kitchen</a></li>
                         <li><a href="<?php echo esc_url( home_url( '/ramadan/' ) ); ?>">Ramadan Iftar</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/winter-appeal/' ) ); ?>">Winter Appeal</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/winter-appeal/' ) ); ?>">Winter Relief</a></li>
                         <li><a href="<?php echo esc_url( home_url( '/where-most-needed/' ) ); ?>">Where Most Needed</a></li>
                     </ul>
                 </div>

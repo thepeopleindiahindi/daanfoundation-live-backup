@@ -47,7 +47,7 @@ function daan_get_page_data( $slug ) {
 	$lihaf_price = '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 );
 	$lihaf_desc  = function_exists( 'daan_lihaf_description' ) ? daan_lihaf_description() : '';
 	$lihaf_season = function_exists( 'daan_winter_season_text' ) ? daan_winter_season_text() : '1 November to 15 February';
-	$lihaf_reopen = function_exists( 'daan_winter_reopens_line' ) ? daan_winter_reopens_line() : 'Winter Appeal reopens on 1 November.';
+	$lihaf_reopen = function_exists( 'daan_winter_reopens_line' ) ? daan_winter_reopens_line() : 'Winter Relief reopens on 1 November.';
 
 	$pages = array(
 		'community-kitchen' => array(
@@ -817,11 +817,11 @@ function daan_get_page_data( $slug ) {
 		),
 
 		'winter-appeal' => array(
-			'title'         => 'Winter Appeal',
-			'subtitle'      => 'Warmth for Every Needy — Protecting Lives During Harsh Winters in India',
+			'title'         => 'Winter Relief', // D-053a: shown as Winter Relief; URL /winter-appeal/ unchanged
+			'subtitle'      => 'Warmth for families in need this winter',
 			'gradient'      => 'from-blue-800 to-indigo-900',
 			'image'         => '',
-			'default_cause' => 'where-needed',
+			'default_cause' => ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) ? 'lihaf' : 'where-needed', // D-053a
 			'sections'      => array(
 				array( // D-053 (owner, 2026-12-14): Lihaf Daan card; donate in the winter season only.
 					'type'    => 'shortcode',
@@ -839,8 +839,7 @@ function daan_get_page_data( $slug ) {
 					'type'       => 'text',
 					'heading'    => 'What the lihaf is like',
 					'paragraphs' => array(
-						$lihaf_desc,
-						'Each family receives at most 2 lihaf.',
+						'Each lihaf is made locally in Amroha. Each family receives at most 2 lihaf.',
 					),
 				),
 				array(
@@ -865,8 +864,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Protecting Lives During Harsh Winters',
 					'paragraphs' => array(
-						'Winter in India can be brutally harsh, especially for those who lack adequate shelter and warm clothing. Every year, thousands of people, particularly in northern India, face the winter months with nothing more than thin clothes and open skies. For homeless individuals, daily wage labourers, and families living in makeshift homes, winter is not just uncomfortable — it is life-threatening.',
-						'Daan Foundation\'s Winter Appeal aims to protect the most vulnerable members of our society from the cold. We distribute warm clothing, blankets, shoes, and socks to those who cannot afford them, ensuring that they can face the winter months with dignity and safety. Your support can mean the difference between survival and suffering for someone in need.'
+						'Winter in north India can be harsh, especially for people without proper shelter and warm bedding. For homeless people, daily wage labourers and families living in makeshift homes, cold nights are hard and can be dangerous to health.',
 					)
 				),
 				array(
@@ -881,42 +879,19 @@ function daan_get_page_data( $slug ) {
 					)
 				),
 				array(
-					'type'    => 'grid',
-					'heading' => 'What We Provide',
-					'items'   => array(
-						array( 'icon' => 'tshirt', 'title' => 'Warm Clothes', 'desc' => 'Sweaters, jackets, and woollen garments' ),
-						array( 'icon' => 'bed', 'title' => 'Blankets', 'desc' => 'Warm blankets for sleeping through cold nights' ),
-						array( 'icon' => 'shoe', 'title' => 'Shoes', 'desc' => 'Sturdy footwear to protect from cold and dampness' ),
-						array( 'icon' => 'socks', 'title' => 'Socks', 'desc' => 'Warm woollen socks for essential warmth' ),
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'New & Old — Both Matter',
-					'paragraphs' => array(
-						'We accept both new and gently used winter clothing donations. Your pre-loved winter jackets, sweaters, and blankets can provide life-saving warmth to someone who has nothing. We carefully sort, clean, and pack all donations before distribution, ensuring that every item reaches its recipient in good condition.',
-						'For those who prefer to contribute financially, your donation helps us purchase new winter essentials in bulk at wholesale prices, maximising the impact of every rupee. A contribution of just ₹500 can provide a warm blanket, while ₹1,000 can provide a complete winter kit including clothes, blanket, and socks.'
-					)
-				),
-				array(
 					'type'    => 'text',
 					'heading' => 'Why This Matters',
 					'paragraphs' => array(
-						'Winter-related health complications are a leading cause of preventable suffering among India\'s homeless and impoverished populations. Hypothermia, pneumonia, and other cold-related illnesses claim thousands of lives each year. A simple blanket or a warm jacket can prevent these tragedies and save lives.',
+						'Cold nights can bring illness such as chest infections, and the elderly and young children are most at risk. A warm lihaf can make a cold night safer for a family.',
 						'Beyond the physical protection, your winter donation sends a powerful message of care and solidarity. It tells the recipient that they are not forgotten, that someone cares about their wellbeing, and that they matter. This psychological warmth is just as important as the physical warmth we provide.'
 					)
 				),
 				array(
-					'type'    => 'notice',
-					'heading' => 'Warmth for Every Needy',
-					'content' => 'Help us protect the most vulnerable from the harsh winter. Your donation of warm clothes, blankets, or funds can save lives.',
-				),
-				array(
 					'type'        => 'cta',
 					'heading'     => 'Share the Warmth This Winter',
-					'description' => 'Your contribution can provide a warm blanket, jacket, or complete winter kit to someone who desperately needs it. Donate today and save a life this winter.',
-					'button_text' => 'Donate for Winter',
-					'button_url'  => '/donate/?cause=winter-appeal',
+					'description' => 'One lihaf keeps a family warm on cold winter nights. Donate a lihaf this winter.',
+					'button_text' => 'Donate a Lihaf',
+					'button_url'  => '/product/lihaf-daan/',
 				),
 			),
 		),

@@ -120,8 +120,8 @@ get_header();
 							<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
 						</svg>
 					</div>
-					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Winter Appeal</h3>
-					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">Warm blankets and ration kits for families in need during the cold months.</p>
+					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Winter Relief</h3>
+					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">A warm cotton lihaf for families in need during the cold months.</p>
 					<a href="/product/lihaf-daan/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;">Donate a Lihaf →</a>
 				</div>
 				<div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05);">

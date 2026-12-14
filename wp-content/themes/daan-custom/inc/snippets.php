@@ -231,7 +231,7 @@ add_action( 'wp_ajax_nopriv_daan_place_order', 'daan_place_order' );
 /** Causes the /donate/ form may send: the live causes. */
 function daan_donation_causes() {
     // D-048 (owner, 2026-12-09): Zakat, Sadaqah, Sadaqah Jariyah, Fidyah & Kaffarah, Fitrana and Eid Gifts closed for good (server rejects them; old orders unchanged).
-    $c = array( 'Ration Kit', 'Community Kitchen', 'Ration Kit (Interest Money)', 'Ramadan Iftar', 'Winter Appeal', 'Where Most Needed', 'General' );
+    $c = array( 'Ration Kit', 'Community Kitchen', 'Ration Kit (Interest Money)', 'Ramadan Iftar', 'Winter Relief', 'Where Most Needed', 'General' );
     // Education Aid removed (owner, 2026-11-28: programme not running; old orders unchanged).
     if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) { // D-043: kitchen closed in Ramadan
         $c = array_values( array_diff( $c, array( 'Community Kitchen' ) ) );
@@ -244,7 +244,7 @@ function daan_donation_causes() {
 
 /** Causes shown as choices on the /donate/ form. */
 function daan_donate_form_causes() {
-    $causes = array( 'Ration Kit', 'Community Kitchen', 'Ration Kit (Interest Money)', 'Ramadan Iftar', 'Winter Appeal', 'Where Most Needed' ); // D-048
+    $causes = array( 'Ration Kit', 'Community Kitchen', 'Ration Kit (Interest Money)', 'Ramadan Iftar', 'Winter Relief', 'Where Most Needed' ); // D-048; D-053a: shown as Winter Relief
     if ( ! function_exists( 'daan_fixed_causes' ) ) { // Plugin off: the fixed-price causes cannot be priced.
         $causes = array_values( array_diff( $causes, array( 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit' ) ) );
     }
@@ -254,8 +254,8 @@ function daan_donate_form_causes() {
     if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) { // D-043
         $causes = array_values( array_diff( $causes, array( 'Community Kitchen' ) ) );
     }
-    if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053: in season only, after Winter Appeal
-        array_splice( $causes, array_search( 'Winter Appeal', $causes, true ) + 1, 0, array( 'Lihaf Daan (Winter)' ) );
+    if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053: in season only, after Winter Relief
+        array_splice( $causes, array_search( 'Winter Relief', $causes, true ) + 1, 0, array( 'Lihaf Daan (Winter)' ) );
     }
     return $causes;
 }
@@ -271,7 +271,7 @@ function daan_widget_cause_options( $selected = '' ) {
     $fixed = function_exists( 'daan_fixed_causes' ) ? daan_fixed_causes() : array();
     $out   = '';
     foreach ( daan_donate_form_causes() as $cause ) {
-        if ( in_array( $cause, array( 'Eid Gifts', 'Winter Appeal', 'Lihaf Daan (Winter)' ), true ) ) {
+        if ( in_array( $cause, array( 'Eid Gifts', 'Winter Relief' ), true ) ) { // D-053a: Lihaf Daan shown in the widgets in season
             continue; // Seasonal: on the /donate/ form only (as before).
         }
         $label = isset( $fixed[ $cause ] ) ? $cause . ' (₹' . number_format_i18n( $fixed[ $cause ]['unit'] ) . ' per ' . $fixed[ $cause ]['one'] . ')' : $cause;
@@ -299,7 +299,7 @@ function daan_cause_from_link( $raw ) {
         'Sadaqah Jariyah'   => array( 'sadaqah jariyah', 'sadaqah jariya', 'sadqah jariyah', 'sadqa jariya' ),
         'Fidyah & Kaffarah' => array( 'fidyah and kaffarah', 'fidya and kaffara', 'fidya and kaffarah', 'fidyah and kaffara', 'fidya kaffarah', 'fidya kaffara', 'fidyah kaffarah', 'fidyah kaffara', 'fidya', 'fidyah', 'kaffara', 'kaffarah' ),
         'Eid Gifts'         => array( 'eid gifts', 'eid gift', 'eid' ),
-        'Winter Appeal'     => array( 'winter appeal', 'winter' ),
+        'Winter Relief'     => array( 'winter relief', 'winter appeal', 'winter' ), // D-053a: old 'Winter Appeal' links still work
         'Lihaf Daan (Winter)' => array( 'lihaf daan (winter)', 'lihaf daan', 'lihaf', 'winter quilt', 'quilt', 'razai' ),
         'Education Aid'     => array( 'education aid', 'education' ),
         'Bank Interest'     => array( 'bank interest' ),
@@ -333,6 +333,9 @@ function daan_place_order() {
     $amount        = intval( $_POST['amount'] ?? 0 );
     // The form can send & as &amp; when the cause came from the page address.
     $cause          = html_entity_decode( sanitize_text_field( $_POST['cause'] ?? 'Where Most Needed' ), ENT_QUOTES, 'UTF-8' );
+    if ( 'Winter Appeal' === $cause ) { // D-053a: renamed; an old open form still works
+        $cause = 'Winter Relief';
+    }
     $first_name     = sanitize_text_field( $_POST['first_name'] ?? '' );
     $last_name      = sanitize_text_field( $_POST['last_name'] ?? '' );
     $email          = sanitize_email( $_POST['email'] ?? '' );

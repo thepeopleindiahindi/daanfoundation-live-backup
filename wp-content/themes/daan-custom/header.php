@@ -47,7 +47,7 @@
                                 ),
                                 'Seasonal Giving' => array(
                                     array( 'Ramadan Iftar', '/ramadan/' ),
-                                    array( 'Winter Appeal', '/winter-appeal/' ),
+                                    array( 'Winter Relief', '/winter-appeal/' ),
                                 ),
                             ),
                         ),

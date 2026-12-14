@@ -4,17 +4,32 @@
  * Template Name: Homepage
  */
 
+/** D-053a: dots + arrows of the home hero slider (keyboard buttons). */
+function daan_hs_controls( $active ) {
+	echo '<div class="daan-hs-ctrl">';
+	echo '<button type="button" class="daan-hs-prev" aria-label="Previous slide">&#8249;</button>';
+	for ( $i = 0; $i < 2; $i++ ) {
+		echo '<button type="button" class="daan-hs-dot' . ( $i === $active ? ' is-on' : '' ) . '" data-hs="' . (int) $i . '" aria-label="Show slide ' . ( $i + 1 ) . '"' . ( $i === $active ? ' aria-current="true"' : '' ) . '></button>';
+	}
+	echo '<button type="button" class="daan-hs-next" aria-label="Next slide">&#8250;</button>';
+	echo '</div>';
+}
+
 get_header();
 ?>
 
 <!-- ═══════════════════════════════════════════════════════════════════ -->
 <!-- HERO SECTION — responsive image (mobile crop vs desktop banner) -->
 <!-- ═══════════════════════════════════════════════════════════════════ -->
-<section class="hero hero-iftar" aria-labelledby="hero-iftar-title">
+<?php
+// D-048: ration hero all year; Iftar hero only while daan_ramadan_now() (D-043 dates).
+// D-053a (owner, 2026-12-14): second slide "Lihaf Daan" only in the winter season (daan_winter_now()). Same markup and classes.
+$daan_iftar_price = function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_iftar_kit_price', 91 ) : '₹91';
+$daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() && function_exists( 'daan_lihaf_price' );
+?>
+<section class="hero hero-iftar<?php echo $daan_hs_winter ? ' daan-hs' : ''; ?>" aria-labelledby="hero-iftar-title"<?php echo $daan_hs_winter ? ' aria-roledescription="carousel"' : ''; ?>>
+    <?php if ( $daan_hs_winter ) : ?><div class="daan-hs-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2"><?php endif; ?>
     <?php
-    // Owner, 2026-11-23: new hero photo; text in HTML (not in the image). Price from the "Iftar kit price" setting.
-    $daan_iftar_price = function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_iftar_kit_price', 91 ) : '₹91';
-    // D-048 (owner, 2026-12-09): ration hero all year; the Iftar hero only while daan_ramadan_now() (D-043 dates). Same markup and classes.
     if ( ! ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) ) :
         $daan_kit_price_txt = function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_kit_price', 1536 ) : '₹1,536';
         $daan_rp            = function_exists( 'daan_ration_photo' ) ? daan_ration_photo() : array( 'alt' => 'Ration kits packed and ready for distribution' );
@@ -25,15 +40,15 @@ get_header();
     <div class="hero-iftar-shade" aria-hidden="true"></div>
     <div class="hero-iftar-text">
         <div class="hero-iftar-inner">
-            <h1 id="hero-iftar-title">One ration kit, one family's month — for every community, every caste.</h1>
+            <h1 id="hero-iftar-title">One ration kit, one family's month.</h1>
             <p class="hero-iftar-sub">18 essential items for a family · Amroha, Uttar Pradesh · Since 2020</p>
             <div class="hero-iftar-btns">
                 <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/ration-kit-donation/' ) ); ?>">Donate a Ration Kit (<?php echo esc_html( $daan_kit_price_txt ); ?>)</a>
                 <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/community-kitchen/' ) ); ?>">Community Kitchen</a>
             </div>
+            <?php if ( $daan_hs_winter ) { daan_hs_controls( 0 ); } ?>
         </div>
     </div>
-</section>
     <?php else : ?>
     <picture class="hero-iftar-media">
         <img class="hero-iftar-img" src="/images/hero-r27-1536.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w, /images/hero-r27-1536.webp 1536w" sizes="(min-width: 1024px) 62vw, 100vw" width="1536" height="1024" fetchpriority="high" alt="Ramadan 2027: Bringing Smiles Through Free Iftar. A boy holding an iftar kit and a food container from Daan Foundation's Community Kitchen">
@@ -47,10 +62,59 @@ get_header();
                 <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/ramadan-iftar/' ) ); ?>">Donate Iftar Kit (<?php echo esc_html( $daan_iftar_price ); ?>)</a>
                 <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Other ways to give</a>
             </div>
+            <?php if ( $daan_hs_winter ) { daan_hs_controls( 0 ); } ?>
         </div>
     </div>
-</section>
     <?php endif; ?>
+    <?php if ( $daan_hs_winter ) : ?></div>
+    <div class="daan-hs-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" hidden>
+    <div class="hero-iftar-media daan-hs-panel" aria-hidden="true"><span>लिहाफ़ दान</span></div><?php /* D-053a: no photo until the owner's real lihaf photo (existing photos show faces). */ ?>
+    <div class="hero-iftar-shade" aria-hidden="true"></div>
+    <div class="hero-iftar-text">
+        <div class="hero-iftar-inner">
+            <p class="daan-hs-title">Lihaf Daan: a warm quilt for a family this winter.</p>
+            <p class="hero-iftar-sub">A thick cotton lihaf, made locally in Amroha · Warmer than a blanket</p>
+            <div class="hero-iftar-btns">
+                <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/lihaf-daan/' ) ); ?>">Donate a Lihaf (<?php echo esc_html( daan_menu_price( 'daan_lihaf_price', 1000 ) ); ?>)</a>
+                <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/winter-appeal/' ) ); ?>">Winter Relief</a>
+            </div>
+            <?php daan_hs_controls( 1 ); ?>
+        </div>
+    </div>
+    </div>
+    <?php endif; ?>
+</section>
+<?php if ( $daan_hs_winter ) : ?>
+<style>
+.daan-hs .daan-hs-slide{display:contents}.daan-hs .daan-hs-slide[hidden]{display:none}
+.daan-hs .daan-hs-title{color:#fff;font-size:1.75rem;line-height:1.15;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+@media (min-width:640px){.daan-hs .daan-hs-title{font-size:2.25rem}}@media (min-width:1024px){.daan-hs .daan-hs-title{font-size:2.5rem}}@media (min-width:1280px){.daan-hs .daan-hs-title{font-size:3rem}}
+.daan-hs .daan-hs-panel{aspect-ratio:1536/1024;background:linear-gradient(135deg,#1E40AF,#312E81);display:flex;align-items:center;justify-content:center}.daan-hs-panel span{color:#fff;font-weight:800;font-size:clamp(2rem,7vw,4.5rem);opacity:.92}
+.daan-hs-ctrl{display:flex;align-items:center;gap:10px;margin-top:20px}
+.daan-hs-ctrl button{border:2px solid rgba(255,255,255,.85);background:transparent;color:#fff;cursor:pointer;padding:0}
+.daan-hs-prev,.daan-hs-next{width:44px;height:44px;border-radius:9999px;font-size:1.5rem;line-height:1}
+.daan-hs-dot{width:14px;height:14px;border-radius:9999px}
+.daan-hs-dot.is-on{background:#fff}
+.daan-hs-ctrl button:focus-visible{outline:3px solid #FDBA74;outline-offset:2px}
+</style>
+<script>
+(function(){var r=document.querySelector('.daan-hs');if(!r)return;var sl=r.querySelectorAll('.daan-hs-slide'),n=sl.length,c=0,t=null,hold=false;
+var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){c=(i+n)%n;for(var k=0;k<n;k++){sl[k].hidden=(k!==c);sl[k].classList.toggle('is-active',k===c);}
+r.querySelectorAll('.daan-hs-dot').forEach(function(d){var on=+d.getAttribute('data-hs')===c;d.classList.toggle('is-on',on);if(on)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
+function stop(){if(t){clearInterval(t);t=null;}}function go(){stop();if(!still&&!hold&&armed)t=setInterval(function(){show(c+1);},6000);}
+r.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!r.contains(b))return;
+if(b.classList.contains('daan-hs-prev'))show(c-1);else if(b.classList.contains('daan-hs-next'))show(c+1);else if(b.hasAttribute('data-hs'))show(+b.getAttribute('data-hs'));
+var f=sl[c].querySelector('.'+b.className.split(' ')[0]+(b.hasAttribute('data-hs')?'[data-hs="'+c+'"]':''));if(f)f.focus();go();});
+r.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){show(c-1);go();}else if(e.key==='ArrowRight'){show(c+1);go();}});
+r.addEventListener('mouseenter',function(){hold=true;stop();});r.addEventListener('mouseleave',function(){hold=false;go();});
+r.addEventListener('focusin',function(){hold=true;stop();});r.addEventListener('focusout',function(){hold=false;go();});
+r.addEventListener('touchstart',function(){hold=true;stop();},{passive:true});
+var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown','keydown'].forEach(function(ev){window.removeEventListener(ev,arm);});go();}
+/* Auto-slide starts after the first scroll/tap/key, so the first slide stays the page's LCP. */
+['scroll','pointerdown','keydown'].forEach(function(ev){window.addEventListener(ev,arm,{passive:true});});})();
+</script>
+<?php endif; ?>
 
 <!-- ═══════════════════════════════════════════════════════════════════ -->
 <!-- DONATION WIDGET + QUICK ACTIONS — side-by-side on desktop (>=1024px) -->
@@ -95,7 +159,6 @@ get_header();
                     </svg>
                     Secure
                 </span>
-                <span class="trust-item">We help everyone in need, regardless of religion, caste or gender</span>
                 <span class="trust-item">Registered Trust · NGO Darpan</span>
             </div>
         </div>
@@ -127,7 +190,7 @@ get_header();
                 array( 'Donate Ration Kit', 'A complete ration kit for a family in need — ' . daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit', '/product/ration-kit-donation/', 'linear-gradient(135deg, #06B6D4, #0D9488)', 3 ),
                 array( 'Community Kitchen', 'A hot meal for anyone in need — ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/community-kitchen/', 'linear-gradient(135deg, #F59E0B, #EA580C)', 0 ),
                 array( 'Bank Interest → Ration Kit', 'Give bank interest as a ration kit for a family', '/product/ration-kit-interest-money/', 'linear-gradient(135deg, #8B5CF6, #7C3AED)', 4 ),
-                array( 'Winter Appeal', 'Warm blankets and clothing for families in the cold', '/winter-appeal/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 1 ),
+                array( 'Winter Relief', 'A warm cotton lihaf for families in the cold', '/winter-appeal/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 1 ),
                 array( 'Where Most Needed', 'Let us use your gift where the need is greatest', '/where-most-needed/', 'linear-gradient(135deg, #F97316, #EA580C)', 5 ),
             );
             if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053: seasonal card, winter only
@@ -179,11 +242,11 @@ get_header();
             <?php
             // Owner, 2026-11-23 (D-037): only true facts; no raised/goal amounts or progress bars. Rates from the settings.
             $fk_paused = function_exists( 'daan_fk_hold_on' ) && daan_fk_hold_on();
-            // D-048: Zakat and Fidyah cards removed; Ration Kit first, Winter Appeal up.
+            // D-048: Zakat and Fidyah cards removed; Ration Kit first, Winter Relief up.
             $campaigns = array(
                 array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Donate' ),
                 array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/food-distribution-ramadan.jpg', '/community-kitchen/', '/product/community-kitchen/', 'Donate' ),
-                array( 'Winter Appeal', 'Warm blankets and clothing for families in the cold', '/images/community-queue.jpg', '/winter-appeal/', '/donate/?cause=winter-appeal', 'Donate' ),
+                array( 'Winter Relief', 'A warm cotton lihaf for families in the cold', '/images/community-queue.jpg', '/winter-appeal/', '/product/lihaf-daan/', 'Donate' ),
                 array( 'Ramadan Iftar', '200–300 people every day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
             );
             foreach ( $campaigns as $c ) : ?>

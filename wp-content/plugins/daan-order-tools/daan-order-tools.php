@@ -1167,10 +1167,10 @@ function daan_winter_now() {
 	return $s <= $e ? ( $d >= $s && $d <= $e ) : ( $d >= $s || $d <= $e );
 }
 
-/** "Winter Appeal reopens on 1 November." (date from the setting). */
+/** "Winter Relief reopens on 1 November." (date from the setting; D-053a name). */
 function daan_winter_reopens_line() {
 	$dt = DateTime::createFromFormat( 'Y-m-d', '2000-' . daan_winter_md( 'start' ) );
-	return 'Winter Appeal reopens on ' . ( $dt ? $dt->format( 'j F' ) : '1 November' ) . '.';
+	return 'Winter Relief reopens on ' . ( $dt ? $dt->format( 'j F' ) : '1 November' ) . '.';
 }
 
 /** "1 November to 15 February" (from the settings). */
@@ -1540,6 +1540,14 @@ add_action( 'woocommerce_single_product_summary', function () {
 	echo '<p class="daan-ck-ramadan" role="status" style="border-left:4px solid #1E40AF;background:#EFF6FF;color:#1E3A8A;padding:10px 14px;border-radius:8px;margin:0 0 18px;font-weight:700;">' . esc_html( daan_winter_reopens_line() ) . '</p>';
 }, 4 );
 
+// D-053a: "₹1,000" (no paise) on the Lihaf Daan product, as elsewhere on the site.
+add_filter( 'woocommerce_get_price_html', function ( $html, $product ) {
+	if ( $product && 'lihaf' === daan_kit_type( $product->get_id() ) ) {
+		return wc_price( daan_lihaf_price(), array( 'decimals' => 0 ) );
+	}
+	return $html;
+}, 20, 2 );
+
 /** [daan_lihaf_buy]: number of lihaf + button to the cart (season); outside the season only the "reopens" line. */
 add_shortcode( 'daan_lihaf_buy', function () {
 	$id = (int) get_option( 'daan_kit_lihaf_product', 0 );
@@ -1554,11 +1562,9 @@ add_shortcode( 'daan_lihaf_buy', function () {
 		<p style="margin:0 0 12px;"><?php echo esc_html( daan_lihaf_description() ); ?></p>
 		<?php if ( daan_winter_now() ) : ?>
 		<form method="post" action="<?php echo esc_url( get_permalink( $id ) ); ?>">
-			<label style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;">
-				<span style="font-weight:600;">Number of lihaf</span>
-				<input type="number" name="quantity" value="1" min="1" max="50" step="1" style="width:100px;border:2px solid #E2E8F0;border-radius:8px;padding:6px 8px;" oninput="this.form.querySelector('.daan-lihaf-total').textContent='₹'+((parseInt(this.value,10)||0)*<?php echo (int) $price; ?>).toLocaleString('en-IN');">
-				<span>Total: <b class="daan-lihaf-total">₹<?php echo esc_html( number_format_i18n( $price ) ); ?></b></span>
-			</label>
+			<input type="hidden" name="quantity" value="1" class="daan-lihaf-qty">
+			<div class="daan-lihaf-stepper" style="margin:0 0 12px;"></div>
+			<script>(function(){var f=document.currentScript.closest('form'),box=f.querySelector('.daan-lihaf-stepper'),q=f.querySelector('.daan-lihaf-qty');function mk(){if(typeof window.daanStepper!=='function')return false;box.appendChild(window.daanStepper({label:'Number of lihaf',note:'<?php echo esc_js( '₹' . number_format_i18n( $price ) ); ?> per lihaf',unit:<?php echo (int) $price; ?>,max:50,value:1,onChange:function(n){q.value=n;}}));return true;}if(!mk())document.addEventListener('DOMContentLoaded',mk);})();</script>
 			<button type="submit" name="add-to-cart" value="<?php echo (int) $id; ?>" style="border:none;border-radius:9999px;background:#C2410C;color:#fff;padding:12px 24px;font-weight:700;cursor:pointer;">Donate a Lihaf</button>
 		</form>
 		<?php else : ?>
