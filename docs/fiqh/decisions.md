@@ -145,3 +145,10 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Kept on purpose: "we do not accept foreign contributions" (D-046, India-only), planned projects "not accepting donations for them", Terms season rules (Blanket/Lihaf outside season, Community Kitchen in Ramadan). Qur'an/hadith/fatwa words unchanged.
 - Guard rule d060: accept/no-longer-accept next to a head = hit.
 - Lesson: saving page 5833 with wp_update_post renamed its slug zakat -> zakat-2 (an attachment is also named "zakat"). Restored by direct SQL within minutes. Before saving a page whose slug may clash with an attachment, use a direct DB update of post_content instead, or check post_name after saving.
+
+## D-061 (owner 2026-12-14): Google Analytics 4 (theme, no plugin)
+- Measurement ID G-L5T6XW3M8L, from inc/ga4.php (required in functions.php). gtag.js async in wp_head; not loaded for logged-in admins / shop managers (manage_options / manage_woocommerce). Google signals and ad personalization off.
+- Events only: add_to_cart (product page Donate form submit; /donate/ Confirm click: cause + amount), begin_checkout (checkout page with cart), purchase (order-received page only, once per order: order meta _daan_ga4_purchase_sent; transaction_id = order number, value = total, INR, items = line + fee names with qty).
+- No personal data to Google: no name, phone, email, address, UTR or order key. On the thank-you page the order key is hidden from the address bar while the Google tag reads it, then put back with the saved original history.replaceState (so the tag does not send a second page_view), and <meta name="referrer" content="origin"> keeps it out of the next page's referrer. Reload still shows the order.
+- Privacy Policy (page 3, content + Elementor): new "3A. Analytics" section, Last updated December 14, 2026.
+- Not touched: Search Console verification meta, inc/d046.php India rules.
