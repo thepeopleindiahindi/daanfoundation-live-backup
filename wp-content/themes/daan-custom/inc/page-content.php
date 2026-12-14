@@ -251,15 +251,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'What is Fitrana (Zakat al-Fitr)?',
 					'paragraphs' => array(
 						'Sadaqat al-Fitr (Fitrana) is a separate obligation, due on Eid al-Fitr at the end of Ramadan, so that people in need can also celebrate Eid with dignity. Through Daan Foundation, Fitrana is ' . $fitra . ' per person (wheat, the minimum), and we accept it only as complete ration kits.',
-						'Visit our Zakat al-Fitr page to learn who must pay it and to contribute.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'Transparency & Responsibility',
-					'paragraphs' => array(
-						'We take our responsibility in handling Zakat funds with the utmost seriousness. Zakat is kept in a separate account and is tracked from the donor to the recipient. ' . $zakat_who,
-						'Our financial records are maintained with complete transparency, and we provide detailed reports to donors upon request. We believe that trust is the foundation of Islamic charity, and we work tirelessly to honour the trust you place in us.'
+						'Visit our Zakat al-Fitr page to learn who must pay it.'
 					)
 				),
 				array(
@@ -303,6 +295,7 @@ function daan_get_page_data( $slug ) {
 			'image'         => '/images/aid-distribution-elderly.jpg',
 			'default_cause' => 'sadaqah',
 			'sections'      => array(
+				array( 'type' => 'shortcode', 'heading' => '', 'code' => '[daan_current_work]' ), // D-060
 				array(
 					'type'    => 'text',
 					'heading' => 'What is Sadaqah?',
@@ -407,7 +400,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'What is Fidya?',
 					'paragraphs' => array(
 						'Fidya is a charitable compensation for Muslims who are unable to fast during Ramadan due to a lasting reason such as old age or a chronic illness with no hope of recovery. If recovery is possible later, the missed fasts should be made up instead.',
-						'One fast\'s Fidyah equals Sadaqat al-Fitr (about 1.75 kg of wheat or its value), currently ' . $fitra . '. It is given to people in need as ration or cash that they own. An Iftar kit is not Fidyah. Daan Foundation is no longer accepting Fidyah donations. For guidance on paying your fidya, please ask a qualified mufti.'
+						'One fast\'s Fidyah equals Sadaqat al-Fitr (about 1.75 kg of wheat or its value), currently ' . $fitra . '. It is given to people in need as ration or cash that they own. An Iftar kit is not Fidyah. For guidance on paying your fidya, please ask a qualified mufti.'
 					)
 				),
 				array(
@@ -449,7 +442,6 @@ function daan_get_page_data( $slug ) {
 						array( 'q' => 'Fidya kis par hai?', 'a' => 'On a person who cannot fast because of old age or a lasting illness with no hope of recovery. A person who can recover makes up the fasts later instead.' ),
 						array( 'q' => 'Kya iftar kit fidya hai?', 'a' => 'No. An Iftar kit is not fidya.' ),
 						array( 'q' => 'Fidya kise dena chahiye?', 'a' => 'To people in need, as ration or cash that they own.' ),
-						array( 'q' => 'Kya Daan Foundation fidya leta hai?', 'a' => 'No. Daan Foundation is no longer accepting Fidyah or Kaffarah donations. Our kitchen serves food at only one time of the day, and we are not able to serve at two separate times. If you wish, you can give Sadaqah through the options below; they are not Fidyah or Kaffarah.' ),
 					),
 				),
 				array(
@@ -520,13 +512,6 @@ function daan_get_page_data( $slug ) {
 					),
 				),
 				array(
-					'type'    => 'text',
-					'heading' => 'Why Daan Foundation No Longer Accepts Kaffarah',
-					'paragraphs' => array(
-						'Kaffarah through feeding requires two full meals at two separate times of the day. Our Community Kitchen has served food at one time of the day, and we are not able to serve at two separate times. So that no one\'s kaffarah is left unfulfilled, Daan Foundation no longer accepts Kaffarah donations.',
-					),
-				),
-				array(
 					'type'    => 'notice',
 					'heading' => 'Please Note',
 					'content' => $scholar,
@@ -539,7 +524,6 @@ function daan_get_page_data( $slug ) {
 						array( 'q' => 'Roza todne ka kaffara kya hai?', 'a' => 'Fasting 60 consecutive days. Only if a person is unable to fast continuously: feeding 60 poor and needy people two full meals each at two separate times of the day (Sahih al-Bukhari 1936).' ),
 						array( 'q' => 'Kya ek waqt ka khana kaffara ke liye kaafi hai?', 'a' => 'No. Each person must be fed two full meals at two separate times of the day.' ),
 						array( 'q' => 'Kaffara aur fidya me kya farq hai?', 'a' => 'Kaffarah is for deliberately breaking a fast or an oath. Fidya is for a person who cannot fast at all because of old age or a lasting illness.' ),
-						array( 'q' => 'Kya Daan Foundation kaffara leta hai?', 'a' => 'No. Daan Foundation is no longer accepting Fidyah or Kaffarah donations. Our kitchen serves food at only one time of the day, and we are not able to serve at two separate times. If you wish, you can give Sadaqah through the options below; they are not Fidyah or Kaffarah.' ),
 					),
 				),
 				array(
@@ -569,7 +553,7 @@ function daan_get_page_data( $slug ) {
 				array( // D-058 (owner, 2026-12-14): bank interest closed for good; page stays as information.
 					'type'    => 'notice',
 					'heading' => '',
-					'content' => 'Daan Foundation no longer accepts bank interest donations.',
+					'content' => DAAN_D058_NOTE, // D-060: shown as the neutral "Our current work" box
 				),
 				array(
 					'type'       => 'text',
@@ -629,7 +613,7 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Give Ration Kits',
-					'description' => 'Daan Foundation no longer accepts bank interest donations. You can give to our current causes.',
+					'description' => 'Our current work: ration kits for families and meals at our Community Kitchen.',
 					'button_text' => 'Donate to our current causes',
 					'button_url'  => '/donate/',
 				),
@@ -978,6 +962,7 @@ function daan_get_page_data( $slug ) {
 			'image'         => '/images/extra-1.jpg',
 			'default_cause' => 'where-needed',
 			'sections'      => array(
+				array( 'type' => 'shortcode', 'heading' => '', 'code' => '[daan_current_work]' ), // D-060
 				array(
 					'type'    => 'text',
 					'heading' => 'What is Sadaqah Jariyah?',
@@ -1062,7 +1047,7 @@ function daan_get_page_data( $slug ) {
 						array( 'q' => 'Sadaqah jariyah ki misaalein kya hain?', 'a' => 'A well or water source, a mosque, beneficial knowledge, a copy of the Qur\'an, a house for travellers, planting a tree (Sunan Ibn Majah 242; Sahih al-Bukhari 2320).' ),
 						array( 'q' => 'Kya roz ka khana sadaqah jariyah hai?', 'a' => 'We do not call our daily meals Sadaqah Jariyah. Your Sadaqah Jariyah supports the lasting needs of our Community Kitchen, such as utensils, stoves and storage. When these needs are met, it supports the kitchen\'s work of feeding people.' ),
 						array( 'q' => 'Kya chhoti rakam se sadaqah jariyah ho sakti hai?', 'a' => 'Yes. Sadaqah Jariyah does not need to be large. Many donors together can support a lasting need such as a cooking vessel or a stove.' ),
-						array( 'q' => 'Kya sadaqah jariyah ki receipt milegi?', 'a' => 'Yes. Every confirmed donation gets a receipt by email showing our registration details and PAN. Daan Foundation is not registered under Section 80G.' ),
+						array( 'q' => 'Kya sadaqah jariyah ki receipt milegi?', 'a' => 'Yes. Every confirmed donation gets a receipt by email showing our registration details and PAN.' ),
 						array( 'q' => 'Sadaqah aur sadaqah jariyah me kya farq hai?', 'a' => 'Ordinary Sadaqah meets a need once, such as a meal. Sadaqah Jariyah creates something that keeps serving people over time, such as a well, a mosque, knowledge or lasting equipment.' ),
 					),
 				),
@@ -1162,20 +1147,6 @@ function daan_get_page_data( $slug ) {
 					)
 				),
 				array(
-					'type'    => 'text',
-					'heading' => 'How We Accept Fitrana',
-					'paragraphs' => array(
-						'Daan Foundation is unable to track individual Fitrana payments. Therefore we accept Fitrana only as complete ration kits of ' . $kit_price . ' each. One kit can cover the Fitrana of several members of one family. Any amount above your family\'s actual Fitrana is counted as voluntary Sadaqah.',
-						'Please pay at least 3 days before Eid. Payments received later will still be accepted, and we will try our best to deliver them, but we cannot take responsibility for delivery before the Eid prayer.',
-						'If these conditions are acceptable to you, please give your Fitrana through us; otherwise, please give it directly to a deserving person.'
-					)
-				),
-				array(
-					'type'    => 'shortcode',
-					'heading' => 'What Is in the Fitrana Ration Kit',
-					'code'    => '<p>When you give [daan_kit_price] (or the amount we set each year), we deliver this complete ration kit, with the items and quantities listed below, to a family in need. The amount includes the cost of transport and our website. Your Fitrana is counted only from the food items in the kit, not from these costs.</p>[daan_kit_items]',
-				),
-				array(
 					'type'    => 'shortcode',
 					'heading' => '',
 					'code'    => '[daan_fitrana_calculator]',
@@ -1209,9 +1180,7 @@ function daan_get_page_data( $slug ) {
 						array( 'q' => 'Fitrana kitna hai 2027 me? (How much is Fitrana in 2027?)', 'a' => 'Fitrana is ' . $fitra . ' per person (wheat, the minimum). You may give more according to your means: barley ' . $rate_barley . ', dates ' . $rate_dates . ' or raisins ' . $rate_raisins . ' per person (this year\'s estimate).' ),
 						array( 'q' => 'Fitra kitna dena hai? (How much Fitra should I give?)', 'a' => 'One Fitrana for yourself and one for each of your minor children, at the rate of the item you choose (wheat ' . $fitra . ' per person is the minimum). For your wife or adult children it is not wajib on you, but you may pay with their permission.' ),
 						array( 'q' => 'Fitra kis par wajib hai? (Who must pay Fitrana?)', 'a' => 'Every Muslim who, on the morning of Eid al-Fitr, owns wealth equal to the Nisab beyond their basic needs. A full year does not need to pass on this wealth.' ),
-						array( 'q' => 'Fitrana kab tak dena chahiye? (By when should I pay?)', 'a' => 'Please pay at least 3 days before Eid. Payments received later will still be accepted, and we will try our best to deliver them, but we cannot take responsibility for delivery before the Eid prayer.' ),
-						array( 'q' => 'Can I pay Fitrana online in India?', 'a' => 'Yes. We accept Fitrana only as complete ration kits of ' . $kit_price . ' each. One kit can cover the Fitrana of several members of one family.' ),
-						array( 'q' => 'What if my family\'s Fitrana is less than one kit?', 'a' => 'Any amount above your family\'s actual Fitrana is counted as voluntary Sadaqah.' ),
+						array( 'q' => 'Fitrana kab tak dena chahiye? (By when should I pay?)', 'a' => 'Before the Eid prayer.' ),
 					),
 				),
 				array(

@@ -882,7 +882,7 @@ add_action( 'admin_menu', function () {
 const DAAN_OT_FK_PAUSE_OPTION = 'daan_ot_fk_paused';
 const DAAN_OT_FK_PRODUCTS     = array( 6812, 5922 );
 const DAAN_OT_FK_POSTS        = array( 5849, 6768, 6946, 6978 ); // Pages/posts about Fidyah or Kaffarah.
-const DAAN_OT_FK_MESSAGE      = 'Daan Foundation is no longer accepting Fidyah or Kaffarah donations. Please choose another cause.';
+const DAAN_OT_FK_MESSAGE      = 'Please choose a cause from the list.'; // D-060: neutral
 
 function daan_fk_paused() {
 	return 'yes' === get_option( DAAN_OT_FK_PAUSE_OPTION, 'no' );
@@ -904,6 +904,9 @@ function daan_fk_is_product( $product ) {
 }
 
 function daan_fk_notice_html() {
+	if ( function_exists( 'daan_current_work_box' ) ) {
+		return daan_current_work_box(); // D-060
+	}
 	return '<div class="daan-fk-notice" role="status" style="border:2px solid #F59E0B;background:#FFFBEB;color:#78350F;border-radius:12px;padding:16px 20px;margin:16px 0;text-align:left;font-size:1rem;line-height:1.6;">'
 		. '<strong style="display:block;font-size:1.0625rem;margin-bottom:6px;color:#78350F;">We are no longer accepting Fidyah or Kaffarah donations.</strong>'
 		. 'Our kitchen serves food at only one time of the day, so we cannot serve at two separate times, as Kaffarah requires. Please read our update on the <a href="/fidya/" style="color:#B45309;font-weight:700;text-decoration:underline;">Fidyah page</a>. For guidance, contact us on WhatsApp '

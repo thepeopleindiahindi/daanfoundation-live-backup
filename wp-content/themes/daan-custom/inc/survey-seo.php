@@ -45,7 +45,7 @@ foreach ( array( 'rank_math/frontend/description', 'rank_math/opengraph/facebook
 }
 
 /**
- * Survey item 8 (owner 2026-12-14): on closed-cause pages, right under the "no longer accepts" notice,
+ * Survey item 8 (owner 2026-12-14): two links on closed-cause pages (inside the D-060 "Our current work" box),
  * two links in the site's existing button style. Text, URL and title of those pages unchanged.
  */
 function daan_band_links_html() {
@@ -55,3 +55,16 @@ function daan_band_links_html() {
 		. '<a href="' . esc_url( home_url( '/community-kitchen/' ) ) . '" style="' . $b . 'border:2px solid #C2410C;color:#C2410C;">Support our Community Kitchen</a>'
 		. '</p>';
 }
+
+/**
+ * D-060 (owner 2026-12-14): silence on religious heads. Closed-cause pages show this neutral box
+ * (site's existing notice component) instead of any "no longer accepts" line.
+ */
+function daan_current_work_box() {
+	return '<section class="bg-orange-50 rounded-xl p-6 border border-orange-200 daan-current-work" style="margin:0 0 24px;">'
+		. '<h3 class="font-bold text-orange-800 mb-1">Our current work</h3>'
+		. '<p class="text-sm text-orange-700" style="margin:0;">Ration kits for families in need, and hot meals at our Community Kitchen in Amroha.</p>'
+		. daan_band_links_html()
+		. '</section>';
+}
+add_shortcode( 'daan_current_work', 'daan_current_work_box' );

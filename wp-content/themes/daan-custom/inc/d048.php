@@ -12,8 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /** Slugs of closed products. */
 // D-054 (owner 2026-12-14): the general-charity / no-Zakat line on /donate/ and checkout was removed (DAAN_D048_GC_LINE no longer defined).
 const DAAN_D048_RECEIPT_LINE = 'General Donation'; // D-054: label only.
-const DAAN_D048_ZAKAT_PAGE_NOTE = 'Daan Foundation no longer accepts Zakat. Donations here are received as general charity only.';
-const DAAN_D058_NOTE = 'Daan Foundation no longer accepts bank interest donations.'; // D-058
+const DAAN_D048_ZAKAT_PAGE_NOTE = 'Our current work: ration kits for families and meals at our Community Kitchen.'; // D-060: neutral
+const DAAN_D058_NOTE = 'Our current work: ration kits for families and meals at our Community Kitchen.'; // D-058, D-060: neutral
 
 function daan_d048_closed_slugs() {
 	// D-058 (owner 2026-12-14): bank interest closed too (ration-kit-interest-money, bank-interest).
@@ -144,7 +144,7 @@ add_action( 'woocommerce_email_after_order_table', function ( $order, $sent_to_a
 
 /** The site's existing notice box (same classes as the page-content 'notice' section). */
 function daan_d048_notice_html() {
-	return '<section class="bg-orange-50 rounded-xl p-6 border border-orange-200" style="margin:0 0 24px;"><p class="text-sm text-orange-700" style="margin:0;">' . esc_html( DAAN_D048_ZAKAT_PAGE_NOTE ) . '</p></section>';
+	return function_exists( 'daan_current_work_box' ) ? daan_current_work_box() : ''; // D-060
 }
 // Zakat posts (title has Zakat) and the Zakat drive post: the notice on top; the rest of the post unchanged.
 add_filter( 'the_content', function ( $html ) {
@@ -189,30 +189,30 @@ foreach ( array( 'rank_math/frontend/title' => 0, 'rank_math/opengraph/facebook/
 		return $n ? $n : $v;
 	}, 210 );
 }
-/* ---- D-048 A-7 exception (owner, 2026-12-10): closed Zakat/Fitrana/Fidyah pages say "information, no longer accepted" in title/meta. URL, slug and page text unchanged. ---- */
+/* ---- D-048 A-7 exception (owner, 2026-12-10): closed Zakat/Fitrana/Fidyah pages say "Information" in title/meta (D-060: no accept/not-accept words). URL, slug and page text unchanged. ---- */
 function daan_d048_closed_seo() {
 	return array(
-		5833 => array( 'Zakat Information | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
-		6786 => array( 'Zakat Calculator (Information) | Daan Foundation', 'Zakat calculator, for information only. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
-		6795 => array( 'Fitrana Information | Daan Foundation', 'Information about Fitrana. Daan Foundation no longer accepts Fitrana; our current work is ration kits and community meals.' ),
-		6919 => array( 'Zakat 2027: Information | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
-		5921 => array( 'Zakat (No Longer Accepted) | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
-		7350 => array( 'Fitrana Ration Kit (No Longer Accepted) | Daan Foundation', 'Information about Fitrana. Daan Foundation no longer accepts Fitrana; our current work is ration kits and community meals.' ),
-		6768 => array( 'How to Calculate Fidyah: Information | Daan Foundation', 'Information about Fidyah. Daan Foundation no longer accepts Fidyah or Kaffarah; our current work is ration kits and community meals.' ),
-		6767 => array( 'Islamic Charity and Iftar in India | Daan Foundation', 'Islamic charity and Iftar in India, for information. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
-		6555 => array( 'Ramadan 2026 Guide (Archive) | Daan Foundation', 'Our archived Ramadan 2026 guide. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
-		7435 => array( 'Can Zakat Be Given as a Ration Kit? | Daan Foundation', 'Can Zakat be given as a ration kit? Information only. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
-		7437 => array( 'Fitrana 2027 in India: Information | Daan Foundation', 'Information about Fitrana. Daan Foundation no longer accepts Fitrana; our current work is ration kits and community meals.' ),
-		7447 => array( 'Giving Zakat Online in India: Information | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
-		6810 => array( 'Sadaqah (No Longer Accepted) | Daan Foundation', 'Information about Sadaqah. Daan Foundation no longer accepts Sadaqah as a separate head.' ), // D-054
-		6811 => array( 'Sadaqah Jariyah (No Longer Accepted) | Daan Foundation', 'Information about Sadaqah Jariyah. Daan Foundation no longer accepts Sadaqah Jariyah as a separate head.' ), // D-054
-		6787 => array( 'Sadaqah: Information | Daan Foundation', 'Information about Sadaqah. Daan Foundation no longer accepts Sadaqah as a separate head.' ), // D-054 7c
+		5833 => array( 'Zakat: Information | Daan Foundation', 'What Zakat is, who must give it, the nisab and the 2.5% rate, and who may receive it, explained simply for donors in India.' ),
+		6786 => array( 'Zakat Calculator: Information | Daan Foundation', 'A simple Zakat calculator: add your cash, gold, silver and savings, compare with the nisab and see 2.5% of the eligible amount.' ),
+		6795 => array( 'Fitrana: Information | Daan Foundation', 'What Fitrana (Sadaqat al-Fitr) is, who gives it, when it is due before Eid prayer and how the amount is worked out in India.' ),
+		6919 => array( 'Zakat 2027: Information | Daan Foundation', 'Information about Zakat in 2027: what it is, the nisab, who may receive it and how Zakat is meant to reach people in need.' ),
+		5921 => array( 'Zakat: Information | Daan Foundation', 'What Zakat is, who must give it, the nisab and the 2.5% rate, and who may receive it.' ),
+		7350 => array( 'Fitrana Ration Kit: Information | Daan Foundation', 'What Fitrana (Sadaqat al-Fitr) is and when it is due before Eid prayer.' ),
+		6768 => array( 'How to Calculate Fidyah: Information | Daan Foundation', 'How Fidyah is worked out for a person who cannot fast because of a lasting illness or old age, step by step, with the rule for each missed fast.' ),
+		6767 => array( 'Islamic Charity and Iftar in India | Daan Foundation', 'Islamic charity and iftar in India explained simply: what each kind of giving means, and how iftar reaches fasting people in Amroha.' ),
+		6555 => array( 'Ramadan 2026 Guide (Archive) | Daan Foundation', 'Our archived Ramadan 2026 guide. Our current work is ration kits for families and meals at our Community Kitchen.' ),
+		7435 => array( 'Can Zakat Be Given as a Ration Kit? | Daan Foundation', 'Can Zakat be given as a ration kit? The rule on ownership (tamleek) and what scholars say, explained simply for donors in India.' ),
+		7437 => array( 'Fitrana 2027 in India: Information | Daan Foundation', 'Fitrana 2027 in India: what Sadaqat al-Fitr is, who gives it, when it is due before Eid prayer and how the amount is worked out.' ),
+		7447 => array( 'Giving Zakat Online in India: Information | Daan Foundation', 'How Zakat works and what to check before giving it online in India: eligibility, ownership by the receiver and a clear record.' ),
+		6810 => array( 'Sadaqah: Information | Daan Foundation', 'What Sadaqah is: voluntary charity, given in any amount at any time, and how it differs from Zakat.' ), // D-054
+		6811 => array( 'Sadaqah Jariyah: Information | Daan Foundation', 'What Sadaqah Jariyah is: lasting charity whose benefit continues over time, explained simply.' ), // D-054
+		6787 => array( 'Sadaqah: Information | Daan Foundation', 'What Sadaqah is: voluntary charity, given in any amount at any time, and how it differs from Zakat.' ), // D-054 7c
 		// D-058 (owner 2026-12-14): bank interest closed; pages live as information.
-		5856 => array( 'Bank Interest: Information | Daan Foundation', 'Information about bank interest (riba). Daan Foundation no longer accepts bank interest donations; our current work is ration kits and community meals.' ),
-		7349 => array( 'Ration Kit (Interest Money) (No Longer Accepted) | Daan', 'Information only. Daan Foundation no longer accepts bank interest donations; our current work is ration kits and community meals.' ),
-		5923 => array( 'Bank Interest (No Longer Accepted) | Daan Foundation', 'Information only. Daan Foundation no longer accepts bank interest donations; our current work is ration kits and community meals.' ),
-		7433 => array( 'Sood ka Paisa Kahan De? Information | Daan Foundation', 'Information about sood (bank interest). Daan Foundation no longer accepts bank interest donations; our current work is ration kits and community meals.' ),
-		6788 => array( 'Sadaqah Jariyah: Information | Daan Foundation', 'Information about Sadaqah Jariyah. Daan Foundation no longer accepts Sadaqah Jariyah as a separate head.' ), // D-054 7c
+		5856 => array( 'Bank Interest: Information | Daan Foundation', 'Information about bank interest (riba): why it may not be kept or used, and what scholars say about giving it away without any intention of reward.' ),
+		7349 => array( 'Ration Kit (Interest Money): Information | Daan', 'Information about bank interest (riba) and why it may not be kept or used.' ),
+		5923 => array( 'Bank Interest: Information | Daan Foundation', 'Information about bank interest (riba) and why it may not be kept or used.' ),
+		7433 => array( 'Sood ka Paisa Kahan De? Information | Daan Foundation', 'Sood (bank interest) kya hai, use kyun nahi rakhna chahiye, aur scholars ke mutabiq use bina sawab ki niyat ke kaise diya jata hai.' ),
+		6788 => array( 'Sadaqah Jariyah: Information | Daan Foundation', 'What Sadaqah Jariyah is: lasting charity whose benefit continues over time, explained simply.' ), // D-054 7c
 	);
 }
 foreach ( array( 'rank_math/frontend/title' => 0, 'rank_math/opengraph/facebook/og_title' => 0, 'rank_math/opengraph/twitter/twitter_title' => 0, 'rank_math/frontend/description' => 1, 'rank_math/opengraph/facebook/og_description' => 1, 'rank_math/opengraph/twitter/twitter_description' => 1 ) as $daan_h => $daan_i ) {

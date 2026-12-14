@@ -135,3 +135,13 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - 6967: the Fidyah/Kaffarah update box (with "support it as Sadaqah", Sadaqat al-Fitr) no longer shown on this post.
 - Closed-cause pages stay open (no redirect): under the "no longer accepts" notice two buttons "Donate a Ration Kit" -> /ration-kit-distribution-india/, "Support our Community Kitchen" -> /community-kitchen/ (zakat, zakat-al-fitr, bank-interest, fidya, kaffarah, kaffara-for-broken-oath-qasam and other posts with the Fidyah/Kaffarah box). /sadaqah/ has no notice, so no buttons.
 - community-queue.jpg: owner approved, stays.
+
+## D-060 (owner 2026-12-14): silence on religious heads
+- Nowhere on the site do we say we accept, or no longer accept, any head (Zakat, Sadaqah, Sadaqah Jariyah, Fitrana, Fidya, Kaffarah, bank interest/sood). The choice of head is the donor's (Terms 20.1). This cancels the "no longer accepts" parts of D-048, D-054 and D-058 (notices, titles "(No Longer Accepted)", meta).
+- Closed-cause pages and posts stay open, keep the same URL/slug and stay in the sitemap. Instead of the notice they show a neutral box, "Our current work" (ration kits + Community Kitchen), with 2 buttons: Donate a Ration Kit (/ration-kit-distribution-india/) and Support our Community Kitchen (/community-kitchen/). /sadaqah/ and /sadaqah-jariyah/ have it too. The [daan_fk_update] box shows the same neutral box (the old Fidyah/Kaffarah update text is retired).
+- Titles/meta say "X: Information" plus topic information only (d048 map, seo-fixes, DB meta 6946, 6789, 6790, 6812).
+- Removed "we accept / receive / no longer accept" lines from page-content (/zakat/ Transparency section, /zakat-al-fitr/ "How We Accept Fitrana", kit section and 2 FAQs, /fidya/ and /kaffarah/ FAQs and section), posts 6767 6768 6946 6978 7437 7447, excerpts 5921 5924, content 5833, plugin Fidyah/Kaffarah message (now "Please choose a cause from the list.").
+- 80G line: only Terms and the /donate/ PAN note (/ramadan/ untouched). Removed from About and /sadaqah-jariyah/.
+- Kept on purpose: "we do not accept foreign contributions" (D-046, India-only), planned projects "not accepting donations for them", Terms season rules (Blanket/Lihaf outside season, Community Kitchen in Ramadan). Qur'an/hadith/fatwa words unchanged.
+- Guard rule d060: accept/no-longer-accept next to a head = hit.
+- Lesson: saving page 5833 with wp_update_post renamed its slug zakat -> zakat-2 (an attachment is also named "zakat"). Restored by direct SQL within minutes. Before saving a page whose slug may clash with an attachment, use a direct DB update of post_content instead, or check post_name after saving.

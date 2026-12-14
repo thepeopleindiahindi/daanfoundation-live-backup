@@ -193,7 +193,7 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 
 add_filter( 'rank_math/frontend/description', function ( $description ) {
 	if ( is_singular( 'post' ) && 'kaffara-for-broken-oath-qasam' === get_post_field( 'post_name', get_queried_object_id() ) ) {
-		return 'Kaffara for a broken oath: the correct rule is to feed 10 poor people two full meals each at two separate times of the day, not 60. Daan Foundation no longer accepts Kaffarah donations.';
+		return 'Kaffara for a broken oath: the correct rule is to feed 10 poor people two full meals each at two separate times of the day, not 60.';
 	}
 	return $description;
 } );
@@ -543,7 +543,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 		'behind-the-scenes-how-we-cook-1000-meals-a-day' => 'Behind the scenes at our community kitchen: how we plan, cook and serve a hot meal to 100–120 people a day, and what your donation pays for.',
 		'feeding-the-poor-daily-life-inside-a-community-kitchen' => 'An inside look at daily life in Daan Foundation\'s Community Kitchen -- how meals are planned, cooked, and distributed to families in need every day.',
 		'where-does-your-iftar-donation-go' => 'See exactly where your iftar donation goes: a ' . "\u{20B9}" . ( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 ) . ' Iftar kit, tracked from payment to a fasting person at Daan Foundation, Amroha.',
-		'kaffara-missed-ramadan-fast' => 'What is kaffara for a missed Ramadan fast? Daan Foundation explains the rule. Daan Foundation no longer accepts Kaffarah donations.',
+		'kaffara-missed-ramadan-fast' => 'What is kaffara for a missed Ramadan fast? Daan Foundation explains the rule, the amount and what scholars say.',
 		);
 		if ( isset( $descs[ $slug ] ) ) {
 			return $descs[ $slug ];
@@ -578,7 +578,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 		'community-kitchen' => 'Donate to Daan Foundation\'s Community Kitchen in Amroha, which serves a hot meal to 100–120 people in need every day, since 2020. ₹' . ( function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60 ) . ' feeds one person.',
 		'sadqah' => 'Give Sadqah online to Daan Foundation. Your voluntary charity provides consistent food and essential support to needy families, with full transparency.',
 		'bank-interest' => 'Donate disallowed bank interest (riba) to Daan Foundation for distribution to those in need, in line with Islamic guidance on handling interest income.',
-		'fidya-and-kaffara' => 'Daan Foundation is no longer accepting Fidyah or Kaffarah donations. Read the rules and see other ways to help families in need.',
+		'fidya-and-kaffara' => 'Fidya and Kaffara explained: who gives them, the rules and the amount, simply, for people in India.',
 		'zakat' => 'Donate your Zakat online to Daan Foundation. Your Zakat funds our community kitchens and food distribution programs, reaching families in genuine need.',
 		'education-aid' => 'Donate to Daan Foundation\'s Education Aid program, extending support to deserving children and families with limited access to quality education.',
 		);
@@ -656,7 +656,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 		'post:volunteers-speak-serving-food-changed-my-life' => 'Volunteers share, in their own words, what serving food at our Amroha community kitchen means to them, and how you can volunteer or sponsor meals.',
 		'post:zakat-distribution-drive-2027' => 'Zakat with Daan Foundation in 2027: given only to eligible Muslim recipients as their own, never used for running costs. Calculate and give your Zakat.',
 		'page:about'                         => 'Daan Foundation was founded in 2020 in Amroha, UP, by a team with 12–15 years of community service. Our Community Kitchen feeds 100–120 people every day.',
-		'page:kaffarah'                      => 'What is Kaffarah? The rules for a broken fast and a broken oath (feed 10 poor people two full meals each at two separate times of the day). Daan Foundation no longer accepts Kaffarah donations.',
+		'page:kaffarah'                      => 'What is Kaffarah? The rules for a broken fast and a broken oath (feed 10 poor people two full meals each at two separate times of the day).',
 		'post:what-is-a-community-kitchen-and-how-does-it-work-in-india' => 'Community kitchen meaning: a kitchen that cooks and serves free meals to people in need. See how ours in Amroha feeds 100–120 people every day, ' . daan_seo27_money( 'daan_meal_price', 60 ) . ' a meal.',
 		'post:how-%e2%82%b955-can-feed-a-hungry-person-for-a-day-a-ground-reality-from-the-daan-foundations-community-kitchen' => 'Just ' . daan_seo27_money( 'daan_meal_price', 60 ) . ' feeds one person a full, freshly cooked meal at our Community Kitchen in Amroha, which serves 100–120 people every day.',
 	);

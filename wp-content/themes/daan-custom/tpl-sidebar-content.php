@@ -153,14 +153,15 @@ $page_data = daan_get_page_data( $page_slug );
 						</div>
 					</section>
 
+				<?php elseif ( 'notice' === $type && function_exists( 'daan_current_work_box' ) && defined( 'DAAN_D048_ZAKAT_PAGE_NOTE' ) && in_array( $section['content'] ?? '', array( DAAN_D048_ZAKAT_PAGE_NOTE, DAAN_D058_NOTE ), true ) ) : ?>
+					<?php echo daan_current_work_box(); // D-060: neutral box, no accept/not-accept line. phpcs:ignore WordPress.Security.EscapeOutput ?>
+
 				<?php elseif ( 'notice' === $type ) : ?>
 					<section class="bg-orange-50 rounded-xl p-6 border border-orange-200">
 						<?php if ( ! empty( $section['heading'] ) ) : ?>
 							<h3 class="font-bold text-orange-800 mb-1"><?php echo esc_html( $section['heading'] ); ?></h3>
 						<?php endif; ?>
 						<p class="text-sm text-orange-700"><?php echo esc_html( $section['content'] ?? '' ); ?></p>
-						<?php // Survey 2026-12-14: two links under the closed-cause notice.
-						if ( function_exists( 'daan_band_links_html' ) && false !== stripos( $section['content'] ?? '', 'no longer accept' ) && is_page( array( 'zakat', 'zakat-al-fitr', 'bank-interest', 'sadaqah', 'fidya', 'kaffarah' ) ) ) { echo daan_band_links_html(); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					</section>
 
 				<?php elseif ( 'shortcode' === $type ) : ?>
