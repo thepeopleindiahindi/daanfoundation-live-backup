@@ -670,3 +670,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: see decisions.md "Survey fixes". Files: inc/survey-seo.php (new), functions.php, inc/d046.php, inc/seo-2027.php, inc/donation-stepper.php, tpl-sidebar-content.php; DB posts listed there (backups ~/backups-daan/survey-20261214/, d:\claude\daan-backups\survey-20261214\).
 - Verified: 80G visible on 24 URLs before -> 5 after (Terms, About, /ramadan/, /sadaqah-jariyah/, /donate/ note); new titles/meta live; 6967 Fidyah/Sadaqah words 0; 6 band pages show the 2 buttons, all 7 band URLs 200; D-059 order OK (home Emergency: Winter, Ration; /appeals/: Winter, Ration, then Community Kitchen, Iftar; /donate/: Blanket, Lihaf, Winter, Ration, Kitchen, WMN, Iftar); guard 0; JSON-LD 97 blocks 0 errors, FAQ-not-visible 0; 10 pages x 360/375/414/1366 JS 0, overflow 0; home LCP 2712/1840/2316 ms. Screenshots reports/survey-2026-12-14/shots/.
 - Open: /sadaqah/ has no notice (no buttons); 80G still on About and /sadaqah-jariyah/ page text (owner to decide).
+
+## 2026-12-14 (window: execution) — SEO Phase 1 (technical check)
+- Verified: sitemap 89 URLs (post/page/product), all 200, index, canonical = self; 6986 and the closed products are not in it. robots.txt OK (only wc-ajax and /search/ blocked). 10 key pages index,follow. Internal links: 126 unique internal URLs, 0 broken. Orphans (no in-text link in): 17, mostly closed-cause / planned pages (list in report).
+- Done: 8 posts got one in-text money-page link (6910 6544 6541 6534 6530 6528 6201 6555); closed-cause posts 7437 6919 6767 6986 left alone. Backups d:\claude\daan-backups\seo-p1-20261214\ + ~/backups-daan/seo-p1-20261214/.
+- Tracking: no GA4/Site Kit/gtag on site; Google verification meta present on home (not in theme functions.php; not touched).
+- Speed (mobile, 3 runs): home 2212/2432/2516 ms, ration hub 3040/2768/2672, community kitchen 2692/2720/2920, winter-appeal 1912/1884/2056; CLS 0 on all.
+- Tests: guard 0; JSON-LD 97 blocks 0 errors; 8 changed posts at 375/1366 overflow 0 JS 0. Owner list in reports/OWNER-TODO.md.
