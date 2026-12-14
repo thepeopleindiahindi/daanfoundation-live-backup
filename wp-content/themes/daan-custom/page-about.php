@@ -83,7 +83,7 @@ get_header();
 						<li><strong>PAN:</strong> <?php echo esc_html( $daan_o['pan'] ); ?></li>
 					</ul>
 					<p style="<?php echo esc_attr( $daan_p ); ?>">Every confirmed donation gets a receipt by email that shows these details. Daan Foundation is not registered under Section 80G, so donations do not give an 80G tax benefit. We do not hold FCRA registration and do not accept foreign contributions.</p>
-					<p style="<?php echo esc_attr( $daan_p ); ?>">We receive every donation as general charity, and we help everyone in need, regardless of religion, caste or gender. For most donations, we email you a short update after your donation has been put to use.</p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>">We help everyone in need, regardless of religion, caste or gender. For most donations, we email you a short update after your donation has been put to use.</p>
 				</div>
 
 				<!-- 3. Important Notice -->

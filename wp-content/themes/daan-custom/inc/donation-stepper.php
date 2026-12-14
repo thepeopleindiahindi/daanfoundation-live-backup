@@ -285,8 +285,8 @@ add_action( 'wp_head', function () {
 add_shortcode( 'daan_ration_about', function () {
 	return '<section id="ration-kit-note" class="daan-ration-about" style="border:2px solid #F97316;border-left-width:6px;background:#FFF7ED;border-radius:14px;padding:16px 18px;margin:0 0 20px;scroll-margin-top:110px;">'
 		. '<h2 style="margin:0 0 8px;font-size:1.25rem;color:#9A3412;">About this Ration Kit</h2>'
-		. '<p style="margin:0 0 10px;color:#334155;line-height:1.7;">Simple, honest giving. We receive every donation as general charity, and we do not sort gifts into religious categories.</p>'
-		. '<p style="margin:0;color:#334155;line-height:1.7;">That choice belongs to you, and you are welcome to seek guidance from a scholar you trust. Our responsibility is simple: every ' . esc_html( function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_kit_price', 1536 ) : '₹1,536' ) . ' you give becomes one ration kit, delivered to a family in need.</p>'
+		. '<p style="margin:0 0 10px;color:#334155;line-height:1.7;">Simple, honest giving.</p>'
+		. '<p style="margin:0;color:#334155;line-height:1.7;">Every ' . esc_html( function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_kit_price', 1536 ) : '₹1,536' ) . ' you give becomes one ration kit, delivered to a family in need.</p>'
 		. '</section>';
 } );
 add_action( 'woocommerce_single_product_summary', function () {

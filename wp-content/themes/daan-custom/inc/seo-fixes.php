@@ -125,7 +125,7 @@ function daan_get_faq_data() {
 			'topic' => 'Who We Help',
 			'faqs'  => array(
 				array( 'Does help reach everyone?', 'Yes. We help everyone in need, regardless of religion, caste or gender. Our Community Kitchen serves people of every faith, community and background, and turns no one away.' ),
-				array( 'Do you accept Zakat?', 'No. Daan Foundation accepts every donation as general charity only and does not accept Zakat, Fidya, Kaffarah or Fitrana.' ),
+				array( 'Can I give under a religious head?', 'Daan Foundation receives every contribution as a general donation and does not record or allocate donations under any religious or other head. If you wish to give under a particular head, please confirm with a scholar or adviser of your choice whether the purpose is suitable. Our commitment is to carry out the work your donation is made for. See section 20.1 of our Terms & Conditions.', '/terms-conditions/#general-donations' ), // D-054
 			),
 		),
 		array( // D-046 (owner, 2026-12-07): India only.
@@ -821,7 +821,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 			$data['faqPage'] = daan_seo27_faq( $url, array(
 				array( 'Where does my iftar donation actually go?', "It funds a specific Iftar kit \u{2014} " . $items . " \u{2014} prepared fresh at Daan Foundation\u{2019}s Amroha kitchen and handed out the same day after Asr, costed at " . $iftar . ' per kit.' ),
 				array( 'How much does one Iftar kit cost through Daan Foundation?', $iftar . ' per kit. This figure is specific to Iftar kits during Ramadan and is different from the ₹60 figure used for the year-round Community Kitchen program.' ),
-				array( 'Is bank interest used for Iftar meals?', 'No. Bank interest should be given away without any intention of reward, and we use interest donations only to provide ration kits, which each family receives and owns. It is not Zakat.' ),
+				array( 'Is bank interest used for Iftar meals?', 'No. Bank interest should be given away without any intention of reward, and we use interest donations only to provide ration kits, which each family receives and owns.' ),
 				array( 'Is my iftar donation used only in Amroha, or in other cities too?', 'In Amroha, where the daily kitchen runs.' ),
 				array( 'Is Iftar donation the same as Zakat?', "Not automatically \u{2014} Zakat has specific eligibility rules for both giver and recipient. Many donors give Iftar donations as Sadaqah instead, which has no such restrictions and can be given by anyone, to fund a meal for anyone in need." ),
 			) );

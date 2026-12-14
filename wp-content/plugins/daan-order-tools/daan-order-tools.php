@@ -1194,6 +1194,9 @@ function daan_iftar_kit_items_text() {
 add_shortcode( 'daan_iftar_kit_price', function () {
 	return daan_rupees( daan_iftar_kit_price() );
 } );
+add_shortcode( 'daan_lihaf_price', function () { // D-054: Terms 40E, price from the setting.
+	return daan_rupees( daan_lihaf_price() );
+} );
 add_shortcode( 'daan_iftar_kit_items', function () {
 	return esc_html( daan_iftar_kit_items_text() );
 } );
@@ -1601,7 +1604,7 @@ function daan_old_product_html( $kind ) {
 	}
 	if ( 'iftar' === $kind ) {
 		return '<p>Our Iftar programme now gives Iftar kits. Each kit is ' . daan_rupees( daan_iftar_kit_price() ) . ': ' . esc_html( daan_iftar_kit_items_text() ) . '</p>'
-			. '<p>Iftar kits are handed out at our Community Kitchen in Amroha after Asr, and people may take them home. We receive every donation as general charity.</p>'
+			. '<p>Iftar kits are handed out at our Community Kitchen in Amroha after Asr, and people may take them home.</p>'
 			. $btn( daan_kit_url( 'iftar' ), 'Donate Iftar Kits (' . html_entity_decode( daan_rupees( daan_iftar_kit_price() ) ) . ' each)' );
 	}
 	if ( 'sadqah' === $kind ) {

@@ -52,7 +52,14 @@ get_header();
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
 					</svg>
 				</summary>
-				<div class="faq-answer"><?php echo esc_html( $faq[1] ); ?></div>
+				<div class="faq-answer"><?php
+					// D-054: an optional link on the words "Terms & Conditions" (the schema keeps the same plain text).
+					$daan_a = esc_html( $faq[1] );
+					if ( ! empty( $faq[2] ) ) {
+						$daan_a = str_replace( esc_html( 'Terms & Conditions' ), '<a href="' . esc_url( home_url( $faq[2] ) ) . '" style="color:#C2410C;text-decoration:underline;">' . esc_html( 'Terms & Conditions' ) . '</a>', $daan_a );
+					}
+					echo $daan_a; // phpcs:ignore WordPress.Security.EscapeOutput
+				?></div>
 			</details>
 		<?php endforeach; ?>
 	<?php endforeach; ?>

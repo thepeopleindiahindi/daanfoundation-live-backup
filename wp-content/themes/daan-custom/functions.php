@@ -47,6 +47,7 @@ function daan_enqueue_assets() {
     wp_enqueue_script( 'daan-theme', get_template_directory_uri() . '/assets/js/theme.js', [], filemtime( get_template_directory() . '/assets/js/theme.js' ), true );
     // Fixed-price causes for the donation widgets (homepage, sidebars): price per meal/kit from the settings.
     $fixed = function_exists( 'daan_fixed_causes' ) ? daan_fixed_causes() : array();
+    unset( $fixed['Fitrana Ration Kit'] ); // D-054: closed cause, not offered to any form.
     wp_add_inline_script( 'daan-theme', 'window.DAAN_FIXED=' . wp_json_encode( (object) $fixed ) . ';window.DAAN_MAX=' . (int) DAAN_MAX_DONATION . ';', 'before' );
 }
 

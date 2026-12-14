@@ -30,7 +30,7 @@ function daan_get_page_data( $slug ) {
 	// Core texts, the same wording on every page (docs/fiqh/decisions.md D-007 to D-010).
 	$zakat_use   = 'Your Zakat is given only to eligible Muslim recipients, and always in a way that makes them its owner. In our Community Kitchen, meals are not served at a shared table: each person receives a full plate of food, or has their own container filled, and takes it as their own. Zakat is never used for staff salaries, gas, packing, rent, transport or any other running cost.';
 	$zakat_who   = 'Zakat can be given only to a Muslim who is genuinely in need, meaning someone who does not own wealth equal to the Nisab beyond their basic needs, and who is not from the family of the Prophet ﷺ (Sayyid / Banu Hashim). Being a widow, an orphan or elderly does not by itself make a person eligible; they must also be in need.';
-	$kitchen_use = 'In our Community Kitchen, meals are not served at a shared table: each person receives a full plate of food, or has their own container filled, and takes it as their own. We receive every donation as general charity.';
+	$kitchen_use = 'In our Community Kitchen, meals are not served at a shared table: each person receives a full plate of food, or has their own container filled, and takes it as their own.';
 	$open_all    = 'Our kitchen serves everyone in need, of every faith, community, religion and caste, and turns no one away.';
 	$all_welcome = 'Our kitchen serves everyone in need, of every faith, community and background, and turns no one away. Meals for those who are not eligible for Zakat are funded from Sadaqah and general donations, never from Zakat. Zakat is kept in a separate account.';
 	// Iftar kit price and items: settings in plugin daan-order-tools (D-012). ₹91 iftar is never the ₹90 Fitrana rate.
@@ -39,7 +39,7 @@ function daan_get_page_data( $slug ) {
 	$kit_iftar_url = function_exists( 'daan_kit_url' ) ? daan_kit_url( 'iftar' ) : '/product/ramadan-iftar/';
 	$iftar_kit   = 'Each Iftar kit is ' . $iftar_price . '. ' . rtrim( $iftar_items, '.' ) . '. Iftar kits are handed out at our Community Kitchen after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.';
 	// D-048 A-3 (owner text, verbatim; price from the setting).
-	$honest_giving = 'We receive every donation as general charity, and we do not sort gifts into religious categories. That choice belongs to you, and you are welcome to seek guidance from a scholar you trust. Our responsibility is simple: every ' . $iftar_price . ' you give becomes one Iftar kit, delivered to a fasting person in need. We do not accept Zakat.';
+	$honest_giving = 'Every ' . $iftar_price . ' you give becomes one Iftar kit, delivered to a fasting person in need.'; // D-054
 	$iftar_zakat = 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s property. However, we request that you give for Iftar as Sadaqah rather than Zakat. Our Iftar programme is generally funded by Sadaqah, so that it can reach as many fasting people as possible.';
 	$scholar     = 'This page gives general information based on Hanafi fiqh, with reference to rulings of Darul Uloom Deoband. It is not a fatwa. For your own situation, please consult a qualified mufti.';
 
@@ -637,7 +637,6 @@ function daan_get_page_data( $slug ) {
 						array( 'q' => 'Can I give interest money to charity?', 'a' => 'Interest money must be given away to people in need, without any intention of reward. Through Daan Foundation it goes only into ration kits.' ),
 						array( 'q' => 'Who pays for transport and delivery?', 'a' => 'Your entire interest amount goes into the kit items; the cost of transport and our website is paid by Daan Foundation from its general funds.' ),
 						array( 'q' => 'Kya sood ka paisa iftar ya pake khane me lag sakta hai?', 'a' => 'No. Through Daan Foundation, interest money goes only into ration kits that families own, not into cooked meals or iftar.' ),
-						array( 'q' => 'Kya sood ka paisa Fitrana kit me milaya jaata hai?', 'a' => 'No. Interest money and Fitrana are kept completely separate and are never mixed.' ),
 						array( 'q' => 'Receipt me kya likha hoga?', 'a' => 'Your receipt shows the cause "Ration Kit (Interest Money)" and our PAN.' ),
 					),
 				),
@@ -846,7 +845,7 @@ function daan_get_page_data( $slug ) {
 					'type'       => 'text',
 					'heading'    => 'How your lihaf reaches a family',
 					'paragraphs' => array(
-						'You donate by Indian UPI and receive a receipt by email. We have the lihaf made locally in Amroha and hand it to a family in need. You receive update emails as your lihaf is made, packed and distributed. Every donation is received as general charity, and the lihaf is given to families of every faith and every caste.',
+						'You donate by Indian UPI and receive a receipt by email. We have the lihaf made locally in Amroha and hand it to a family in need. You receive update emails as your lihaf is made, packed and distributed. The lihaf is given to families of every faith and every caste.',
 					),
 				),
 				array(
@@ -858,6 +857,13 @@ function daan_get_page_data( $slug ) {
 						array( 'q' => 'How many lihaf does one family get?', 'a' => 'Each family receives at most 2 lihaf.' ),
 						array( 'q' => 'When can I donate a lihaf?', 'a' => 'Lihaf Daan is open in the winter season, from ' . $lihaf_season . '. Outside the season this page stays open. ' . $lihaf_reopen ),
 						array( 'q' => 'Will I know when my lihaf is given?', 'a' => 'Yes. You receive a receipt by email, and update emails when your lihaf is made and packed, and when it is distributed.' ),
+					),
+				),
+				array( // D-054 (owner, 2026-12-14): in-kind warm clothes; no price, no button.
+					'type'       => 'text',
+					'heading'    => 'Donate warm clothes',
+					'paragraphs' => array(
+						'We do not buy clothes. Donors give clean warm clothes in good condition, and we pass them to people in need. Call or WhatsApp +91 95282 06525.',
 					),
 				),
 				array(

@@ -10,8 +10,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Slugs of closed products. */
-const DAAN_D048_GC_LINE = 'All donations are received as general charity. We do not accept Zakat.';
-const DAAN_D048_RECEIPT_LINE = 'Received as a general charitable donation (not Zakat).';
+// D-054 (owner 2026-12-14): the general-charity / no-Zakat line on /donate/ and checkout was removed (DAAN_D048_GC_LINE no longer defined).
+const DAAN_D048_RECEIPT_LINE = 'General Donation'; // D-054: label only.
 const DAAN_D048_ZAKAT_PAGE_NOTE = 'Daan Foundation no longer accepts Zakat. Donations here are received as general charity only.';
 
 function daan_d048_closed_slugs() {
@@ -25,7 +25,7 @@ function daan_d048_is_closed( $product ) {
 	return $product && in_array( $product->get_slug(), daan_d048_closed_slugs(), true );
 }
 
-define( 'DAAN_D048_CLOSED_MSG', 'This cause is closed. We receive every donation as general charity — you can give through our Donate page.' );
+define( 'DAAN_D048_CLOSED_MSG', 'This cause is closed. You can give through our Donate page.' );
 
 add_filter( 'woocommerce_is_purchasable', function ( $ok, $product ) {
 	return daan_d048_is_closed( $product ) ? false : $ok;
@@ -186,18 +186,22 @@ foreach ( array( 'rank_math/frontend/title' => 0, 'rank_math/opengraph/facebook/
 /* ---- D-048 A-7 exception (owner, 2026-12-10): closed Zakat/Fitrana/Fidyah pages say "information, no longer accepted" in title/meta. URL, slug and page text unchanged. ---- */
 function daan_d048_closed_seo() {
 	return array(
-		5833 => array( 'Zakat Information | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; all donations are received as general charity for ration kits and community meals.' ),
-		6786 => array( 'Zakat Calculator (Information) | Daan Foundation', 'Zakat calculator, for information only. Daan Foundation no longer accepts Zakat; all donations are general charity for ration kits and community meals.' ),
-		6795 => array( 'Fitrana Information | Daan Foundation', 'Information about Fitrana. Daan Foundation no longer accepts Fitrana; all donations are received as general charity for ration kits and community meals.' ),
-		6919 => array( 'Zakat 2027: Information | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; all donations are received as general charity for ration kits and community meals.' ),
-		5921 => array( 'Zakat (No Longer Accepted) | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; all donations are received as general charity for ration kits and community meals.' ),
-		7350 => array( 'Fitrana Ration Kit (No Longer Accepted) | Daan Foundation', 'Information about Fitrana. Daan Foundation no longer accepts Fitrana; all donations are received as general charity for ration kits and community meals.' ),
-		6768 => array( 'How to Calculate Fidyah: Information | Daan Foundation', 'Information about Fidyah. Daan Foundation no longer accepts Fidyah or Kaffarah; all donations are general charity for ration kits and community meals.' ),
-		6767 => array( 'Islamic Charity and Iftar in India | Daan Foundation', 'Islamic charity and Iftar in India, for information. Daan Foundation no longer accepts Zakat; all donations are general charity for ration kits and meals.' ),
-		6555 => array( 'Ramadan 2026 Guide (Archive) | Daan Foundation', 'Our archived Ramadan 2026 guide. Daan Foundation no longer accepts Zakat; all donations are received as general charity for ration kits and community meals.' ),
-		7435 => array( 'Can Zakat Be Given as a Ration Kit? | Daan Foundation', 'Can Zakat be given as a ration kit? Information only. Daan Foundation no longer accepts Zakat; all donations are general charity for ration kits and meals.' ),
-		7437 => array( 'Fitrana 2027 in India: Information | Daan Foundation', 'Information about Fitrana. Daan Foundation no longer accepts Fitrana; all donations are received as general charity for ration kits and community meals.' ),
-		7447 => array( 'Giving Zakat Online in India: Information | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; all donations are received as general charity for ration kits and community meals.' ),
+		5833 => array( 'Zakat Information | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
+		6786 => array( 'Zakat Calculator (Information) | Daan Foundation', 'Zakat calculator, for information only. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
+		6795 => array( 'Fitrana Information | Daan Foundation', 'Information about Fitrana. Daan Foundation no longer accepts Fitrana; our current work is ration kits and community meals.' ),
+		6919 => array( 'Zakat 2027: Information | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
+		5921 => array( 'Zakat (No Longer Accepted) | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
+		7350 => array( 'Fitrana Ration Kit (No Longer Accepted) | Daan Foundation', 'Information about Fitrana. Daan Foundation no longer accepts Fitrana; our current work is ration kits and community meals.' ),
+		6768 => array( 'How to Calculate Fidyah: Information | Daan Foundation', 'Information about Fidyah. Daan Foundation no longer accepts Fidyah or Kaffarah; our current work is ration kits and community meals.' ),
+		6767 => array( 'Islamic Charity and Iftar in India | Daan Foundation', 'Islamic charity and Iftar in India, for information. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
+		6555 => array( 'Ramadan 2026 Guide (Archive) | Daan Foundation', 'Our archived Ramadan 2026 guide. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
+		7435 => array( 'Can Zakat Be Given as a Ration Kit? | Daan Foundation', 'Can Zakat be given as a ration kit? Information only. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
+		7437 => array( 'Fitrana 2027 in India: Information | Daan Foundation', 'Information about Fitrana. Daan Foundation no longer accepts Fitrana; our current work is ration kits and community meals.' ),
+		7447 => array( 'Giving Zakat Online in India: Information | Daan Foundation', 'Information about Zakat. Daan Foundation no longer accepts Zakat; our current work is ration kits and community meals.' ),
+		6810 => array( 'Sadaqah (No Longer Accepted) | Daan Foundation', 'Information about Sadaqah. Daan Foundation no longer accepts Sadaqah as a separate head.' ), // D-054
+		6811 => array( 'Sadaqah Jariyah (No Longer Accepted) | Daan Foundation', 'Information about Sadaqah Jariyah. Daan Foundation no longer accepts Sadaqah Jariyah as a separate head.' ), // D-054
+		6787 => array( 'Sadaqah: Information | Daan Foundation', 'Information about Sadaqah. Daan Foundation no longer accepts Sadaqah as a separate head.' ), // D-054 7c
+		6788 => array( 'Sadaqah Jariyah: Information | Daan Foundation', 'Information about Sadaqah Jariyah. Daan Foundation no longer accepts Sadaqah Jariyah as a separate head.' ), // D-054 7c
 	);
 }
 foreach ( array( 'rank_math/frontend/title' => 0, 'rank_math/opengraph/facebook/og_title' => 0, 'rank_math/opengraph/twitter/twitter_title' => 0, 'rank_math/frontend/description' => 1, 'rank_math/opengraph/facebook/og_description' => 1, 'rank_math/opengraph/twitter/twitter_description' => 1 ) as $daan_h => $daan_i ) {
