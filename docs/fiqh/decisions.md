@@ -128,3 +128,10 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ## D-058b (owner 2026-12-14): closed products -> home
 - Owner: every closed donation product URL goes 301 (one hop, .htaccess) to the home page, so visitors still land on the site. /product/zakat/, /product/sadaqah/, /product/sadaqah-jariyah/, /product/fitrana-ration-kit/, /product/fidyah-kaffarah/, /product/ration-kit-interest-money/; the old D-036 hops /product/sadqah/, /product/fidya-and-kaffara/, /product/bank-interest/ now also go straight to /. The 6 products are noindex (out of the product sitemap). Products stay in WP (not deleted). Articles stay as they are (owner: no further article changes).
+
+## Survey fixes (owner 2026-12-14)
+- 80G line only in Terms (+ /donate/ PAN note). Removed from 13 posts (7431 7432 7433 7434 7435 7436 7437 7445 7446 7447 7448 7449 7450), FAQ meta 7447, and the shared [daan_rules] / trust-strip shortcodes (products, ration hub, posts). /ramadan/ untouched (shortcodes keep the line there). Still on About and /sadaqah-jariyah/ page text.
+- Titles/meta without prices (inc/survey-seo.php, priority 240): 7432 7431 7525 6544 7449 7436 7446 7450 6967; 6555 meta without Zakat/Sadaqah; 6803 6805 6783 say "Planned". URL, slug, H1, focus keywords unchanged.
+- 6967: the Fidyah/Kaffarah update box (with "support it as Sadaqah", Sadaqat al-Fitr) no longer shown on this post.
+- Closed-cause pages stay open (no redirect): under the "no longer accepts" notice two buttons "Donate a Ration Kit" -> /ration-kit-distribution-india/, "Support our Community Kitchen" -> /community-kitchen/ (zakat, zakat-al-fitr, bank-interest, fidya, kaffarah, kaffara-for-broken-oath-qasam and other posts with the Fidyah/Kaffarah box). /sadaqah/ has no notice, so no buttons.
+- community-queue.jpg: owner approved, stays.

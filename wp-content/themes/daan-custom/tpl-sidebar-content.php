@@ -159,6 +159,8 @@ $page_data = daan_get_page_data( $page_slug );
 							<h3 class="font-bold text-orange-800 mb-1"><?php echo esc_html( $section['heading'] ); ?></h3>
 						<?php endif; ?>
 						<p class="text-sm text-orange-700"><?php echo esc_html( $section['content'] ?? '' ); ?></p>
+						<?php // Survey 2026-12-14: two links under the closed-cause notice.
+						if ( function_exists( 'daan_band_links_html' ) && false !== stripos( $section['content'] ?? '', 'no longer accept' ) && is_page( array( 'zakat', 'zakat-al-fitr', 'bank-interest', 'sadaqah', 'fidya', 'kaffarah' ) ) ) { echo daan_band_links_html(); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					</section>
 
 				<?php elseif ( 'shortcode' === $type ) : ?>
