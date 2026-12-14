@@ -125,3 +125,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Terms 693 (content + Elementor): 40B removed (number gap kept), 40C(b) reference to 40B removed, Section 20 list without "Ration Kit (Interest Money)". Last Updated December 14, 2026.
 - Old orders keep their data. Guard rule d058: bank interest / interest money / sood offered as a way to give = hit (band pages exempt).
 - Restore pack: d:\claude\daan-backups\restore-bank-interest\ + ~/backups-daan/restore-bank-interest/ (KEEP-NO-AUTO-DELETE); scripts/restore/bank-interest/ (apply only on owner words "Bank Interest restore karo").
+
+## D-058b (owner 2026-12-14): closed products -> home
+- Owner: every closed donation product URL goes 301 (one hop, .htaccess) to the home page, so visitors still land on the site. /product/zakat/, /product/sadaqah/, /product/sadaqah-jariyah/, /product/fitrana-ration-kit/, /product/fidyah-kaffarah/, /product/ration-kit-interest-money/; the old D-036 hops /product/sadqah/, /product/fidya-and-kaffara/, /product/bank-interest/ now also go straight to /. The 6 products are noindex (out of the product sitemap). Products stay in WP (not deleted). Articles stay as they are (owner: no further article changes).

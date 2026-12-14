@@ -664,3 +664,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backups: restore pack + ~/backups-daan/d058-20261214/ (posts, Terms).
 
 - D-058 owner follow-up (2026-12-14): owner says only the payment option should have gone; already-made SEO/article edits stay as they are, no further article changes. WP "Main Menu" item 5864 (Bank Interest) deleted (backup ~/backups-daan/d058-20261214/menu-item-5864.json). Main pages (home, donate, appeals, our-work, about, faq, contact, community-kitchen, winter-appeal, ration hub, shop) checked: 0 bank-interest links.
+- D-058b: 9 closed product URLs 301 -> / (one hop, live .htaccess; backups ~/backups-daan/htaccess-before-closed-redirect-20261214 + d:\claude\daan-backups\redirect-closed-20261214\); 6 products noindex, product sitemap now 7 open products; home, /donate/, /bank-interest/, /terms-conditions/ 200. Note: running purge.php with plain php does nothing; run it through wp eval-file.
