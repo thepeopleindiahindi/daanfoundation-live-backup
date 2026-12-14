@@ -858,6 +858,7 @@ add_action( 'admin_menu', function () {
 					<tr><th>Iftar kit price (₹ per kit)</th><td><input type="number" min="1" step="1" style="width:110px" name="daan_iftar_kit_price" value="<?php echo esc_attr( daan_iftar_kit_price() ); ?>"> <span class="description">Ramadan Iftar product (quantity). Iftar is never Fidyah or Fitrana (D-012).</span></td></tr>
 					<tr><th>Iftar kit items</th><td><textarea name="daan_iftar_kit_items" rows="3" cols="60"><?php echo esc_textarea( daan_iftar_kit_items_text() ); ?></textarea></td></tr>
 					<tr><th>Lihaf Daan price (₹ per lihaf)</th><td><input type="number" min="1" step="1" style="width:110px" name="daan_lihaf_price" value="<?php echo esc_attr( daan_lihaf_price() ); ?>"> <span class="description">Lihaf Daan (Winter Quilt) product, D-053.</span></td></tr>
+					<tr><th>Blanket Daan price (₹ per blanket)</th><td><input type="number" min="1" step="1" style="width:110px" name="daan_blanket_price" value="<?php echo esc_attr( daan_blanket_price() ); ?>"> <span class="description">Blanket Daan (Winter Blanket) product, D-057. Same winter season as Lihaf Daan.</span></td></tr>
 					<tr><th>Winter season (MM-DD to MM-DD, every year)</th><td><input type="text" style="width:80px" name="daan_winter_start" value="<?php echo esc_attr( daan_winter_md( 'start' ) ); ?>"> to <input type="text" style="width:80px" name="daan_winter_end" value="<?php echo esc_attr( daan_winter_md( 'end' ) ); ?>"> <span class="description">Lihaf Daan is open only inside these dates (IST); outside, the page stays live with a "reopens" line.</span></td></tr>
 					<tr><th>Ration kit price (₹ per kit)</th><td><input type="number" min="1" step="1" style="width:110px" name="daan_kit_price" value="<?php echo esc_attr( daan_kit_price() ); ?>"> <span class="description">All three ration kit products: Ration Kit (Zakat/Sadaqah), Ration Kit (Interest Money) and Fitrana Ration Kit.</span></td></tr>
 					<tr><th>Community Kitchen meal price (₹ per meal)</th><td><input type="number" min="1" step="1" style="width:110px" name="daan_meal_price" value="<?php echo esc_attr( daan_meal_price() ); ?>"> <span class="description">Donation forms: Community Kitchen is chosen as a number of meals.</span></td></tr>
@@ -1104,6 +1105,7 @@ add_action( 'admin_init', function () {
 	register_setting( 'daan_ot_automation', 'daan_kit_price', array( 'type' => 'integer', 'default' => 1536, 'sanitize_callback' => $positive( 1536 ) ) );
 	register_setting( 'daan_ot_automation', 'daan_iftar_kit_price', array( 'type' => 'integer', 'default' => 91, 'sanitize_callback' => $positive( 91 ) ) );
 	register_setting( 'daan_ot_automation', 'daan_lihaf_price', array( 'type' => 'integer', 'default' => 1000, 'sanitize_callback' => $positive( 1000 ) ) );
+	register_setting( 'daan_ot_automation', 'daan_blanket_price', array( 'type' => 'integer', 'default' => 450, 'sanitize_callback' => $positive( 450 ) ) ); // D-057
 	foreach ( array( 'daan_winter_start' => '11-01', 'daan_winter_end' => '02-15' ) as $daan_w_opt => $daan_w_def ) {
 		register_setting( 'daan_ot_automation', $daan_w_opt, array( 'type' => 'string', 'default' => $daan_w_def, 'sanitize_callback' => function ( $v ) use ( $daan_w_def ) {
 			$v = trim( (string) $v );
@@ -1152,6 +1154,17 @@ function daan_lihaf_price() {
 	return $price > 0 ? $price : 1000;
 }
 
+/** D-057 (owner, 2026-12-14): Blanket Daan (Winter Blanket) price per blanket, from the setting. */
+function daan_blanket_price() {
+	$price = (int) get_option( 'daan_blanket_price', 450 );
+	return $price > 0 ? $price : 450;
+}
+
+/** D-057: the two winter kit types (open only in the winter season). */
+function daan_is_winter_kit( $type ) {
+	return in_array( $type, array( 'lihaf', 'blanket' ), true );
+}
+
 /** Winter season start/end as MM-DD (settings; default 1 Nov – 15 Feb, every year). */
 function daan_winter_md( $which ) {
 	$def = 'start' === $which ? '11-01' : '02-15';
@@ -1186,6 +1199,11 @@ function daan_lihaf_description() {
 	return 'A thick cotton quilt filled with 3–5 kg of mixed cotton, stitched so the filling stays in place — warmer than a blanket — made locally in Amroha for families facing cold winter nights.';
 }
 
+/** D-057: no specs until the owner gives them (no weight, number or limit). */
+function daan_blanket_description() {
+	return 'A warm blanket for a person in need this winter.';
+}
+
 function daan_iftar_kit_items_text() {
 	$text = trim( (string) get_option( 'daan_iftar_kit_items', '' ) );
 	return '' !== $text ? $text : 'Veg Biryani (full plate) · 2 Dates · 1 Banana or seasonal fruit · 1 Egg · 1 Soft drink (when a soft drink is not available, an extra egg is given instead — 2 eggs in total)';
@@ -1196,6 +1214,9 @@ add_shortcode( 'daan_iftar_kit_price', function () {
 } );
 add_shortcode( 'daan_lihaf_price', function () { // D-054: Terms 40E, price from the setting.
 	return daan_rupees( daan_lihaf_price() );
+} );
+add_shortcode( 'daan_blanket_price', function () { // D-057
+	return daan_rupees( daan_blanket_price() );
 } );
 add_shortcode( 'daan_iftar_kit_items', function () {
 	return esc_html( daan_iftar_kit_items_text() );
@@ -1218,6 +1239,9 @@ function daan_kit_type( $product_id ) {
 	}
 	if ( $product_id === (int) get_option( 'daan_kit_lihaf_product', 0 ) ) {
 		return 'lihaf';
+	}
+	if ( $product_id === (int) get_option( 'daan_kit_blanket_product', 0 ) ) {
+		return 'blanket'; // D-057
 	}
 	if ( $product_id === (int) get_option( 'daan_kit_general_product', 0 ) ) {
 		return 'general';
@@ -1260,7 +1284,8 @@ function daan_fixed_causes() {
 		'Ration Kit (Interest Money)' => array( 'unit' => $kit, 'one' => 'kit', 'many' => 'kits', 'kit' => 'interest', 'fund' => false ),
 		'Fitrana Ration Kit'          => array( 'unit' => $kit, 'one' => 'kit', 'many' => 'kits', 'kit' => 'fitrana', 'fund' => false ),
 	);
-	if ( daan_winter_now() ) { // D-053: Lihaf Daan only in the winter season.
+	if ( daan_winter_now() ) { // D-053 / D-057: Blanket Daan and Lihaf Daan only in the winter season.
+		$out['Blanket Daan (Winter)'] = array( 'unit' => daan_blanket_price(), 'one' => 'blanket', 'many' => 'blankets', 'kit' => 'blanket', 'fund' => false, 'max' => 50 );
 		$out['Lihaf Daan (Winter)'] = array( 'unit' => daan_lihaf_price(), 'one' => 'lihaf', 'many' => 'lihaf', 'kit' => 'lihaf', 'fund' => false, 'max' => 50 );
 	}
 	return $out;
@@ -1280,6 +1305,9 @@ function daan_kit_unit_price( $type ) {
 	if ( 'lihaf' === $type ) {
 		return daan_lihaf_price();
 	}
+	if ( 'blanket' === $type ) {
+		return daan_blanket_price();
+	}
 	return 'iftar' === $type ? daan_iftar_kit_price() : daan_kit_price();
 }
 
@@ -1287,6 +1315,9 @@ function daan_kit_unit_price( $type ) {
 function daan_kit_unit_words( $type ) {
 	if ( 'lihaf' === $type ) {
 		return array( 'lihaf', 'lihaf' );
+	}
+	if ( 'blanket' === $type ) {
+		return array( 'blanket', 'blankets' );
 	}
 	return 'meal' === $type ? array( 'meal', 'meals' ) : array( 'kit', 'kits' );
 }
@@ -1297,16 +1328,19 @@ function daan_kit_qty_label( $type ) {
 	if ( 'lihaf' === $type ) {
 		return 'Number of lihaf';
 	}
+	if ( 'blanket' === $type ) {
+		return 'Number of blankets';
+	}
 	return 'iftar' === $type ? 'Number of iftar kits' : 'Number of kits';
 }
 
 function daan_kit_cause( $type ) {
-	$causes = array( 'interest' => 'Ration Kit (Interest Money)', 'fitrana' => 'Zakat al-Fitr', 'iftar' => 'Ramadan Iftar', 'general' => 'Ration Kit', 'meal' => 'Community Kitchen', 'lihaf' => 'Lihaf Daan (Winter)' );
+	$causes = array( 'interest' => 'Ration Kit (Interest Money)', 'fitrana' => 'Zakat al-Fitr', 'iftar' => 'Ramadan Iftar', 'general' => 'Ration Kit', 'meal' => 'Community Kitchen', 'lihaf' => 'Lihaf Daan (Winter)', 'blanket' => 'Blanket Daan (Winter)' );
 	return $causes[ $type ] ?? '';
 }
 
 function daan_kit_url( $type ) {
-	$options = array( 'interest' => 'daan_kit_interest_product', 'fitrana' => 'daan_kit_fitrana_product', 'iftar' => 'daan_kit_iftar_product', 'general' => 'daan_kit_general_product', 'lihaf' => 'daan_kit_lihaf_product' );
+	$options = array( 'interest' => 'daan_kit_interest_product', 'fitrana' => 'daan_kit_fitrana_product', 'iftar' => 'daan_kit_iftar_product', 'general' => 'daan_kit_general_product', 'lihaf' => 'daan_kit_lihaf_product', 'blanket' => 'daan_kit_blanket_product' );
 	$id      = isset( $options[ $type ] ) ? (int) get_option( $options[ $type ], 0 ) : 0;
 	return $id ? get_permalink( $id ) : home_url( '/donate/' );
 }
@@ -1326,8 +1360,8 @@ add_filter( 'woocommerce_is_sold_individually', function ( $individually, $produ
 
 /** Most kits in one donation: the site's upper limit (₹10,00,000) divided by the kit price. */
 function daan_kit_max_qty( $type = 'interest' ) {
-	if ( 'lihaf' === $type ) {
-		return 50; // D-053
+	if ( daan_is_winter_kit( $type ) ) {
+		return 50; // D-053 / D-057
 	}
 	$limit = defined( 'DAAN_MAX_DONATION' ) ? DAAN_MAX_DONATION : 1000000;
 	return max( 1, (int) floor( $limit / daan_kit_unit_price( $type ) ) );
@@ -1516,10 +1550,10 @@ add_shortcode( 'daan_iftar_buy', function () {
 
 /* ---- D-053: Lihaf Daan open only in the winter season (like the D-043 Ramadan switch) ---- */
 add_filter( 'woocommerce_is_purchasable', function ( $ok, $product ) {
-	return ( $product && 'lihaf' === daan_kit_type( $product->get_id() ) && ! daan_winter_now() ) ? false : $ok;
+	return ( $product && daan_is_winter_kit( daan_kit_type( $product->get_id() ) ) && ! daan_winter_now() ) ? false : $ok;
 }, 20, 2 );
 add_filter( 'woocommerce_add_to_cart_validation', function ( $ok, $product_id ) {
-	if ( 'lihaf' === daan_kit_type( $product_id ) && ! daan_winter_now() ) {
+	if ( daan_is_winter_kit( daan_kit_type( $product_id ) ) && ! daan_winter_now() ) {
 		wc_add_notice( daan_winter_reopens_line(), 'error' );
 		return false;
 	}
@@ -1530,14 +1564,14 @@ add_action( 'woocommerce_check_cart_items', function () {
 		return;
 	}
 	foreach ( WC()->cart->get_cart() as $item ) {
-		if ( 'lihaf' === daan_kit_type( $item['product_id'] ) ) {
+		if ( daan_is_winter_kit( daan_kit_type( $item['product_id'] ) ) ) {
 			wc_add_notice( daan_winter_reopens_line(), 'error' );
 			return;
 		}
 	}
 } );
 add_action( 'woocommerce_single_product_summary', function () {
-	if ( 'lihaf' !== daan_kit_type( get_queried_object_id() ) || daan_winter_now() ) {
+	if ( ! daan_is_winter_kit( daan_kit_type( get_queried_object_id() ) ) || daan_winter_now() ) {
 		return;
 	}
 	echo '<p class="daan-ck-ramadan" role="status" style="border-left:4px solid #1E40AF;background:#EFF6FF;color:#1E3A8A;padding:10px 14px;border-radius:8px;margin:0 0 18px;font-weight:700;">' . esc_html( daan_winter_reopens_line() ) . '</p>';
@@ -1545,30 +1579,34 @@ add_action( 'woocommerce_single_product_summary', function () {
 
 // D-053a: "₹1,000" (no paise) on the Lihaf Daan product, as elsewhere on the site.
 add_filter( 'woocommerce_get_price_html', function ( $html, $product ) {
-	if ( $product && 'lihaf' === daan_kit_type( $product->get_id() ) ) {
-		return wc_price( daan_lihaf_price(), array( 'decimals' => 0 ) );
+	if ( $product && daan_is_winter_kit( daan_kit_type( $product->get_id() ) ) ) {
+		return wc_price( daan_kit_unit_price( daan_kit_type( $product->get_id() ) ), array( 'decimals' => 0 ) );
 	}
 	return $html;
 }, 20, 2 );
 
-/** [daan_lihaf_buy]: number of lihaf + button to the cart (season); outside the season only the "reopens" line. */
-add_shortcode( 'daan_lihaf_buy', function () {
-	$id = (int) get_option( 'daan_kit_lihaf_product', 0 );
+/** [daan_lihaf_buy] / [daan_blanket_buy]: number + button to the cart (season); outside the season only the "reopens" line. D-057: one card for both. */
+function daan_winter_buy_html( $type, $note = '' ) {
+	$id = (int) get_option( 'daan_kit_' . $type . '_product', 0 );
 	if ( ! $id ) {
 		return '';
 	}
-	$price = daan_lihaf_price();
+	$price = daan_kit_unit_price( $type );
+	$name  = 'blanket' === $type ? 'Blanket Daan (Winter Blanket)' : 'Lihaf Daan (Winter Quilt)';
+	$one   = 'blanket' === $type ? 'blanket' : 'lihaf';
+	$desc  = 'blanket' === $type ? daan_blanket_description() : daan_lihaf_description();
 	ob_start();
 	?>
 	<div style="border:2px solid #FDBA74;border-radius:16px;padding:20px;margin:0 0 16px;background:#FFF7ED;">
-		<p style="margin:0 0 6px;font-weight:700;font-size:1.125rem;">Lihaf Daan (Winter Quilt): <?php echo daan_rupees( $price ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> per lihaf</p>
-		<p style="margin:0 0 12px;"><?php echo esc_html( daan_lihaf_description() ); ?></p>
+		<p style="margin:0 0 6px;font-weight:700;font-size:1.125rem;"><?php echo esc_html( $name ); ?>: <?php echo daan_rupees( $price ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> per <?php echo esc_html( $one ); ?></p>
+		<?php if ( '' !== $note ) : ?><p style="margin:0 0 6px;font-weight:600;color:#9A3412;"><?php echo esc_html( $note ); ?></p><?php endif; ?>
+		<p style="margin:0 0 12px;"><?php echo esc_html( $desc ); ?></p>
 		<?php if ( daan_winter_now() ) : ?>
 		<form method="post" action="<?php echo esc_url( get_permalink( $id ) ); ?>">
 			<input type="hidden" name="quantity" value="1" class="daan-lihaf-qty">
 			<div class="daan-lihaf-stepper" style="margin:0 0 12px;"></div>
-			<script>(function(){var f=document.currentScript.closest('form'),box=f.querySelector('.daan-lihaf-stepper'),q=f.querySelector('.daan-lihaf-qty');function mk(){if(typeof window.daanStepper!=='function')return false;box.appendChild(window.daanStepper({label:'Number of lihaf',note:'<?php echo esc_js( '₹' . number_format_i18n( $price ) ); ?> per lihaf',unit:<?php echo (int) $price; ?>,max:50,value:1,onChange:function(n){q.value=n;}}));return true;}if(!mk())document.addEventListener('DOMContentLoaded',mk);})();</script>
-			<button type="submit" name="add-to-cart" value="<?php echo (int) $id; ?>" style="border:none;border-radius:9999px;background:#C2410C;color:#fff;padding:12px 24px;font-weight:700;cursor:pointer;">Donate a Lihaf</button>
+			<script>(function(){var f=document.currentScript.closest('form'),box=f.querySelector('.daan-lihaf-stepper'),q=f.querySelector('.daan-lihaf-qty');function mk(){if(typeof window.daanStepper!=='function')return false;box.appendChild(window.daanStepper({label:'<?php echo esc_js( daan_kit_qty_label( $type ) ); ?>',note:'<?php echo esc_js( '₹' . number_format_i18n( $price ) . ' per ' . $one ); ?>',unit:<?php echo (int) $price; ?>,max:50,value:1,onChange:function(n){q.value=n;}}));return true;}if(!mk())document.addEventListener('DOMContentLoaded',mk);})();</script>
+			<button type="submit" name="add-to-cart" value="<?php echo (int) $id; ?>" style="border:none;border-radius:9999px;background:#C2410C;color:#fff;padding:12px 24px;font-weight:700;cursor:pointer;">Donate a <?php echo esc_html( 'blanket' === $type ? 'Blanket' : 'Lihaf' ); ?></button>
 		</form>
 		<?php else : ?>
 		<p style="margin:0;font-weight:700;color:#1E3A8A;"><?php echo esc_html( daan_winter_reopens_line() ); ?></p>
@@ -1576,6 +1614,17 @@ add_shortcode( 'daan_lihaf_buy', function () {
 	</div>
 	<?php
 	return ob_get_clean();
+}
+add_shortcode( 'daan_lihaf_buy', function ( $atts ) {
+	return daan_winter_buy_html( 'lihaf', (string) ( $atts['note'] ?? '' ) );
+} );
+add_shortcode( 'daan_blanket_buy', function ( $atts ) {
+	return daan_winter_buy_html( 'blanket', (string) ( $atts['note'] ?? '' ) );
+} );
+/** [daan_winter_cards]: D-057 /winter-appeal/ — Blanket Daan first, Lihaf Daan second, side by side (stack on mobile). */
+add_shortcode( 'daan_winter_cards', function () {
+	return '<div class="daan-winter-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:stretch;">'
+		. daan_winter_buy_html( 'blanket' ) . daan_winter_buy_html( 'lihaf', 'For harsh cold' ) . '</div>';
 } );
 
 // Old product URLs stay LIVE and indexed (owner, 2026-11-21, D-032: old URLs are our property). Same title, meta,

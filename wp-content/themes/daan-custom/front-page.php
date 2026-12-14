@@ -25,7 +25,7 @@ get_header();
 // D-048: ration hero all year; Iftar hero only while daan_ramadan_now() (D-043 dates).
 // D-053a (owner, 2026-12-14): second slide "Lihaf Daan" only in the winter season (daan_winter_now()). Same markup and classes.
 $daan_iftar_price = function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_iftar_kit_price', 91 ) : '₹91';
-$daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() && function_exists( 'daan_lihaf_price' );
+$daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() && function_exists( 'daan_lihaf_price' ) && function_exists( 'daan_blanket_price' );
 ?>
 <section class="hero hero-iftar<?php echo $daan_hs_winter ? ' daan-hs' : ''; ?>" aria-labelledby="hero-iftar-title"<?php echo $daan_hs_winter ? ' aria-roledescription="carousel"' : ''; ?>>
     <?php if ( $daan_hs_winter ) : ?><div class="daan-hs-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2"><?php endif; ?>
@@ -68,15 +68,15 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     <?php endif; ?>
     <?php if ( $daan_hs_winter ) : ?></div>
     <div class="daan-hs-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" hidden>
-    <div class="hero-iftar-media daan-hs-panel" aria-hidden="true"><span>लिहाफ़ दान</span></div><?php /* D-053a: no photo until the owner's real lihaf photo (existing photos show faces). */ ?>
+    <div class="hero-iftar-media daan-hs-panel" aria-hidden="true"><span>कंबल · लिहाफ़</span></div><?php /* D-053a: no photo until the owner's real lihaf photo (existing photos show faces). */ ?>
     <div class="hero-iftar-shade" aria-hidden="true"></div>
     <div class="hero-iftar-text">
         <div class="hero-iftar-inner">
-            <p class="daan-hs-title">Lihaf Daan: a warm quilt for a family this winter.</p>
-            <p class="hero-iftar-sub">A thick cotton lihaf, made locally in Amroha · Warmer than a blanket</p>
-            <div class="hero-iftar-btns">
-                <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/lihaf-daan/' ) ); ?>">Donate a Lihaf (<?php echo esc_html( daan_menu_price( 'daan_lihaf_price', 1000 ) ); ?>)</a>
-                <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/winter-appeal/' ) ); ?>">Winter Relief</a>
+            <p class="daan-hs-title">Winter Relief: a warm blanket or a lihaf this winter.</p>
+            <p class="hero-iftar-sub">A blanket for a person in need · A cotton lihaf for harsh cold</p>
+            <div class="hero-iftar-btns"><?php /* D-057: blanket + lihaf */ ?>
+                <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/blanket-daan/' ) ); ?>">Donate a Blanket (<?php echo esc_html( daan_menu_price( 'daan_blanket_price', 450 ) ); ?>)</a>
+                <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/product/lihaf-daan/' ) ); ?>">Lihaf Daan (<?php echo esc_html( daan_menu_price( 'daan_lihaf_price', 1000 ) ); ?>)</a>
             </div>
             <?php daan_hs_controls( 1 ); ?>
         </div>
@@ -190,14 +190,17 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 array( 'Donate Ration Kit', 'A complete ration kit for a family in need — ' . daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit', '/product/ration-kit-donation/', 'linear-gradient(135deg, #06B6D4, #0D9488)', 3 ),
                 array( 'Community Kitchen', 'A hot meal for anyone in need — ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/community-kitchen/', 'linear-gradient(135deg, #F59E0B, #EA580C)', 0 ),
                 array( 'Bank Interest → Ration Kit', 'Give bank interest as a ration kit for a family', '/product/ration-kit-interest-money/', 'linear-gradient(135deg, #8B5CF6, #7C3AED)', 4 ),
-                array( 'Winter Relief', 'A warm cotton lihaf for families in the cold', '/winter-appeal/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 1 ),
                 array( 'Where Most Needed', 'Let us use your gift where the need is greatest', '/where-most-needed/', 'linear-gradient(135deg, #F97316, #EA580C)', 5 ),
             );
-            if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053: seasonal card, winter only
-                array_splice( $qa_items, 2, 0, array( array( 'Lihaf Daan (Winter Quilt)', 'A warm cotton quilt for a family — ' . daan_menu_price( 'daan_lihaf_price', 1000 ) . ' per lihaf', '/product/lihaf-daan/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 1 ) ) );
+            // D-059 (owner, 2026-12-14): Winter first (in season), then Ration Kit, Community Kitchen ... Iftar last.
+            $qa_winter = array( 'Winter Relief', 'A blanket (' . daan_menu_price( 'daan_blanket_price', 450 ) . ') or a lihaf (' . daan_menu_price( 'daan_lihaf_price', 1000 ) . ') for people in the cold', '/winter-appeal/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 1 );
+            if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) {
+                array_unshift( $qa_items, $qa_winter );
+            } else {
+                $qa_items[] = $qa_winter;
             }
             if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) {
-                array_splice( $qa_items, 2, 0, array( array( 'Ramadan Iftar Appeal', 'Iftar meals for those fasting in need', '/ramadan/', 'linear-gradient(135deg, #F43F5E, #E11D48)', 2 ) ) );
+                $qa_items[] = array( 'Ramadan Iftar Appeal', 'Iftar meals for those fasting in need', '/ramadan/', 'linear-gradient(135deg, #F43F5E, #E11D48)', 2 );
             }
             foreach ( $qa_items as $qa ) : ?>
                 <a href="<?php echo esc_url( home_url( $qa[2] ) ); ?>" class="qa-card">
@@ -246,9 +249,15 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             $campaigns = array(
                 array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Donate' ),
                 array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/food-distribution-ramadan.jpg', '/community-kitchen/', '/product/community-kitchen/', 'Donate' ),
-                array( 'Winter Relief', 'A warm cotton lihaf for families in the cold', '/images/community-queue.jpg', '/winter-appeal/', '/product/lihaf-daan/', 'Donate' ),
                 array( 'Ramadan Iftar', '200–300 people every day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
             );
+            // D-059: Winter first in season (blanket + lihaf), otherwise before Iftar; Iftar always last.
+            $c_winter = array( 'Winter Relief', 'A blanket (' . daan_menu_price( 'daan_blanket_price', 450 ) . ') or a lihaf (' . daan_menu_price( 'daan_lihaf_price', 1000 ) . ') for people in the cold', '/images/community-queue.jpg', '/winter-appeal/', '/winter-appeal/', 'Donate' );
+            if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) {
+                array_unshift( $campaigns, $c_winter );
+            } else {
+                array_splice( $campaigns, count( $campaigns ) - 1, 0, array( $c_winter ) );
+            }
             foreach ( $campaigns as $c ) : ?>
                 <div class="campaign-card">
                     <a href="<?php echo esc_url( home_url( $c[3] ) ); ?>" class="campaign-image-wrap" tabindex="-1" aria-hidden="true">
@@ -322,7 +331,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════ -->
-<!-- EMERGENCY APPEAL — Ration Kits (owner, 2026-11-23) + Community Kitchen -->
+<!-- EMERGENCY APPEAL — D-059: Winter Relief (in season) + Ration Kit only -->
 <!-- ═══════════════════════════════════════════════════════════════════ -->
 <?php $daan_rk = function_exists( 'daan_ration_appeal' ) ? daan_ration_appeal() : null; ?>
 <section class="section daan-emergency" style="padding-top:2rem;padding-bottom:2rem;">
@@ -332,6 +341,22 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             <a href="<?php echo esc_url( home_url( '/appeals/' ) ); ?>" style="font-weight:700;color:#C2410C;text-decoration:none;">View all appeals →</a>
         </div>
         <div class="daan-emergency-grid">
+            <?php if ( function_exists( 'daan_winter_now' ) && daan_winter_now() && function_exists( 'daan_blanket_price' ) ) : // D-059: Winter Relief first, in season only ?>
+            <div class="daan-emergency-card">
+                <div aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:flex-start;padding-top:2.5rem;justify-content:center;background:linear-gradient(135deg,#1E40AF,#4F46E5);color:#fff;font-size:2rem;font-weight:800;">कंबल · लिहाफ़</div><?php /* D-059: no photo (existing photos show children's faces, D-052) */ ?>
+                <div class="gradient-overlay-dark daan-emergency-shade"></div>
+                <div class="daan-emergency-body">
+                    <span class="daan-emergency-tag">Urgent</span>
+                    <h3>Winter Relief</h3>
+                    <p>A warm blanket for a person in need this winter, or a cotton lihaf for harsh cold.</p>
+                    <p class="daan-emergency-price">Blanket <?php echo esc_html( daan_menu_price( 'daan_blanket_price', 450 ) ); ?> · Lihaf <?php echo esc_html( daan_menu_price( 'daan_lihaf_price', 1000 ) ); ?></p>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                        <a class="daan-emergency-btn" href="<?php echo esc_url( home_url( '/product/blanket-daan/' ) ); ?>">Donate a Blanket</a>
+                        <a class="daan-emergency-btn" href="<?php echo esc_url( home_url( '/product/lihaf-daan/' ) ); ?>">Donate a Lihaf</a>
+                    </div>
+                </div>
+            </div>
+            <?php endif; ?>
             <?php if ( $daan_rk ) : ?>
             <div class="daan-emergency-card">
                 <img src="/images/hero-p-ration-warehouse-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-ration-warehouse.webp' ) ); ?>" sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" alt="<?php echo esc_attr( daan_ration_photo()['alt'] ); ?>" width="800" height="500" loading="lazy" decoding="async">
@@ -345,18 +370,6 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 </div>
             </div>
             <?php endif; ?>
-            <div class="daan-emergency-card">
-                <img src="<?php echo esc_url( home_url( '/images/food-distribution-ramadan.jpg' ) ); ?>" alt="Meals being served at Daan Foundation's Community Kitchen" loading="lazy">
-                <div class="gradient-overlay-dark daan-emergency-shade"></div>
-                <div class="daan-emergency-body">
-                    <span class="daan-emergency-tag">Urgent</span>
-                    <h3>Community Kitchen</h3>
-                    <p>Every day, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need.</p>
-                    <p class="daan-ck-ramadan-line" style="font-size:0.875rem;opacity:0.95;"><?php echo esc_html( daan_ck_closed_line() ); ?></p>
-                    <p class="daan-emergency-price"><?php echo esc_html( daan_menu_price( 'daan_meal_price', 60 ) ); ?> per meal</p>
-                    <a class="daan-emergency-btn" href="<?php echo esc_url( home_url( '/product/community-kitchen/' ) ); ?>">Donate</a>
-                </div>
-            </div>
         </div>
     </div>
 </section>

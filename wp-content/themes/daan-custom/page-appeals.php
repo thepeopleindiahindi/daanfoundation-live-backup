@@ -37,7 +37,21 @@ get_header();
 		// ready to re-enable by flipping the flag back to true). Nothing here
 		// reads from a CMS/status field; this array *is* the source of truth.
 		$daan_rk = function_exists( 'daan_ration_appeal' ) ? daan_ration_appeal() : null;
+		// D-059 (owner, 2026-12-14): Emergency = Winter Relief (in season only) + Ration Kit; then Community Kitchen; Iftar last.
+		$daan_winter_on = function_exists( 'daan_winter_now' ) && daan_winter_now() && function_exists( 'daan_blanket_price' );
 		$emergency_appeals = array(
+			array(
+				'active' => $daan_winter_on,
+				'title'  => 'Winter Relief',
+				'image'  => '', // no photo: existing photos show children's faces (D-052); blue panel instead
+				'panel'  => 'कंबल · लिहाफ़',
+				'alt'    => '',
+				'urgent' => true,
+				'desc'   => 'A warm blanket for a person in need this winter, or a cotton lihaf for harsh cold.',
+				'price'  => $daan_winter_on ? 'Blanket ' . daan_menu_price( 'daan_blanket_price', 450 ) . ' · Lihaf ' . daan_menu_price( 'daan_lihaf_price', 1000 ) : '',
+				'href'   => '/winter-appeal/',
+				'button' => 'Donate a Blanket or Lihaf',
+			),
 			array(
 				'active' => (bool) $daan_rk,
 				'title'  => $daan_rk ? $daan_rk['title'] : '',
@@ -50,46 +64,36 @@ get_header();
 				'href'   => '/product/ration-kit-donation/',
 				'button' => 'Donate Ration Kit',
 			),
+		);
+		$more_appeals = array(
 			array(
 				'active' => true,
 				'title'  => 'Community Kitchen Daily Meals',
 				'desc'   => 'Every day, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need.',
+				'price'  => daan_menu_price( 'daan_meal_price', 60 ) . ' per meal',
 				'href'   => '/product/community-kitchen/',
 				'image'  => '/images/food-distribution-ramadan.jpg',
 				'alt'    => 'Community Kitchen daily meals distribution',
-				'urgent' => true,
-				'raised' => 75000,
-				'target' => 100000,
-			),
-			array(
-				'active' => false, // paused 29 July 2026 -- set to true to bring back
-				'title'  => 'Winter Relief 2026',
-				'image'  => '/images/extra-4.jpg',
-				'alt'    => 'Winter Relief 2026 distribution',
 				'urgent' => false,
-				'raised' => 20000,
-				'target' => 50000,
 			),
 			array(
-				'active' => false, // paused 29 July 2026 -- set to true to bring back
-				'title'  => 'Ramadan Iftar 2026',
+				'active' => true,
+				'title'  => 'Ramadan Iftar',
+				'desc'   => '200–300 people every day in Ramadan, after Asr at our kitchen in Amroha.',
+				'price'  => daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' per kit',
+				'href'   => '/ramadan/',
 				'image'  => '/images/iftaar-distribution.jpg',
-				'alt'    => 'Ramadan Iftar 2026 meal distribution',
-				'urgent' => true,
-				'raised' => 60000,
-				'target' => 100000,
+				'alt'    => 'Iftar being served at Daan Foundation in Ramadan',
+				'urgent' => false,
+				'button' => 'Donate Iftar',
 			),
 		);
 		?>
-		<div class="appeals-grid" style="display:grid;grid-template-columns:1fr;gap:24px;">
-			<?php foreach ( $emergency_appeals as $appeal ) :
-				if ( empty( $appeal['active'] ) ) {
-					continue;
-				}
-			?>
+		<?php $daan_appeal_card = function ( $appeal ) { ?>
 				<div style="background:#fff;border-radius:16px;box-shadow:0 10px 15px -3px rgba(0,0,0,0.1);overflow:hidden;">
 					<div style="position:relative;height:200px;overflow:hidden;">
-						<img src="<?php echo esc_url( $appeal['image'] ); ?>"<?php if ( ! empty( $appeal['srcset'] ) ) : ?> srcset="<?php echo esc_attr( $appeal['srcset'] ); ?>" sizes="(min-width: 768px) 50vw, calc(100vw - 32px)"<?php endif; ?> alt="<?php echo esc_attr( $appeal['alt'] ); ?>" width="800" height="600" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
+						<?php if ( ! empty( $appeal['panel'] ) ) : ?><div aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1E40AF,#4F46E5);color:#fff;font-size:2rem;font-weight:800;"><?php echo esc_html( $appeal['panel'] ); ?></div><?php else : ?>
+						<img src="<?php echo esc_url( $appeal['image'] ); ?>"<?php if ( ! empty( $appeal['srcset'] ) ) : ?> srcset="<?php echo esc_attr( $appeal['srcset'] ); ?>" sizes="(min-width: 768px) 50vw, calc(100vw - 32px)"<?php endif; ?> alt="<?php echo esc_attr( $appeal['alt'] ); ?>" width="800" height="600" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"><?php endif; ?>
 						<?php if ( ! empty( $appeal['urgent'] ) ) : ?>
 							<div style="position:absolute;top:12px;right:12px;background:#B91C1C;color:#fff;border-radius:9999px;padding:4px 12px;font-size:0.75rem;font-weight:700;">Urgent</div>
 						<?php endif; ?>
@@ -102,7 +106,21 @@ get_header();
 						<a href="<?php echo esc_url( $appeal['href'] ?? '/donate/' ); ?>" style="display:inline-flex;align-items:center;gap:6px;border-radius:9999px;background:#C2410C;padding:10px 24px;font-weight:700;color:#fff;text-decoration:none;font-size:0.875rem;transition:background 0.2s;" onmouseover="this.style.background='#9A3412'" onmouseout="this.style.background='#C2410C'"><?php echo esc_html( $appeal['button'] ?? 'Donate Now' ); ?></a>
 					</div>
 				</div>
-			<?php endforeach; ?>
+		<?php }; ?>
+		<div class="appeals-grid" style="display:grid;grid-template-columns:1fr;gap:24px;">
+			<?php foreach ( $emergency_appeals as $appeal ) {
+				if ( ! empty( $appeal['active'] ) ) {
+					$daan_appeal_card( $appeal );
+				}
+			} ?>
+		</div>
+		<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:24px 0 8px;text-align:center;">More Appeals</h2>
+		<div class="appeals-grid" style="display:grid;grid-template-columns:1fr;gap:24px;">
+			<?php foreach ( $more_appeals as $appeal ) {
+				if ( ! empty( $appeal['active'] ) ) {
+					$daan_appeal_card( $appeal );
+				}
+			} ?>
 		</div>
 	</div>
 </div>
@@ -121,8 +139,9 @@ get_header();
 						</svg>
 					</div>
 					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Winter Relief</h3>
-					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">A warm cotton lihaf for families in need during the cold months.</p>
-					<a href="/product/lihaf-daan/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;">Donate a Lihaf →</a>
+					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">A warm blanket for a person in need, or a cotton lihaf for harsh cold.</p>
+					<a href="/product/blanket-daan/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;">Donate a Blanket →</a>
+					<a href="/product/lihaf-daan/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;margin-left:12px;">Donate a Lihaf →</a>
 				</div>
 				<div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05);">
 					<div style="width:56px;height:56px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">

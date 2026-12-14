@@ -44,6 +44,7 @@ function daan_get_page_data( $slug ) {
 
 	// D-053: Lihaf Daan (price and text from the plugin settings).
 	$lihaf_price = '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 );
+	$blanket_price = '₹' . number_format_i18n( function_exists( 'daan_blanket_price' ) ? daan_blanket_price() : 450 ); // D-057
 	$lihaf_desc  = function_exists( 'daan_lihaf_description' ) ? daan_lihaf_description() : '';
 	$lihaf_season = function_exists( 'daan_winter_season_text' ) ? daan_winter_season_text() : '1 November to 15 February';
 	$lihaf_reopen = function_exists( 'daan_winter_reopens_line' ) ? daan_winter_reopens_line() : 'Winter Relief reopens on 1 November.';
@@ -814,22 +815,22 @@ function daan_get_page_data( $slug ) {
 		),
 
 		'winter-appeal' => array(
-			'title'         => 'Winter Relief', // D-053a: shown as Winter Relief; URL /winter-appeal/ unchanged
-			'subtitle'      => 'Warmth for families in need this winter',
+			'title'         => 'Blanket Donation for the Poor', // D-057 (owner): blanket is the SEO focus; URL /winter-appeal/ unchanged
+			'subtitle'      => 'Winter Relief: a warm blanket or a lihaf for people in need this winter',
 			'gradient'      => 'from-blue-800 to-indigo-900',
 			'image'         => '',
-			'default_cause' => ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) ? 'lihaf' : 'where-needed', // D-053a
+			'default_cause' => ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) ? 'blanket' : 'where-needed', // D-053a / D-057
 			'sections'      => array(
-				array( // D-053 (owner, 2026-12-14): Lihaf Daan card; donate in the winter season only.
+				array( // D-057 (owner, 2026-12-14): Blanket Daan first, Lihaf Daan second; donate in the winter season only.
 					'type'    => 'shortcode',
-					'heading' => 'Lihaf Daan (Winter Quilt)',
-					'code'    => '[daan_lihaf_buy]',
+					'heading' => 'Blanket Daan and Lihaf Daan',
+					'code'    => '[daan_winter_cards]',
 				),
 				array(
 					'type'       => 'text',
-					'heading'    => 'Why a lihaf, not a blanket',
+					'heading'    => 'Blanket or lihaf?',
 					'paragraphs' => array(
-						'In Amroha, night temperatures in December and January often fall below 10°C. A thin blanket is not enough for a family sleeping in a cold room. A lihaf filled with cotton is much warmer than a blanket, so we give a lihaf.',
+						'A blanket is a warm cover for a person in need this winter. In Amroha, night temperatures in December and January often fall below 10°C. For the harshest cold, a lihaf filled with cotton is warmer, so we also give a lihaf.',
 					),
 				),
 				array(
@@ -848,8 +849,9 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'faq',
-					'heading' => 'Lihaf Daan: Frequently Asked Questions',
+					'heading' => 'Blanket Daan and Lihaf Daan: Frequently Asked Questions',
 					'items'   => array(
+						array( 'q' => 'Blanket ya lihaf, kya dein?', 'a' => 'A blanket (' . $blanket_price . ') is a warm blanket for a person in need this winter. A lihaf (' . $lihaf_price . ') is a thick cotton quilt for harsh cold. You can give either, or both.' ),
 						array( 'q' => 'How much does one lihaf cost?', 'a' => 'One lihaf is ' . $lihaf_price . '. You can donate 1 to 50 lihaf at a time.' ),
 						array( 'q' => 'What is inside the lihaf?', 'a' => 'A thick cotton cover filled with 3–5 kg of mixed cotton, stitched so the filling stays in place.' ),
 						array( 'q' => 'How many lihaf does one family get?', 'a' => 'Each family receives at most 2 lihaf.' ),
@@ -886,16 +888,16 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Why This Matters',
 					'paragraphs' => array(
-						'Cold nights can bring illness such as chest infections, and the elderly and young children are most at risk. A warm lihaf can make a cold night safer for a family.',
+						'Cold nights can bring illness such as chest infections, and the elderly and young children are most at risk. A warm blanket or lihaf can make a cold night safer.',
 						'Beyond the physical protection, your winter donation sends a powerful message of care and solidarity. It tells the recipient that they are not forgotten, that someone cares about their wellbeing, and that they matter. This psychological warmth is just as important as the physical warmth we provide.'
 					)
 				),
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Share the Warmth This Winter',
-					'description' => 'One lihaf keeps a family warm on cold winter nights. Donate a lihaf this winter.',
-					'button_text' => 'Donate a Lihaf',
-					'button_url'  => '/product/lihaf-daan/',
+					'description' => 'A warm blanket helps a person in need through a cold winter night. Donate a blanket, or a lihaf for harsh cold.',
+					'button_text' => 'Donate a Blanket',
+					'button_url'  => '/product/blanket-daan/',
 				),
 			),
 		),

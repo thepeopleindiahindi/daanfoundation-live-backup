@@ -236,7 +236,8 @@ function daan_donation_causes() {
     if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) { // D-043: kitchen closed in Ramadan
         $c = array_values( array_diff( $c, array( 'Community Kitchen' ) ) );
     }
-    if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053: Lihaf Daan only in the winter season
+    if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053 / D-057: Blanket + Lihaf only in the winter season
+        $c[] = 'Blanket Daan (Winter)';
         $c[] = 'Lihaf Daan (Winter)';
     }
     return $c;
@@ -244,7 +245,8 @@ function daan_donation_causes() {
 
 /** Causes shown as choices on the /donate/ form. */
 function daan_donate_form_causes() {
-    $causes = array( 'Ration Kit', 'Community Kitchen', 'Ration Kit (Interest Money)', 'Ramadan Iftar', 'Winter Relief', 'Where Most Needed' ); // D-048; D-053a: shown as Winter Relief
+    // D-059 (owner, 2026-12-14): Winter (in season) → Ration Kit → Community Kitchen → others → Ramadan Iftar last.
+    $causes = array( 'Ration Kit', 'Community Kitchen', 'Ration Kit (Interest Money)', 'Where Most Needed', 'Ramadan Iftar' );
     if ( ! function_exists( 'daan_fixed_causes' ) ) { // Plugin off: the fixed-price causes cannot be priced.
         $causes = array_values( array_diff( $causes, array( 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit' ) ) );
     }
@@ -254,8 +256,10 @@ function daan_donate_form_causes() {
     if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) { // D-043
         $causes = array_values( array_diff( $causes, array( 'Community Kitchen' ) ) );
     }
-    if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053: in season only, after Winter Relief
-        array_splice( $causes, array_search( 'Winter Relief', $causes, true ) + 1, 0, array( 'Lihaf Daan (Winter)' ) );
+    if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053 / D-057 / D-059: winter first, in season only
+        array_unshift( $causes, 'Blanket Daan (Winter)', 'Lihaf Daan (Winter)', 'Winter Relief' );
+    } else {
+        array_splice( $causes, count( $causes ) - 1, 0, array( 'Winter Relief' ) ); // off season: general Winter Relief stays, before Iftar
     }
     return $causes;
 }
@@ -301,6 +305,7 @@ function daan_cause_from_link( $raw ) {
         'Eid Gifts'         => array( 'eid gifts', 'eid gift', 'eid' ),
         'Winter Relief'     => array( 'winter relief', 'winter appeal', 'winter' ), // D-053a: old 'Winter Appeal' links still work
         'Lihaf Daan (Winter)' => array( 'lihaf daan (winter)', 'lihaf daan', 'lihaf', 'winter quilt', 'quilt', 'razai' ),
+        'Blanket Daan (Winter)' => array( 'blanket daan (winter)', 'blanket daan', 'blanket', 'blankets', 'winter blanket', 'kambal' ),
         'Education Aid'     => array( 'education aid', 'education' ),
         'Bank Interest'     => array( 'bank interest' ),
         'Ration Kit'        => array( 'ration kit', 'ration kits', 'ration', 'ration kit donation' ),
@@ -365,7 +370,7 @@ function daan_place_order() {
     }
     // Fixed-price causes (meals, kits): amount must be count × price from the settings, checked here on the server.
     $fixed = function_exists( 'daan_fixed_causes' ) ? ( daan_fixed_causes()[ $cause ] ?? null ) : null;
-    if ( ! $fixed && in_array( $cause, array( 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit', 'Lihaf Daan (Winter)' ), true ) ) {
+    if ( ! $fixed && in_array( $cause, array( 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit', 'Lihaf Daan (Winter)', 'Blanket Daan (Winter)' ), true ) ) {
         wp_send_json_error( array( 'message' => 'Please choose a cause from the list.' ) );
     }
     $qty  = 0;
