@@ -235,7 +235,7 @@ function daan_d046_seo() {
 		'page:ramadan'                       => array( 'Iftar Donation India: Sponsor Ramadan 2027 Iftar Kits', 'Donate iftar in India this Ramadan: sponsor iftar kits (veg biryani, dates, fruit, egg) for fasting people at our Amroha kitchen, 200–300 served daily.' ),
 		'product:ramadan-iftar'              => array( 'Sponsor an Iftar Kit for a Fasting Person | Daan', 'Sponsor iftar for a fasting person in India: each iftar kit has veg biryani, dates, fruit and an egg, handed out at our Amroha kitchen after Asr.' ),
 		'page:community-kitchen'             => array( 'Community Kitchen in Amroha: Free Meals for the Poor', 'Our community kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people every day outside Ramadan, since 2020, for people of every faith.' ),
-		'product:community-kitchen'          => array( 'Sponsor a Meal at Our Community Kitchen | Daan', 'Sponsor a meal at our community kitchen in Amroha, open to every faith: 100–120 people fed every day outside Ramadan. Pay by UPI and get a receipt.' ),
+		'product:community-kitchen'          => array( 'Sponsor a Meal at Our Community Kitchen | Daan', 'Sponsor a hot, freshly cooked meal at our community kitchen in Amroha: 100–120 people fed every day outside Ramadan. Pay by UPI and get a receipt.' ),
 	);
 }
 function daan_d046_seo_now( $i ) {

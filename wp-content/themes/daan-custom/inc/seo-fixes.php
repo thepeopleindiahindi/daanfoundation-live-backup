@@ -744,7 +744,6 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 			$data['faqPage'] = daan_seo27_faq( $url, array(
 				array( 'What is Kaffara for breaking an oath (Qasam) in Islam?', "It\u{2019}s the expiation required when a person swears by Allah\u{2019}s name and cannot keep that promise \u{2014} fulfilled by feeding ten needy people two full meals at two separate times of the day, clothing them, or freeing a slave, with fasting three days as a fallback." ),
 				array( 'How many people do I need to feed for Kaffara-e-Qasam?', 'Ten needy people, each given two full meals at two separate times of the day (such as morning and evening).' ),
-				array( 'Can I give oath Kaffara through Daan Foundation?', 'No. Daan Foundation is no longer accepting Kaffarah donations, because our kitchen serves food at only one time of the day and cannot serve at two separate times, as Kaffarah needs.' ),
 				array( 'Is oath-Kaffara the same as Fidyah?', "No. Fidyah applies to someone unable to fast during Ramadan due to illness or old age, while oath-Kaffara applies specifically to a broken promise sworn in Allah\u{2019}s name \u{2014} they are separate obligations with separate rules." ),
 			) );
 			break;

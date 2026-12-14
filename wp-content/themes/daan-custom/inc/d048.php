@@ -235,7 +235,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	foreach ( $data as $k => $node ) {
 		$t = isset( $node['@type'] ) ? (array) $node['@type'] : array();
 		if ( array_intersect( $t, array( 'Organization', 'NGO', 'NonprofitOrganization' ) ) ) {
-			$data[ $k ]['description'] = 'Daan Foundation is a registered charitable trust in India, founded in 2020. Our work: ration distribution, a community kitchen feeding 100–120 people every day, and food relief, for people of every faith and caste.';
+			$data[ $k ]['description'] = 'Daan Foundation is a registered charitable trust in India, founded in 2020. Our work: ration distribution, a community kitchen feeding 100–120 people every day, and food relief.';
 			$data[ $k ]['knowsAbout']  = array( 'ration distribution', 'community kitchen', 'food relief' );
 		}
 	}
