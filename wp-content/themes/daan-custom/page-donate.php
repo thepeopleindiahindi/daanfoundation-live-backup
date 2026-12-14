@@ -311,7 +311,7 @@ get_header();
 	var qty = <?php echo (int) $preset_qty; ?>;
 	function inr(n) { return '₹' + n.toLocaleString('en-IN'); }
 	function fixedNow() { return Object.prototype.hasOwnProperty.call(FIXED, causeText) ? FIXED[causeText] : null; }
-	function maxQty(f) { return Math.max(1, Math.floor(maxDonationAll / f.unit)); }
+	function maxQty(f) { return f.max ? f.max : Math.max(1, Math.floor(maxDonationAll / f.unit)); }
 	function showTotal() {
 		var f = fixedNow();
 		document.getElementById('step1-amount-display').textContent = inr(selectedAmount > 0 ? selectedAmount : 0);

@@ -94,6 +94,10 @@ function daan_upd_kind( $order ) {
 	if ( array_intersect( $ids, DAAN_UPD_FITRANA_IDS ) || false !== strpos( $blob, 'fitr' ) || false !== strpos( $blob, 'eid gift' ) || preg_match( '/fid[iy]a|kaff?ara/', $blob ) ) {
 		return 'none';
 	}
+	$lihaf = (int) get_option( 'daan_kit_lihaf_product', 0 );
+	if ( ( $lihaf && in_array( $lihaf, $ids, true ) ) || false !== strpos( $blob, 'lihaf' ) ) {
+		return 'lihaf'; // D-053: three mails like the ration kit.
+	}
 	if ( array_intersect( $ids, DAAN_UPD_RATION_IDS ) || false !== strpos( $blob, 'ration kit' ) ) {
 		return 'ration';
 	}
@@ -126,7 +130,7 @@ function daan_upd_auto_ok( $order ) {
 function daan_upd_steps( $order ) {
 	$kind = daan_upd_kind( $order );
 	$at   = daan_upd_completed_at( $order );
-	if ( 'ration' === $kind ) {
+	if ( 'ration' === $kind || 'lihaf' === $kind ) {
 		$steps = array();
 		foreach ( daan_upd_ration_days() as $i => $d ) {
 			$steps[] = array( 'rk' . ( $i + 1 ), DAAN_UPD_STEP_META . ( $i + 1 ), $at + $d * DAY_IN_SECONDS );
@@ -145,6 +149,16 @@ function daan_upd_message( $order, $key ) {
 	$amount = wp_strip_all_tags( wc_price( $order->get_total(), array( 'currency' => $order->get_currency() ) ) );
 	$cause  = daan_upd_cause( $order );
 	$lead   = 'Thank you for your donation of ' . $amount . ' to ' . $cause . ' (Donation #' . $no . ').';
+	if ( 'lihaf' === daan_upd_kind( $order ) ) { // D-053
+		switch ( $key ) {
+			case 'rk1':
+				return array( 'Your Lihaf Daan has been received – Donation #' . $no, array( $lead, 'We have received your Lihaf Daan. Your lihaf will be made locally in Amroha.' ) );
+			case 'rk2':
+				return array( 'Your lihaf is being made and packed – Donation #' . $no, array( $lead, 'Your lihaf is being made and packed in Amroha, ready for distribution.' ) );
+			case 'rk3':
+				return array( 'Your lihaf has been distributed – Donation #' . $no, array( $lead, 'Thank you for your kindness. Your lihaf has reached a family in need and will keep them warm on cold winter nights.' ) );
+		}
+	}
 	switch ( $key ) {
 		case 'rk1':
 			return array( 'Your ration kit is packed – Donation #' . $no, array( $lead, 'Your ration kit has been packed at our Amroha head office and is ready for distribution.' ) );
@@ -182,7 +196,7 @@ function daan_upd_send( $order, $step, $manual = false ) {
 	list( $subject, $lines ) = daan_upd_message( $order, $key );
 	$html    = daan_upd_html( $order, $lines );
 	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
-	$label   = 'exec' === $key ? 'Update email' : 'Ration kit update ' . substr( $key, 2 ) . '/3';
+	$label   = 'exec' === $key ? 'Update email' : ( 'lihaf' === daan_upd_kind( $order ) ? 'Lihaf update ' : 'Ration kit update ' ) . substr( $key, 2 ) . '/3';
 	if ( wp_mail( $order->get_billing_email(), $subject, $html, $headers ) ) {
 		$order->update_meta_data( $flag, time() );
 		$order->save_meta_data();

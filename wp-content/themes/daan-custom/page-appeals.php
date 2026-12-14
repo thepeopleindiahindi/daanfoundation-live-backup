@@ -122,7 +122,7 @@ get_header();
 					</div>
 					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Winter Appeal</h3>
 					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">Warm blankets and ration kits for families in need during the cold months.</p>
-					<a href="/winter-appeal/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;">Learn More →</a>
+					<a href="/product/lihaf-daan/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;">Donate a Lihaf →</a>
 				</div>
 				<div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05);">
 					<div style="width:56px;height:56px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">

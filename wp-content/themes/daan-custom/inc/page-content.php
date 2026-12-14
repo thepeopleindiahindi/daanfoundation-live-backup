@@ -43,6 +43,12 @@ function daan_get_page_data( $slug ) {
 	$iftar_zakat = 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s property. However, we request that you give for Iftar as Sadaqah rather than Zakat. Our Iftar programme is generally funded by Sadaqah, so that it can reach as many fasting people as possible.';
 	$scholar     = 'This page gives general information based on Hanafi fiqh, with reference to rulings of Darul Uloom Deoband. It is not a fatwa. For your own situation, please consult a qualified mufti.';
 
+	// D-053: Lihaf Daan (price and text from the plugin settings).
+	$lihaf_price = '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 );
+	$lihaf_desc  = function_exists( 'daan_lihaf_description' ) ? daan_lihaf_description() : '';
+	$lihaf_season = function_exists( 'daan_winter_season_text' ) ? daan_winter_season_text() : '1 November to 15 February';
+	$lihaf_reopen = function_exists( 'daan_winter_reopens_line' ) ? daan_winter_reopens_line() : 'Winter Appeal reopens on 1 November.';
+
 	$pages = array(
 		'community-kitchen' => array(
 			'title'             => 'Community Kitchen',
@@ -817,6 +823,44 @@ function daan_get_page_data( $slug ) {
 			'image'         => '',
 			'default_cause' => 'where-needed',
 			'sections'      => array(
+				array( // D-053 (owner, 2026-12-14): Lihaf Daan card; donate in the winter season only.
+					'type'    => 'shortcode',
+					'heading' => 'Lihaf Daan (Winter Quilt)',
+					'code'    => '[daan_lihaf_buy]',
+				),
+				array(
+					'type'       => 'text',
+					'heading'    => 'Why a lihaf, not a blanket',
+					'paragraphs' => array(
+						'In Amroha, night temperatures in December and January often fall below 10°C. A thin blanket is not enough for a family sleeping in a cold room. A lihaf filled with cotton is much warmer than a blanket, so we give a lihaf.',
+					),
+				),
+				array(
+					'type'       => 'text',
+					'heading'    => 'What the lihaf is like',
+					'paragraphs' => array(
+						$lihaf_desc,
+						'Each family receives at most 2 lihaf.',
+					),
+				),
+				array(
+					'type'       => 'text',
+					'heading'    => 'How your lihaf reaches a family',
+					'paragraphs' => array(
+						'You donate by Indian UPI and receive a receipt by email. We have the lihaf made locally in Amroha and hand it to a family in need. You receive update emails as your lihaf is made, packed and distributed. Every donation is received as general charity, and the lihaf is given to families of every faith and every caste.',
+					),
+				),
+				array(
+					'type'    => 'faq',
+					'heading' => 'Lihaf Daan: Frequently Asked Questions',
+					'items'   => array(
+						array( 'q' => 'How much does one lihaf cost?', 'a' => 'One lihaf is ' . $lihaf_price . '. You can donate 1 to 50 lihaf at a time.' ),
+						array( 'q' => 'What is inside the lihaf?', 'a' => 'A thick cotton cover filled with 3–5 kg of mixed cotton, stitched so the filling stays in place.' ),
+						array( 'q' => 'How many lihaf does one family get?', 'a' => 'Each family receives at most 2 lihaf.' ),
+						array( 'q' => 'When can I donate a lihaf?', 'a' => 'Lihaf Daan is open in the winter season, from ' . $lihaf_season . '. Outside the season this page stays open. ' . $lihaf_reopen ),
+						array( 'q' => 'Will I know when my lihaf is given?', 'a' => 'Yes. You receive a receipt by email, and update emails when your lihaf is made and packed, and when it is distributed.' ),
+					),
+				),
 				array(
 					'type'    => 'text',
 					'heading' => 'Protecting Lives During Harsh Winters',

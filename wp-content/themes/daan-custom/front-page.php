@@ -130,6 +130,9 @@ get_header();
                 array( 'Winter Appeal', 'Warm blankets and clothing for families in the cold', '/winter-appeal/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 1 ),
                 array( 'Where Most Needed', 'Let us use your gift where the need is greatest', '/where-most-needed/', 'linear-gradient(135deg, #F97316, #EA580C)', 5 ),
             );
+            if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053: seasonal card, winter only
+                array_splice( $qa_items, 2, 0, array( array( 'Lihaf Daan (Winter Quilt)', 'A warm cotton quilt for a family — ' . daan_menu_price( 'daan_lihaf_price', 1000 ) . ' per lihaf', '/product/lihaf-daan/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 1 ) ) );
+            }
             if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) {
                 array_splice( $qa_items, 2, 0, array( array( 'Ramadan Iftar Appeal', 'Iftar meals for those fasting in need', '/ramadan/', 'linear-gradient(135deg, #F43F5E, #E11D48)', 2 ) ) );
             }

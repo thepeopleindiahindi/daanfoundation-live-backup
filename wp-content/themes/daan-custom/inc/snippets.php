@@ -236,6 +236,9 @@ function daan_donation_causes() {
     if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) { // D-043: kitchen closed in Ramadan
         $c = array_values( array_diff( $c, array( 'Community Kitchen' ) ) );
     }
+    if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053: Lihaf Daan only in the winter season
+        $c[] = 'Lihaf Daan (Winter)';
+    }
     return $c;
 }
 
@@ -251,6 +254,9 @@ function daan_donate_form_causes() {
     if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) { // D-043
         $causes = array_values( array_diff( $causes, array( 'Community Kitchen' ) ) );
     }
+    if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) { // D-053: in season only, after Winter Appeal
+        array_splice( $causes, array_search( 'Winter Appeal', $causes, true ) + 1, 0, array( 'Lihaf Daan (Winter)' ) );
+    }
     return $causes;
 }
 
@@ -265,7 +271,7 @@ function daan_widget_cause_options( $selected = '' ) {
     $fixed = function_exists( 'daan_fixed_causes' ) ? daan_fixed_causes() : array();
     $out   = '';
     foreach ( daan_donate_form_causes() as $cause ) {
-        if ( in_array( $cause, array( 'Eid Gifts', 'Winter Appeal' ), true ) ) {
+        if ( in_array( $cause, array( 'Eid Gifts', 'Winter Appeal', 'Lihaf Daan (Winter)' ), true ) ) {
             continue; // Seasonal: on the /donate/ form only (as before).
         }
         $label = isset( $fixed[ $cause ] ) ? $cause . ' (₹' . number_format_i18n( $fixed[ $cause ]['unit'] ) . ' per ' . $fixed[ $cause ]['one'] . ')' : $cause;
@@ -294,6 +300,7 @@ function daan_cause_from_link( $raw ) {
         'Fidyah & Kaffarah' => array( 'fidyah and kaffarah', 'fidya and kaffara', 'fidya and kaffarah', 'fidyah and kaffara', 'fidya kaffarah', 'fidya kaffara', 'fidyah kaffarah', 'fidyah kaffara', 'fidya', 'fidyah', 'kaffara', 'kaffarah' ),
         'Eid Gifts'         => array( 'eid gifts', 'eid gift', 'eid' ),
         'Winter Appeal'     => array( 'winter appeal', 'winter' ),
+        'Lihaf Daan (Winter)' => array( 'lihaf daan (winter)', 'lihaf daan', 'lihaf', 'winter quilt', 'quilt', 'razai' ),
         'Education Aid'     => array( 'education aid', 'education' ),
         'Bank Interest'     => array( 'bank interest' ),
         'Ration Kit'        => array( 'ration kit', 'ration kits', 'ration', 'ration kit donation' ),
@@ -350,15 +357,16 @@ function daan_place_order() {
     }
     // Fixed-price causes (meals, kits): amount must be count × price from the settings, checked here on the server.
     $fixed = function_exists( 'daan_fixed_causes' ) ? ( daan_fixed_causes()[ $cause ] ?? null ) : null;
-    if ( ! $fixed && in_array( $cause, array( 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit' ), true ) ) {
+    if ( ! $fixed && in_array( $cause, array( 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit', 'Lihaf Daan (Winter)' ), true ) ) {
         wp_send_json_error( array( 'message' => 'Please choose a cause from the list.' ) );
     }
     $qty  = 0;
     $fund = '';
     if ( $fixed ) {
         $qty = intval( $_POST['qty'] ?? 0 );
-        if ( $qty < 1 || $qty > daan_fixed_max_qty( $fixed['unit'] ) ) {
-            wp_send_json_error( array( 'message' => 'Please choose between 1 and ' . daan_fixed_max_qty( $fixed['unit'] ) . ' ' . $fixed['many'] . '.' ) );
+        $max_qty = isset( $fixed['max'] ) ? (int) $fixed['max'] : daan_fixed_max_qty( $fixed['unit'] ); // D-053: lihaf 1–50
+        if ( $qty < 1 || $qty > $max_qty ) {
+            wp_send_json_error( array( 'message' => 'Please choose between 1 and ' . $max_qty . ' ' . $fixed['many'] . '.' ) );
         }
         if ( $amount !== $qty * (int) $fixed['unit'] ) {
             wp_send_json_error( array( 'message' => 'The amount is not correct. Each ' . $fixed['one'] . ' is ₹' . number_format_i18n( $fixed['unit'] ) . '. Please refresh the page and try again.' ) );

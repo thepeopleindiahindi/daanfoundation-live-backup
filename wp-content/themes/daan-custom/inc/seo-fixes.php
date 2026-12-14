@@ -788,6 +788,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	switch ( $key ) {
 		case 'page:ramadan':
 		case 'page:zakat-al-fitr':
+		case 'page:winter-appeal': // D-053: Lihaf Daan FAQ
 			$pairs = daan_seo27_page_faq_pairs( substr( $key, 5 ) );
 			if ( $pairs ) {
 				$data['faqPage'] = daan_seo27_faq( $url, $pairs );
