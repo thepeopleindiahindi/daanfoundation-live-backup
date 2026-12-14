@@ -276,7 +276,7 @@ add_shortcode( 'daan_kitchen_steps', function () {
 		array( 'Choose and pay', 'Choose the number of meals (' . daan_d046_money( 'daan_meal_price', 60 ) . ' each) and pay by UPI from India.' ),
 		array( 'Confirmation and receipt', 'Once your payment is confirmed, you receive a receipt by email showing our PAN.' ),
 		array( 'Cooked fresh in Amroha', 'Meals are cooked every day at our Community Kitchen in Amroha, Uttar Pradesh.' ),
-		array( 'Served with dignity', 'A hot meal is served to 100–120 people in need every day outside Ramadan, of every faith.' ),
+		array( 'Served with dignity', 'A hot meal is served to 100–120 people in need every day outside Ramadan.' ),
 	), true );
 } );
 add_shortcode( 'daan_rules', function ( $atts ) {
@@ -285,7 +285,7 @@ add_shortcode( 'daan_rules', function ( $atts ) {
 	if ( 'ration' === $a['type'] ) {
 		$r = array( 'One ration kit costs ' . daan_d046_money( 'daan_kit_price', 1536 ) . ' and is for one family.', 'The kit list is fixed: 18 essential items, the same for every kit.', 'You can give any number of kits; the total is worked out for you.', 'Kits are packed in Amroha and given to families in need as their own.' );
 	} elseif ( 'kitchen' === $a['type'] ) {
-		$r = array( 'One meal costs ' . daan_d046_money( 'daan_meal_price', 60 ) . '.', 'The kitchen is open to people of every religion and caste.', 'During Ramadan the Community Kitchen is closed; we serve iftar to fasting people instead.', 'Meals are cooked and served in Amroha, Uttar Pradesh.' );
+		$r = array( 'One meal costs ' . daan_d046_money( 'daan_meal_price', 60 ) . '.', 'During Ramadan the Community Kitchen is closed; we serve iftar to fasting people instead.', 'Meals are cooked and served in Amroha, Uttar Pradesh.' );
 	} else {
 		$r = array( 'One Iftar kit costs ' . daan_d046_money( 'daan_iftar_kit_price', 91 ) . '. You can give any number of kits.', 'Iftar is handed out after Asr during Ramadan at our Community Kitchen in Amroha; people may take it home.', 'We do not provide Sehri.', 'Kits given before Ramadan are kept for the coming Ramadan.' );
 	}

@@ -31,8 +31,7 @@ function daan_get_page_data( $slug ) {
 	$zakat_use   = 'Your Zakat is given only to eligible Muslim recipients, and always in a way that makes them its owner. In our Community Kitchen, meals are not served at a shared table: each person receives a full plate of food, or has their own container filled, and takes it as their own. Zakat is never used for staff salaries, gas, packing, rent, transport or any other running cost.';
 	$zakat_who   = 'Zakat can be given only to a Muslim who is genuinely in need, meaning someone who does not own wealth equal to the Nisab beyond their basic needs, and who is not from the family of the Prophet ﷺ (Sayyid / Banu Hashim). Being a widow, an orphan or elderly does not by itself make a person eligible; they must also be in need.';
 	$kitchen_use = 'In our Community Kitchen, meals are not served at a shared table: each person receives a full plate of food, or has their own container filled, and takes it as their own.';
-	$open_all    = 'Our kitchen serves everyone in need, of every faith, community, religion and caste, and turns no one away.';
-	$all_welcome = 'Our kitchen serves everyone in need, of every faith, community and background, and turns no one away. Meals for those who are not eligible for Zakat are funded from Sadaqah and general donations, never from Zakat. Zakat is kept in a separate account.';
+	$all_welcome = 'Our kitchen serves everyone in need and turns no one away. Meals for those who are not eligible for Zakat are funded from Sadaqah and general donations, never from Zakat. Zakat is kept in a separate account.';
 	// Iftar kit price and items: settings in plugin daan-order-tools (D-012). ₹91 iftar is never the ₹90 Fitrana rate.
 	$iftar_price = '₹' . number_format( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
 	$iftar_items = function_exists( 'daan_iftar_kit_items_text' ) ? daan_iftar_kit_items_text() : 'Veg Biryani (full plate) · 2 Dates · 1 Banana or seasonal fruit · 1 Egg · 1 Soft drink (when a soft drink is not available, an extra egg is given instead — 2 eggs in total)';
@@ -107,7 +106,6 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'How Your Donation Is Used Here',
 					'paragraphs' => array(
 						$kitchen_use,
-						$open_all,
 					)
 				),
 				array(
@@ -845,7 +843,7 @@ function daan_get_page_data( $slug ) {
 					'type'       => 'text',
 					'heading'    => 'How your lihaf reaches a family',
 					'paragraphs' => array(
-						'You donate by Indian UPI and receive a receipt by email. We have the lihaf made locally in Amroha and hand it to a family in need. You receive update emails as your lihaf is made, packed and distributed. The lihaf is given to families of every faith and every caste.',
+						'You donate by Indian UPI and receive a receipt by email. We have the lihaf made locally in Amroha and hand it to a family in need. You receive update emails as your lihaf is made, packed and distributed.',
 					),
 				),
 				array(
@@ -1269,14 +1267,6 @@ function daan_get_page_data( $slug ) {
 					)
 				),
 				array(
-					'type'    => 'text',
-					'heading' => 'Qurbani & Community Welfare',
-					'paragraphs' => array(
-						'Through initiatives such as Qurbani Easy, the organization helps facilitate Qurbani contributions and utilizes the meat distribution process to support vulnerable communities.',
-						'Qurbani meat and cooked meals are distributed among needy families so they can celebrate Eid with comfort and happiness.'
-					)
-				),
-				array(
 					'type'    => 'checklist',
 					'heading' => 'Supporting Families Beyond Food',
 					'items'   => array(
@@ -1622,8 +1612,7 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'    => 'text',
 					'paragraphs' => array(
-						'Daan Foundation adapted its charitable efforts to meet these challenges. Alongside food distribution, the organization also introduced the Qurbani Easy platform to help Muslims fulfill their Qurbani obligations conveniently during lockdowns and restrictions.',
-						'The initiative received positive support, and Qurbani meat was also utilized to prepare and distribute cooked meals among vulnerable communities. Meat from Mannat (vowed) Qurbani is given only to the poor and needy.'
+						'Daan Foundation adapted its charitable efforts to meet these challenges and continued its food distribution.'
 					)
 				),
 				array(
@@ -2119,11 +2108,6 @@ function daan_get_page_data( $slug ) {
 						'Since 2020, Daan Foundation has grown from a small Ramadan Iftar effort in Amroha, Uttar Pradesh into a continuous humanitarian mission: a Community Kitchen in Amroha (outside Ramadan), Ramadan iftar and ration kits, funded by donations from people across India.',
 						'This page brings together our impact, our history, how we handle every donation, and the people whose lives your generosity supports directly.',
 					)
-				),
-				array(
-					'type'    => 'notice',
-					'heading' => 'Help for Everyone',
-					'content' => 'We serve everyone in need, regardless of religion, caste or gender.',
 				),
 				array(
 					'type'    => 'linkgrid',

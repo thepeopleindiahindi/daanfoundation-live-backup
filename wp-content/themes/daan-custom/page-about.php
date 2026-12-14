@@ -65,7 +65,7 @@ get_header();
 
 				<div>
 					<h2 style="<?php echo esc_attr( $daan_h ); ?>">What We Do Today</h2>
-					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Community Kitchen (outside Ramadan).</strong> Every day outside Ramadan, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need, and many more on special days. It is open to people of every faith, community and background. One meal costs <?php echo esc_html( $daan_meal ); ?>. <a href="/community-kitchen/" style="<?php echo esc_attr( $daan_a ); ?>">About the Community Kitchen</a></p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Community Kitchen (outside Ramadan).</strong> Every day outside Ramadan, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need, and many more on special days. One meal costs <?php echo esc_html( $daan_meal ); ?>. <a href="/community-kitchen/" style="<?php echo esc_attr( $daan_a ); ?>">About the Community Kitchen</a></p>
 					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ramadan iftar.</strong> During Ramadan, our Community Kitchen is closed. In its place, we serve iftar to fasting people every day, 200–300 people a day, after Asr at the kitchen. One Iftar kit is <?php echo esc_html( $daan_iftar ); ?>. <a href="/ramadan/" style="<?php echo esc_attr( $daan_a ); ?>">Iftar donation</a></p>
 					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ration kits.</strong> All year, we pack complete ration kits of 18 essential items at our head office in Amroha and give them to families in need, as their own. One kit is <?php echo esc_html( $daan_kit ); ?>. Bank interest money is given only as separate ration kits. <a href="/ration-kit-distribution-india/" style="<?php echo esc_attr( $daan_a ); ?>">Ration kit donation</a></p>
 				</div>
@@ -143,7 +143,7 @@ get_header();
 				<div style="background:#F8FAFC;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Mission</h2>
 					<p style="font-size:1.25rem;font-weight:600;color:#C2410C;margin:0 0 16px;">"Ensuring that no one sleeps hungry."</p>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;text-align:justify;">Our primary mission is to feed the hungry — people in need of every religion and caste. Our current work:</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;text-align:justify;">Our primary mission is to feed the hungry. Our current work:</p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0 0 28px;">
 						<?php
 						$current = array(
@@ -188,7 +188,7 @@ get_header();
 							array( 'Dignity', 'Everyone deserves respect', '#ECFDF5', '#10B981', 2 ),
 							array( 'Service', 'Selfless service to humanity', '#FEF2F2', '#EF4444', 3 ),
 							array( 'Responsibility', 'Careful use of resources', '#F5F3FF', '#8B5CF6', 4 ),
-							array( 'Inclusion', 'सर्व धर्म सेवा — help for every faith and caste', '#FFF7ED', '#F97316', 0 ),
+							array( 'Need First', 'Help is given on need alone', '#FFF7ED', '#F97316', 0 ),
 						);
 						foreach ( $values as $v ) : ?>
 							<div style="background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05);border:1px solid #E5E7EB;text-align:center;">

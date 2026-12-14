@@ -117,7 +117,9 @@
                     <p class="upi-card-id"><span class="upi-card-label">UPI ID:</span> <span class="upi-card-value" id="footer-upi-id">sbibhim.instant90923460741799790@sbipay</span> <button type="button" class="upi-copy-btn" data-copy="sbibhim.instant90923460741799790@sbipay" aria-label="Copy UPI ID">Copy</button></p>
                     <p class="upi-card-contact">Contact: <a href="tel:+919528206525">+91 95282 06525</a></p>
                     <p class="upi-card-contact">We accept donations only from within India (UPI).</p>
+                    <?php if ( is_front_page() || is_page( array( 'about', 'community-kitchen', 'inclusion-policy' ) ) ) : // D-055: only on these 4 pages ?>
                     <p class="upi-card-contact">We serve everyone in need, regardless of religion, caste or gender.</p>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
