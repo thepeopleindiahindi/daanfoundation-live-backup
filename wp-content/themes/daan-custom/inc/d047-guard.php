@@ -25,6 +25,8 @@ function daan_guard_rules() {
 		'preferred' => array( '/(\bcustomers?\b|\bproduct page\b|\bbuy (a|an|this|now|the kit)\b|\bpurchase (a|an|this|now)\b|\bshop now\b)/i', '/$^/' ),
 		// D-048 (owner 2026-12-10): a closed head offered as a way to give to Daan. Denials ("we do not accept Zakat") are fine.
 		'd048'      => array( '/(\b(donat\w*|give|giving|pay|paying|send|contribut\w*|calculate and give)\b[^.]{0,50}\b(zakat|zakaat|sadaqah|sadqah|sadqa|fidyah?|fidya|kaffarah?|fitrana|zakat al-fitr)\b|\b(zakat|zakaat|sadaqah|sadqah|sadqa|fidyah?|kaffarah?|fitrana)\b[^.]{0,50}\b(online|by upi|via upi|to daan|with daan|through daan|on this website|donate now)|\b(through|via|with|using)\s+(your\s+)?(zakat|zakaat|sadaqah|sadqah|sadqa|kaffarah?|kaffara|fidyah?|fidya|fitrana)\b)/iu', '/\b(not|no longer|never|do not|does not|don\'t|closed|paused|cannot|general charity|scholar|your own decision|donor\'s own|institution that collects it separately)\b/i' ),
+		// D-058 (owner 2026-12-14): bank interest / interest money / sood offered as a way to give. Denials are fine.
+		'd058'      => array( '/(\b(donat\w*|give|giving|pay|paying|send|contribut\w*|de sakte|dein|dena)\b[^.]{0,60}\b(bank interest|interest money|sood|riba|byaaj|byaj)\b|\b(bank interest|interest money|sood ka paisa|riba)\b[^.]{0,60}\b(ration kits?|rashan kit|to daan|with daan|through daan|online|by upi|donate)\b|Ration Kit \(Interest Money\))/iu', '/\b(no longer|not|never|do not|does not|don\'t|closed|cannot|nahi|nahin)\b/i' ),
 		// D-051 (owner 2026-12-10): Water / Education / Livelihood shown as running work.
 		'd051'      => array( '/(\bwe (provide|offer|run|build|install|dig|support|give|fund)\b[^.]{0,40}\b(clean water|wells?|hand ?pumps?|education|schools?|scholarships?|livelihoods?|sewing machines?)\b|\bwells? (are|were|have been) (built|dug|installed)\b|\b(build|donate|sponsor) a (well|hand ?pump)\b|\byour donation (can|will) build a well\b)/i', '/(planned|future|starting soon|not active|not yet|no longer|closed|will be|when this project)/i' ),
 	);
@@ -40,7 +42,7 @@ function daan_guard_band_ids() {
 	static $ids = null;
 	if ( null === $ids ) {
 		global $wpdb;
-		$slugs = "'zakat','zakat-calculator','zakat-al-fitr','fitrana','fidya','kaffarah','fidya-and-kaffara','fidyah-kaffarah','sadaqah','sadaqah-jariyah','sadqah','fitrana-ration-kit','eid-gifts','water','education-aid','ramadan'";
+		$slugs = "'zakat','zakat-calculator','zakat-al-fitr','fitrana','fidya','kaffarah','fidya-and-kaffara','fidyah-kaffarah','sadaqah','sadaqah-jariyah','sadqah','fitrana-ration-kit','eid-gifts','water','education-aid','ramadan','bank-interest','ration-kit-interest-money','sood-ka-paisa-kahan-de-bank-interest-ration-kit'"; // D-058: bank interest pages
 		$ids   = array_map( 'intval', $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('page','product','post') AND ( post_name IN ($slugs) OR ( post_type='post' AND post_title REGEXP 'zakat|sadaq|sadqa|fidy|fidya|kaffar|fitra|eid gift' ) )" ) );
 	}
 	return $ids;
@@ -98,14 +100,14 @@ function daan_guard_run( $send = true ) {
 	$posts = $wpdb->get_results( "SELECT ID, post_type, post_status, post_title, post_excerpt, post_content FROM {$wpdb->posts} WHERE post_type IN ('post','page','product','wp_block','nav_menu_item') AND post_status IN ('publish','draft','pending','private','future')" );
 	foreach ( $posts as $p ) {
 		$w  = $p->post_type . ':' . $p->ID . ( 'publish' === $p->post_status ? '' : '(' . $p->post_status . ')' );
-		$sk = in_array( (int) $p->ID, $band, true ) ? array( 'd048', 'd051' ) : array();
+		$sk = in_array( (int) $p->ID, $band, true ) ? array( 'd048', 'd051', 'd058' ) : array();
 		$add( $w . ' title', $p->post_title, $sk );
 		$add( $w . ' excerpt', $p->post_excerpt, $sk );
 		$add( $w . ' content', $p->post_content, $sk );
 	}
 	$keys = "'rank_math_title','rank_math_description','rank_math_facebook_title','rank_math_facebook_description','rank_math_twitter_title','rank_math_twitter_description','_wp_attachment_image_alt'";
 	foreach ( $wpdb->get_results( "SELECT m.post_id, m.meta_key, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id WHERE m.meta_key IN ($keys) AND p.post_status NOT IN ('trash','auto-draft')" ) as $r ) {
-		$sk = ( in_array( (int) $r->post_id, $band, true ) || ( '_wp_attachment_image_alt' === $r->meta_key && daan_guard_band_only_image( (int) $r->post_id ) ) ) ? array( 'd048', 'd051' ) : array();
+		$sk = ( in_array( (int) $r->post_id, $band, true ) || ( '_wp_attachment_image_alt' === $r->meta_key && daan_guard_band_only_image( (int) $r->post_id ) ) ) ? array( 'd048', 'd051', 'd058' ) : array();
 		$add( 'meta:' . $r->post_id . ' ' . $r->meta_key, $r->meta_value, $sk );
 	}
 	foreach ( $wpdb->get_results( "SELECT t.term_id, t.name, x.description FROM {$wpdb->terms} t JOIN {$wpdb->term_taxonomy} x ON x.term_id=t.term_id" ) as $t ) {
@@ -125,7 +127,7 @@ function daan_guard_run( $send = true ) {
 			}
 		}
 		// Theme strings also hold the closed pages' own data, so D-048/D-051 are checked on live pages below.
-		$add( 'theme:' . str_replace( get_template_directory() . '/', '', $f ), implode( '. ', $strs ), array( 'd048', 'd051' ) );
+		$add( 'theme:' . str_replace( get_template_directory() . '/', '', $f ), implode( '. ', $strs ), array( 'd048', 'd051', 'd058' ) );
 	}
 	// D-048-M: donor mail code (plugin, mu-plugin, theme mail templates/snippets).
 	$mail_files = array_merge(
@@ -148,7 +150,7 @@ function daan_guard_run( $send = true ) {
 		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
 			continue;
 		}
-		$add( 'livepage:' . $path, preg_replace( '/<(header|footer|script|style|noscript)[^>]*>.*?<\/\1>/is', ' ', wp_remote_retrieve_body( $res ) ), array(), array( 'd048', 'd051' ) );
+		$add( 'livepage:' . $path, preg_replace( '/<(header|footer|script|style|noscript)[^>]*>.*?<\/\1>/is', ' ', wp_remote_retrieve_body( $res ) ), array(), array( 'd048', 'd051', 'd058' ) );
 	}
 	// D-048: header, footer, home, /donate/ and checkout must have no closed-cause word or link (live HTML).
 	foreach ( array( '/', '/donate/', '/checkout/' ) as $path ) {

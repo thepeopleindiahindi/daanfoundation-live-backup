@@ -231,7 +231,8 @@ add_action( 'wp_ajax_nopriv_daan_place_order', 'daan_place_order' );
 /** Causes the /donate/ form may send: the live causes. */
 function daan_donation_causes() {
     // D-048 (owner, 2026-12-09): Zakat, Sadaqah, Sadaqah Jariyah, Fidyah & Kaffarah, Fitrana and Eid Gifts closed for good (server rejects them; old orders unchanged).
-    $c = array( 'Ration Kit', 'Community Kitchen', 'Ration Kit (Interest Money)', 'Ramadan Iftar', 'Winter Relief', 'Where Most Needed', 'General' );
+    // D-058 (owner 2026-12-14): Bank Interest / "Ration Kit (Interest Money)" closed for good (server rejects it; old orders unchanged).
+    $c = array( 'Ration Kit', 'Community Kitchen', 'Ramadan Iftar', 'Winter Relief', 'Where Most Needed', 'General' );
     // Education Aid removed (owner, 2026-11-28: programme not running; old orders unchanged).
     if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) { // D-043: kitchen closed in Ramadan
         $c = array_values( array_diff( $c, array( 'Community Kitchen' ) ) );
@@ -246,7 +247,7 @@ function daan_donation_causes() {
 /** Causes shown as choices on the /donate/ form. */
 function daan_donate_form_causes() {
     // D-059 (owner, 2026-12-14): Winter (in season) → Ration Kit → Community Kitchen → others → Ramadan Iftar last.
-    $causes = array( 'Ration Kit', 'Community Kitchen', 'Ration Kit (Interest Money)', 'Where Most Needed', 'Ramadan Iftar' );
+    $causes = array( 'Ration Kit', 'Community Kitchen', 'Where Most Needed', 'Ramadan Iftar' ); // D-058: no Interest Money
     if ( ! function_exists( 'daan_fixed_causes' ) ) { // Plugin off: the fixed-price causes cannot be priced.
         $causes = array_values( array_diff( $causes, array( 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit' ) ) );
     }
@@ -307,9 +308,7 @@ function daan_cause_from_link( $raw ) {
         'Lihaf Daan (Winter)' => array( 'lihaf daan (winter)', 'lihaf daan', 'lihaf', 'winter quilt', 'quilt', 'razai' ),
         'Blanket Daan (Winter)' => array( 'blanket daan (winter)', 'blanket daan', 'blanket', 'blankets', 'winter blanket', 'kambal' ),
         'Education Aid'     => array( 'education aid', 'education' ),
-        'Bank Interest'     => array( 'bank interest' ),
         'Ration Kit'        => array( 'ration kit', 'ration kits', 'ration', 'ration kit donation' ),
-        'Ration Kit (Interest Money)' => array( 'ration kit (interest money)', 'ration kit interest money', 'interest money', 'interest' ),
         'Fitrana Ration Kit' => array( 'fitrana ration kit', 'fitrana kit' ),
         'General'           => array( 'general', 'general donation' ),
     );

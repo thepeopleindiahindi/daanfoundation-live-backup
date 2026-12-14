@@ -13,9 +13,11 @@ defined( 'ABSPATH' ) || exit;
 // D-054 (owner 2026-12-14): the general-charity / no-Zakat line on /donate/ and checkout was removed (DAAN_D048_GC_LINE no longer defined).
 const DAAN_D048_RECEIPT_LINE = 'General Donation'; // D-054: label only.
 const DAAN_D048_ZAKAT_PAGE_NOTE = 'Daan Foundation no longer accepts Zakat. Donations here are received as general charity only.';
+const DAAN_D058_NOTE = 'Daan Foundation no longer accepts bank interest donations.'; // D-058
 
 function daan_d048_closed_slugs() {
-	return array( 'zakat', 'sadaqah', 'sadaqah-jariyah', 'fitrana-ration-kit', 'fidyah-kaffarah', 'fidya-and-kaffara', 'sadqah' );
+	// D-058 (owner 2026-12-14): bank interest closed too (ration-kit-interest-money, bank-interest).
+	return array( 'zakat', 'sadaqah', 'sadaqah-jariyah', 'fitrana-ration-kit', 'fidyah-kaffarah', 'fidya-and-kaffara', 'sadqah', 'ration-kit-interest-money', 'bank-interest' );
 }
 
 function daan_d048_is_closed( $product ) {
@@ -60,7 +62,8 @@ function daan_d048_button() {
 // Product page of a closed cause: the site's existing WooCommerce info notice + a link to /donate/.
 add_action( 'woocommerce_single_product_summary', function () {
 	if ( daan_d048_is_closed( get_queried_object_id() ) ) {
-		echo '<div class="woocommerce-info">' . esc_html( 'zakat' === get_post_field( 'post_name', get_queried_object_id() ) ? DAAN_D048_ZAKAT_PAGE_NOTE : DAAN_D048_CLOSED_MSG ) . '</div>' . daan_d048_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$daan_slug = get_post_field( 'post_name', get_queried_object_id() );
+		echo '<div class="woocommerce-info">' . esc_html( 'zakat' === $daan_slug ? DAAN_D048_ZAKAT_PAGE_NOTE : ( in_array( $daan_slug, array( 'ration-kit-interest-money', 'bank-interest' ), true ) ? DAAN_D058_NOTE : DAAN_D048_CLOSED_MSG ) ) . '</div>' . daan_d048_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }, 3 );
 
@@ -69,7 +72,7 @@ add_filter( 'the_content', function ( $html ) {
 	if ( false === strpos( $html, '/product/' ) ) {
 		return $html;
 	}
-	return preg_replace( '#(href=["\'])(?:https?://(?:www\.)?daanfoundation\.in)?/product/(?:zakat|sadaqah|sadaqah-jariyah|fitrana-ration-kit|fidyah-kaffarah|fidya-and-kaffara|sadqah)/?(["\'])#', '$1' . home_url( '/donate/' ) . '$2', $html );
+	return preg_replace( '#(href=["\'])(?:https?://(?:www\.)?daanfoundation\.in)?/product/(?:zakat|sadaqah|sadaqah-jariyah|fitrana-ration-kit|fidyah-kaffarah|fidya-and-kaffara|sadqah|ration-kit-interest-money|bank-interest)/?(["\'])#', '$1' . home_url( '/donate/' ) . '$2', $html );
 }, 99 );
 
 /** A9: posts kept out of the homepage lists (Zakat/Sadaqah/Fidya/Kaffarah/Fitrana titles). Pages stay live. */
@@ -77,7 +80,7 @@ function daan_d048_skip_post_ids() {
 	static $ids = null;
 	if ( null === $ids ) {
 		global $wpdb;
-		$ids = array_map( 'intval', $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type='post' AND post_status='publish' AND post_title REGEXP 'zakat|sadaq|sadqa|fidy|fidya|kaffar|fitra|eid gift'" ) );
+		$ids = array_map( 'intval', $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type='post' AND post_status='publish' AND post_title REGEXP 'zakat|sadaq|sadqa|fidy|fidya|kaffar|fitra|eid gift|sood|bank interest'" ) );
 	}
 	return $ids;
 }
@@ -152,6 +155,9 @@ add_filter( 'the_content', function ( $html ) {
 	if ( preg_match( '/zakat/i', get_the_title( $id ) ) || 'zakat-distribution-drive-2027' === get_post_field( 'post_name', $id ) ) {
 		return daan_d048_notice_html() . $html;
 	}
+	if ( 'sood-ka-paisa-kahan-de-bank-interest-ration-kit' === get_post_field( 'post_name', $id ) ) { // D-058
+		return str_replace( esc_html( DAAN_D048_ZAKAT_PAGE_NOTE ), esc_html( DAAN_D058_NOTE ), daan_d048_notice_html() ) . $html;
+	}
 	return $html;
 }, 5 );
 
@@ -201,6 +207,11 @@ function daan_d048_closed_seo() {
 		6810 => array( 'Sadaqah (No Longer Accepted) | Daan Foundation', 'Information about Sadaqah. Daan Foundation no longer accepts Sadaqah as a separate head.' ), // D-054
 		6811 => array( 'Sadaqah Jariyah (No Longer Accepted) | Daan Foundation', 'Information about Sadaqah Jariyah. Daan Foundation no longer accepts Sadaqah Jariyah as a separate head.' ), // D-054
 		6787 => array( 'Sadaqah: Information | Daan Foundation', 'Information about Sadaqah. Daan Foundation no longer accepts Sadaqah as a separate head.' ), // D-054 7c
+		// D-058 (owner 2026-12-14): bank interest closed; pages live as information.
+		5856 => array( 'Bank Interest: Information | Daan Foundation', 'Information about bank interest (riba). Daan Foundation no longer accepts bank interest donations; our current work is ration kits and community meals.' ),
+		7349 => array( 'Ration Kit (Interest Money) (No Longer Accepted) | Daan', 'Information only. Daan Foundation no longer accepts bank interest donations; our current work is ration kits and community meals.' ),
+		5923 => array( 'Bank Interest (No Longer Accepted) | Daan Foundation', 'Information only. Daan Foundation no longer accepts bank interest donations; our current work is ration kits and community meals.' ),
+		7433 => array( 'Sood ka Paisa Kahan De? Information | Daan Foundation', 'Information about sood (bank interest). Daan Foundation no longer accepts bank interest donations; our current work is ration kits and community meals.' ),
 		6788 => array( 'Sadaqah Jariyah: Information | Daan Foundation', 'Information about Sadaqah Jariyah. Daan Foundation no longer accepts Sadaqah Jariyah as a separate head.' ), // D-054 7c
 	);
 }

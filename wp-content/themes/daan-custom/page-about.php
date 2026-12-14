@@ -67,7 +67,7 @@ get_header();
 					<h2 style="<?php echo esc_attr( $daan_h ); ?>">What We Do Today</h2>
 					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Community Kitchen (outside Ramadan).</strong> Every day outside Ramadan, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need, and many more on special days. One meal costs <?php echo esc_html( $daan_meal ); ?>. <a href="/community-kitchen/" style="<?php echo esc_attr( $daan_a ); ?>">About the Community Kitchen</a></p>
 					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ramadan iftar.</strong> During Ramadan, our Community Kitchen is closed. In its place, we serve iftar to fasting people every day, 200–300 people a day, after Asr at the kitchen. One Iftar kit is <?php echo esc_html( $daan_iftar ); ?>. <a href="/ramadan/" style="<?php echo esc_attr( $daan_a ); ?>">Iftar donation</a></p>
-					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ration kits.</strong> All year, we pack complete ration kits of 18 essential items at our head office in Amroha and give them to families in need, as their own. One kit is <?php echo esc_html( $daan_kit ); ?>. Bank interest money is given only as separate ration kits. <a href="/ration-kit-distribution-india/" style="<?php echo esc_attr( $daan_a ); ?>">Ration kit donation</a></p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ration kits.</strong> All year, we pack complete ration kits of 18 essential items at our head office in Amroha and give them to families in need, as their own. One kit is <?php echo esc_html( $daan_kit ); ?>. <a href="/ration-kit-distribution-india/" style="<?php echo esc_attr( $daan_a ); ?>">Ration kit donation</a></p>
 				</div>
 
 				<div>

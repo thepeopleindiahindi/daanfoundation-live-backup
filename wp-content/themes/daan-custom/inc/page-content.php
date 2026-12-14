@@ -564,8 +564,13 @@ function daan_get_page_data( $slug ) {
 			'gradient'      => 'from-cyan-600 to-teal-700',
 			'image'         => '/images/hero-p-ration-warehouse.webp', // owner 2026-11-27: real ration kit photo
 			'image_alt'     => "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha",
-			'default_cause' => 'ration kit interest money',
+			'default_cause' => 'where-needed', // D-058: bank interest closed
 			'sections'      => array(
+				array( // D-058 (owner, 2026-12-14): bank interest closed for good; page stays as information.
+					'type'    => 'notice',
+					'heading' => '',
+					'content' => 'Daan Foundation no longer accepts bank interest donations.',
+				),
 				array(
 					'type'       => 'text',
 					'heading'    => 'Bank Interest',
@@ -624,9 +629,9 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Give Ration Kits',
-					'description' => 'Interest money goes only into ration kits that families receive and own.',
-					'button_text' => 'Give Ration Kits (₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 ) . ' each)',
-					'button_url'  => '/product/ration-kit-interest-money/',
+					'description' => 'Daan Foundation no longer accepts bank interest donations. You can give to our current causes.',
+					'button_text' => 'Donate to our current causes',
+					'button_url'  => '/donate/',
 				),
 				array(
 					'type'    => 'faq',

@@ -705,7 +705,6 @@ function daan_seo27_ration_pairs() {
 	$kit = daan_seo27_money( 'daan_kit_price', 1536 );
 	return array_merge( array(
 		array( 'What is the ration kit price?', 'One ration kit is ' . $kit . '.' ),
-		array( 'Can I give interest money for ration kits?', 'Yes. Interest money is given without any intention of reward, only through the Ration Kit (Interest Money). Its delivery cost is paid by Daan Foundation from its general funds.' ),
 	), daan_ration_hinglish_pairs() );
 }
 /** Hinglish FAQ on the ration hub (D-038); also shown on the page (inc/seo-2027.php). */
@@ -715,7 +714,6 @@ function daan_ration_hinglish_pairs() {
 		array( 'Rashan kit kitne ka hai?', 'One complete ration kit is ' . $kit . ', including transport and our website costs.' ),
 		array( 'Rashan kit me kya kya milta hai?', '18 essential items: aata, chawal, five dals, kala chana, aaloo, refined oil, cheeni, namak, haldi, lal mirch, dhaniya, garam masala, chai patti and surf. The full list with quantities is on this page.' ),
 		array( 'Rashan kit kaise de?', 'Open the Ration Kit page, choose how many kits, and pay by UPI. We deliver each kit to a family in need.' ),
-		array( 'Kya sood ka paisa rashan kit me de sakte hain?', 'Yes, only through the Ration Kit (Interest Money), without any intention of reward. It is kept separate from other kits.' ),
 	);
 }
 

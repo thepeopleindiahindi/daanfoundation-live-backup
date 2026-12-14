@@ -1281,7 +1281,7 @@ function daan_fixed_causes() {
 		'Community Kitchen'           => array( 'unit' => daan_meal_price(), 'one' => 'meal', 'many' => 'meals', 'kit' => '', 'fund' => false ),
 		'Ramadan Iftar'               => array( 'unit' => daan_iftar_kit_price(), 'one' => 'kit', 'many' => 'kits', 'kit' => 'iftar', 'fund' => false ),
 		'Ration Kit'                  => array( 'unit' => $kit, 'one' => 'kit', 'many' => 'kits', 'kit' => 'general', 'fund' => false ), // D-040: no head choice
-		'Ration Kit (Interest Money)' => array( 'unit' => $kit, 'one' => 'kit', 'many' => 'kits', 'kit' => 'interest', 'fund' => false ),
+		// D-058: 'Ration Kit (Interest Money)' closed for good (old orders keep their cause).
 		'Fitrana Ration Kit'          => array( 'unit' => $kit, 'one' => 'kit', 'many' => 'kits', 'kit' => 'fitrana', 'fund' => false ),
 	);
 	if ( daan_winter_now() ) { // D-053 / D-057: Blanket Daan and Lihaf Daan only in the winter season.
@@ -1400,7 +1400,7 @@ function daan_kit_types_in_cart( $skip_key = '' ) {
 }
 
 function daan_kit_mix_message() {
-	return 'Ration Kits, Fitrana Ration Kits and Ration Kits (Interest Money) are kept completely separate. Please give them as separate donations.';
+	return 'Ration Kits and Fitrana Ration Kits are kept completely separate. Please give them as separate donations.'; // D-058
 }
 
 /** True when the cart (plus an optional new type) holds Interest + Fitrana kits, or a Ration Kit with any other kit. */

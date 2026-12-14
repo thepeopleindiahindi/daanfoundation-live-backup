@@ -189,7 +189,6 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             $qa_items = array(
                 array( 'Donate Ration Kit', 'A complete ration kit for a family in need — ' . daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit', '/product/ration-kit-donation/', 'linear-gradient(135deg, #06B6D4, #0D9488)', 3 ),
                 array( 'Community Kitchen', 'A hot meal for anyone in need — ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/community-kitchen/', 'linear-gradient(135deg, #F59E0B, #EA580C)', 0 ),
-                array( 'Bank Interest → Ration Kit', 'Give bank interest as a ration kit for a family', '/product/ration-kit-interest-money/', 'linear-gradient(135deg, #8B5CF6, #7C3AED)', 4 ),
                 array( 'Where Most Needed', 'Let us use your gift where the need is greatest', '/where-most-needed/', 'linear-gradient(135deg, #F97316, #EA580C)', 5 ),
             );
             // D-059 (owner, 2026-12-14): Winter first (in season), then Ration Kit, Community Kitchen ... Iftar last.

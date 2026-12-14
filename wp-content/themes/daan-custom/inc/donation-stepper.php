@@ -73,7 +73,7 @@ function daan_product_links( $id ) {
 	$map  = array(
 		'ramadan-iftar'             => array( '/ramadan/' => 'Donate Iftar This Ramadan' ),
 		'ration-kit-donation'       => $kits,
-		'ration-kit-interest-money' => $kits + array( '/bank-interest/' => 'Donate Bank Interest as Ration Kits' ),
+		'ration-kit-interest-money' => $kits, // D-058: bank interest closed, no link to it
 		'fitrana-ration-kit'        => $kits + array( '/zakat-al-fitr/' => 'Fitrana (Zakat al-Fitr)' ),
 		'community-kitchen'         => array( '/community-kitchen/' => 'Our Community Kitchen' ),
 		'lihaf-daan'                => array( '/winter-appeal/' => 'Blanket donation for the poor: Winter Relief', '/product/blanket-daan/' => 'Blanket Daan (Winter Blanket)' ),

@@ -64,7 +64,6 @@
                                     array( 'Donate Ration Kit', '/product/ration-kit-donation/', daan_menu_price( 'daan_kit_price', 1536 ) ),
                                     array( 'Community Kitchen', '/donate/?cause=community-kitchen', daan_menu_price( 'daan_meal_price', 60 ) . '/meal' ),
                                     array( 'Iftar Kit', '/product/ramadan-iftar/', daan_menu_price( 'daan_iftar_kit_price', 91 ) ),
-                                    array( 'Bank Interest → Ration Kit', '/product/ration-kit-interest-money/' ),
                                 ),
                                 'Programs' => array(
                                     array( 'Community Kitchen', '/community-kitchen/' ),

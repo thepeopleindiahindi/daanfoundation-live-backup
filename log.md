@@ -655,3 +655,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Risks / notes: the new Winter cards (home Emergency, /appeals/) use a blue panel, not a photo — community-queue.jpg shows children's faces (D-052). That photo is still used (pre-existing) on the home Campaigns Winter card, the "Years of Experience" stat and the default product hero; owner to decide. Owner said "3 bank-interest products"; only 2 exist (7349, 5923) — for D-058.
 - Next: D-058 Bank Interest closure.
 - Backups: d:\claude\daan-backups\d057-20261214\ + ~/backups-daan/d057-20261214/.
+
+## 2026-12-14 (window: execution) — D-058 Bank Interest closed
+- Done: D-058 (decisions.md). Live: https://daanfoundation.in/bank-interest/ , https://daanfoundation.in/product/ration-kit-interest-money/ , https://daanfoundation.in/sood-ka-paisa-kahan-de-bank-interest-ration-kit/ (notice, not purchasable); https://daanfoundation.in/terms-conditions/ (40B out, 40C(b), sec 20); https://daanfoundation.in/donate/ ; https://daanfoundation.in/ration-kit-distribution-india/ ; 17 posts cleaned (list in decisions.md). Theme: header, front-page, product-suggestions, donation-stepper, seo-2027, seo-fixes, page-about, page-content, snippets, d048, d047-guard; plugin daan-order-tools.
+- Verified: bank-interest crawl (bi.py, 95 URLs) before 95 pages / 234 links / 280 text hits -> after 4 pages / 4 links / 37 (only the 3 band pages + 1 info line in 6919; links are self/breadcrumb); add-to-cart 7349 and 5923 = 0, ration kit 7357 = 1; tampered /donate/ POST rejected; test order 7716 (Ration Kit, owner test email, mail-block probe first, 4 mails captured none sent) trashed, block removed; band URLs 200 + in sitemap; JSON-LD 103 blocks 0 errors, FAQ-not-visible 0; guard 0; 11 pages x 360/375/414/1366 overflow 0 JS 0.
+- Owner actions: none required. Option: /bank-interest/ body still has "How to Give Your Interest Money" steps under the notice (band-page text, left as-is).
+- Next: S3 refresh 7432 (its interest line already removed by D-058).
+- Backups: restore pack + ~/backups-daan/d058-20261214/ (posts, Terms).
