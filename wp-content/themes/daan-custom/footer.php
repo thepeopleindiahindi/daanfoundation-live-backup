@@ -101,6 +101,7 @@
                     <ul>
                         <li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About Us</a></li>
                         <li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Us</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/press/' ) ); ?>">Press</a></li><?php /* Phase 6 (owner 2026-12-16) */ ?>
                         <li><a href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Donate by UPI</a></li>
                     </ul>
                 </div>

@@ -769,3 +769,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: page 7790 /press/ "Press & Media" created as DRAFT (owner sees first), template "Default with Sidebar" (tpl-sidebar-content.php) with data in inc/page-content.php ('press'): text from PHASE6-KIT.md section B, [daan_numbers], registration (Reg. No., NGO Darpan ID), 5 downloadable photos without faces (7454, 7782–7785) and media contact via new [daan_press] in inc/press.php. Rank Math title/meta + OG 7454 set. Footer "Press" link NOT added yet (would point to a draft) — after owner OK.
 - sameAs: new setting Settings → General → "Organization sameAs (extra profiles)" (option daan_sameas_extra, https only, one per line), merged in inc/d045.php with Facebook + Instagram; empty now, so live sameAs unchanged.
 - Verified: /press/ public 404 (draft); admin-rendered preview at 360/375/414/1366 overflow 0, JS 0; home 200, sameAs = FB + IG.
+
+## 2026-12-16 (window: execution) — /press/ published (owner OK)
+- Warehouse photo 7454 banner reads "RAMADAN 2026 INITIATIVE", so /press/ hero = lihaf 7782 (/images/hero-p-press-lihaf.webp + -480/-640, 4:3) and OG = 7782. "Please credit Daan Foundation" kept. 7454 stays in the download list.
+- Published 7790 https://daanfoundation.in/press/; footer About column: "Press" under Contact Us (footer.php). Rank Math sitemap cache + LiteSpeed purged.
+- Verified: 200, index/follow, canonical self, in page-sitemap, og:image 7782, 5 download links, JSON-LD 1 block 0 errors; /press/ and home at 360/375/414/1366 overflow 0, JS 0; guard 0.
+- Note for owner: /product/ration-kit-donation/ OG (set 2026-12-15) is 7454, which shows the Ramadan 2026 banner.

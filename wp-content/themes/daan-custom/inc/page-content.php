@@ -809,8 +809,8 @@ function daan_get_page_data( $slug ) {
 			'subtitle'         => 'Facts, photos and contact for journalists and partners',
 			'hero_description' => 'Daan Foundation is a registered charitable trust working against hunger in India since 2020, from Amroha, Uttar Pradesh.',
 			'gradient'         => 'from-orange-600 to-orange-700',
-			'image'            => '/images/hero-p-ration-warehouse.webp',
-			'image_alt'        => "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha",
+			'image'            => '/images/hero-p-press-lihaf.webp', // owner 2026-12-16: lihaf photo 7782 (the warehouse photo shows a Ramadan banner)
+			'image_alt'        => 'A thick cotton-filled lihaf (quilt), rolled and ready for a family in need',
 			'default_cause'    => 'where-needed',
 			'sections'         => array(
 				array(
