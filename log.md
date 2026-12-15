@@ -749,3 +749,12 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ## 2026-12-15 (window: execution) — owner decision
 - Owner: from now on H/O articles are written by the programming window only; this window does technical work (photo, speed, schema, fixes) and owner prompts. 7781 /new-year-donation/ (O1) stays live; noted in KEYWORD-MAP.
+
+## 2026-12-15 (window: execution) — Technical batch (map, ration LCP, orphans, [daan_numbers], monthly template, #111/#112 photos)
+- Map: H4 sheetlehar CANCELLED (7758/7760); H2 = #113 /kambal-daan/ (7766, already set by programming window); new planned H4 /mahine-bhar-ka-rashan/ ("mahine ka rashan"), H6 /bacha-hua-khana-kahan-dein/ ("bacha hua khana kahan de"), writer = programming window; clash check 0.
+- Ration product speed (inc/seo-p2.php, 'ration' key only): content-visibility below the summary on mobile; dequeued unused cfvsw_swatches_product, wc-add-to-cart-variation (+underscore, wp-util), wc-single-product (no gallery/tabs/reviews); jquery-core + jquery-migrate get defer on this page only. Flow test: stepper +, Donate → /checkout/ ×2, JS errors 0. LCP mobile (slow 4G, 4x CPU): before 3576/3628/2840; after 2384/2340/2296/2376/2532 (one outlier 3976). Not under 2.5 s on every run.
+- Orphans (crawl of 103 sitemap URLs, main content only): 21. Linked (1 natural line each, direct DB update, backups d:\claude\daan-backups\orphans-20261215\ + ~/backups-daan/orphans-20261215/): /refund-policy/ ← 7763; /our-work/ ← 7619, 6528; /where-we-work/ ← 6534; /product/where-most-needed/ ← 7449. Not linked: band (D-048/D-054/D-058/D-051) fitrana, kaffara ×2, fidyah calc, islamic-charity, ramadan-2026 archive, sood, zakat-2027, /kaffarah/, /fidya/, /sadaqah/, /water/, /our-work/empowering-livelihoods/, /our-work/supporting-women/, /orphan-sponsorship/; owner to decide: /eid-gifts/ (festival, D-062), /product/donation-general-2/ (duplicate of Where Most Needed).
+- [daan_numbers] (plugin daan-order-tools): settings daan_ck_since (2020), daan_ck_per_day (100–120), daan_kits_delivered (empty = line hidden) in WooCommerce → Order Automation; draft preview page 7789 (not public, 404). No figure added by Claude.
+- Monthly template: reports/seo-competitor-plan-2026-12-14/MONTHLY-TEMPLATE.md (gitignored folder, on PC).
+- #111 7762 /blanket-donation-for-poor/ and #112 7763 /donate-blanket-online/: featured + OG image 7784, per-post English alt (inc/seo-p3.php).
+- Verified: guard 0; JSON-LD 103 URLs / 121 blocks / 0 errors; 8 changed pages × 360/375/414/1366 overflow 0, JS 0.

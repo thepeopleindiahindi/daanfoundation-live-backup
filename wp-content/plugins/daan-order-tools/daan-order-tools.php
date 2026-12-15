@@ -862,6 +862,9 @@ add_action( 'admin_menu', function () {
 					<tr><th>Winter season (MM-DD to MM-DD, every year)</th><td><input type="text" style="width:80px" name="daan_winter_start" value="<?php echo esc_attr( daan_winter_md( 'start' ) ); ?>"> to <input type="text" style="width:80px" name="daan_winter_end" value="<?php echo esc_attr( daan_winter_md( 'end' ) ); ?>"> <span class="description">Lihaf Daan is open only inside these dates (IST); outside, the page stays live with a "reopens" line.</span></td></tr>
 					<tr><th>Ration kit price (₹ per kit)</th><td><input type="number" min="1" step="1" style="width:110px" name="daan_kit_price" value="<?php echo esc_attr( daan_kit_price() ); ?>"> <span class="description">All three ration kit products: Ration Kit (Zakat/Sadaqah), Ration Kit (Interest Money) and Fitrana Ration Kit.</span></td></tr>
 					<tr><th>Community Kitchen meal price (₹ per meal)</th><td><input type="number" min="1" step="1" style="width:110px" name="daan_meal_price" value="<?php echo esc_attr( daan_meal_price() ); ?>"> <span class="description">Donation forms: Community Kitchen is chosen as a number of meals.</span></td></tr>
+					<tr><th>[daan_numbers]: Community Kitchen running since (year)</th><td><input type="number" min="2000" max="2100" step="1" style="width:110px" name="daan_ck_since" value="<?php echo esc_attr( (string) get_option( 'daan_ck_since', 2020 ) ); ?>"></td></tr>
+					<tr><th>[daan_numbers]: People fed per day at Community Kitchen</th><td><input type="text" style="width:110px" name="daan_ck_per_day" value="<?php echo esc_attr( (string) get_option( 'daan_ck_per_day', '100–120' ) ); ?>"> <span class="description">e.g. 100–120 (outside Ramadan)</span></td></tr>
+					<tr><th>[daan_numbers]: Ration kits delivered (total)</th><td><input type="number" min="0" step="1" style="width:110px" name="daan_kits_delivered" value="<?php echo esc_attr( (string) get_option( 'daan_kits_delivered', '' ) ); ?>"> <span class="description">Only from your records. Leave empty to hide this line.</span></td></tr>
 					<tr><th>Kit food value for Fitrana (internal, not shown)</th><td><input type="number" min="0" step="1" style="width:110px" name="daan_kit_food_value" value="<?php echo esc_attr( (string) get_option( 'daan_kit_food_value', '' ) ); ?>"> <span class="description">₹ value of the food items in one kit. Leave EMPTY until confirmed: while empty, the Fitrana calculator stays hidden.</span></td></tr>
 					<tr><th>Ration kit items (one per line)</th><td><textarea name="daan_kit_items" rows="18" cols="60"><?php echo esc_textarea( daan_kit_items_text() ); ?></textarea><p class="description">Name and weight only, no prices. The same list shows on both kit products, the Bank Interest page and the Zakat al-Fitr page.</p></td></tr>
 				</table>
@@ -1116,6 +1119,10 @@ add_action( 'admin_init', function () {
 		} ) );
 	}
 	register_setting( 'daan_ot_automation', 'daan_meal_price', array( 'type' => 'integer', 'default' => 60, 'sanitize_callback' => $positive( 60 ) ) );
+	// Phase 5 (owner 2026-12-15): [daan_numbers] — only confirmed figures, from these settings.
+	register_setting( 'daan_ot_automation', 'daan_ck_since', array( 'type' => 'integer', 'default' => 2020, 'sanitize_callback' => function ( $v ) { $v = (int) $v; return ( $v >= 2000 && $v <= 2100 ) ? $v : 2020; } ) );
+	register_setting( 'daan_ot_automation', 'daan_ck_per_day', array( 'type' => 'string', 'default' => '100–120', 'sanitize_callback' => function ( $v ) { $v = trim( sanitize_text_field( (string) $v ) ); return preg_match( '/^\d{1,4}(\s*[–-]\s*\d{1,4})?$/u', $v ) ? str_replace( '-', '–', preg_replace( '/\s+/', '', $v ) ) : '100–120'; } ) );
+	register_setting( 'daan_ot_automation', 'daan_kits_delivered', array( 'type' => 'string', 'default' => '', 'sanitize_callback' => function ( $v ) { $v = preg_replace( '/\D/', '', (string) $v ); return ( '' === $v || (int) $v < 1 ) ? '' : (string) (int) $v; } ) );
 	register_setting( 'daan_ot_automation', 'daan_iftar_kit_items', array( 'type' => 'string', 'default' => '', 'sanitize_callback' => 'sanitize_textarea_field' ) );
 	register_setting(
 		'daan_ot_automation',
@@ -1215,6 +1222,33 @@ function daan_iftar_kit_items_text() {
 add_shortcode( 'daan_iftar_kit_price', function () {
 	return daan_rupees( daan_iftar_kit_price() );
 } );
+/** [daan_numbers]: Phase 5 (owner 2026-12-15). Only figures from settings; an empty "kits delivered" hides that line. */
+add_shortcode( 'daan_numbers', function () {
+	$since = (int) get_option( 'daan_ck_since', 2020 );
+	$day   = (string) get_option( 'daan_ck_per_day', '100–120' );
+	$kits  = (string) get_option( 'daan_kits_delivered', '' );
+	$items = array();
+	if ( $since ) {
+		$items[] = array( 'Since ' . $since, 'our Community Kitchen in Amroha has been running' );
+	}
+	if ( '' !== $day ) {
+		$items[] = array( $day, 'people fed a hot meal every day outside Ramadan' );
+	}
+	if ( '' !== $kits && (int) $kits > 0 ) {
+		$items[] = array( number_format_i18n( (int) $kits ), 'ration kits delivered to families' );
+	}
+	if ( ! $items ) {
+		return '';
+	}
+	$h = '<div class="daan-numbers" style="margin:24px 0;padding:16px 18px;border-radius:14px;background:#FFF7ED;border:2px solid #FDBA74;">'
+		. '<p style="margin:0 0 10px;font-weight:800;color:#9A3412;">Our work in numbers</p>'
+		. '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;">';
+	foreach ( $items as $it ) {
+		$h .= '<div><p style="margin:0;font-size:1.5rem;font-weight:800;color:#C2410C;line-height:1.2;">' . esc_html( $it[0] ) . '</p><p style="margin:2px 0 0;color:#334155;font-size:.9375rem;">' . esc_html( $it[1] ) . '</p></div>';
+	}
+	return $h . '</div></div>';
+} );
+
 add_shortcode( 'daan_lihaf_price', function () { // D-054: Terms 40E, price from the setting.
 	return daan_rupees( daan_lihaf_price() );
 } );

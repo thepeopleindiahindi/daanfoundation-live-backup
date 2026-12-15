@@ -387,11 +387,23 @@ function daan_p2_drop_css() {
 		foreach ( array( 'font-awesome-4-shim' ) as $h ) {
 			wp_dequeue_script( $h );
 		}
+	} elseif ( 'ration' === $k ) { // 2026-12-15: simple product, no gallery/tabs/reviews — variation, swatch and single-product scripts (+ underscore, wp-util) are not used here.
+		foreach ( array( 'cfvsw_swatches_product', 'wc-add-to-cart-variation', 'wc-single-product' ) as $h ) {
+			wp_dequeue_script( $h );
+		}
 	}
 }
 add_action( 'wp_enqueue_scripts', 'daan_p2_drop_css', 999 );
 add_action( 'wp_print_styles', 'daan_p2_drop_css', 999 );
 add_action( 'wp_print_footer_scripts', 'daan_p2_drop_css', 1 );
+// Ration product (2026-12-15): jQuery no longer blocks the first paint. WooCommerce's own scripts here are already
+// deferred, deferred scripts run in order, and no inline script on this page needs jQuery before load.
+add_filter( 'script_loader_tag', function ( $tag, $handle ) {
+	if ( in_array( $handle, array( 'jquery-core', 'jquery-migrate' ), true ) && 'ration' === daan_p2_key() && false === strpos( $tag, ' defer' ) ) {
+		$tag = str_replace( '<script ', '<script defer ', $tag );
+	}
+	return $tag;
+}, 10, 2 );
 
 // Mobile LCP: the first layout of these long pages was the main cost (trace, 2026-12-15). Sections below the
 // first screen are laid out when they scroll into view (content-visibility); nothing changes on screen.
@@ -403,5 +415,8 @@ add_action( 'wp_head', function () {
 	}
 	if ( 'hub' === $k || 'kitchen' === $k ) {
 		echo '<style id="daan-p2-cv">@media (max-width:1023px){.post-article .prose>:nth-child(n+8),.lg\:col-span-2.space-y-10>:nth-child(n+4),aside.lg\:col-span-1,footer.site-footer{content-visibility:auto;contain-intrinsic-size:auto 600px}}</style>' . "\n";
+	}
+	if ( 'ration' === $k ) { // 2026-12-15: same as hub/CK — sections below the summary are laid out when scrolled to (mobile only).
+		echo '<style id="daan-p2-cv">@media (max-width:1023px){.daan-product-main div.product>section,aside.lg\:col-span-1,footer.site-footer{content-visibility:auto;contain-intrinsic-size:auto 600px}}</style>' . "\n";
 	}
 }, 2 );
