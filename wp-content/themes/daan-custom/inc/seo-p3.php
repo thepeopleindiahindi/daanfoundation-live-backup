@@ -13,7 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function daan_p3_alts() {
 	return array(
 		'rashan-kit-daan' => 'अमरोहा में हमारे दफ़्तर में पैक की गई राशन किटें, पीछे राशन किट वितरण कार्यक्रम का बैनर',
-		'makar-sankranti-khichdi-daan' => 'Ration kits with rice, dal and other essentials packed at Daan Foundation in Amroha',
 	);
 }
 

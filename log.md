@@ -725,3 +725,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: 7768 URL 404, post-sitemap 0 matches, /lihaf-vs-blanket/ 200 with 0 links to it, guard 0 issues; festival-word scan 0 real hits (only "holidays" in 6528).
 - Open / next: owner to send new O1–O5 list; inc/seo-p3.php still has an unused alt entry for the Sankranti slug (harmless, no effect while draft).
 - Risks / notes: backup of 7768 + 7669 content in ~/backups-daan/d062-20261215/.
+
+## 2026-12-15 (window: execution) — D-062 follow-up
+- Done: KEYWORD-MAP planned O1–O5 added (/new-year-donation/, /donate-on-birthday/, /donate-in-memory-of-loved-one/, /anniversary-donation/, /republic-day-donation/); clash check vs all post/page/product slugs, titles, focus keywords (publish/draft/private): 0. Removed Sankranti (7768) alt entry from inc/seo-p3.php, FTP/SSH-deployed, php81 lint OK, cache purged.
+- Verified: live seo-p3.php has 0 "makar"; /rashan-kit-daan/ 200 with Hindi alt intact; home 200.
+- Open / next: Phase 3 H2–H5, Phase 4 O1–O5 (max 2 articles/day).
