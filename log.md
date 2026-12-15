@@ -689,3 +689,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - LCP mobile (headless, slow 4G + 4x CPU, 3 runs) before -> after: home 2744/2096/2100 -> 1920/2072/1924; ration hub 3272/2984/3136 -> 2852/2936/3736; community kitchen 3564/2976/2884 -> 2708/2884/2872 (no change beyond run noise).
 - Owner actions: check GA4 Realtime/DebugView for page_view; /donate/ add_to_cart is pushed but the page goes to thank-you at once, so its network send was not seen in the headless test — confirm in DebugView. Optional: GA4 Admin > Data stream > Redact data > query param "key" as a second guard.
 - Backups: d:\claude\daan-backups\d061-20261214\ + ~/backups-daan/d061-20261214/.
+
+## 2026-12-15 (window: thinking)
+- Done: owner price change — Lihaf Daan ₹1,000 → ₹450, Blanket Daan ₹450 → ₹300 (options daan_lihaf_price / daan_blanket_price + product 7653/7695 _price/_regular_price synced). Before values: server ~/backups-daan/price-20261215/before.txt.
+- Verified: /product/lihaf-daan/, /product/blanket-daan/, /winter-appeal/, /donate/, Terms 40E show ₹450 / ₹300; cart test 2 lihaf ₹900 + 2 blanket ₹600 = ₹1,500 (no order made). LiteSpeed cache purged.
+- Open: lihaf spec text "3–5 kg mixed cotton" kept — owner to confirm it still holds at ₹450.
