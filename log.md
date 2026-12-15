@@ -758,3 +758,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Monthly template: reports/seo-competitor-plan-2026-12-14/MONTHLY-TEMPLATE.md (gitignored folder, on PC).
 - #111 7762 /blanket-donation-for-poor/ and #112 7763 /donate-blanket-online/: featured + OG image 7784, per-post English alt (inc/seo-p3.php).
 - Verified: guard 0; JSON-LD 103 URLs / 121 blocks / 0 errors; 8 changed pages × 360/375/414/1366 overflow 0, JS 0.
+
+## 2026-12-15 (window: execution) — owner decisions: noindex + ration OG
+- Done: 6794 /eid-gifts/ and 6818 /product/donation-general-2/ → Rank Math robots noindex, follow (URL, page, content unchanged; no internal links to them, per 2026-12-15 crawl). 7357 /product/ration-kit-donation/ OG image = media 7454 (ration-kits-head-office-amroha.webp, no faces) instead of the logo. Rank Math sitemap cache + LiteSpeed purged.
+- Verified: live robots meta "noindex, follow" on both; page-sitemap eid-gifts 0, product-sitemap donation-general-2 0, where-most-needed 1; ration product og:image = 7454 (1200×751, alt set); guard 0.
