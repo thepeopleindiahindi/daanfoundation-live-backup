@@ -746,3 +746,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ## 2026-12-15 (window: execution) — Lihaf photos on 3 articles
 - Done: featured image 7766 /kambal-daan/ → 7782 (rolled), 7670 /razai-daan/ → 7783 (stitching), 7752 /garibon-ko-razai/ → 7785 (single); per-post alt via inc/seo-p3.php daan_p3_alts (Hinglish for 7766/7752, English for 7670). /donate/ and Organization schema unchanged (owner).
 - Verified: 3 pages 200; og:image = the new photo on each; alt as set; 375/1366 overflow 0, JS errors 0; guard 0.
+
+## 2026-12-15 (window: execution) — owner decision
+- Owner: from now on H/O articles are written by the programming window only; this window does technical work (photo, speed, schema, fixes) and owner prompts. 7781 /new-year-donation/ (O1) stays live; noted in KEYWORD-MAP.
