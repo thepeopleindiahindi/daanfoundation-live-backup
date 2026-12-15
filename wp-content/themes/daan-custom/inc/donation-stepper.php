@@ -107,6 +107,7 @@ add_action( 'wp_head', function () {
 .woocommerce div.product form.cart .button:hover{background:#9A3412!important}
 @media (max-width:639px){.woocommerce div.product form.cart .button{width:100%}}
 .single-product div.product .summary{width:100%!important;float:none!important;margin-bottom:8px}
+@media (min-width:768px){.single-product div.product .woocommerce-product-gallery{margin-right:24px!important}.single-product div.product .woocommerce-product-gallery~.summary{width:auto!important;overflow:hidden}}
 .single-product div.product .summary .price{color:#C2410C!important;font-size:1.5rem!important;font-weight:700}
 .daan-product-desc{clear:both;padding:24px 0 8px;border-top:1px solid #E2E8F0;margin-top:16px;color:#475569;line-height:1.75}
 .daan-product-desc h2{font-size:1.375rem;font-weight:700;color:#111827;margin:0 0 12px}
@@ -329,7 +330,7 @@ function daan_product_hero( $id ) {
 		'community-kitchen'         => array( $meal . ' per meal · 100–120 people fed every day', '/images/hero-p-community-kitchen.webp', 'Meals being served at Daan Foundation\'s Community Kitchen' ),
 		'fitrana-ration-kit'        => array( $kit . ' per kit · Give your family\'s Fitrana as a ration kit', '/images/hero-p-fitrana-kit.webp', 'Ration delivered to a family by Daan Foundation' ),
 		'ration-kit-interest-money' => array( $kit . ' per kit · Interest money goes only into ration kits', '/images/hero-p-interest-kit.webp', 'Packed ration kits ready for families' ),
-		'lihaf-daan'                => array( '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 ) . ' per lihaf · A warm cotton quilt for a family in winter', '', '' ), // D-053a: no photo until the real lihaf photo
+		'lihaf-daan'                => array( '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 ) . ' per lihaf · A warm cotton quilt for a family in winter', '/images/hero-p-lihaf-daan.webp', 'A thick lihaf (quilt) folded, showing its cotton filling' ), // D-053a: real lihaf photo (owner, 2026-12-15; media 7784, 4:3 crop)
 		'blanket-daan'              => array( '₹' . number_format_i18n( function_exists( 'daan_blanket_price' ) ? daan_blanket_price() : 450 ) . ' per blanket · A warm blanket for a person in need this winter', '', '' ), // D-057: no photo yet
 	);
 	$h = $map[ $slug ] ?? array( '', '/images/community-queue.jpg', '' );

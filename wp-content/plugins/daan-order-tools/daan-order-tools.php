@@ -1589,7 +1589,7 @@ add_filter( 'woocommerce_get_price_html', function ( $html, $product ) {
 }, 20, 2 );
 
 /** [daan_lihaf_buy] / [daan_blanket_buy]: number + button to the cart (season); outside the season only the "reopens" line. D-057: one card for both. */
-function daan_winter_buy_html( $type, $note = '' ) {
+function daan_winter_buy_html( $type, $note = '', $photo = false ) {
 	$id = (int) get_option( 'daan_kit_' . $type . '_product', 0 );
 	if ( ! $id ) {
 		return '';
@@ -1601,6 +1601,9 @@ function daan_winter_buy_html( $type, $note = '' ) {
 	ob_start();
 	?>
 	<div style="border:2px solid #FDBA74;border-radius:16px;padding:20px;margin:0 0 16px;background:#FFF7ED;">
+		<?php if ( $photo && 'lihaf' === $type ) : // owner 2026-12-15: real lihaf photo (media 7782), /winter-appeal/ card only ?>
+		<?php echo wp_get_attachment_image( 7782, 'medium_large', false, array( 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 768px) 360px, calc(100vw - 80px)', 'style' => 'display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;border-radius:12px;margin:0 0 12px;' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php endif; ?>
 		<p style="margin:0 0 6px;font-weight:700;font-size:1.125rem;"><?php echo esc_html( $name ); ?>: <?php echo daan_rupees( $price ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> per <?php echo esc_html( $one ); ?></p>
 		<?php if ( '' !== $note ) : ?><p style="margin:0 0 6px;font-weight:600;color:#9A3412;"><?php echo esc_html( $note ); ?></p><?php endif; ?>
 		<p style="margin:0 0 12px;"><?php echo esc_html( $desc ); ?></p>
@@ -1627,7 +1630,7 @@ add_shortcode( 'daan_blanket_buy', function ( $atts ) {
 /** [daan_winter_cards]: D-057 /winter-appeal/ — Blanket Daan first, Lihaf Daan second, side by side (stack on mobile). */
 add_shortcode( 'daan_winter_cards', function () {
 	return '<div class="daan-winter-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:stretch;">'
-		. daan_winter_buy_html( 'blanket' ) . daan_winter_buy_html( 'lihaf', 'For harsh cold' ) . '</div>';
+		. daan_winter_buy_html( 'blanket' ) . daan_winter_buy_html( 'lihaf', 'For harsh cold', true ) . '</div>';
 } );
 
 // Old product URLs stay LIVE and indexed (owner, 2026-11-21, D-032: old URLs are our property). Same title, meta,
