@@ -730,3 +730,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: KEYWORD-MAP planned O1–O5 added (/new-year-donation/, /donate-on-birthday/, /donate-in-memory-of-loved-one/, /anniversary-donation/, /republic-day-donation/); clash check vs all post/page/product slugs, titles, focus keywords (publish/draft/private): 0. Removed Sankranti (7768) alt entry from inc/seo-p3.php, FTP/SSH-deployed, php81 lint OK, cache purged.
 - Verified: live seo-p3.php has 0 "makar"; /rashan-kit-daan/ 200 with Hindi alt intact; home 200.
 - Open / next: Phase 3 H2–H5, Phase 4 O1–O5 (max 2 articles/day).
+
+## 2026-12-15 (window: execution) — SEO Phase 3+4 day 1
+- Done: O1 /new-year-donation/ (post 7781) published, focus "new year donation", 5 FAQ via daan_faq + [daan_post_faq], prices by shortcode, links to CK, ration product, hub, 7527, winter, NGO-check guide; image 7454 (no faces). Rank Math sitemap cache + LiteSpeed purged.
+- Verified: 200, title/meta OK, 0 unrendered shortcodes, 0 "80G", all internal links 200, 5 FAQ Questions in schema = visible, in post-sitemap, guard 0.
+- H2 /kambal-daan-ya-razai-daan/ NOT written: clash — post 7766 /kambal-daan/ (focus "kambal daan") published today 12:00 by another window; also 7670 razai daan, 7752 garibon ko razai. Added to KEYWORD-MAP. Owner to decide.
