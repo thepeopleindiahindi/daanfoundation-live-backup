@@ -742,3 +742,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Not done: /donate/ has no image slot for any cause (text radios) — left unchanged; /kambal-daan-ya-razai-daan/ does not exist (H2 blocked); Organization schema keeps logo (Product schema already had the 4 lihaf images).
 - Verified: 360/375/414/1366 on home, winter-appeal, lihaf/blanket/ration product, donate, lihaf-vs-blanket: overflow 0, JS errors 0; JSON-LD parse errors 0; guard 0; home makes 0 lihaf image requests on load; home LCP element is the H1 text (runs 1840/2480/2100, 3496/3244/2764 — network noise, slide 1 unchanged).
 - Backups: d:\claude\daan-backups\lihaf-photo-20261215\ + ~/backups-daan/lihaf-photo-20261215/.
+
+## 2026-12-15 (window: execution) — Lihaf photos on 3 articles
+- Done: featured image 7766 /kambal-daan/ → 7782 (rolled), 7670 /razai-daan/ → 7783 (stitching), 7752 /garibon-ko-razai/ → 7785 (single); per-post alt via inc/seo-p3.php daan_p3_alts (Hinglish for 7766/7752, English for 7670). /donate/ and Organization schema unchanged (owner).
+- Verified: 3 pages 200; og:image = the new photo on each; alt as set; 375/1366 overflow 0, JS errors 0; guard 0.
