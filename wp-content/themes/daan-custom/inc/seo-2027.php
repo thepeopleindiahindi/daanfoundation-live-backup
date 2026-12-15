@@ -188,9 +188,11 @@ add_filter( 'rank_math/frontend/description', function ( $d ) {
 /* Ration photo attachment: add the lighter 480/640 WebP files to its srcset (mobile LCP on the ration hub, 2026-11-27). */
 add_filter( 'wp_calculate_image_srcset', function ( $sources, $size_array, $image_src, $meta, $attachment_id ) {
 	if ( false !== strpos( (string) ( $meta['file'] ?? '' ), 'ration-kits-head-office-amroha' ) ) {
+		// 2026-12-16: the "-crop" attachment (7791, no Ramadan banner) uses the -crop files; the original (7454) its own.
+		$base = false !== strpos( (string) $meta['file'], '-crop' ) ? 'hero-p-ration-warehouse-crop-' : 'hero-p-ration-warehouse-';
 		foreach ( array( 480, 640 ) as $w ) {
-			if ( file_exists( ABSPATH . 'images/hero-p-ration-warehouse-' . $w . '.webp' ) ) {
-				$sources[ $w ] = array( 'url' => home_url( '/images/hero-p-ration-warehouse-' . $w . '.webp' ), 'descriptor' => 'w', 'value' => $w );
+			if ( file_exists( ABSPATH . 'images/' . $base . $w . '.webp' ) ) {
+				$sources[ $w ] = array( 'url' => home_url( '/images/' . $base . $w . '.webp' ), 'descriptor' => 'w', 'value' => $w );
 			}
 		}
 		ksort( $sources );

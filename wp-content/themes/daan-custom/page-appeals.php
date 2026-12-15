@@ -55,8 +55,8 @@ get_header();
 			array(
 				'active' => (bool) $daan_rk,
 				'title'  => $daan_rk ? $daan_rk['title'] : '',
-				'image'  => '/images/hero-p-ration-warehouse-640.webp',
-				'srcset' => daan_hero_srcset( '/images/hero-p-ration-warehouse.webp' ),
+				'image'  => '/images/hero-p-ration-warehouse-crop-640.webp',
+				'srcset' => daan_hero_srcset( '/images/hero-p-ration-warehouse-crop.webp' ),
 				'alt'    => daan_ration_photo()['alt'],
 				'urgent' => true,
 				'desc'   => $daan_rk ? $daan_rk['text'] : '',

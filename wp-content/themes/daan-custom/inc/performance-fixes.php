@@ -55,8 +55,17 @@ add_action( 'wp_head', function () {
 	echo '<link rel="preload" href="' . esc_url( $base . 'opensans-latin.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "
 ";
 	if ( is_front_page() ) {
-		// Homepage hero (owner, 2026-11-23): "Ramadan 2027: Bringing Smiles" image, full image on every width.
-		echo '<link rel="preload" as="image" imagesrcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w, /images/hero-r27-1536.webp 1536w" imagesizes="(min-width: 1024px) 62vw, 100vw" type="image/webp" fetchpriority="high">' . "
+		if ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) {
+			// Homepage hero in Ramadan (owner, 2026-11-23): "Ramadan 2027: Bringing Smiles" image, full image on every width.
+			echo '<link rel="preload" as="image" imagesrcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w, /images/hero-r27-1536.webp 1536w" imagesizes="(min-width: 1024px) 62vw, 100vw" type="image/webp" fetchpriority="high">' . "
+";
+		} else {
+			// 2026-12-16: outside Ramadan the hero is the ration photo (front-page.php, D-048) — preload that one, same srcset/sizes as its <img>.
+			echo '<link rel="preload" as="image" imagesrcset="/images/hero-p-ration-warehouse-crop-480.webp 480w, /images/hero-p-ration-warehouse-crop-800.webp 800w, /images/hero-p-ration-warehouse-crop-1200.webp 1200w" imagesizes="(min-width: 1024px) 62vw, 100vw" type="image/webp" fetchpriority="high">' . "
+";
+		}
+		// 2026-12-16 (as on hub/CK): sections below the hero + quick actions are laid out when scrolled to (mobile only; nothing changes on screen).
+		echo '<style id="daan-home-cv">@media (max-width:1023px){.hero-iftar~section.section,footer.site-footer{content-visibility:auto;contain-intrinsic-size:auto 800px}}</style>' . "
 ";
 	}
 	?>

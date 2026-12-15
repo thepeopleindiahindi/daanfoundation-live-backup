@@ -314,7 +314,7 @@ function daan_hero_srcset( $image ) {
 }
 /* Ration kit photo (owner, 2026-11-27): Head Office Amroha, Ramadan 2026 distribution. */
 function daan_ration_photo() {
-	return array( 'src' => '/images/hero-p-ration-warehouse.webp', 'alt' => "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha" );
+	return array( 'src' => '/images/hero-p-ration-warehouse-crop.webp', 'alt' => "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha" );
 }
 
 /* Product page hero: subtitle (prices from settings) + a real site photo (owner, 2026-11-23). */
@@ -325,7 +325,7 @@ function daan_product_hero( $id ) {
 	$meal  = '₹' . number_format_i18n( function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60 );
 	$items = function_exists( 'daan_kit_groups' ) ? (int) daan_kit_groups()['count'] : 18;
 	$map   = array(
-		'ration-kit-donation'       => array( $kit . ' per kit · ' . $items . ' essential items', '/images/hero-p-ration-warehouse.webp', "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha" ),
+		'ration-kit-donation'       => array( $kit . ' per kit · ' . $items . ' essential items', '/images/hero-p-ration-warehouse-crop.webp', "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha" ),
 		'ramadan-iftar'             => array( $iftar . ' per kit · Iftar for fasting people in Amroha', '/images/hero-p-iftar-kit.webp', 'Iftar being served at Daan Foundation in Ramadan' ),
 		'community-kitchen'         => array( $meal . ' per meal · 100–120 people fed every day', '/images/hero-p-community-kitchen.webp', 'Meals being served at Daan Foundation\'s Community Kitchen' ),
 		'fitrana-ration-kit'        => array( $kit . ' per kit · Give your family\'s Fitrana as a ration kit', '/images/hero-p-fitrana-kit.webp', 'Ration delivered to a family by Daan Foundation' ),

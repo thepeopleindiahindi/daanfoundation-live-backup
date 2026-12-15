@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** Photos for media: real photos, no faces (checked 2026-12-15). Attachment IDs only. */
 function daan_press_photo_ids() {
 	return array(
-		7454 => 'Ration kits packed at our office in Amroha',
+		7791 => 'Ration kits packed at our office in Amroha', // crop of 7454 without the Ramadan 2026 banner (owner 2026-12-16)
 		7782 => 'Lihaf (quilt), rolled',
 		7783 => 'Lihaf stitching, close-up',
 		7784 => 'Thick lihaf, folded',

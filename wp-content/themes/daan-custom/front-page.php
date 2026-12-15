@@ -35,7 +35,7 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
         $daan_rp            = function_exists( 'daan_ration_photo' ) ? daan_ration_photo() : array( 'alt' => 'Ration kits packed and ready for distribution' );
         ?>
     <picture class="hero-iftar-media">
-        <img class="hero-iftar-img" src="/images/hero-p-ration-warehouse-1200.webp" srcset="/images/hero-p-ration-warehouse-480.webp 480w, /images/hero-p-ration-warehouse-800.webp 800w, /images/hero-p-ration-warehouse-1200.webp 1200w" sizes="(min-width: 1024px) 62vw, 100vw" width="1200" height="751" fetchpriority="high" alt="<?php echo esc_attr( $daan_rp['alt'] ); ?>">
+        <img class="hero-iftar-img" src="/images/hero-p-ration-warehouse-crop-1200.webp" srcset="/images/hero-p-ration-warehouse-crop-480.webp 480w, /images/hero-p-ration-warehouse-crop-800.webp 800w, /images/hero-p-ration-warehouse-crop-1200.webp 1200w" sizes="(min-width: 1024px) 62vw, 100vw" width="1200" height="751" fetchpriority="high" alt="<?php echo esc_attr( $daan_rp['alt'] ); ?>">
     </picture>
     <div class="hero-iftar-shade" aria-hidden="true"></div>
     <div class="hero-iftar-text">
@@ -248,7 +248,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             $fk_paused = function_exists( 'daan_fk_hold_on' ) && daan_fk_hold_on();
             // D-048: Zakat and Fidyah cards removed; Ration Kit first, Winter Relief up.
             $campaigns = array(
-                array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Donate' ),
+                array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse-crop.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Donate' ),
                 array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/food-distribution-ramadan.jpg', '/community-kitchen/', '/product/community-kitchen/', 'Donate' ),
                 array( 'Ramadan Iftar', '200–300 people every day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
             );
@@ -360,7 +360,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             <?php endif; ?>
             <?php if ( $daan_rk ) : ?>
             <div class="daan-emergency-card">
-                <img src="/images/hero-p-ration-warehouse-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-ration-warehouse.webp' ) ); ?>" sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" alt="<?php echo esc_attr( daan_ration_photo()['alt'] ); ?>" width="800" height="500" loading="lazy" decoding="async">
+                <img src="/images/hero-p-ration-warehouse-crop-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-ration-warehouse-crop.webp' ) ); ?>" sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" alt="<?php echo esc_attr( daan_ration_photo()['alt'] ); ?>" width="800" height="500" loading="lazy" decoding="async">
                 <div class="gradient-overlay-dark daan-emergency-shade"></div>
                 <div class="daan-emergency-body">
                     <span class="daan-emergency-tag">Urgent</span>
@@ -563,7 +563,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             <img src="/images/news-2.jpg" alt="News" width="800" height="600" loading="lazy">
             <img src="/images/news-3.jpg" alt="News" width="800" height="600" loading="lazy">
             <img src="/images/extra-6.jpg" alt="Community support" width="800" height="360" loading="lazy">
-            <img src="/images/hero-p-ration-warehouse-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-ration-warehouse.webp' ) ); ?>" sizes="(min-width: 1024px) 400px, calc(100vw - 32px)" alt="<?php echo esc_attr( daan_ration_photo()['alt'] ); ?>" width="800" height="360" loading="lazy" decoding="async">
+            <img src="/images/hero-p-ration-warehouse-crop-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-ration-warehouse-crop.webp' ) ); ?>" sizes="(min-width: 1024px) 400px, calc(100vw - 32px)" alt="<?php echo esc_attr( daan_ration_photo()['alt'] ); ?>" width="800" height="360" loading="lazy" decoding="async">
             <img src="/images/extra-7.jpg" alt="Charity work" width="800" height="360" loading="lazy">
         </div>
     </div>
