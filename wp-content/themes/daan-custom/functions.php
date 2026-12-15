@@ -244,6 +244,7 @@ require_once get_template_directory() . '/inc/d055.php'; // D-055: Terms consent
 require_once get_template_directory() . '/inc/survey-seo.php'; // Survey 2026-12-14: titles/meta without prices
 require_once get_template_directory() . '/inc/ga4.php'; // D-061: Google Analytics 4 (theme, no plugin)
 require_once get_template_directory() . '/inc/seo-p2.php'; // SEO Phase 2: 6 money pages
+require_once get_template_directory() . '/inc/seo-p3.php'; // SEO Phase 3: Hindi articles
 
 add_filter( 'woocommerce_checkout_fields', 'daan_make_phone_mandatory' );
 function daan_make_phone_mandatory( $fields ) {
