@@ -2109,7 +2109,7 @@ function daan_get_page_data( $slug ) {
 		return null;
 	}
 
-	return $pages[ $slug ];
+	return apply_filters( 'daan_page_data', $pages[ $slug ], $slug ); // SEO P2 (inc/seo-p2.php)
 }
 
 /**

@@ -303,7 +303,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 	}
 	$t = $map[ $slug ];
 	$h = '';
-	if ( 'ration' === $t ) {
+	if ( 'ration' === $t && ! function_exists( 'daan_p2_steps_html' ) ) { // SEO P2 shows its own 4 steps
 		$h .= daan_d046_block( 'How It Works', do_shortcode( '[daan_hub_steps type="ration"]' ) );
 	} elseif ( 'kitchen' === $t ) {
 		$h .= daan_d046_block( 'How It Works', do_shortcode( '[daan_kitchen_steps]' ) );

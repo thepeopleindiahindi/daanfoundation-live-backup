@@ -80,11 +80,15 @@ add_filter( 'the_content', function ( $content ) {
 			. '<p><strong>How much:</strong> one ration kit is ' . esc_html( $kp ) . '. You can give one kit or many.</p>'
 			. '<p><strong>How:</strong> choose the number of kits and pay by UPI. We accept donations only from within India.</p>'
 			. '<h2>Ration Kit Prices</h2>' . do_shortcode( '[daan_hub_prices type="ration"]' )
-			. '<h2>How Your Ration Kit Reaches a Family</h2>' . do_shortcode( '[daan_hub_steps type="ration"]' )
+			. ( function_exists( 'daan_p2_steps_html' ) ? daan_p2_box_html( 'hub' ) . daan_p2_steps_html( 'hub' ) : '<h2>How Your Ration Kit Reaches a Family</h2>' . do_shortcode( '[daan_hub_steps type="ration"]' ) ) // SEO P2: box + 4 steps
 			. '<h2>Why Donors Trust Daan Foundation</h2>' . do_shortcode( '[daan_trust]' );
-		$f .= '<h2>Aapke sawaal (FAQ)</h2>';
-		foreach ( daan_ration_hinglish_pairs() as $p ) {
-			$f .= '<p><strong>' . esc_html( $p[0] ) . '</strong><br>' . esc_html( $p[1] ) . '</p>';
+		if ( function_exists( 'daan_p2_faq_html' ) ) { // SEO P2: one FAQ (6 Q, incl. the D-038 Hinglish ones) + links
+			$f .= daan_p2_faq_html( 'hub' ) . daan_p2_links_html( 'hub' );
+		} else {
+			$f .= '<h2>Aapke sawaal (FAQ)</h2>';
+			foreach ( daan_ration_hinglish_pairs() as $p ) {
+				$f .= '<p><strong>' . esc_html( $p[0] ) . '</strong><br>' . esc_html( $p[1] ) . '</p>';
+			}
 		}
 		$f .= '<p>Read more: <a href="/ration-kit-list-price/">Ration kit list &amp; price</a> · <a href="/winter-ration-kits-amroha/">Winter ration kits</a> · <a href="/cooked-meal-or-ration-kit-how-to-help/">Cooked meal or ration kit?</a></p>';
 		return $content . $f;
