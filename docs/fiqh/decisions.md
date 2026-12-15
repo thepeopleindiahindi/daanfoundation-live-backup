@@ -152,3 +152,10 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - No personal data to Google: no name, phone, email, address, UTR or order key. On the thank-you page the order key is hidden from the address bar while the Google tag reads it, then put back with the saved original history.replaceState (so the tag does not send a second page_view), and <meta name="referrer" content="origin"> keeps it out of the next page's referrer. Reload still shows the order.
 - Privacy Policy (page 3, content + Elementor): new "3A. Analytics" section, Last updated December 14, 2026.
 - Not touched: Search Console verification meta, inc/d046.php India rules.
+
+## D-062 (owner, 2026-12-15): Site common — no festival-specific articles
+- Daan site stays neutral/common: no festival-specific article or page (Sankranti, Diwali, Holi, Christmas, Eid etc.). Ramadan Iftar (real ongoing work) is separate and stays.
+- Post 7768 /makar-sankranti-khichdi-daan/ set to DRAFT (owner yes); public URL now 404, removed from sitemap (Rank Math sitemap cache cleared). Backup: ~/backups-daan/d062-20261215/.
+- Its only internal link (appended line in 7669 /lihaf-vs-blanket/) removed; other text untouched.
+- Scan of all published posts/pages/products (excluding Ramadan/Iftar and Qur'an/hadith ones) for Sankranti, Lohri, Diwali, Holi, Christmas, Navratri, Puja, muhurat, shraddh, barsi, fateha (Roman + Devanagari): 0 pages identified by these words (only false hit: "holidays" in 6528). Nothing changed.
+- KEYWORD-MAP: Sankranti row removed; new O1–O5 to be added when owner sends the list.

@@ -719,3 +719,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: 200, index, in post-sitemap (after clearing Rank Math sitemap cache); BlogPosting + FAQPage (5 = visible); JSON-LD 0 bad; 375/1366 overflow 0 JS 0 (7768, 7669); GA4 1; guard 0; focus keyword duplicates 0.
 - Note: Rank Math sitemap cache must be cleared after publishing (\RankMath\Sitemap\Cache::invalidate_storage() via php81 wp eval), otherwise a new post is missing from post-sitemap.xml.
 - Backups: d:\claude\daan-backups\seo-p4-o1-20261215\ + ~/backups-daan/seo-p4-o1-20261215/.
+
+## 2026-12-15 (window: execution) — D-062
+- Done: post 7768 /makar-sankranti-khichdi-daan/ → draft; link removed from 7669 /lihaf-vs-blanket/; Rank Math sitemap cache + LiteSpeed purged; KEYWORD-MAP Sankranti row removed; D-062 in decisions.md.
+- Verified: 7768 URL 404, post-sitemap 0 matches, /lihaf-vs-blanket/ 200 with 0 links to it, guard 0 issues; festival-word scan 0 real hits (only "holidays" in 6528).
+- Open / next: owner to send new O1–O5 list; inc/seo-p3.php still has an unused alt entry for the Sankranti slug (harmless, no effect while draft).
+- Risks / notes: backup of 7768 + 7669 content in ~/backups-daan/d062-20261215/.
