@@ -237,6 +237,7 @@ require_once get_template_directory() . '/inc/seo-2027.php';
 require_once get_template_directory() . '/inc/d043.php';
 require_once get_template_directory() . '/inc/d044.php';
 require_once get_template_directory() . '/inc/d045.php';
+require_once get_template_directory() . '/inc/press.php'; // Phase 6: /press/ parts + Organization sameAs setting
 require_once get_template_directory() . '/inc/d046.php';
 require_once get_template_directory() . '/inc/d047-guard.php';
 require_once get_template_directory() . '/inc/d048.php';

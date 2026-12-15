@@ -34,7 +34,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	if ( ! is_array( $data ) ) {
 		return $data;
 	}
-	$same = array_values( array_filter( daan_social_urls() ) );
+	$same = array_values( array_unique( array_merge( array_filter( daan_social_urls() ), function_exists( 'daan_sameas_extra' ) ? daan_sameas_extra() : array() ) ) ); // Phase 6: + extra profiles from Settings → General (inc/press.php)
 	if ( ! $same ) {
 		return $data;
 	}

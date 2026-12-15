@@ -803,6 +803,39 @@ function daan_get_page_data( $slug ) {
 			),
 		),
 
+		// Phase 6 (owner 2026-12-16): /press/ — text from PHASE6-KIT.md section B; figures only via [daan_numbers]; photos without faces.
+		'press' => array(
+			'title'            => 'Press & Media',
+			'subtitle'         => 'Facts, photos and contact for journalists and partners',
+			'hero_description' => 'Daan Foundation is a registered charitable trust working against hunger in India since 2020, from Amroha, Uttar Pradesh.',
+			'gradient'         => 'from-orange-600 to-orange-700',
+			'image'            => '/images/hero-p-ration-warehouse.webp',
+			'image_alt'        => "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha",
+			'default_cause'    => 'where-needed',
+			'sections'         => array(
+				array(
+					'type'       => 'text',
+					'heading'    => 'About Daan Foundation',
+					'paragraphs' => array(
+						'Our Community Kitchen in Amroha serves free, freshly cooked meals to 100–120 people in need every day outside Ramadan. We also give ration kits with essential food items to poor families, and in winter we distribute warm blankets and thick cotton lihaf (quilts).',
+						'Donations are made online by Indian UPI through daanfoundation.in. Every donor receives a receipt by email, and for most donations we also send updates on how the donation was used. Anyone in need is welcome.',
+					),
+				),
+				array( 'type' => 'shortcode', 'heading' => '', 'code' => '[daan_numbers]' ),
+				array( 'type' => 'shortcode', 'heading' => 'Registration', 'code' => '[daan_press part="reg"]' ),
+				array(
+					'type'       => 'text',
+					'heading'    => 'About us in short',
+					'paragraphs' => array(
+						'English: Daan Foundation is a registered trust in Amroha, UP. We run a free Community Kitchen (100–120 meals a day) and distribute ration kits and winter quilts.',
+						'हिंदी: दान फ़ाउंडेशन अमरोहा (उ.प्र.) का पंजीकृत ट्रस्ट है। हम 2020 से रोज़ 100–120 ज़रूरतमंद लोगों को मुफ़्त खाना खिलाते हैं, और गरीब परिवारों को राशन किट और सर्दी में कंबल-लिहाफ़ देते हैं।',
+					),
+				),
+				array( 'type' => 'shortcode', 'heading' => 'Photos for media', 'code' => '[daan_press part="photos"]' ),
+				array( 'type' => 'shortcode', 'heading' => 'Media contact', 'code' => '[daan_press part="contact"]' ),
+			),
+		),
+
 		'winter-appeal' => array(
 			'title'         => 'Blanket Donation for the Poor', // D-057 (owner): blanket is the SEO focus; URL /winter-appeal/ unchanged
 			'subtitle'      => 'Winter Relief: a warm blanket or a lihaf for people in need this winter',
