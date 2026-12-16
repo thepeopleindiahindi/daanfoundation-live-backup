@@ -135,3 +135,68 @@ add_action( 'woocommerce_email_after_order_table', function ( $order, $sent_to_a
 		echo '<p style="margin:12px 0;color:#334155;"><strong>This donation:</strong> ' . esc_html( $l ) . '</p>';
 	}
 }, 15, 3 );
+
+/* ---------- Step 4: speed — WooCommerce/jQuery scripts only where a shop form is ---------- */
+
+/** Pages with cart/checkout/product/account/donate form keep every script. */
+function daan_p8_shop_page() {
+	if ( is_admin() ) {
+		return true;
+	}
+	if ( is_page( 'donate' ) ) {
+		return true;
+	}
+	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
+		return true;
+	}
+	return false;
+}
+add_action( 'wp_enqueue_scripts', function () {
+	if ( daan_p8_shop_page() ) {
+		return;
+	}
+	// Order attribution (sourcebuster) is dropped too: GA4 keeps the visit source (owner 2026-12-16).
+	foreach ( array( 'wc-add-to-cart', 'wc-jquery-blockui', 'jquery-blockui', 'sourcebuster-js', 'wc-order-attribution', 'woocommerce', 'wc-js-cookie', 'js-cookie' ) as $h ) {
+		wp_dequeue_script( $h );
+	}
+}, 1000 );
+// jquery-migrate always goes here; jQuery itself goes only if no queued script still needs it.
+add_action( 'wp_print_scripts', function () {
+	if ( daan_p8_shop_page() ) {
+		return;
+	}
+	$wp = wp_scripts();
+	if ( isset( $wp->registered['jquery'] ) ) {
+		$wp->registered['jquery']->deps = array_values( array_diff( $wp->registered['jquery']->deps, array( 'jquery-migrate' ) ) );
+	}
+	wp_dequeue_script( 'jquery-migrate' );
+	$needs = false;
+	foreach ( $wp->queue as $h ) {
+		if ( in_array( $h, array( 'jquery', 'jquery-core', 'jquery-migrate' ), true ) ) {
+			continue;
+		}
+		$deps = array();
+		$stack = array( $h );
+		while ( $stack ) {
+			$x = array_pop( $stack );
+			if ( isset( $deps[ $x ] ) || ! isset( $wp->registered[ $x ] ) ) {
+				continue;
+			}
+			$deps[ $x ] = true;
+			foreach ( $wp->registered[ $x ]->deps as $d ) {
+				$stack[] = $d;
+			}
+		}
+		if ( isset( $deps['jquery'] ) || isset( $deps['jquery-core'] ) ) {
+			$needs = true;
+			break;
+		}
+	}
+	if ( ! $needs ) {
+		wp_dequeue_script( 'jquery' );
+		wp_dequeue_script( 'jquery-core' );
+	}
+}, 1 );
+add_action( 'wp_head', function () {
+	echo '<link rel="preconnect" href="https://www.googletagmanager.com">' . "\n";
+}, 1 );
