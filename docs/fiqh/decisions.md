@@ -159,3 +159,10 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Its only internal link (appended line in 7669 /lihaf-vs-blanket/) removed; other text untouched.
 - Scan of all published posts/pages/products (excluding Ramadan/Iftar and Qur'an/hadith ones) for Sankranti, Lohri, Diwali, Holi, Christmas, Navratri, Puja, muhurat, shraddh, barsi, fateha (Roman + Devanagari): 0 pages identified by these words (only false hit: "holidays" in 6528). Nothing changed.
 - KEYWORD-MAP: Sankranti row removed; new O1–O5 to be added when owner sends the list.
+
+## D-064 (owner 2026-12-16): entity clarity — Daan Foundation, Amroha (daanfoundation.in)
+- Why: a search for "daanfoundation.in" showed another, unrelated organisation; search engines/AI did not have a clear identity for us. Rule: no other organisation's name or URL anywhere on the site.
+- Organization schema (one node, @id https://daanfoundation.in/#organization, Rank Math's node edited in place by inc/entity.php, a second one is dropped): @type ["Organization","NGO"], name/legalName "Daan Foundation", alternateName ["Daan Foundation Amroha","दान फाउंडेशन","Daan Foundation India"], url https://daanfoundation.in/, foundingDate 2020, address Katkoi Plot No. 145, Amroha, Uttar Pradesh 244221, IN, telephone +91 95282 06525, email, identifier Reg. 149/11-20/302 (Tehsil Amroha) + NGO Darpan UP/2024/0462835, areaServed India, disambiguatingDescription, sameAs (Facebook + Instagram + Settings extras). WebSite: alternateName "daanfoundation.in", publisher = Organization.
+- Home title/meta: "Daan Foundation, Amroha: …" (d048.php; H1/hero unchanged). /about/: line "Daan Foundation is a registered NGO in Amroha, Uttar Pradesh. Official website: daanfoundation.in." Footer under the name: "Amroha, Uttar Pradesh" (replaces the tagline "Serving humanity with compassion").
+- /llms.txt: plain text from inc/entity.php, prices/season from settings, donate links, Reg + Darpan, India/UPI only; no 80G/FCRA/abroad.
+- IndexNow (Rank Math module was already on): product added to auto-submit post types; home, /about/, /press/, /contact/ + 6 money pages submitted (api.indexnow.org 200).

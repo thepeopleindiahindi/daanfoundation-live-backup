@@ -35,6 +35,7 @@ get_header();
 		<div>
 
 			<div style="display:flex;flex-direction:column;gap:40px;">
+				<?php echo function_exists( 'daan_entity_about_line' ) ? daan_entity_about_line() : ''; // D-064 ?>
 
 				<!-- 1. Hero Image -->
 				<div>

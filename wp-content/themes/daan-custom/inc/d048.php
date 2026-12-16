@@ -174,7 +174,7 @@ add_filter( 'get_the_terms', function ( $terms, $post_id, $taxonomy ) {
 /* ---- Batch 3 (owner, 2026-12-10): SEO on kept pages only. No price in titles; band pages and /ramadan/ untouched. ---- */
 function daan_d048_seo() {
 	return array(
-		'page:home'  => array( 'Daan Foundation: Ration Kits & Community Kitchen in India', 'Daan Foundation: ration kits for poor families and a Community Kitchen feeding 100–120 people a day, for families in need.' ),
+		'page:home'  => array( 'Daan Foundation, Amroha: Ration Kits & Community Kitchen in India', 'Daan Foundation, Amroha: ration kits for poor families and a Community Kitchen feeding 100–120 people a day, for families in need.' ),
 		'page:about' => array( 'About Daan Foundation: Food Relief Since 2020', 'Daan Foundation, founded in 2020, gives ration kits to families in need and runs a Community Kitchen for people of every faith and caste, in India.' ),
 	);
 }

@@ -30,7 +30,7 @@
                              width="164" height="56" loading="lazy" decoding="async">
                         <div class="footer-logo-text">
                             <h3>Daan Foundation</h3>
-                            <span>Serving humanity with compassion</span>
+                            <span>Amroha, Uttar Pradesh</span>
                         </div>
                     </a>
                     <div class="footer-contact">
