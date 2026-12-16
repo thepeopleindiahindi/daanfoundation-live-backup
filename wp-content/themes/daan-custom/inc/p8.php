@@ -165,3 +165,33 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	}
 	return $data;
 }, 310 );
+
+/* ---------- Step 8: web app manifest (no service worker), theme-color ---------- */
+
+const DAAN_P8_THEME_COLOR = '#EA580C';
+add_action( 'parse_request', function () {
+	if ( '/manifest.webmanifest' !== strtok( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), '?' ) ) {
+		return;
+	}
+	$icons = get_template_directory_uri() . '/assets/icons/';
+	status_header( 200 );
+	header( 'Content-Type: application/manifest+json; charset=utf-8' );
+	header( 'Cache-Control: public, max-age=86400' );
+	echo wp_json_encode( array(
+		'name'             => 'Daan Foundation',
+		'short_name'       => 'Daan',
+		'start_url'        => '/',
+		'scope'            => '/',
+		'display'          => 'browser',
+		'theme_color'      => DAAN_P8_THEME_COLOR,
+		'background_color' => '#ffffff',
+		'icons'            => array(
+			array( 'src' => $icons . 'icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+			array( 'src' => $icons . 'icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+		),
+	), JSON_UNESCAPED_SLASHES );
+	exit;
+}, 0 );
+add_action( 'wp_head', function () {
+	echo '<link rel="manifest" href="/manifest.webmanifest">' . "\n" . '<meta name="theme-color" content="' . esc_attr( DAAN_P8_THEME_COLOR ) . '">' . "\n";
+}, 3 );
