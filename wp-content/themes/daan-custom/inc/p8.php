@@ -126,3 +126,11 @@ add_action( 'wp_print_scripts', function () {
 add_action( 'wp_head', function () {
 	echo '<link rel="preconnect" href="https://www.googletagmanager.com">' . "\n";
 }, 1 );
+
+/* ---------- Step 6: Permissions-Policy (CSP stays report-only; enforce plan in D-063) ---------- */
+
+add_action( 'send_headers', function () {
+	if ( ! headers_sent() ) {
+		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self), usb=(), interest-cohort=()' );
+	}
+} );
