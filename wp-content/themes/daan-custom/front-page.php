@@ -152,6 +152,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 </select>
             </div>
 
+            <?php echo function_exists( 'daan_p8_impact_html' ) ? daan_p8_impact_html() : ''; // Phase 8 step 1 ?>
             <button type="button" class="donate-now-btn" onclick="daanWidgetGo(this)">Donate Now</button>
 
             <div class="trust-indicators">

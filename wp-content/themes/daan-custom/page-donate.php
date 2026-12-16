@@ -119,6 +119,7 @@ get_header();
 				<p id="donate-rk-note" style="display:none;margin:10px 0 0;font-size:0.9375rem;"><a href="/product/ration-kit-donation/#ration-kit-note" style="color:#9A3412;font-weight:600;text-decoration:underline;">About this Ration Kit</a></p>
 			</div>
 
+			<?php echo function_exists( 'daan_p8_impact_html' ) ? daan_p8_impact_html() : ''; // Phase 8 step 1 ?>
 			<button type="button" onclick="goToStep(2)" style="width:100%;border-radius:12px;background:#C2410C;color:#fff;padding:16px 0;font-size:1.125rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s;">
 				Continue — <span id="step1-amount-display">₹<?php echo number_format($preset_amount); ?></span>
 			</button>
