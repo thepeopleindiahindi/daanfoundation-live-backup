@@ -87,6 +87,8 @@ get_header();
 					<p style="<?php echo esc_attr( $daan_p ); ?>">We help everyone in need, regardless of religion, caste or gender. For most donations, we email you a short update after your donation has been put to use.</p>
 				</div>
 
+				<?php echo shortcode_exists( 'daan_numbers' ) ? do_shortcode( '[daan_numbers]' ) : ''; // Phase 8 step 10 ?>
+
 				<!-- 3. Important Notice -->
 				<div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:16px;padding:24px;">
 					<div style="display:flex;align-items:flex-start;gap:12px;">

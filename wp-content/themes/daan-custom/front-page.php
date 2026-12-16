@@ -375,6 +375,9 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
         </div>
     </div>
 </section>
+<?php if ( '' !== (string) get_option( 'daan_kits_delivered', '' ) && shortcode_exists( 'daan_numbers' ) ) : // Phase 8 step 10: only when the kits total is filled ?>
+<section class="section" style="padding-top:0;padding-bottom:1rem;"><div class="container"><?php echo do_shortcode( '[daan_numbers]' ); ?></div></section>
+<?php endif; ?>
 
 
 <!-- ═══════════════════════════════════════════════════════════════════ -->
