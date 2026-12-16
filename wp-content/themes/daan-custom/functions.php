@@ -249,7 +249,8 @@ require_once get_template_directory() . '/inc/seo-p3.php'; // SEO Phase 3: Hindi
 require_once get_template_directory() . '/inc/entity.php'; // D-064: entity clarity (Organization, llms.txt)
 require_once get_template_directory() . '/inc/p8.php'; 
 require_once get_template_directory() . '/inc/csp-report.php'; // CSP report-only collection (D-063)
-require_once get_template_directory() . '/inc/newsletter.php'; // Newsletter: unsubscribe link + admin list (owner 2026-12-16) // SEO Phase 8 (D-063): technical strength
+require_once get_template_directory() . '/inc/newsletter.php';
+require_once get_template_directory() . '/inc/p9.php'; // SEO Phase 9 (D-065): answer boxes, last updated // Newsletter: unsubscribe link + admin list (owner 2026-12-16) // SEO Phase 8 (D-063): technical strength
 
 add_filter( 'woocommerce_checkout_fields', 'daan_make_phone_mandatory' );
 function daan_make_phone_mandatory( $fields ) {
