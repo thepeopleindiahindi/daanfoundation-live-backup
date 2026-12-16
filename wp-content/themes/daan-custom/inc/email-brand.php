@@ -174,7 +174,7 @@ function daan_email_newsletter_html() {
 	$p = '<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#111111;margin:0 0 14px;">';
 	return '<h1 style="font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:1.3;color:#111111;margin:0 0 14px;">Welcome</h1>'
 		. $p . 'Thank you for subscribing to the Daan Foundation newsletter!</p>'
-		. $p . 'You will now receive updates on our campaigns, impact stories, and Islamic giving opportunities.</p>'
+		. $p . 'You will now receive updates on our ration kits, community kitchen and winter relief work.</p>'
 		. $p . 'Warm regards,<br>Daan Foundation Team</p>';
 }
 
