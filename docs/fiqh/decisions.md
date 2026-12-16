@@ -181,3 +181,12 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Step 10: [daan_numbers] on /about/ (and /press/ as before); on home under Emergency only when "ration kits delivered" is filled (now empty → nothing).
 - Step 11: category Updates (id 94, /category/updates/), not in menu; empty = noindex (Rank Math setting); MONTHLY-TEMPLATE.md uses it.
 - Step 12 (report only): footer form → admin-ajax daan_newsletter_signup → table wp_daan_subscribers (15 rows), welcome mail at once, no double opt-in, no unsubscribe, no admin list (fixed in the newsletter task below).
+
+## D-065 (owner 2026-12-16): SEO Phase 9 (AI search readiness) — steps 1, 5, 6, 7, 8 (2/3/4 = D-064)
+- Newsletter welcome text neutral: "updates on our ration kits, community kitchen and winter relief work" (no religious words). Unsubscribe + admin list: inc/newsletter.php.
+- CSP report-only now has report-uri /wp-json/daan/v1/csp-report (inc/csp-report.php): saves blocked URI (no query), directive, page URL (no query), date; no IP/UA; max 500; Tools → CSP reports. NOTE: the report-only policy is still very loose (allows any https:), so it reports little; for a useful 7-day test the candidate strict policy should be put in report-only first (owner OK needed). Enforce: not yet.
+- Step 1 robots.txt: existing rules kept; AI bots group (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended) Allow; every group also Disallow /*?wc-ajax=, /search/, /cart/, /checkout/, /my-account/; Sitemap line same. Hostinger bot protection answers fake-UA tests with 403/429 (owner to check).
+- Step 5: answer box What / Cost / Where / How on the 6 money pages (inc/p9.php; prices + season from settings; existing orange box).
+- Step 6: one date for the 6 money pages = later of post modified and the theme files that build them: visible "Last updated", dateModified in schema, sitemap lastmod. Product price/availability (season) already from Phase 2.
+- Step 7 scan (113 sitemap URLs): 200, 1 H1, canonical self, OG image, meta description, no duplicate title/description, no placeholders, 37 internal links + 53 images OK, no stale prices (one false hit). Nothing to fix. Content note: CK hero photo with children's faces → owner.
+- Step 8: own web search (not Bing/Perplexity: no browser session; no bot/CAPTCHA bypass) for the 5 test queries: daanfoundation.in not in results yet (entity changes are hours old).
