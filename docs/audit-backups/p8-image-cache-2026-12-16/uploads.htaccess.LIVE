@@ -1,0 +1,14 @@
+# BEGIN DAAN-SECURITY uploads (2026-10-31) - no PHP/scripts in uploads, no listing
+Options -Indexes
+<FilesMatch "\.(php|php[0-9]|phtml|phar|pl|py|cgi|sh)$">
+  Require all denied
+</FilesMatch>
+# END DAAN-SECURITY uploads
+
+# BEGIN DAAN-P8 IMAGE CACHE (2026-12-16, D-063) - 1 year, immutable. A changed image MUST get a new file name. Rollback: delete this block.
+<IfModule mod_headers.c>
+<FilesMatch "\.(webp|jpe?g|png|svg|woff2)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
+# END DAAN-P8 IMAGE CACHE
