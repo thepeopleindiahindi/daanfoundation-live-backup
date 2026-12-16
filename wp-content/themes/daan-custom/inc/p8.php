@@ -134,3 +134,34 @@ add_action( 'send_headers', function () {
 		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self), usb=(), interest-cohort=()' );
 	}
 } );
+
+/* ---------- Step 7: DonateAction on the 6 money pages (recipient = the one Organization node, D-064) ---------- */
+
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	$k = function_exists( 'daan_p2_key' ) ? daan_p2_key() : '';
+	if ( ! $k || ! is_array( $data ) || ! daan_p8_sticky_amount() ) {
+		return $data; // Not a money page, or closed now (winter out of season / CK in Ramadan).
+	}
+	$url    = get_permalink( get_queried_object_id() );
+	$target = array(
+		'hub'     => home_url( '/product/ration-kit-donation/' ),
+		'kitchen' => home_url( '/donate/?cause=community-kitchen' ),
+		'winter'  => home_url( '/product/blanket-daan/' ),
+	)[ $k ] ?? $url;
+	$action = array(
+		'@type'     => 'DonateAction',
+		'target'    => array( '@type' => 'EntryPoint', 'urlTemplate' => $target ),
+		'recipient' => array( '@id' => 'https://daanfoundation.in/#organization' ),
+	);
+	foreach ( $data as $i => $node ) {
+		$t = isset( $node['@type'] ) ? (array) $node['@type'] : array();
+		if ( in_array( 'WebPage', $t, true ) || in_array( 'ItemPage', $t, true ) ) {
+			$pa = isset( $node['potentialAction'] ) ? $node['potentialAction'] : array();
+			$pa = isset( $pa['@type'] ) ? array( $pa ) : (array) $pa;
+			$pa[] = $action;
+			$data[ $i ]['potentialAction'] = $pa;
+			break;
+		}
+	}
+	return $data;
+}, 310 );
