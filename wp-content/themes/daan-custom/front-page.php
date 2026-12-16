@@ -254,7 +254,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 array( 'Ramadan Iftar', '200–300 people every day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
             );
             // D-059: Winter first in season (blanket + lihaf), otherwise before Iftar; Iftar always last.
-            $c_winter = array( 'Winter Relief', 'A blanket (' . daan_menu_price( 'daan_blanket_price', 450 ) . ') or a lihaf (' . daan_menu_price( 'daan_lihaf_price', 1000 ) . ') for people in the cold', '/images/community-queue.jpg', '/winter-appeal/', '/winter-appeal/', 'Donate' );
+            $c_winter = array( 'Winter Relief', 'A blanket (' . daan_menu_price( 'daan_blanket_price', 450 ) . ') or a lihaf (' . daan_menu_price( 'daan_lihaf_price', 1000 ) . ') for people in the cold', '/images/hero-p-lihaf-man.webp', '/winter-appeal/', '/winter-appeal/', 'Donate' );
             if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) {
                 array_unshift( $campaigns, $c_winter );
             } else {
@@ -264,7 +264,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 <div class="campaign-card">
                     <a href="<?php echo esc_url( home_url( $c[3] ) ); ?>" class="campaign-image-wrap" tabindex="-1" aria-hidden="true">
                         <?php $c_set = function_exists( 'daan_hero_srcset' ) ? daan_hero_srcset( $c[2] ) : ''; ?>
-                        <img src="<?php echo esc_url( $c_set ? str_replace( '.webp', '-640.webp', $c[2] ) : $c[2] ); ?>"<?php if ( $c_set ) : ?> srcset="<?php echo esc_attr( $c_set ); ?>" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 32px)"<?php endif; ?> alt="<?php echo esc_attr( $c_set && function_exists( 'daan_ration_photo' ) ? daan_ration_photo()['alt'] : '' ); ?>" loading="lazy" decoding="async">
+                        <img src="<?php echo esc_url( $c_set ? str_replace( '.webp', '-640.webp', $c[2] ) : $c[2] ); ?>"<?php if ( $c_set ) : ?> srcset="<?php echo esc_attr( $c_set ); ?>" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 32px)"<?php endif; ?> alt="<?php echo esc_attr( false !== strpos( $c[2], 'lihaf-man' ) ? 'Lihaf distribution by Daan Foundation in Amroha, December 2026' : ( $c_set && function_exists( 'daan_ration_photo' ) ? daan_ration_photo()['alt'] : '' ) ); ?>" loading="lazy" decoding="async">
                     </a>
                     <div class="campaign-body">
                         <h3><a href="<?php echo esc_url( home_url( $c[3] ) ); ?>"><?php echo esc_html( $c[0] ); ?></a></h3>
@@ -307,7 +307,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             $stats = array(
                 array( '100–120', 'People Fed Every Day', 'Community Kitchen in Amroha · Since 2020', '/images/food-distribution-ramadan.jpg', 0 ),
                 array( '200–300', 'Iftar Every Day in Ramadan', 'People served iftar daily during Ramadan', '/images/iftaar-distribution.jpg', 1 ),
-                array( '6+', 'Years of Experience', 'Serving communities with compassion since 2020', '/images/community-queue.jpg', 2 ),
+                array( '6+', 'Years of Experience', 'Serving communities with compassion since 2020', '/images/hero-p-ration-warehouse-crop-640.webp', 2 ),
                 array( '12–15', 'Years of Team Experience', 'Founded in 2020 by a team experienced in community service', '/images/aid-distribution-elderly.jpg', 3 ),
             );
             foreach ( $stats as $s ) : ?>

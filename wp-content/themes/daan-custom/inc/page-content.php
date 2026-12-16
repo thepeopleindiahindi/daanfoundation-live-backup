@@ -197,7 +197,7 @@ function daan_get_page_data( $slug ) {
 			'title'         => 'Give Your Zakat',
 			'subtitle'      => 'Fulfil your sacred obligation. Your Zakat purifies your wealth and transforms lives.',
 			'gradient'      => 'from-orange-600 to-orange-700',
-			'image'         => '/images/community-queue.jpg',
+			'image'         => '/images/hero-p-ration-warehouse-crop.webp',
 			'default_cause' => 'zakat',
 			'sections'      => array(
 				array( // D-048 (owner, 2026-12-09)

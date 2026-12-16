@@ -15,7 +15,7 @@ if ( $daan_is_product && function_exists( 'daan_product_cause' ) ) {
 ?>
     <?php
     // Same hero as the cause pages (template-parts/hero-banner.php), breadcrumb inside it (owner, 2026-11-23).
-    $daan_hero = ( $daan_is_product && function_exists( 'daan_product_hero' ) ) ? daan_product_hero( get_queried_object_id() ) : array( 'subtitle' => '', 'image' => '/images/community-queue.jpg', 'alt' => '' );
+    $daan_hero = ( $daan_is_product && function_exists( 'daan_product_hero' ) ) ? daan_product_hero( get_queried_object_id() ) : array( 'subtitle' => '', 'image' => '/images/hero-p-ration-warehouse-crop.webp', 'alt' => '' );
     get_template_part( 'template-parts/hero-banner', null, array(
         'title'      => $daan_title,
         'subtitle'   => $daan_hero['subtitle'],

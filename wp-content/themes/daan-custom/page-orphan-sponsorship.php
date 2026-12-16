@@ -19,7 +19,7 @@ get_header();
 </div>
 
 <!-- Full-bleed Hero -->
-<section style="position:relative;overflow:hidden;min-height:500px;background:url('<?php echo esc_url( home_url( '/images/community-queue.jpg' ) ); ?>') center/cover no-repeat;">
+<section style="position:relative;overflow:hidden;min-height:500px;background:url('<?php echo esc_url( home_url( '/images/hero-p-ration-warehouse-crop.webp' ) ); ?>') center/cover no-repeat;">
 	<div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(15,23,42,0.8),rgba(15,23,42,0.6),rgba(15,23,42,0.4));"></div>
 	<div style="position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:80px 16px;">
 		<div style="max-width:640px;">

@@ -331,9 +331,9 @@ function daan_product_hero( $id ) {
 		'fitrana-ration-kit'        => array( $kit . ' per kit · Give your family\'s Fitrana as a ration kit', '/images/hero-p-fitrana-kit.webp', 'Ration delivered to a family by Daan Foundation' ),
 		'ration-kit-interest-money' => array( $kit . ' per kit · Interest money goes only into ration kits', '/images/hero-p-interest-kit.webp', 'Packed ration kits ready for families' ),
 		'lihaf-daan'                => array( '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 ) . ' per lihaf · A warm cotton quilt for a family in winter', '/images/hero-p-lihaf-daan.webp', 'A thick lihaf (quilt) folded, showing its cotton filling' ), // D-053a: real lihaf photo (owner, 2026-12-15; media 7784, 4:3 crop)
-		'blanket-daan'              => array( '₹' . number_format_i18n( function_exists( 'daan_blanket_price' ) ? daan_blanket_price() : 450 ) . ' per blanket · A warm blanket for a person in need this winter', '', '' ), // D-057: no photo yet
+		'blanket-daan'              => array( '₹' . number_format_i18n( function_exists( 'daan_blanket_price' ) ? daan_blanket_price() : 450 ) . ' per blanket · A warm blanket for a person in need this winter', '/images/hero-p-winter-standee.webp', 'Winter Relief standee by Daan Foundation in Amroha, December 2026' ), // D-057: no photo yet
 	);
-	$h = $map[ $slug ] ?? array( '', '/images/community-queue.jpg', '' );
+	$h = $map[ $slug ] ?? array( '', '/images/hero-p-ration-warehouse-crop.webp', '' );
 	return array( 'subtitle' => $h[0], 'image' => $h[1], 'alt' => $h[2] );
 }
 

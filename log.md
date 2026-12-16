@@ -837,3 +837,15 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
   - New files: /images/hero-p-lihaf-standee{,-480,-640,-1200}.webp, 8:5 crop, no faces. Markup is the same as the ration card (800x500, srcset via daan_hero_srcset, lazy). The D-059 season logic is unchanged.
   - /winter-appeal/ had no such panel.
 - Verified: home 360 and 1366, plus /appeals/ 360: overflow 0, JS errors 0. Home mobile LCP 2656 ms, CLS 0.
+- Done (fix, community-queue):
+  - Home Current Campaigns → Winter Relief card now uses the lihaf "man" photo (/images/hero-p-lihaf-man*.webp, 8:5, alt per owner).
+  - Home "6+ Years" impact card → ration warehouse crop. The 2 community kitchen photos show faces/children, so they were not used.
+  - Ration crop also replaces it in: zakat hero (page-content.php), /orphan-sponsorship/ background, product hero fallback, woocommerce.php fallback, and posts 6797 (/impact/) and 6946 (content + Rank Math OG).
+  - /product/blanket-daan/: featured image 7814 (standee), and hero /images/hero-p-winter-standee*.webp (4:3) with alt "Winter Relief standee…".
+  - community-queue.jpg is now used 0 times in templates and the DB. The file was NOT deleted.
+- Verified:
+  - 115 live URLs: 0 hits.
+  - Winter URLs (24): no non-winter photo apart from the 2 fixed spots.
+  - Home, /appeals/ and blanket product at 360 and 1366: overflow 0, JS errors 0, CLS 0.
+  - Mobile LCP (ms): home 2584, appeals 2764, blanket 3360.
+  - Backup: ~/backups-daan/cq-20261216/.
