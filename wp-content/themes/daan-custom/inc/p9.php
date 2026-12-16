@@ -94,3 +94,54 @@ add_filter( 'daan_page_data', function ( $data, $slug ) {
 	array_unshift( $data['sections'], array( 'type' => 'shortcode', 'heading' => '', 'code' => daan_p9_answer_html( $k ) ) );
 	return $data;
 }, 11, 2 );
+
+/* ---------- Step 6: one "last updated" date for the 6 money pages: visible line, dateModified, sitemap lastmod ---------- */
+
+/** Unix time: the later of the post's own change and the theme files that build these pages. */
+function daan_p9_modified( $post_id ) {
+	$t = (int) get_post_modified_time( 'U', true, $post_id );
+	foreach ( array( '/inc/seo-p2.php', '/inc/p9.php', '/inc/page-content.php', '/inc/donation-stepper.php' ) as $f ) {
+		$p = get_template_directory() . $f;
+		if ( file_exists( $p ) ) {
+			$t = max( $t, (int) filemtime( $p ) );
+		}
+	}
+	return $t;
+}
+function daan_p9_money_ids() {
+	static $ids = null;
+	if ( null === $ids ) {
+		$ids = array();
+		foreach ( array( array( 'ration-kit-distribution-india', 'post' ), array( 'community-kitchen', 'page' ), array( 'winter-appeal', 'page' ), array( 'blanket-daan', 'product' ), array( 'lihaf-daan', 'product' ), array( 'ration-kit-donation', 'product' ) ) as $s ) {
+			$p = get_page_by_path( $s[0], OBJECT, $s[1] );
+			if ( $p ) {
+				$ids[] = (int) $p->ID;
+			}
+		}
+	}
+	return $ids;
+}
+add_filter( 'daan_p9_answer_after', function ( $h ) {
+	$id = get_queried_object_id();
+	return $h . '<div style="margin-top:4px;color:#64748B;font-size:.8125rem;">Last updated: ' . esc_html( wp_date( 'j F Y', daan_p9_modified( $id ) ) ) . '</div>';
+} );
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	$k = function_exists( 'daan_p2_key' ) ? daan_p2_key() : '';
+	if ( ! $k || ! is_array( $data ) ) {
+		return $data;
+	}
+	$iso = wp_date( 'c', daan_p9_modified( get_queried_object_id() ) );
+	foreach ( $data as $i => $node ) {
+		$t = isset( $node['@type'] ) ? (array) $node['@type'] : array();
+		if ( array_intersect( $t, array( 'WebPage', 'ItemPage', 'Article', 'BlogPosting', 'NewsArticle' ) ) ) {
+			$data[ $i ]['dateModified'] = $iso;
+		}
+	}
+	return $data;
+}, 320 );
+add_filter( 'rank_math/sitemap/entry', function ( $url, $type, $obj ) {
+	if ( 'post' === $type && is_object( $obj ) && isset( $obj->ID ) && in_array( (int) $obj->ID, daan_p9_money_ids(), true ) ) {
+		$url['mod'] = wp_date( 'c', daan_p9_modified( $obj->ID ) );
+	}
+	return $url;
+}, 10, 3 );
