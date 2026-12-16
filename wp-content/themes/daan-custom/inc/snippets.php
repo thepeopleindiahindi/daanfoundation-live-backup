@@ -165,26 +165,18 @@ function daan_handle_newsletter_signup() {
         wp_send_json_error( array( 'message' => 'Invalid email address.' ) );
     }
 
-    global $wpdb;
-    $table = $wpdb->prefix . 'daan_subscribers';
-
-    $existing = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $table WHERE email = %s", $email ) );
-
-    if ( $existing ) {
+    // Newsletter (owner 2026-12-16): unsubscribed people may subscribe again; every newsletter mail carries
+    // X-Daan-Newsletter, so inc/newsletter.php adds the Unsubscribe link. No double opt-in.
+    $state = function_exists( 'daan_nl_subscribe' ) ? daan_nl_subscribe( $email ) : 'new';
+    if ( 'already' === $state ) {
         wp_send_json_success( array( 'message' => 'You are already subscribed!' ) );
     }
-
-    $wpdb->insert(
-        $table,
-        array( 'email' => $email ),
-        array( '%s' )
-    );
 
     wp_mail(
         $email,
         'Welcome to Daan Foundation Newsletter',
         daan_email_newsletter_html(),
-        array( 'Content-Type: text/html; charset=UTF-8' )
+        array( 'Content-Type: text/html; charset=UTF-8', 'X-Daan-Newsletter: 1' )
     );
 
     wp_send_json_success( array( 'message' => 'Thank you for subscribing!' ) );

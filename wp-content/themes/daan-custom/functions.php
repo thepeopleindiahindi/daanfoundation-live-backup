@@ -247,7 +247,8 @@ require_once get_template_directory() . '/inc/ga4.php'; // D-061: Google Analyti
 require_once get_template_directory() . '/inc/seo-p2.php'; // SEO Phase 2: 6 money pages
 require_once get_template_directory() . '/inc/seo-p3.php'; // SEO Phase 3: Hindi articles
 require_once get_template_directory() . '/inc/entity.php'; // D-064: entity clarity (Organization, llms.txt)
-require_once get_template_directory() . '/inc/p8.php'; // SEO Phase 8 (D-063): technical strength
+require_once get_template_directory() . '/inc/p8.php'; 
+require_once get_template_directory() . '/inc/newsletter.php'; // Newsletter: unsubscribe link + admin list (owner 2026-12-16) // SEO Phase 8 (D-063): technical strength
 
 add_filter( 'woocommerce_checkout_fields', 'daan_make_phone_mandatory' );
 function daan_make_phone_mandatory( $fields ) {
