@@ -43,9 +43,9 @@ get_header();
 			array(
 				'active' => $daan_winter_on,
 				'title'  => 'Winter Relief',
-				'image'  => '', // no photo: existing photos show children's faces (D-052); blue panel instead
-				'panel'  => 'कंबल · लिहाफ़',
-				'alt'    => '',
+				'image'  => '/images/hero-p-lihaf-standee-640.webp', // D-066: lihaf distribution photo, no faces
+				'srcset' => daan_hero_srcset( '/images/hero-p-lihaf-standee.webp' ),
+				'alt'    => 'Lihaf distribution by Daan Foundation in Amroha, December 2026 — Winter Relief standee',
 				'urgent' => true,
 				'desc'   => 'A warm blanket for a person in need this winter, or a cotton lihaf for harsh cold.',
 				'price'  => $daan_winter_on ? 'Blanket ' . daan_menu_price( 'daan_blanket_price', 450 ) . ' · Lihaf ' . daan_menu_price( 'daan_lihaf_price', 1000 ) : '',

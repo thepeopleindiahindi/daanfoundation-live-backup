@@ -832,3 +832,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Risks / notes:
   - The Terms page is rendered from _elementor_data (page-legal.php), not post_content. Edit both.
   - Backup: ~/backups-daan/lihaf-dist-20261216/ (Rank Math sitemap files moved to rm-sitemap/).
+- Done (fix, D-066):
+  - On the home Emergency Appeal → Winter Relief card, and on the /appeals/ Winter Relief card, the blue "कंबल · लिहाफ़" panel has been replaced by the lihaf standee photo.
+  - New files: /images/hero-p-lihaf-standee{,-480,-640,-1200}.webp, 8:5 crop, no faces. Markup is the same as the ration card (800x500, srcset via daan_hero_srcset, lazy). The D-059 season logic is unchanged.
+  - /winter-appeal/ had no such panel.
+- Verified: home 360 and 1366, plus /appeals/ 360: overflow 0, JS errors 0. Home mobile LCP 2656 ms, CLS 0.

@@ -345,7 +345,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
         <div class="daan-emergency-grid">
             <?php if ( function_exists( 'daan_winter_now' ) && daan_winter_now() && function_exists( 'daan_blanket_price' ) ) : // D-059: Winter Relief first, in season only ?>
             <div class="daan-emergency-card">
-                <div aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:flex-start;padding-top:2.5rem;justify-content:center;background:linear-gradient(135deg,#1E40AF,#4F46E5);color:#fff;font-size:2rem;font-weight:800;">कंबल · लिहाफ़</div><?php /* D-059: no photo (existing photos show children's faces, D-052) */ ?>
+                <img src="/images/hero-p-lihaf-standee-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-lihaf-standee.webp' ) ); ?>" sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" alt="Lihaf distribution by Daan Foundation in Amroha, December 2026 — Winter Relief standee" width="800" height="500" loading="lazy" decoding="async"><?php /* D-066: lihaf distribution photo, no faces */ ?>
                 <div class="gradient-overlay-dark daan-emergency-shade"></div>
                 <div class="daan-emergency-body">
                     <span class="daan-emergency-tag">Urgent</span>
