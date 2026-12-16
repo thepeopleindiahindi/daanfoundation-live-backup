@@ -228,7 +228,10 @@ foreach ( array( 'rank_math/frontend/title' => 0, 'rank_math/opengraph/facebook/
 
 /** OG image: an existing ration photo on the main pages (instead of the logo / an old Sadqah photo). */
 function daan_d048_og_image() {
-	if ( is_front_page() || is_page( array( 'about', 'donate', 'faq', 'winter-appeal' ) ) ) {
+	if ( is_page( 'winter-appeal' ) ) { // D-066: lihaf distribution photo
+		return home_url( '/images/hero-p-lihaf-dist-1200.webp' );
+	}
+	if ( is_front_page() || is_page( array( 'about', 'donate', 'faq' ) ) ) {
 		return home_url( '/images/hero-p-ration-warehouse-crop-1200.webp' );
 	}
 	return '';

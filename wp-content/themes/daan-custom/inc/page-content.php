@@ -840,7 +840,8 @@ function daan_get_page_data( $slug ) {
 			'title'         => 'Blanket Donation for the Poor', // D-057 (owner): blanket is the SEO focus; URL /winter-appeal/ unchanged
 			'subtitle'      => 'Winter Relief: a warm blanket or a lihaf for people in need this winter',
 			'gradient'      => 'from-blue-800 to-indigo-900',
-			'image'         => '',
+			'image'         => '/images/hero-p-lihaf-dist.webp', // D-066 (owner 2026-12-16): lihaf distribution photo, no faces
+			'image_alt'     => 'Lihaf (quilt) distributed by Daan Foundation in Amroha, December 2026 — Winter Relief standee',
 			'default_cause' => ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) ? 'blanket' : 'where-needed', // D-053a / D-057
 			'sections'      => array(
 				array( // D-057 (owner, 2026-12-14): Blanket Daan first, Lihaf Daan second; donate in the winter season only.
@@ -875,7 +876,7 @@ function daan_get_page_data( $slug ) {
 					'items'   => array(
 						array( 'q' => 'Blanket ya lihaf, kya dein?', 'a' => 'A blanket (' . $blanket_price . ') is a warm blanket for a person in need this winter. A lihaf (' . $lihaf_price . ') is a thick cotton quilt for harsh cold. You can give either, or both.' ),
 						array( 'q' => 'How much does one lihaf cost?', 'a' => 'One lihaf is ' . $lihaf_price . '. You can donate 1 to 50 lihaf at a time.' ),
-						array( 'q' => 'What is inside the lihaf?', 'a' => 'A thick cotton cover filled with 3–5 kg of mixed cotton, stitched so the filling stays in place.' ),
+						array( 'q' => 'What is inside the lihaf?', 'a' => 'A thick cotton cover filled with mixed cotton, about 3 kg including cover, stitched so the filling stays in place.' ),
 						array( 'q' => 'How many lihaf does one family get?', 'a' => 'Each family receives at most 2 lihaf.' ),
 						array( 'q' => 'When can I donate a lihaf?', 'a' => 'Lihaf Daan is open in the winter season, from ' . $lihaf_season . '. Outside the season this page stays open. ' . $lihaf_reopen ),
 						array( 'q' => 'Will I know when my lihaf is given?', 'a' => 'Yes. You receive a receipt by email, and update emails when your lihaf is made and packed, and when it is distributed.' ),

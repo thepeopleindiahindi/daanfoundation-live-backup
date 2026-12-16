@@ -190,3 +190,15 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Step 6: one date for the 6 money pages = later of post modified and the theme files that build them: visible "Last updated", dateModified in schema, sitemap lastmod. Product price/availability (season) already from Phase 2.
 - Step 7 scan (113 sitemap URLs): 200, 1 H1, canonical self, OG image, meta description, no duplicate title/description, no placeholders, 37 internal links + 53 images OK, no stale prices (one false hit). Nothing to fix. Content note: CK hero photo with children's faces → owner.
 - Step 8: own web search (not Bing/Perplexity: no browser session; no bot/CAPTCHA bypass) for the 5 test queries: daanfoundation.in not in results yet (entity changes are hours old).
+
+## D-066 — Lihaf = about 3 kg including cover; lihaf distribution photos (owner, 2026-12-16)
+- Lihaf weight everywhere: "about 3 kg including cover" (Hinglish "lagbhag 3 kg, cover samet"; Hindi "लगभग 3 किलो (कवर समेत)"). The old "3–5 kg" range is removed. Only lihaf weight was changed; blanket weight and ration-kit kg are untouched.
+- Changed: Terms 693 (post_content + _elementor_data, which page-legal.php shows), product 7653, posts 7669 7670 7673 7675 7751 7752 7758 7759 7760 7761 7762 7763 7766 7767 7787 7792 7794 7796, rank_math_description of 7670; code inc/seo-p2.php (also the FAQ schema), inc/page-content.php, plugin daan-order-tools daan_lihaf_description(). FAQ text = FAQPage schema (checked).
+- Terms 40E: owner paragraph "Weight of lihaf. Each lihaf weighs about 3 kg including its cover. …" inserted, word for word, right after (a). No renumbering. Last Updated = December 16, 2026, so the D-055 _daan_terms_version for new orders = "December 16, 2026".
+- Product 7653: line "About 3 kg including cover (hand-filled, weight may vary slightly)".
+- Photos (no faces, no names; the 5 photos in original\ that show a child's face are never uploaded):
+  - hero: home winter slide, /winter-appeal/ hero and OG image (/images/hero-p-lihaf-dist*.webp, lihaf-distribution-hero-600/1024/1600.webp);
+  - portrait 7813 and standee 7814: product 7653 gallery (featured 7782 kept);
+  - man 7815: /press/ gallery and /kambal-daan/;
+  - folded 7816: /lihaf-vs-blanket/.
+  Alt text "Lihaf (quilt) distributed by Daan Foundation in Amroha, December 2026 — Winter Relief standee". Caption "Lihaf distribution, Amroha — 16 December 2026".

@@ -816,3 +816,19 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Hostinger (Kodee): no CDN/WAF/bot block; GPTBot 429 = burst protection on my test, Bingbot 403 = fake UA test. 7-day logs: 0 real Bingbot/GPTBot hits. Told Kodee NOT to enable Hostinger LLM Optimization/Web2Agent (would overwrite our llms.txt). AI-readiness scan 23/27 pass; missing Content-Signal (recommended), markdown negotiation / MCP card / WebMCP (not needed).
 - Owner actions open: Bing Webmaster Tools import from GSC (MOST important; then URL Inspection /winter-appeal/); decide Content-Signal ai-train=yes (my advice yes; prompt ready in chat, NOT yet sent); CK hero photo has children's faces — replace? (my advice yes); stricter CSP report-only — yes/no; FB/Insta bio link + "Amroha, UP"; NGO Darpan website field; Phase 6 listings; ration kits delivered number; December monthly post numbers + photos.
 - Open / next: ~23 Dec CSP summary; ~10 Jan Phase 7 (GSC export); recheck AI search visibility in 2–4 weeks.
+
+## 2026-12-16 (window: execution) — lihaf photos + 3 kg (D-066)
+- Done:
+  - 5 lihaf distribution photos live. Hero: home winter slide, /winter-appeal/ hero and OG. Product 7653 gallery: 7813, 7814. /press/ and /kambal-daan/: 7815. /lihaf-vs-blanket/: 7816.
+  - Lihaf weight 3–5 kg → about 3 kg including cover on 20 DB items, 7670 meta description and 3 code files.
+  - Terms 40E weight paragraph added. Terms date December 16, 2026.
+  - Product line added.
+- Verified:
+  - 24 URLs: 0 "3–5 kg". FAQ = schema on lihaf-vs-blanket, razai-daan, kambal-daan and the product.
+  - Terms shows the new paragraph and date; d055 version = December 16, 2026.
+  - Home, /winter-appeal/ and product at 360 and 1366: overflow 0, JS errors 0.
+  - Mobile LCP (ms), before → after: home 2808/2336/2596 → 2608/3744/2796; winter-appeal 2364/2308/2536 → 3048/2940/2872; product 3228/2984/2976 → 3044/2992/3784. CLS 0.
+  - OG image on /winter-appeal/ = hero-p-lihaf-dist-1200.webp.
+- Risks / notes:
+  - The Terms page is rendered from _elementor_data (page-legal.php), not post_content. Edit both.
+  - Backup: ~/backups-daan/lihaf-dist-20261216/ (Rank Math sitemap files moved to rm-sitemap/).

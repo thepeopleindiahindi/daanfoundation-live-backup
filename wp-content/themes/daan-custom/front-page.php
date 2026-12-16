@@ -68,8 +68,8 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     <?php endif; ?>
     <?php if ( $daan_hs_winter ) : ?></div>
     <div class="daan-hs-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" hidden>
-    <picture class="hero-iftar-media"><?php /* D-053a: real lihaf photo (owner, 2026-12-15; media 7785). Hidden slide: lazy, so slide 1 stays the LCP. */ ?>
-        <img class="hero-iftar-img" src="/wp-content/uploads/2026/12/lihaf-daan-quilt-single-1024x637.webp" srcset="/wp-content/uploads/2026/12/lihaf-daan-quilt-single-768x478.webp 768w, /wp-content/uploads/2026/12/lihaf-daan-quilt-single-1024x637.webp 1024w, /wp-content/uploads/2026/12/lihaf-daan-quilt-single.webp 1200w" sizes="(min-width: 1024px) 62vw, 100vw" width="1200" height="747" loading="lazy" decoding="async" alt="One lihaf (quilt) rolled up for winter distribution">
+    <picture class="hero-iftar-media"><?php /* D-066: lihaf distribution photo (owner, 2026-12-16; /images/lihaf-distribution-hero-*). Hidden slide: lazy, so slide 1 stays the LCP. */ ?>
+        <img class="hero-iftar-img" src="/images/lihaf-distribution-hero-1024.webp" srcset="/images/lihaf-distribution-hero-600.webp 600w, /images/lihaf-distribution-hero-1024.webp 1024w, /images/lihaf-distribution-hero-1600.webp 1600w" sizes="(min-width: 1024px) 62vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Lihaf (quilt) distributed by Daan Foundation in Amroha, December 2026 — Winter Relief standee">
     </picture>
     <div class="hero-iftar-shade" aria-hidden="true"></div>
     <div class="hero-iftar-text">

@@ -1206,7 +1206,7 @@ function daan_winter_season_text() {
 }
 
 function daan_lihaf_description() {
-	return 'A thick cotton quilt filled with 3–5 kg of mixed cotton, stitched so the filling stays in place — warmer than a blanket — made locally in Amroha for families facing cold winter nights.';
+	return 'A thick cotton quilt filled with mixed cotton, about 3 kg including cover, stitched so the filling stays in place — warmer than a blanket — made locally in Amroha for families facing cold winter nights.';
 }
 
 /** D-057: no specs until the owner gives them (no weight, number or limit). */

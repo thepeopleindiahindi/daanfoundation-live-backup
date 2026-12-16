@@ -16,6 +16,7 @@ function daan_press_photo_ids() {
 		7783 => 'Lihaf stitching, close-up',
 		7784 => 'Thick lihaf, folded',
 		7785 => 'One lihaf for winter distribution',
+		7815 => 'Lihaf distribution, Amroha, December 2026', // D-066, no faces
 	);
 }
 
