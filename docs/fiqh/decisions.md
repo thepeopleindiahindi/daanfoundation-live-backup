@@ -166,3 +166,11 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Home title/meta: "Daan Foundation, Amroha: …" (d048.php; H1/hero unchanged). /about/: line "Daan Foundation is a registered NGO in Amroha, Uttar Pradesh. Official website: daanfoundation.in." Footer under the name: "Amroha, Uttar Pradesh" (replaces the tagline "Serving humanity with compassion").
 - /llms.txt: plain text from inc/entity.php, prices/season from settings, donate links, Reg + Darpan, India/UPI only; no 80G/FCRA/abroad.
 - IndexNow (Rank Math module was already on): product added to auto-submit post types; home, /about/, /press/, /contact/ + 6 money pages submitted (api.indexnow.org 200).
+
+## D-063 (owner 2026-12-16): SEO Phase 8 — technical strength (in progress)
+- Step 1: impact line from settings (₹blanket/₹lihaf only in winter season, ₹kit, ₹meal) on home widget + /donate/ step 1 ([daan_impact], inc/p8.php).
+- Step 2: mobile sticky "Donate · ₹X" bar (≤768px) on the 6 money pages; scrolls to the page's own form; hidden out of season / CK in Ramadan; beside WhatsApp.
+- Step 3 ("In memory of / In honour of"): CANCELLED by owner 2026-12-16 — our own short form only, minimum entry from the donor. Fields, save code, admin and mail lines removed (checkout + /donate/ back to the pre-cb8435b form, 12 / 11 fields). No order meta touched (the only orders that had it were trashed test orders).
+- India notice text (d046.php DAAN_IN_NOTICE) reworded on owner's words; rules unchanged. Checkout heading already "Donor details"; Terms/Privacy have no "billing address" wording.
+- Step 4: on pages without cart/checkout/product/shop/account/donate: WooCommerce add-to-cart, blockUI, woocommerce.js, js-cookie, sourcebuster, order-attribution and jquery-migrate dropped; jQuery only where another script needs it (Elementor pages); preconnect googletagmanager. Order attribution is still recorded at checkout (visit source from the first page is lost; GA4 keeps it).
+- Step 5: /wp-content/uploads/ and /images/: webp/jpg/png/svg/woff2 Cache-Control 1 year, immutable (own .htaccess in those folders). RULE: a changed image must get a new file name.

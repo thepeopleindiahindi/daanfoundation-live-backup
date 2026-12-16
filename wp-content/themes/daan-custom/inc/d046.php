@@ -12,7 +12,7 @@ const DAAN_IN_STATE_ERROR   = 'Please select your state.';
 const DAAN_IN_PIN_ERROR     = 'Please enter a valid 6-digit Indian PIN code.';
 const DAAN_IN_PIN_STATE_ERR = 'This PIN code does not match the selected state. Please check both.';
 const DAAN_IN_STANDARD_LINE = 'Daan Foundation is an India-only charity. We work only in India, serve people in India, and accept donations only from donors in India through Indian payment methods. We do not accept foreign contributions.';
-const DAAN_IN_NOTICE        = 'Daan Foundation accepts donations from donors in India only. A valid Indian mobile number and an Indian billing address are required, and payments are accepted via Indian UPI only.';
+const DAAN_IN_NOTICE        = 'Daan Foundation accepts donations from donors in India only. A valid Indian mobile number and an Indian address are required, and payments are made via Indian UPI only.';
 
 /** WooCommerce's India states: code => name. */
 function daan_in_states() {

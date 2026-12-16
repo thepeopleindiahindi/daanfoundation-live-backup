@@ -788,3 +788,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Phase 8 so far: step 1 impact line (f745634), step 2 mobile sticky bar (8861c19), step 3 tribute field committed (live; test order still to run). Steps 4–12 next.
 - Owner actions: Bing Webmaster import from GSC; FB/IG bio "Amroha, UP" + website link.
 - Notes: LiteSpeed page cache has no purge here (max-age 600), so cached pages update within 10 minutes.
+
+## 2026-12-16 (window: execution) — Phase 8 steps 3–5 + owner urgent fix
+- Done: Step 3 test orders 7807–7810 (mail-block probed first, owner test email; tribute line in mails/admin, HTML stripped, no public display, QR shown) → trashed. Then owner CANCELLED Step 3: fields/save/admin/mail code removed; page-donate.php + snippets.php restored from cb8435b^. DAAN_IN_NOTICE new wording (rules unchanged). Step 4 (5c5892a): home scripts 11 → 2, hub/FAQ 2, about 5, CK 3; shop/donate pages unchanged. Step 5 (15df761): image cache 1 year immutable in uploads/ and images/.
+- Verified: checkout 12 fields = before, /donate/ 11 = before; wrong mobile / wrong PIN rejected on both; test orders 7811 (/donate/) + 7812 (checkout) placed, 8 mails captured none sent, QR shown, trashed, mail-block removed; checkout + /donate/ 360/1366 overflow 0, JS 0; 12 pages JS 0, menu/WhatsApp/newsletter OK; lihaf flow winter-appeal → checkout → order 7810 OK.
+- Next: Phase 8 steps 6–12, then Phase 9 steps 1, 5–8.

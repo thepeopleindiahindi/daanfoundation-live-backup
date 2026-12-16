@@ -504,9 +504,6 @@ function daan_place_order() {
     if ( $pan ) {
         $order->update_meta_data( DAAN_OT_PAN_META, $pan );
     }
-    if ( function_exists( 'daan_p8_trib_save' ) ) {
-        daan_p8_trib_save( $order, wp_unslash( $_POST['trib_type'] ?? '' ), wp_unslash( $_POST['trib_name'] ?? '' ) ); // Phase 8 step 3 (optional tribute)
-    }
 
     $order->calculate_totals();
     $order->set_status( 'on-hold', 'Donation placed via /donate/ form.' );

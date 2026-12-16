@@ -162,16 +162,6 @@ get_header();
 				<p id="donor-pan-help" style="font-size:0.8125rem;color:#64748B;margin:6px 0 0;">PAN is not required. Daan Foundation is not registered under Section 80G.</p>
 			</div>
 
-			<div style="margin-bottom:16px;"><!-- Phase 8 step 3: optional tribute (never public) -->
-				<label for="donor-trib-type" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Give in someone's name (Optional)</label>
-				<select id="donor-trib-type" onchange="document.getElementById('donor-trib-name-wrap').style.display=this.value?'block':'none'" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;background:#fff;"><option value="">None</option><option value="memory">In memory of</option><option value="honour">In honour of</option></select>
-				<div id="donor-trib-name-wrap" style="display:none;margin-top:10px;">
-					<label for="donor-trib-name" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Name</label>
-					<input type="text" id="donor-trib-name" maxlength="60" autocomplete="off" aria-describedby="donor-trib-help" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
-					<p id="donor-trib-help" style="font-size:0.8125rem;color:#64748B;margin:6px 0 0;">Shown only to you and to us (in your receipt), never in public.</p>
-				</div>
-			</div>
-
 			<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
 				<div>
 					<label style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">City / Town *</label>
@@ -497,8 +487,6 @@ get_header();
 		formData.append('email', email);
 		formData.append('phone', phone);
 		formData.append('pan', document.getElementById('donor-pan').value.trim());
-		formData.append('trib_type', document.getElementById('donor-trib-type').value);
-		formData.append('trib_name', document.getElementById('donor-trib-name').value.trim().slice(0, 60));
 		formData.append('city', city);
 		formData.append('state', state);
 		formData.append('pincode', pincode);
