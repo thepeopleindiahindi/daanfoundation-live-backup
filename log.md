@@ -849,3 +849,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
   - Home, /appeals/ and blanket product at 360 and 1366: overflow 0, JS errors 0, CLS 0.
   - Mobile LCP (ms): home 2584, appeals 2764, blanket 3360.
   - Backup: ~/backups-daan/cq-20261216/.
+
+## 2026-12-16 (window: thinking) — evening addendum
+- Done/verified: lihaf distribution photos (12 recd; 5 with a child's face excluded, kept only in d:\claude\daan-backups\lihaf-distribution-20261216\original\); hero/emergency/current-campaign/blanket product photos live (23074ca, fcccead, cda27f6); lihaf weight "about 3 kg incl. cover" + Terms "Weight of lihaf" para (D-066); community-queue.jpg 0 on site.
+- Owner decision: Ramadan 2026 images stay as-is until Ramadan 2027 (memory saved). Community Kitchen cooking videos/photos coming in 1–2 days — then pick no-face frames for CK cards.
+- Open: /winter-appeal/ mobile LCP recheck in 2–3 days.
