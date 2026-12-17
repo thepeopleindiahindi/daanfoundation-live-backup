@@ -868,3 +868,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
   - /winter-appeal/ mobile LCP: the element is the hero IMG hero-p-lihaf-dist.webp. Before 5008/2920/6616 ms → after 3024/3416/3972/2752/2864 ms. CLS 0.
 - Open / next: ~23 Dec, give the thinking window a 7-day summary of daan_csp_reports (Tools → CSP reports). Enforce only after that review.
 - Risks / notes: by mistake the server backup ~/backups-daan/p9b-20261217/ was first overwritten with the new files. It was rebuilt from the exact old lines and checked with diff (only the changed lines differ). There is a local copy in d:\claude\daan-backups\p9b-20261217\.
+
+## 2026-12-17 (window: thinking)
+- Done: OWNER-TODO.md cleaned and rewritten (3fc651e). Prompt for Content-Signal + strict CSP report-only + /winter-appeal/ LCP.
+- Verified live: robots.txt Content-Signal (search/ai-input/ai-train=yes) present; strict CSP-Report-Only live (self + GA4 + Google Fonts, report-uri), enforced CSP header unchanged; /winter-appeal/ hero preload fetchpriority high (LCP median ~5.0s → ~3.0s per execution).
+- Open: QR/thank-you page not CSP-tested (needs an order) — watch ~23 Dec CSP summary for it.
