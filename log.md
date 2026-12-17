@@ -854,3 +854,17 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done/verified: lihaf distribution photos (12 recd; 5 with a child's face excluded, kept only in d:\claude\daan-backups\lihaf-distribution-20261216\original\); hero/emergency/current-campaign/blanket product photos live (23074ca, fcccead, cda27f6); lihaf weight "about 3 kg incl. cover" + Terms "Weight of lihaf" para (D-066); community-queue.jpg 0 on site.
 - Owner decision: Ramadan 2026 images stay as-is until Ramadan 2027 (memory saved). Community Kitchen cooking videos/photos coming in 1–2 days — then pick no-face frames for CK cards.
 - Open: /winter-appeal/ mobile LCP recheck in 2–3 days.
+
+## 2026-12-17 (window: execution)
+- Done:
+  - robots.txt gets the Content-Signal line in the 6 groups that have Allow: /.
+  - CSP Report-Only tightened. Allowed: self, GA4, Google Fonts, data:/blob: where needed. The enforced CSP line is unchanged.
+  - /winter-appeal/ hero preload added (inc/seo-p2.php). D-065 line added. Live copies in docs/audit-backups/p9b-2026-12-17/.
+- Verified:
+  - robots.txt 200, old Disallow rules unchanged.
+  - 14 page loads (home, /donate/, products, articles, add-to-cart → checkout, zakat calculator, contact, terms): JS errors 0, overflow 0, CSP reports 0.
+  - One deliberate test violation reached the endpoint; the test report was then deleted.
+  - Checkout was tested up to the checkout page only; no order placed. The QR image is self-hosted (uploads/2026/08/QR-Code-SBI-…jpeg), so 'self' covers it.
+  - /winter-appeal/ mobile LCP: the element is the hero IMG hero-p-lihaf-dist.webp. Before 5008/2920/6616 ms → after 3024/3416/3972/2752/2864 ms. CLS 0.
+- Open / next: ~23 Dec, give the thinking window a 7-day summary of daan_csp_reports (Tools → CSP reports). Enforce only after that review.
+- Risks / notes: by mistake the server backup ~/backups-daan/p9b-20261217/ was first overwritten with the new files. It was rebuilt from the exact old lines and checked with diff (only the changed lines differ). There is a local copy in d:\claude\daan-backups\p9b-20261217\.

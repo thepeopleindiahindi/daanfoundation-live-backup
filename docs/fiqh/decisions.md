@@ -202,3 +202,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
   - man 7815: /press/ gallery and /kambal-daan/;
   - folded 7816: /lihaf-vs-blanket/.
   Alt text "Lihaf (quilt) distributed by Daan Foundation in Amroha, December 2026 — Winter Relief standee". Caption "Lihaf distribution, Amroha — 16 December 2026".
+- 2026-12-17 (D-065, owner "shuru karo"): robots.txt has "Content-Signal: search=yes, ai-input=yes, ai-train=yes" in every group that has Allow: / (6 groups); old rules, AI group and Sitemap unchanged. CSP Report-Only tightened to the real sources only (self, GA4 googletagmanager/google-analytics, Google Fonts, data:/blob: for img/font/worker; UPI QR is a self-hosted image); report-uri unchanged; the enforced CSP header NOT changed. /winter-appeal/ mobile LCP element = hero photo, so it is now preloaded (fetchpriority high, same srcset/sizes); design unchanged.

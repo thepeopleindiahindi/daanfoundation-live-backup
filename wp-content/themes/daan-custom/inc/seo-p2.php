@@ -413,6 +413,9 @@ add_action( 'wp_head', function () {
 	if ( 'kitchen' === $k ) {
 		echo '<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/images/community-kitchen-amroha-serving-480.webp 480w, /images/community-kitchen-amroha-serving-640.webp 640w, /images/community-kitchen-amroha-serving.webp 800w" imagesizes="(min-width: 768px) 448px, calc(100vw - 32px)">' . "\n";
 	}
+	if ( 'winter' === $k && function_exists( 'daan_hero_srcset' ) ) { // 2026-12-17: /winter-appeal/ hero photo is the mobile LCP element.
+		echo '<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="' . esc_attr( daan_hero_srcset( '/images/hero-p-lihaf-dist.webp' ) ) . '" imagesizes="(min-width: 768px) 448px, calc(100vw - 32px)">' . "\n";
+	}
 	if ( 'hub' === $k || 'kitchen' === $k ) {
 		echo '<style id="daan-p2-cv">@media (max-width:1023px){.post-article .prose>:nth-child(n+8),.lg\:col-span-2.space-y-10>:nth-child(n+4),aside.lg\:col-span-1,footer.site-footer{content-visibility:auto;contain-intrinsic-size:auto 600px}}</style>' . "\n";
 	}
