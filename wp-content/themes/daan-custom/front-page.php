@@ -305,7 +305,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2 M9 3a4 4 0 100 8 4 4 0 000-8z M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75',
             );
             $stats = array(
-                array( '100–120', 'People Fed Every Day', 'Community Kitchen in Amroha · Since 2020', '/images/hero-p-ck-handover-640.webp', 0 ),
+                array( '100–120', 'People Fed Every Day', 'Community Kitchen in Amroha · Since 2020', '/images/hero-p-ck-handover-640.webp', 0, 'A food packet being handed over at Daan Foundation\'s Community Kitchen in Amroha, December 2026' ),
                 array( '200–300', 'Iftar Every Day in Ramadan', 'People served iftar daily during Ramadan', '/images/iftaar-distribution.jpg', 1 ),
                 array( '6+', 'Years of Experience', 'Serving communities with compassion since 2020', '/images/hero-p-ration-warehouse-crop-640.webp', 2 ),
                 array( '12–15', 'Years of Team Experience', 'Founded in 2020 by a team experienced in community service', '/images/aid-distribution-elderly.jpg', 3 ),
@@ -313,7 +313,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             foreach ( $stats as $s ) : ?>
                 <div class="impact-card">
                     <div class="impact-card-bg">
-                        <img src="<?php echo esc_url( $s[3] ); ?>" alt="<?php echo esc_attr( $s[1] ); ?>" loading="lazy">
+                        <img src="<?php echo esc_url( $s[3] ); ?>" alt="<?php echo esc_attr( $s[5] ?? $s[1] ); ?>" loading="lazy">
                         <div class="overlay"></div>
                     </div>
                     <div class="impact-card-content">
