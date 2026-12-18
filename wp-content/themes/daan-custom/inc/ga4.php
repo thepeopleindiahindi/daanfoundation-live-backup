@@ -7,7 +7,8 @@
  * - Events: add_to_cart (product page Donate, /donate/ Confirm), begin_checkout
  *   (checkout page), purchase (order-received page, once per order: order meta flag).
  * - No personal data ever goes to Google: no name, phone, email, address, UTR or
- *   order key. The order key is stripped from page_location / page_referrer.
+ *   order key. page_location / page_referrer are cleaned with gtag('set') (D-069),
+ *   so they also hold for the automatic events. The address bar is not changed.
  *
  * Does not touch the Search Console verification meta or the India rules (d046.php).
  */
@@ -21,6 +22,13 @@ define( 'DAAN_GA4_ID', 'G-L5T6XW3M8L' );
 /** True when the tag should be printed for this request. */
 function daan_ga4_enabled() {
 	if ( is_admin() || wp_doing_ajax() || is_feed() || is_robots() || is_trackback() ) {
+		return false;
+	}
+	// D-069: no tag at all where the address holds an email or a secret and no event is needed.
+	if ( isset( $_GET['daan_unsub'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return false;
+	}
+	if ( function_exists( 'is_wc_endpoint_url' ) && ( is_wc_endpoint_url( 'order-pay' ) || is_wc_endpoint_url( 'lost-password' ) ) ) {
 		return false;
 	}
 	if ( is_user_logged_in() && ( current_user_can( 'manage_options' ) || current_user_can( 'manage_woocommerce' ) ) ) {
@@ -49,15 +57,17 @@ add_action(
 <!-- D-061 Google Analytics 4 -->
 		<?php if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) : ?>
 <meta name="referrer" content="origin">
-<script>/* The Google tag reads the address bar for its own page_view: hide the order key while it runs, then put it back so a reload still shows the order. */
-(function(){var f=location.href;if(!/[?&]key=/.test(f))return;var c=f.split('?')[0],rs=history.replaceState;rs.call(history,history.state,'',c);
-/* rs is saved before the Google tag wraps history, so putting the key back does not send a second page_view. */
-function back(){if(location.href===c)rs.call(history,history.state,'',f);}try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(/\/g\/collect/.test(e.name))back();});}).observe({type:'resource',buffered:true});}catch(e){}
-addEventListener('load',function(){setTimeout(back,6000);});addEventListener('pagehide',back);})();</script>
 		<?php endif; ?>
 <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo esc_attr( $id ); ?>"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+/* D-069: every event (also the automatic scroll / engagement ones) uses this cleaned address, never the one in the address bar. */
+(function(){function clean(u){try{var x=new URL(u),q=x.searchParams;if(x.origin!==location.origin)return u;
+if(/\/(order-received|order-pay|view-order|lost-password)(\/|$)/.test(x.pathname))return x.origin+x.pathname;
+Array.from(q.keys()).forEach(function(k){if(/^(key|daan_unsub|t|email|token|wcf_ac_token|order|pay_for_order|_wpnonce|login)$/i.test(k)||/@|wc_order_/.test(q.get(k)||''))q.delete(k);});
+return x.origin+x.pathname+(q.toString()?'?'+q.toString():'');}catch(e){return location.origin+location.pathname;}}
+var p={page_location:clean(location.href)};if(document.referrer)p.page_referrer=clean(document.referrer);
+gtag('set',p);})(); /* 'set' must come first: the tag ignores page_location given in config. */
 gtag('js',new Date());gtag('config','<?php echo esc_js( $id ); ?>',{allow_google_signals:false,allow_ad_personalization_signals:false});
 </script>
 		<?php
