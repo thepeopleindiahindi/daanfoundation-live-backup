@@ -880,3 +880,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: 4 pages 200, new images 200, OG live, PHP lint OK, screenshots of home, /community-kitchen/, product (desktop) and mobile-width /community-kitchen/. LCP not measured.
 - Backup: server ~/backups-daan/ck-photos-20261218/ (5 files + 5876 meta).
 - Note: banner in both photos shows Abbasi Charitable and Educational Society as partner; site text does not mention it (owner to decide).
+- Owner (2026-12-18): permission received for kitchen photos 05, 06, 07, 09. Three WebP files prepared in daan-backups/ck-photos-20261218/monthly-post/ (07 with a background girl's face blurred). MONTHLY-TEMPLATE.md has a December-only exception; OWNER-TODO rows 5 and 7 updated. Nothing new published.

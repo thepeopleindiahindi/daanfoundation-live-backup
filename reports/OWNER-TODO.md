@@ -8,9 +8,9 @@ Last updated: 2026-12-17 (सुबह) — सफ़ाई: पुराने 
 | 2 | **Google Business Profile** appeal (SUSPENDED) | Maps / "NGO near me" | पता Katkoi Plot No. 145 Amroha; service area Amroha; reinstatement request। ~26 दिसंबर तक जवाब न आए तो बताएँ। नई profile न बनाएँ |
 | 3 | **NGO Darpan** update — website **daanfoundation.in** ज़रूर | AI/Google के लिए सबसे भरोसेमंद सरकारी source; नाम का घपला (दूसरी संस्था) दूर होगा | ngodarpan.gov.in → sector भूख/ग़रीबी, area Amroha, website, email, phone; 80G/12A का दावा नहीं |
 | 4 | Facebook / Instagram bio | पहचान एक जैसी | website link + "Amroha, Uttar Pradesh"; Instagram category "Nonprofit organization" |
-| 5 | Community Kitchen: photo 05, 06, 07, 09 वाले लोगों की इजाज़त (हो तो) | 9 photos मिलीं, 2 live (2026-12-18); बाक़ी library में | इजाज़त मिले तो thinking window को बताएँ; library: daan-backups/ck-photos-20261218/library |
+| 5 | ✅ Community Kitchen photos: 2 live; 05, 06, 07, 09 की इजाज़त मिल गई (2026-12-18) | December monthly post में लगेंगी | कुछ नहीं करना; files: daan-backups/ck-photos-20261218/monthly-post |
 | 6 | "Ration kits delivered" कुल आँकड़ा | Numbers bar (home) + December monthly post | WooCommerce → Order Automation में भरें |
-| 7 | December monthly post के लिए कितनी kits + 2–3 photo (बिना चेहरे) | Phase 5 भरोसा | महीने के आख़िर में |
+| 7 | December monthly post के लिए: दिसंबर में कितनी ration kits बाँटीं + kits की 1–2 photo (बिना चेहरे) | Phase 5 भरोसा; kitchen की 3 photo तैयार हैं | महीने के आख़िर में |
 | 8 | Blanket की असली photo + specs | Blanket product पर अभी lihaf standee photo है | photo यहाँ भेजें |
 | 9 | Phase 6 listings: Justdial, IndiaMART, Bing Places | बाहर ज़िक्र = AI में नाम | PHASE6-KIT.md का NAP/description copy करें |
 | 10 | Search Console: Request indexing — home, /about/, /winter-appeal/, /product/lihaf-daan/, /product/blanket-daan/, /terms-conditions/, /llms.txt नहीं | नाम (Amroha), photos, 3 kg बदले | URL Inspection → Request indexing |
