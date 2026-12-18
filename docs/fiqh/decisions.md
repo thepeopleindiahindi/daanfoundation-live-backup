@@ -221,3 +221,10 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Words: "… added to your donation", "Add another donation" (→ /appeals/), "View donation", "Donation updated."; the cart page heading is "Your donation". Kept because already right: "Your donation", "Cause", "Complete donation" (button), "You have not selected a donation yet."
 - Look: assets/css/checkout.css, loaded on cart and checkout only. Fields at least 48 px high with 16 px text, light notices, two columns from 1024 px, donate button #C2410C (it was WooCommerce purple), full width.
 - Light form text ("₹" in the amount box, "(₹300 per blanket)") is #475569.
+
+## D-069 — Privacy in Google Analytics, CSP, emoji, donation list (owner, 2026-12-18)
+- No order key, email, token or other private parameter may reach Google. inc/ga4.php cleans page_location and page_referrer with gtag('set', …) before 'js' and 'config' (page_location inside config is ignored by the tag: tested). Order pages send the address without any query; other pages keep campaign parameters (utm_*, gclid).
+- The tag is not loaded at all on the newsletter unsubscribe page, order-pay and lost-password.
+- CSP (Report-Only, server .htaccess): connect-src also allows https://www.google.com/g/collect. Not enforced.
+- WordPress emoji script/style is off; devices show their own emoji.
+- Cart page and product category/search lists: equal cards with a photo (the product's own, else the top photo of its donation page), orange Donate button, no result count and no sorting. Products, prices and logic unchanged.

@@ -104,6 +104,45 @@ add_action(
 	99
 );
 
+/* D-069: the list of donations (cart page, product category and product search pages): equal cards. Products, prices and logic stay. */
+function daan_is_donation_list() {
+	return function_exists( 'is_shop' ) && ( daan_is_cart_page() || is_shop() || is_product_taxonomy() );
+}
+add_action(
+	'wp',
+	function () {
+		remove_action( 'woocommerce_before_shop_loop', 'woocommerce_result_count', 20 );
+		remove_action( 'woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30 );
+		remove_action( 'woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_thumbnail', 10 );
+	}
+);
+// Every card has a photo: the product's own, or the one used at the top of its donation page.
+add_action(
+	'woocommerce_before_shop_loop_item_title',
+	function () {
+		global $product;
+		$id = $product ? $product->get_id() : 0;
+		if ( $id && has_post_thumbnail( $id ) ) {
+			echo get_the_post_thumbnail( $id, 'woocommerce_single', array( 'sizes' => '(min-width: 1024px) 260px, (min-width: 768px) 33vw, 50vw' ) );
+		} elseif ( $id && function_exists( 'daan_product_hero' ) ) {
+			$h   = daan_product_hero( $id );
+			$set = function_exists( 'daan_hero_srcset' ) ? daan_hero_srcset( $h['image'] ) : '';
+			printf( '<img src="%s"%s alt="%s" loading="lazy" decoding="async">', esc_url( $h['image'] ), $set ? ' srcset="' . esc_attr( $set ) . '" sizes="(min-width: 1024px) 260px, (min-width: 768px) 33vw, 50vw"' : '', esc_attr( $h['alt'] ) );
+		}
+	},
+	10
+);
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( daan_is_donation_list() ) {
+			$f = '/assets/css/donation-list.css';
+			wp_enqueue_style( 'daan-donation-list', get_template_directory_uri() . $f, array( 'daan-theme' ), filemtime( get_template_directory() . $f ) );
+		}
+	},
+	99
+);
+
 // "Choose a cause" goes to the donate page, not the empty shop page.
 add_filter(
 	'woocommerce_return_to_shop_redirect',

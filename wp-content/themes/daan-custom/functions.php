@@ -259,3 +259,11 @@ function daan_make_phone_mandatory( $fields ) {
     $fields['billing']['billing_phone']['label'] = 'Mobile Number';
     return $fields;
 }
+
+// D-069: no WordPress emoji script or style (it loads pictures from s.w.org); phones and computers show their own emoji.
+add_action( 'init', function () {
+    remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+    remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+    remove_action( 'wp_print_styles', 'print_emoji_styles' );
+} );
+add_filter( 'emoji_svg_url', '__return_false' );
