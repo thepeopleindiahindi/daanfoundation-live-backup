@@ -897,3 +897,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: say yes/no to the D-067 preview; send the new leadership list.
 - Open / next: after yes, load the CSS for everyone and remove the old justify rules (theme.css + min, page-about.php, page-bank-details.php).
 - Risks / notes: white text on the orange/amber bands (heroes and CTA) is 2.2–3.4:1, below 4.5; backgrounds were out of scope. /bank-details/ redirects to /donate/, /impact/ to /our-work/impact/. Schema image of /community-kitchen/ is still the 2024 photo. Backups: daan-backups/type-20261218/, server ~/backups-daan/type-20261218/.
+- Owner (2026-12-18): the five "Stories of Hope" testimonials on /community-kitchen/ (Rafiq, Shanti Devi, Salman Khan, Faizan Khan, Chhoti Aapa) are real; keep them as they are.
+- Thinking window decision: content styling (D-067 B) approved for live with changes (no max-width cap, darker orange bands, 13px form text, kitchen schema image). Prompt given; report awaited.
