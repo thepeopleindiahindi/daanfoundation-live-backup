@@ -214,3 +214,10 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
   - Bullets/numbers on real lists only; tick and number-circle lists get none. Links #C2410C + underline; #EA580C only for lines and bullets.
 - Status: LIVE 2026-12-18 (owner). Switch: option daan_content_type = 1/0 (wp option update daan_content_type 0 turns the styling off; cached pages follow within 10 minutes). Cart, checkout and account pages never load it. The preview code is removed.
 - Changes at go-live: no line-length cap (text uses the full column; the 75-character rule is cancelled); hero and CTA bands are #C2410C to #B45309 with full white text (other colours a darker shade of the same colour where needed, blue winter hero unchanged); the purple "During Ramadan" box keeps its own colours; 12px text in donate forms is 13px; /community-kitchen/ schema image = /images/hero-p-ck-serving-1200.webp (1200x900); old justify rules deleted.
+
+## D-068 — Checkout clean-up: words and look only (owner, 2026-12-18)
+- Not touched: the 12 fields and their order, validation, India rules (inc/d046.php), Terms checkbox (D-055), payment/QR, totals, order logic, emails, admin, order statuses, page slug and page title.
+- Checkout H1 is "Complete Your Donation" (28/24 px, 700, #111827, left). It is only the on-page heading; the WordPress page title stays "Donate Now", so menus and the order-received page are unchanged. The old Elementor "Donate Now !" block is hidden on checkout.
+- Words: "… added to your donation", "Add another donation" (→ /appeals/), "View donation", "Donation updated."; the cart page heading is "Your donation". Kept because already right: "Your donation", "Cause", "Complete donation" (button), "You have not selected a donation yet."
+- Look: assets/css/checkout.css, loaded on cart and checkout only. Fields at least 48 px high with 16 px text, light notices, two columns from 1024 px, donate button #C2410C (it was WooCommerce purple), full width.
+- Light form text ("₹" in the amount box, "(₹300 per blanket)") is #475569.

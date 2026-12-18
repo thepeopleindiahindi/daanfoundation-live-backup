@@ -92,7 +92,7 @@ add_action( 'wp_head', function () {
 <style id="daan-stepper-css">
 .daan-stepper{margin:0 0 16px}
 .daan-stepper-label{margin:0 0 8px;font-size:.9375rem;font-weight:700;color:#111827}
-.daan-stepper-note{font-weight:500;color:#64748B;font-size:.875rem}
+.daan-stepper-note{font-weight:500;color:#475569;font-size:.875rem}
 .daan-stepper-row{display:flex;align-items:center;gap:8px;max-width:100%}
 .daan-stepper-btn{flex:0 0 48px;width:48px;height:48px;border-radius:12px;border:2px solid #E2E8F0;background:#fff;color:#C2410C;font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .daan-stepper-btn:hover:not(:disabled){border-color:#F97316;background:#FFF7ED}

@@ -30,11 +30,78 @@ add_filter(
 			'Return to shop'                         => 'Choose a cause',
 			'Related products'                       => 'Other causes',
 			'You may also like&hellip;'              => 'Other causes',
+			// D-068 (owner, 2026-12-18): notices.
+			'Continue shopping'                      => 'Add another donation',
+			'View cart'                              => 'View donation',
+			'Cart updated.'                          => 'Donation updated.',
+			'Add to cart: &ldquo;%s&rdquo;'          => 'Donate: &ldquo;%s&rdquo;',
+			'&ldquo;%s&rdquo; has been added to your cart' => '&ldquo;%s&rdquo; added to your donation',
+			'You cannot add another "%s" to your cart.' => '"%s" is already in your donation.',
+			'Checkout is not available whilst your cart is empty.' => 'You have not selected a donation yet.',
 		);
 		return ( ! is_admin() && isset( $map[ $text ] ) ) ? $map[ $text ] : $translation;
 	},
 	20,
 	2
+);
+
+// D-068: "… added to your donation" (singular and plural) and the button next to it.
+add_filter(
+	'ngettext_woocommerce',
+	function ( $translation, $single ) {
+		return ( ! is_admin() && '%s has been added to your cart.' === $single ) ? '%s added to your donation.' : $translation;
+	},
+	20,
+	2
+);
+add_filter(
+	'woocommerce_continue_shopping_redirect',
+	function () {
+		return home_url( '/appeals/' );
+	}
+);
+
+// D-068: checkout H1 (page.php prints the page title). The page title itself, its slug and menus stay.
+add_filter(
+	'the_title',
+	function ( $title, $id = 0 ) {
+		if ( ! is_admin() && in_the_loop() && function_exists( 'is_checkout' ) && is_checkout() && ! is_wc_endpoint_url() && (int) $id === (int) wc_get_page_id( 'checkout' ) ) {
+			return 'Complete Your Donation';
+		}
+		return $title;
+	},
+	20,
+	2
+);
+/** The cart page. It is also set as WooCommerce's shop page, so is_cart() alone is false there. */
+function daan_is_cart_page() {
+	return function_exists( 'is_cart' ) && ( is_cart() || ( is_shop() && wc_get_page_id( 'shop' ) === wc_get_page_id( 'cart' ) ) );
+}
+add_filter(
+	'woocommerce_page_title',
+	function ( $title ) {
+		return daan_is_cart_page() ? 'Your donation' : $title;
+	}
+);
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		if ( daan_is_cart_page() ) {
+			$classes[] = 'daan-cart';
+		}
+		return $classes;
+	}
+);
+// D-068: look of the cart and checkout pages only (not the order-received page).
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( function_exists( 'is_checkout' ) && ( daan_is_cart_page() || ( is_checkout() && ! is_wc_endpoint_url() ) ) ) {
+			$f = '/assets/css/checkout.css';
+			wp_enqueue_style( 'daan-checkout', get_template_directory_uri() . $f, array( 'daan-theme' ), filemtime( get_template_directory() . $f ) );
+		}
+	},
+	99
 );
 
 // "Choose a cause" goes to the donate page, not the empty shop page.
