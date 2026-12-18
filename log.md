@@ -926,3 +926,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Test order 7859 (owner test email, mail-block probed first): 4 mails caught, none sent; trashed; mail-block and its log removed.
 - Open / next: between GA4 go-live (D-061, 2026-12-14) and this fix, order keys of real donors who opened the order-received page may have gone to Google in scroll/engagement events. After 10 minutes such a link asks for the donor's email. Owner can turn on "Redact data" in GA4 and decide on a data deletion request.
 - Risks / notes: backups daan-backups/d069-20261218/ (with .htaccess), server ~/backups-daan/d069-20261218/. Screenshots: reports/d069-20261218/ (local).
+
+## 2026-12-18 (window: thinking, evening)
+- Verified live: D-067 styling (18 pages x 2 sizes), D-068 checkout wording/look, D-069. Independent GA test with a fake key (requests captured and blocked): order-received 7 requests, /about/ 8 requests, private parameters found 0; utm kept.
+- Decision: no GA data deletion for 14-18 Dec; the order link asks for the email after 10 minutes, so risk is low.
+- Owner actions: GA4 Redact data (query parameters); Bing Webmaster; GBP appeal; NGO Darpan website; FB/Insta bio; new leadership names for /about/.
+- Open / next: ~23 Dec CSP summary; end of December kits number + photos for the monthly post; ~10 Jan Phase 7.
