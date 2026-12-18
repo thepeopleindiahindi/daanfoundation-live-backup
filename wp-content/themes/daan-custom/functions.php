@@ -250,7 +250,7 @@ require_once get_template_directory() . '/inc/entity.php'; // D-064: entity clar
 require_once get_template_directory() . '/inc/p8.php'; 
 require_once get_template_directory() . '/inc/csp-report.php'; // CSP report-only collection (D-063)
 require_once get_template_directory() . '/inc/newsletter.php';
-require_once get_template_directory() . '/inc/content-type.php'; // D-067: content typography, preview only (?daan_type=1)
+require_once get_template_directory() . '/inc/content-type.php'; // D-067: content typography, switch = option daan_content_type
 require_once get_template_directory() . '/inc/p9.php'; // SEO Phase 9 (D-065): answer boxes, last updated // Newsletter: unsubscribe link + admin list (owner 2026-12-16) // SEO Phase 8 (D-063): technical strength
 
 add_filter( 'woocommerce_checkout_fields', 'daan_make_phone_mandatory' );

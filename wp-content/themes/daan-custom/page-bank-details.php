@@ -78,7 +78,7 @@ get_header();
 			<svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#D97706" style="flex-shrink:0;margin-top:2px;">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
 			</svg>
-			<p style="font-size:0.9375rem;color:#92400E;margin:0;text-align:justify;">Your donation is secure and used responsibly. Daan Foundation is a registered charitable organisation.</p>
+			<p style="font-size:0.9375rem;color:#92400E;margin:0;">Your donation is secure and used responsibly. Daan Foundation is a registered charitable organisation.</p>
 		</div>
 	</div>
 

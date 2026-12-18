@@ -899,3 +899,12 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Risks / notes: white text on the orange/amber bands (heroes and CTA) is 2.2–3.4:1, below 4.5; backgrounds were out of scope. /bank-details/ redirects to /donate/, /impact/ to /our-work/impact/. Schema image of /community-kitchen/ is still the 2024 photo. Backups: daan-backups/type-20261218/, server ~/backups-daan/type-20261218/.
 - Owner (2026-12-18): the five "Stories of Hope" testimonials on /community-kitchen/ (Rafiq, Shanti Devi, Salman Khan, Faizan Khan, Chhoti Aapa) are real; keep them as they are.
 - Thinking window decision: content styling (D-067 B) approved for live with changes (no max-width cap, darker orange bands, 13px form text, kitchen schema image). Prompt given; report awaited.
+
+## 2026-12-18 (window: execution, D-067 go-live)
+- Done: content styling LIVE for everyone, with the 8 changes from the thinking window, confirmed by the owner in this window. Files: assets/css/content-type.css, inc/content-type.php, theme.css + theme.min.css, page-about.php, page-bank-details.php (justify removed), functions.php (comment). Option daan_content_type = 1; tested 1 → 0 → 1.
+- Verified (live): 19 pages x 360/375/768/1366: overflow 0, JS errors 0, justify 0, CLS max 0.0020, nothing under 13px. JSON-LD errors 0 on 19 pages. At 1366 text is as wide as the photo (about 811, kambal-daan 797, terms 760).
+- Verified: product ration and lihaf (375, 1366) quantity + → add-to-cart → checkout with correct totals, no order placed. Home and sidebar forms reach /donate/; /donate/ step 1 → step 2 works.
+- Speed (mobile, 5 runs): home 2788 before / 4488 after; /community-kitchen/ 2540 / 2816 ms. A second test, 9 runs each, alternating with and without the new CSS: home 2912 / 2868, kitchen 2420 / 2624. So the CSS makes no clear difference; the runs vary a lot.
+- Owner actions: send the new leadership list.
+- Open / next: grey "₹" sign in the donate amount field (2.56:1) and the "(₹300 per blanket)" note on /winter-appeal/ (4.48:1) are below 4.5; left as they are because only 12px text was allowed in forms.
+- Risks / notes: one preview run of /ramadan/ at 360 gave CLS 0.0317 (photo caption); not seen again in later runs. Turn off: wp option update daan_content_type 0. Backups: daan-backups/type-live-20261218/, server ~/backups-daan/type-live-20261218/. Screenshots: reports/type-live-20261218/ (local).

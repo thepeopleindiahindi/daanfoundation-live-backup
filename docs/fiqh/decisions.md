@@ -209,7 +209,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Styling rules, content area only (header, footer, heroes, donate forms, checkout/cart, buttons, sticky bar are not touched; font stays Open Sans):
   - H2 28/24 px, 700, #111827, 1.3, left, 48x3 px #EA580C line below; homepage section H2 stay 36/30. Form title 20 px, centred, no line.
   - H3 20/18 px, 700, #9A3412; in cards 17 px #111827. Linked headings and headings on dark backgrounds keep their colour.
-  - Text: pages and Terms 17 px / 1.7, articles 18 px / 1.75, cards 15 px; #334155; nothing under 13 px; about 75 characters a line.
+  - Text: pages and Terms 17 px / 1.7, articles 18 px / 1.75, cards 15 px; #334155; nothing under 13 px.
   - No justified text. Centre only in the last CTA band, form title and small icon/number cards.
   - Bullets/numbers on real lists only; tick and number-circle lists get none. Links #C2410C + underline; #EA580C only for lines and bullets.
-- Status: PREVIEW ONLY at ?daan_type=1 (noindex, not cached) via inc/content-type.php + assets/css/content-type.css. Goes live only after the owner says yes; then also delete the justify rules in theme.css/theme.min.css, page-about.php and page-bank-details.php.
+- Status: LIVE 2026-12-18 (owner). Switch: option daan_content_type = 1/0 (wp option update daan_content_type 0 turns the styling off; cached pages follow within 10 minutes). Cart, checkout and account pages never load it. The preview code is removed.
+- Changes at go-live: no line-length cap (text uses the full column; the 75-character rule is cancelled); hero and CTA bands are #C2410C to #B45309 with full white text (other colours a darker shade of the same colour where needed, blue winter hero unchanged); the purple "During Ramadan" box keeps its own colours; 12px text in donate forms is 13px; /community-kitchen/ schema image = /images/hero-p-ck-serving-1200.webp (1200x900); old justify rules deleted.

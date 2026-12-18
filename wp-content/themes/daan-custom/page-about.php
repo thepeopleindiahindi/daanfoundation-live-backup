@@ -45,8 +45,8 @@ get_header();
 				<!-- 2. Our Story -->
 				<div>
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Story</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;text-align:justify;">Daan Foundation was founded in 2020 with a simple yet powerful belief: <strong>No person should sleep hungry.</strong> What began as a humble 15-day Ramadan Iftar effort quickly revealed the overwhelming need in our community. Seeing thousands of daily wage earners and their families struggling without food, a small group of dedicated individuals came together to do more.</p>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;text-align:justify;">That short-term Iftar program evolved into a daily Community Kitchen that has never stopped serving. Today, Daan Foundation runs a Community Kitchen (outside Ramadan), Ramadan iftar and ration kits for families in need — all driven by the principle that every human life matters and deserves dignity.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">Daan Foundation was founded in 2020 with a simple yet powerful belief: <strong>No person should sleep hungry.</strong> What began as a humble 15-day Ramadan Iftar effort quickly revealed the overwhelming need in our community. Seeing thousands of daily wage earners and their families struggling without food, a small group of dedicated individuals came together to do more.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">That short-term Iftar program evolved into a daily Community Kitchen that has never stopped serving. Today, Daan Foundation runs a Community Kitchen (outside Ramadan), Ramadan iftar and ration kits for families in need — all driven by the principle that every human life matters and deserves dignity.</p>
 				</div>
 
 				<?php
@@ -112,7 +112,7 @@ get_header();
 				<!-- 4. Our Journey -->
 				<div>
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 24px;">Our Journey</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;text-align:justify;">In 2020, during the COVID-19 lockdown, thousands of daily wage earners in Amroha, UP, found themselves without work, income, or food. A small group of friends and community members started distributing food packets from their own pockets. That small act of kindness grew into the Daan Foundation — a registered charitable organisation whose Community Kitchen in Amroha feeds 100–120 people every day.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">In 2020, during the COVID-19 lockdown, thousands of daily wage earners in Amroha, UP, found themselves without work, income, or food. A small group of friends and community members started distributing food packets from their own pockets. That small act of kindness grew into the Daan Foundation — a registered charitable organisation whose Community Kitchen in Amroha feeds 100–120 people every day.</p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;">
 						<?php
 						$journey_items = array(
@@ -130,7 +130,7 @@ get_header();
 				<!-- 5. Community Kitchen - Our Core Mission -->
 				<div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Community Kitchen — Our Core Mission</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 20px;text-align:justify;">The Community Kitchen is the heart of Daan Foundation. Every evening outside Ramadan, we serve free, nutritious meals to anyone in need — no questions asked. Labourers, elderly, widows, orphans, homeless individuals, poor families, travellers, and anyone who is hungry is welcome.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 20px;">The Community Kitchen is the heart of Daan Foundation. Every evening outside Ramadan, we serve free, nutritious meals to anyone in need — no questions asked. Labourers, elderly, widows, orphans, homeless individuals, poor families, travellers, and anyone who is hungry is welcome.</p>
 					<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
 						<?php
 						$beneficiaries = array( 'Labourers', 'Elderly', 'Widows', 'Orphans', 'Homeless', 'Poor families', 'Travellers', 'Anyone in need' );
@@ -138,7 +138,7 @@ get_header();
 							<span style="background:#FED7AA;color:#9A3412;border-radius:9999px;padding:6px 14px;font-size:0.8125rem;font-weight:600;"><?php echo esc_html( $b ); ?></span>
 						<?php endforeach; ?>
 					</div>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 8px;text-align:justify;">Meals include dal-roti, rice, vegetables, and seasonal items. During Ramadan, the Community Kitchen is closed and we serve iftar to fasting people every day instead.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 8px;">Meals include dal-roti, rice, vegetables, and seasonal items. During Ramadan, the Community Kitchen is closed and we serve iftar to fasting people every day instead.</p>
 					<p style="font-size:1.125rem;font-weight:700;color:#C2410C;margin:0;"><strong>100–120 people fed every day · Since 2020 — <?php echo esc_html( '₹' . number_format( function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60 ) ); ?> per meal</strong></p>
 				</div>
 
@@ -146,7 +146,7 @@ get_header();
 				<div style="background:#F8FAFC;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Mission</h2>
 					<p style="font-size:1.25rem;font-weight:600;color:#C2410C;margin:0 0 16px;">"Ensuring that no one sleeps hungry."</p>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;text-align:justify;">Our primary mission is to feed the hungry. Our current work:</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">Our primary mission is to feed the hungry. Our current work:</p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0 0 28px;">
 						<?php
 						$current = array(
@@ -227,7 +227,7 @@ get_header();
 				<!-- 10. Our Volunteers -->
 				<div style="background:#F8FAFC;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Volunteers</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;text-align:justify;">Our volunteers are the backbone of Daan Foundation. They selflessly dedicate their time, energy, and resources to serve those in need. Their compassion and commitment drive everything we do.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">Our volunteers are the backbone of Daan Foundation. They selflessly dedicate their time, energy, and resources to serve those in need. Their compassion and commitment drive everything we do.</p>
 					<div style="display:flex;flex-wrap:wrap;gap:8px;">
 						<?php
 						$volunteers = array( 'Faizan Khan', 'Mohammad Nadeem Siddiqui', 'Mohd. Maroof', 'Kamar Aalam', 'Talib Siddiqui', 'Asma Khan', 'Rifaty Zia', 'Shagu', 'And many others' );
@@ -245,7 +245,7 @@ get_header();
 						</svg>
 						<div>
 							<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 12px;">Serving With Dignity</h2>
-							<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;text-align:justify;">At Daan Foundation, we believe that every person deserves to be treated with respect and care. Whether we are serving a meal, handing over an iftar kit or delivering a ration kit, we ensure that every interaction preserves the dignity of those we serve. Our beneficiaries are not just recipients — they are our community, our neighbours, our family.</p>
+							<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">At Daan Foundation, we believe that every person deserves to be treated with respect and care. Whether we are serving a meal, handing over an iftar kit or delivering a ration kit, we ensure that every interaction preserves the dignity of those we serve. Our beneficiaries are not just recipients — they are our community, our neighbours, our family.</p>
 						</div>
 					</div>
 				</div>
@@ -253,7 +253,7 @@ get_header();
 				<!-- 12. Looking Ahead -->
 				<div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 24px;">Looking Ahead</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;text-align:justify;">While we are proud of what we have achieved, we know there is much more to do. Our goals for the future include:</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">While we are proud of what we have achieved, we know there is much more to do. Our goals for the future include:</p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;">
 						<?php
 						$goals = array(
