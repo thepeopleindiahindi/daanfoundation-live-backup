@@ -881,3 +881,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: server ~/backups-daan/ck-photos-20261218/ (5 files + 5876 meta).
 - Note: banner in both photos shows Abbasi Charitable and Educational Society as partner; site text does not mention it (owner to decide).
 - Owner (2026-12-18): permission received for kitchen photos 05, 06, 07, 09. Three WebP files prepared in daan-backups/ck-photos-20261218/monthly-post/ (07 with a background girl's face blurred). MONTHLY-TEMPLATE.md has a December-only exception; OWNER-TODO rows 5 and 7 updated. Nothing new published.
+- Owner (2026-12-18): the man serving rice in the live kitchen photo is a team member (OK to show); the Abbasi Charitable and Educational Society name on the banner may stay visible in photos. No site text about it was requested.
