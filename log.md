@@ -883,3 +883,17 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner (2026-12-18): permission received for kitchen photos 05, 06, 07, 09. Three WebP files prepared in daan-backups/ck-photos-20261218/monthly-post/ (07 with a background girl's face blurred). MONTHLY-TEMPLATE.md has a December-only exception; OWNER-TODO rows 5 and 7 updated. Nothing new published.
 - Owner (2026-12-18): the man serving rice in the live kitchen photo is a team member (OK to show); the Abbasi Charitable and Educational Society name on the banner may stay visible in photos. No site text about it was requested.
 - Owner rule (2026-12-18): the thinking window only decides, writes prompts, answers yes/no and checks reports. All live changes go through the execution window. (Today's photo deploy 9353f6c was done by the thinking window; execution window to review it.)
+
+## 2026-12-18 (window: execution)
+- Done:
+  - Kitchen photo check (9353f6c): only defect was the alt of the home 100–120 card; fixed and live (22f0f25).
+  - About: leadership section removed, "outside Ramadan" once in the Mission card; /community-kitchen/ card "Evening meal service, every day outside Ramadan" (555fdba, live).
+  - D-067 content styling: PREVIEW only at ?daan_type=1 (inc/content-type.php, assets/css/content-type.css, one require in functions.php).
+- Verified:
+  - Photo files: 5 identical local = backup/main = live. 4 pages x 360/375/414/1366: overflow 0, JS 0, JSON-LD errors 0; CLS 0 except home 1366 = 0.0048 (header text, not the photo). /community-kitchen/ mobile LCP 2076/2128/2108, median 2108 ms, element = hero photo, downloaded once. OG 1200x630, 200.
+  - Names: 0 on 130 URLs (129 sitemap + llms.txt), cached pages included.
+  - Preview: 16 pages x 360/375/1366: overflow 0, JS 0, justify 0, CLS max 0.0024. Normal URLs do not load the new CSS (10 checked). LCP medians (3 runs, mobile) normal/preview: about 3576/3496, kitchen 2392/2004, winter 3068/3180, kambal-daan 3220/2280, terms 1980/2028, home 1680/1956 ms; runs vary a lot, so read as no clear change.
+  - Screenshots: reports/type-20261218/ (local, gitignored).
+- Owner actions: say yes/no to the D-067 preview; send the new leadership list.
+- Open / next: after yes, load the CSS for everyone and remove the old justify rules (theme.css + min, page-about.php, page-bank-details.php).
+- Risks / notes: white text on the orange/amber bands (heroes and CTA) is 2.2–3.4:1, below 4.5; backgrounds were out of scope. /bank-details/ redirects to /donate/, /impact/ to /our-work/impact/. Schema image of /community-kitchen/ is still the 2024 photo. Backups: daan-backups/type-20261218/, server ~/backups-daan/type-20261218/.

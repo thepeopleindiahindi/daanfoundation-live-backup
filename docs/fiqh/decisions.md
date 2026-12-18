@@ -203,3 +203,13 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
   - folded 7816: /lihaf-vs-blanket/.
   Alt text "Lihaf (quilt) distributed by Daan Foundation in Amroha, December 2026 — Winter Relief standee". Caption "Lihaf distribution, Amroha — 16 December 2026".
 - 2026-12-17 (D-065, owner "shuru karo"): robots.txt has "Content-Signal: search=yes, ai-input=yes, ai-train=yes" in every group that has Allow: / (6 groups); old rules, AI group and Sitemap unchanged. CSP Report-Only tightened to the real sources only (self, GA4 googletagmanager/google-analytics, Google Fonts, data:/blob: for img/font/worker; UPI QR is a self-hosted image); report-uri unchanged; the enforced CSP header NOT changed. /winter-appeal/ mobile LCP element = hero photo, so it is now preloaded (fetchpriority high, same srcset/sizes); design unchanged.
+
+## D-067 — About: leadership names removed; content styling rules (owner, 2026-12-18)
+- About: the whole "Our Leadership (Trustees)" section (heading + 5 cards) is removed, also from the HTML source. The owner will send a new list in 1–2 days; until then no management names anywhere on the site. Old block: daan-backups/type-20261218/. Volunteers section unchanged.
+- Styling rules, content area only (header, footer, heroes, donate forms, checkout/cart, buttons, sticky bar are not touched; font stays Open Sans):
+  - H2 28/24 px, 700, #111827, 1.3, left, 48x3 px #EA580C line below; homepage section H2 stay 36/30. Form title 20 px, centred, no line.
+  - H3 20/18 px, 700, #9A3412; in cards 17 px #111827. Linked headings and headings on dark backgrounds keep their colour.
+  - Text: pages and Terms 17 px / 1.7, articles 18 px / 1.75, cards 15 px; #334155; nothing under 13 px; about 75 characters a line.
+  - No justified text. Centre only in the last CTA band, form title and small icon/number cards.
+  - Bullets/numbers on real lists only; tick and number-circle lists get none. Links #C2410C + underline; #EA580C only for lines and bullets.
+- Status: PREVIEW ONLY at ?daan_type=1 (noindex, not cached) via inc/content-type.php + assets/css/content-type.css. Goes live only after the owner says yes; then also delete the justify rules in theme.css/theme.min.css, page-about.php and page-bank-details.php.
