@@ -150,7 +150,7 @@ get_header();
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0 0 28px;">
 						<?php
 						$current = array(
-							array( '🍽️ Community Kitchen', 'Outside Ramadan, 100–120 people every day', '/community-kitchen/' ),
+							array( '🍽️ Community Kitchen', '100–120 people every day', '/community-kitchen/' ),
 							array( 'Ramadan Iftar', '200–300 people every day in Ramadan', '/ramadan/' ),
 							array( '📦 Ration Kits', 'Monthly ration for families in need', '/ration-kit-distribution-india/' ),
 						);
@@ -220,30 +220,6 @@ get_header();
 						);
 						foreach ( $achievements as $a ) : ?>
 							<div style="display:flex;align-items:center;gap:12px;font-size:1rem;color:#065F46;"><?php echo $a; ?></div>
-						<?php endforeach; ?>
-					</div>
-				</div>
-
-				<!-- 9. Our Leadership (Trustees) -->
-				<div>
-					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 24px;">Our Leadership (Trustees)</h2>
-					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;">
-						<?php
-						$trustees = array(
-							array( 'MR', 'Mr. Ahmad Raza Khan', 'Chairperson / Settler' ),
-							array( 'AS', 'Mr. Anees Ahmad Siddiqui', 'Vice Chairman' ),
-							array( 'FR', 'Mr. Farman Raza Khan', 'General Secretary' ),
-							array( 'AK', 'Mr. Adnan Ahmad Khan', 'Treasurer' ),
-							array( 'FS', 'Mr. Fareed Uddin Siddiqui', 'Trustee / Member' ),
-						);
-						foreach ( $trustees as $t ) : ?>
-							<div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05);border:1px solid #E5E7EB;">
-								<div style="width:64px;height:64px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
-									<span style="font-size:1.25rem;font-weight:700;color:#fff;"><?php echo esc_html( $t[0] ); ?></span>
-								</div>
-								<h3 style="font-size:1rem;font-weight:700;color:#111827;margin:0 0 4px;"><?php echo esc_html( $t[1] ); ?></h3>
-								<p style="font-size:0.8125rem;color:#64748B;margin:0;"><?php echo esc_html( $t[2] ); ?></p>
-							</div>
 						<?php endforeach; ?>
 					</div>
 				</div>

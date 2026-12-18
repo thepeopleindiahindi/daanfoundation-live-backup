@@ -81,7 +81,7 @@ function daan_get_page_data( $slug ) {
 					'items'   => array(
 						array( 'icon' => 'rice', 'title' => '100–120 Daily', 'desc' => '100–120 people fed every day · Since 2020' ),
 						array( 'icon' => 'rupee', 'title' => $meal . '/Meal', 'desc' => 'Cost to provide one nutritious meal' ),
-						array( 'icon' => 'calendar', 'title' => 'Daily', 'desc' => 'Evening meal service, 365 days a year' ),
+						array( 'icon' => 'calendar', 'title' => 'Daily', 'desc' => 'Evening meal service, every day outside Ramadan' ),
 						array( 'icon' => 'users', 'title' => 'All Communities', 'desc' => 'Served without any discrimination' ),
 					)
 				),
