@@ -250,7 +250,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             // D-048: Zakat and Fidyah cards removed; Ration Kit first, Winter Relief up.
             $campaigns = array(
                 array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse-crop.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Donate' ),
-                array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/food-distribution-ramadan.jpg', '/community-kitchen/', '/product/community-kitchen/', 'Donate' ),
+                array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/hero-p-ck-serving.webp', '/community-kitchen/', '/product/community-kitchen/', 'Donate' ),
                 array( 'Ramadan Iftar', '200–300 people every day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
             );
             // D-059: Winter first in season (blanket + lihaf), otherwise before Iftar; Iftar always last.
@@ -264,7 +264,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 <div class="campaign-card">
                     <a href="<?php echo esc_url( home_url( $c[3] ) ); ?>" class="campaign-image-wrap" tabindex="-1" aria-hidden="true">
                         <?php $c_set = function_exists( 'daan_hero_srcset' ) ? daan_hero_srcset( $c[2] ) : ''; ?>
-                        <img src="<?php echo esc_url( $c_set ? str_replace( '.webp', '-640.webp', $c[2] ) : $c[2] ); ?>"<?php if ( $c_set ) : ?> srcset="<?php echo esc_attr( $c_set ); ?>" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 32px)"<?php endif; ?> alt="<?php echo esc_attr( false !== strpos( $c[2], 'lihaf-man' ) ? 'Lihaf distribution by Daan Foundation in Amroha, December 2026' : ( $c_set && function_exists( 'daan_ration_photo' ) ? daan_ration_photo()['alt'] : '' ) ); ?>" loading="lazy" decoding="async">
+                        <img src="<?php echo esc_url( $c_set ? str_replace( '.webp', '-640.webp', $c[2] ) : $c[2] ); ?>"<?php if ( $c_set ) : ?> srcset="<?php echo esc_attr( $c_set ); ?>" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 32px)"<?php endif; ?> alt="<?php echo esc_attr( false !== strpos( $c[2], 'lihaf-man' ) ? 'Lihaf distribution by Daan Foundation in Amroha, December 2026' : ( false !== strpos( $c[2], 'ck-serving' ) ? 'Hot rice being served from the pot at Daan Foundation\'s Community Kitchen in Amroha, December 2026' : ( $c_set && function_exists( 'daan_ration_photo' ) ? daan_ration_photo()['alt'] : '' ) ) ); ?>" loading="lazy" decoding="async">
                     </a>
                     <div class="campaign-body">
                         <h3><a href="<?php echo esc_url( home_url( $c[3] ) ); ?>"><?php echo esc_html( $c[0] ); ?></a></h3>
@@ -305,7 +305,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2 M9 3a4 4 0 100 8 4 4 0 000-8z M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75',
             );
             $stats = array(
-                array( '100–120', 'People Fed Every Day', 'Community Kitchen in Amroha · Since 2020', '/images/food-distribution-ramadan.jpg', 0 ),
+                array( '100–120', 'People Fed Every Day', 'Community Kitchen in Amroha · Since 2020', '/images/hero-p-ck-handover-640.webp', 0 ),
                 array( '200–300', 'Iftar Every Day in Ramadan', 'People served iftar daily during Ramadan', '/images/iftaar-distribution.jpg', 1 ),
                 array( '6+', 'Years of Experience', 'Serving communities with compassion since 2020', '/images/hero-p-ration-warehouse-crop-640.webp', 2 ),
                 array( '12–15', 'Years of Team Experience', 'Founded in 2020 by a team experienced in community service', '/images/aid-distribution-elderly.jpg', 3 ),

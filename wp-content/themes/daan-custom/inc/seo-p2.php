@@ -410,8 +410,8 @@ add_filter( 'script_loader_tag', function ( $tag, $handle ) {
 // Community Kitchen: preload its hero photo (the LCP image), same srcset/sizes as the <img>.
 add_action( 'wp_head', function () {
 	$k = daan_p2_key();
-	if ( 'kitchen' === $k ) {
-		echo '<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/images/community-kitchen-amroha-serving-480.webp 480w, /images/community-kitchen-amroha-serving-640.webp 640w, /images/community-kitchen-amroha-serving.webp 800w" imagesizes="(min-width: 768px) 448px, calc(100vw - 32px)">' . "\n";
+	if ( 'kitchen' === $k && function_exists( 'daan_hero_srcset' ) ) {
+		echo '<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="' . esc_attr( daan_hero_srcset( '/images/hero-p-ck-serving.webp' ) ) . '" imagesizes="(min-width: 768px) 448px, calc(100vw - 32px)">' . "\n";
 	}
 	if ( 'winter' === $k && function_exists( 'daan_hero_srcset' ) ) { // 2026-12-17: /winter-appeal/ hero photo is the mobile LCP element.
 		echo '<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="' . esc_attr( daan_hero_srcset( '/images/hero-p-lihaf-dist.webp' ) ) . '" imagesizes="(min-width: 768px) 448px, calc(100vw - 32px)">' . "\n";

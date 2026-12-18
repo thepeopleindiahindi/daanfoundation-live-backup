@@ -8,7 +8,7 @@ Last updated: 2026-12-17 (सुबह) — सफ़ाई: पुराने 
 | 2 | **Google Business Profile** appeal (SUSPENDED) | Maps / "NGO near me" | पता Katkoi Plot No. 145 Amroha; service area Amroha; reinstatement request। ~26 दिसंबर तक जवाब न आए तो बताएँ। नई profile न बनाएँ |
 | 3 | **NGO Darpan** update — website **daanfoundation.in** ज़रूर | AI/Google के लिए सबसे भरोसेमंद सरकारी source; नाम का घपला (दूसरी संस्था) दूर होगा | ngodarpan.gov.in → sector भूख/ग़रीबी, area Amroha, website, email, phone; 80G/12A का दावा नहीं |
 | 4 | Facebook / Instagram bio | पहचान एक जैसी | website link + "Amroha, Uttar Pradesh"; Instagram category "Nonprofit organization" |
-| 5 | Community Kitchen की खाना बनने की videos/photos (बिना चेहरे) | CK card + /community-kitchen/ hero (अभी बच्चों के चेहरे) | 1–2 दिन में यहाँ भेजें; thinking window frame चुनेगी |
+| 5 | Community Kitchen: photo 05, 06, 07, 09 वाले लोगों की इजाज़त (हो तो) | 9 photos मिलीं, 2 live (2026-12-18); बाक़ी library में | इजाज़त मिले तो thinking window को बताएँ; library: daan-backups/ck-photos-20261218/library |
 | 6 | "Ration kits delivered" कुल आँकड़ा | Numbers bar (home) + December monthly post | WooCommerce → Order Automation में भरें |
 | 7 | December monthly post के लिए कितनी kits + 2–3 photo (बिना चेहरे) | Phase 5 भरोसा | महीने के आख़िर में |
 | 8 | Blanket की असली photo + specs | Blanket product पर अभी lihaf standee photo है | photo यहाँ भेजें |

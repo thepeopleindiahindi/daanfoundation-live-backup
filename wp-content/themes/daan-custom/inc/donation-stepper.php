@@ -327,7 +327,7 @@ function daan_product_hero( $id ) {
 	$map   = array(
 		'ration-kit-donation'       => array( $kit . ' per kit · ' . $items . ' essential items', '/images/hero-p-ration-warehouse-crop.webp', "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha" ),
 		'ramadan-iftar'             => array( $iftar . ' per kit · Iftar for fasting people in Amroha', '/images/hero-p-iftar-kit.webp', 'Iftar being served at Daan Foundation in Ramadan' ),
-		'community-kitchen'         => array( $meal . ' per meal · 100–120 people fed every day', '/images/hero-p-community-kitchen.webp', 'Meals being served at Daan Foundation\'s Community Kitchen' ),
+		'community-kitchen'         => array( $meal . ' per meal · 100–120 people fed every day', '/images/hero-p-ck-handover.webp', 'A food packet being handed over at Daan Foundation\'s Community Kitchen in Amroha, December 2026' ),
 		'fitrana-ration-kit'        => array( $kit . ' per kit · Give your family\'s Fitrana as a ration kit', '/images/hero-p-fitrana-kit.webp', 'Ration delivered to a family by Daan Foundation' ),
 		'ration-kit-interest-money' => array( $kit . ' per kit · Interest money goes only into ration kits', '/images/hero-p-interest-kit.webp', 'Packed ration kits ready for families' ),
 		'lihaf-daan'                => array( '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 ) . ' per lihaf · A warm cotton quilt for a family in winter', '/images/hero-p-lihaf-daan.webp', 'A thick lihaf (quilt) folded, showing its cotton filling' ), // D-053a: real lihaf photo (owner, 2026-12-15; media 7784, 4:3 crop)

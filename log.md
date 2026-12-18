@@ -873,3 +873,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: OWNER-TODO.md cleaned and rewritten (3fc651e). Prompt for Content-Signal + strict CSP report-only + /winter-appeal/ LCP.
 - Verified live: robots.txt Content-Signal (search/ai-input/ai-train=yes) present; strict CSP-Report-Only live (self + GA4 + Google Fonts, report-uri), enforced CSP header unchanged; /winter-appeal/ hero preload fetchpriority high (LCP median ~5.0s → ~3.0s per execution).
 - Open: QR/thank-you page not CSP-tested (needs an order) — watch ~23 Dec CSP summary for it.
+
+## 2026-12-18 (window: thinking)
+- Done (owner): 9 Community Kitchen photos received; 2 cropped and live. hero-p-ck-serving: /community-kitchen/ hero + preload + OG (attachment 7857), home Community Kitchen card, /appeals/ card. hero-p-ck-handover: product/community-kitchen hero, home "People Fed Every Day" card. Iftar photos untouched. Files: front-page.php, page-appeals.php, inc/page-content.php, inc/donation-stepper.php, inc/seo-p2.php. Old images not deleted.
+- Library: d:\claude\daan-backups\ck-photos-20261218\ (original, library + README, web). Not used: 03/04 child's face; 05/06/07/09 recipients' faces (permission needed); 08 needs a crop.
+- Verified: 4 pages 200, new images 200, OG live, PHP lint OK, screenshots of home, /community-kitchen/, product (desktop) and mobile-width /community-kitchen/. LCP not measured.
+- Backup: server ~/backups-daan/ck-photos-20261218/ (5 files + 5876 meta).
+- Note: banner in both photos shows Abbasi Charitable and Educational Society as partner; site text does not mention it (owner to decide).

@@ -72,8 +72,9 @@ get_header();
 				'desc'   => 'Every day, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need.',
 				'price'  => daan_menu_price( 'daan_meal_price', 60 ) . ' per meal',
 				'href'   => '/product/community-kitchen/',
-				'image'  => '/images/food-distribution-ramadan.jpg',
-				'alt'    => 'Community Kitchen daily meals distribution',
+				'image'  => '/images/hero-p-ck-serving-640.webp', // owner, 2026-12-18
+				'srcset' => function_exists( 'daan_hero_srcset' ) ? daan_hero_srcset( '/images/hero-p-ck-serving.webp' ) : '',
+				'alt'    => 'Hot rice being served from the pot at Daan Foundation\'s Community Kitchen in Amroha, December 2026',
 				'urgent' => false,
 			),
 			array(
