@@ -956,3 +956,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: add the website link in the Instagram phone app (not possible on the web); say whether the elder photos may be used on social media; festival posts yes/no.
 - Open / next: 22 Dec text post (needs the owner's OK); next week's posts; posts after 21 Dec 19:00 to be checked live.
 - Risks / notes: old Facebook photos show children's faces and the 2025 price; not touched.
+- Later the same day (owner: publish the whole sample week today for review): ration kit card published 12:20 on both accounts; the other 4 posts moved from 21-25 Dec to today 12:45-13:00 (8 entries confirmed in the Scheduled list). Nothing is scheduled for 21-25 Dec now. Tuesday is the ration kit day (owner).
