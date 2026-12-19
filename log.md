@@ -949,3 +949,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: Bing import; GA4 Redact data; new management list.
 - Open / next: article fixes first, then D-071. ~23 Dec CSP summary.
 - Risks / notes: keep the WooCommerce UCP checkout off (D-046).
+
+## 2026-12-19 (window: thinking, social media)
+- Done: at the owner's request, 4 posts scheduled in Meta Business Suite on Instagram and the Facebook Page (21, 23, 24, 25 Dec, 19:00; no boost, not shared to story). Instagram bio typo fixed ("Registered Trust"). Plan: reports/social/SOCIAL-PLAN.md. Image folder: d:\claude\daan-social\.
+- Verified: the Scheduled list shows 8 entries (4 posts x 2 accounts).
+- Owner actions: add the website link in the Instagram phone app (not possible on the web); say whether the elder photos may be used on social media; festival posts yes/no.
+- Open / next: 22 Dec text post (needs the owner's OK); next week's posts; posts after 21 Dec 19:00 to be checked live.
+- Risks / notes: old Facebook photos show children's faces and the 2025 price; not touched.
