@@ -941,3 +941,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Articles 7841–7856 (read only): 9 OK, 4 small fixes (7841, 7843, 7846, 7853), 3 fixes (7842, 7845, 7847). Figures in 7851 and 7856 were not re-checked against the source files. List: reports/d070-20261219/ARTICLES-7841-7856.md (local).
 - Open / next: programming window to make the text fixes; all 16 have no featured image; the "Trust box" label is visible on them and on 25 older posts.
 - Risks / notes: backups ~/backups-daan/plugins-20261219/ (RESTORE.txt has the commands) and daan-backups/plugins-20261219/. WooCommerce "UCP" feature is off, keep it off (D-046).
+
+## 2026-12-19 (window: thinking)
+- Done: wrote the D-070 prompt, checked its report (commit 0441dfa), wrote the follow-up prompts: article fixes (programming window) and D-071 (execution window: "Trust box" label, share images).
+- Verified (read-only): 5 plugins on the reported versions, no updates left, WooCommerce database 11.4.1, wc-upi gateway off, /.well-known/ucp 404, test orders 7860-7863 in trash, server backup + RESTORE.txt present, home/donate/checkout/cart/ration kit/sitemap 200. The quoted lines in the articles to fix are on the live pages. The checkout test itself was not repeated here.
+- Owner actions: check the inbox for the WP Mail SMTP test mail; Bing import; GA4 Redact data; new management list.
+- Open / next: article fixes first, then D-071. ~23 Dec CSP summary.
+- Risks / notes: keep the WooCommerce UCP checkout off (D-046).
