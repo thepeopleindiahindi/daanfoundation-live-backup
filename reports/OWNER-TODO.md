@@ -19,6 +19,13 @@ Last updated: 2026-12-19 — सफ़ाई: पुराने हो चु�
 | 11 | GA4: Realtime में अपनी visit दिखे; Search Console को GA4 से link | traffic देखना | analytics.google.com → Admin → Product links → Search Console |
 | 12 | Downloads से सरकारी pension-document वाली photo delete | निजी जानकारी | ख़ुद delete करें |
 
+## हर सोमवार (Every Monday, अगले आदेश तक)
+| किसका | काम |
+|---|---|
+| Claude (इसी window में, खुलते ही सबसे पहले) | सोमवार से रविवार तक की 7 posts Instagram + Facebook पर schedule करे, शाम 7 बजे। क्रम: नई video → नई photo → पुरानी photo नए text के साथ → लिखा हुआ card। फिर पूरी list आपको दे। Plan: reports/social/SOCIAL-PLAN.md |
+| आप | यह window खोलें, Chrome चालू रखें (Instagram/Facebook login)। नई video/photo हो तो d:\claude\daan-social\1-naya में डालकर बताएँ |
+पहली बार: सोमवार 21 दिसंबर 2026 (21–27 दिसंबर की posts)।
+
 ## बाद में (समय आने पर)
 | # | काम | कब |
 |---|---|---|

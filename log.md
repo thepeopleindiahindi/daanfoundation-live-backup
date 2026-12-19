@@ -957,3 +957,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: 22 Dec text post (needs the owner's OK); next week's posts; posts after 21 Dec 19:00 to be checked live.
 - Risks / notes: old Facebook photos show children's faces and the 2025 price; not touched.
 - Later the same day (owner: publish the whole sample week today for review): ration kit card published 12:20 on both accounts; the other 4 posts moved from 21-25 Dec to today 12:45-13:00 (8 entries confirmed in the Scheduled list). Nothing is scheduled for 21-25 Dec now. Tuesday is the ration kit day (owner).
+- Owner decision (19 Dec, afternoon): sample posts liked. New standing schedule until further orders: every Monday, first thing when this window opens, schedule 7 posts (Mon-Sun, 19:00, both accounts). Media order: new video, new photo, repeated photo with new text, written card. Written in OWNER-TODO.md ("हर सोमवार") and SOCIAL-PLAN.md. First run: Mon 21 Dec 2026.
