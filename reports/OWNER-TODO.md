@@ -1,10 +1,12 @@
 # Owner के काम (thinking window इसे अपडेट करती रहेगी)
-Last updated: 2026-12-17 (सुबह) — सफ़ाई: पुराने हो चुके काम "हो गया" में, बाक़ी एक ही list में।
+Last updated: 2026-12-19 — सफ़ाई: पुराने हो चुके काम "हो गया" में, बाक़ी एक ही list में।
 
 ## अभी करने हैं (सबसे ज़रूरी ऊपर)
 | # | काम | क्यों | कैसे |
 |---|---|---|---|
 | 0b | About के लिए नई management list | पुराने नाम हटा दिए गए (2026-12-18) | नाम + पद यहाँ भेजें |
+| 0c | GA4 Redact data | निजी parameters Google तक न जाएँ (दूसरी परत) | Admin → Data streams → stream → Redact data: email on; parameters: key, email, token, daan_unsub, order, pay_for_order, _wpnonce, wcf_ac_token |
+| 0d | Inbox में "Daan Foundation: test mail after WP Mail SMTP 4.11.0" देखें | update के बाद mail पहुँच रही है या नहीं | Spam भी देखें; न मिले तो बताएँ |
 | 1 | **Bing Webmaster Tools** | ChatGPT/Copilot के जवाब Bing से आते हैं; Hostinger log में 7 दिन में असली Bingbot 0 | bing.com/webmasters → Google से login → "Import from Google Search Console" → daanfoundation.in → Sitemaps में sitemap_index.xml दिखे। फिर thinking window को बताएँ |
 | 2 | **Google Business Profile** appeal (SUSPENDED) | Maps / "NGO near me" | पता Katkoi Plot No. 145 Amroha; service area Amroha; reinstatement request। ~26 दिसंबर तक जवाब न आए तो बताएँ। नई profile न बनाएँ |
 | 3 | **NGO Darpan** update — website **daanfoundation.in** ज़रूर | AI/Google के लिए सबसे भरोसेमंद सरकारी source; नाम का घपला (दूसरी संस्था) दूर होगा | ngodarpan.gov.in → sector भूख/ग़रीबी, area Amroha, website, email, phone; 80G/12A का दावा नहीं |
