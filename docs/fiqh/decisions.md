@@ -228,3 +228,9 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - CSP (Report-Only, server .htaccess): connect-src also allows https://www.google.com/g/collect. Not enforced.
 - WordPress emoji script/style is off; devices show their own emoji.
 - Cart page and product category/search lists: equal cards with a photo (the product's own, else the top photo of its donation page), orange Donate button, no result count and no sorting. Products, prices and logic unchanged.
+
+## D-070 — Plugin updates; check of articles 7841–7856 (owner, 2026-12-19)
+- Updated one by one, none rolled back: Cart Abandonment Recovery 2.2.4, Rank Math 1.0.285, WP Mail SMTP 4.11.0, WooCommerce 11.4.1 (database 11.4.1), UPI QR Code Payment Gateway 1.8.1. None of them had code changes of ours.
+- The live payment method is still upq_manual_qr (plugin simple-upi-qr-code), same UPI ID and QR. The gateway of the updated UPI plugin (wc-upi) stays off.
+- WooCommerce 11.4 brings an experimental checkout for AI agents ("UCP"). It is off. Keep it off: the India rules (D-046) have not been tested with it.
+- Articles 7841–7856 were only read. Suggestions are for the programming window; no redirect, draft, delete, slug change or noindex without the owner.

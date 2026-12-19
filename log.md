@@ -932,3 +932,12 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Decision: no GA data deletion for 14-18 Dec; the order link asks for the email after 10 minutes, so risk is low.
 - Owner actions: GA4 Redact data (query parameters); Bing Webmaster; GBP appeal; NGO Darpan website; FB/Insta bio; new leadership names for /about/.
 - Open / next: ~23 Dec CSP summary; end of December kits number + photos for the monthly post; ~10 Jan Phase 7.
+
+## 2026-12-19 (window: execution, D-070)
+- Done (live): 5 plugin updates, in order: woo-cart-abandonment-recovery 2.2.3→2.2.4, seo-by-rank-math 1.0.284→1.0.285, wp-mail-smtp 4.10.5→4.11.0, woocommerce 11.3.1→11.4.1 (3 database updates), upi-qr-code-payment-for-woocommerce 1.7.2→1.8.1. No rollback. No theme change.
+- Before: live folders compared with the official copies: no code changes of ours (only one readme.txt differed). Full DB + 5 folders backed up.
+- Verified after every update: 15 URLs 200; title, description, canonical, robots, schema types and sitemap URL lists same as before; no new fatal log. One test mail to the owner test email accepted by SMTP (inbox not checked).
+- Verified after WooCommerce and again after UPI (mail-block probed first), 375 and 1366: 12 fields, Terms not pre-ticked, wrong mobile / PIN / PIN of another state / no tick all rejected; QR amounts ₹60 and ₹3,072, UPI ID same, QR image same in both rounds and gateway settings unchanged; cart empty after the order; overflow 0, JS 0. Orders 7860–7863: 16 mails caught, none sent; trashed; mail-block removed. No real payment made.
+- Articles 7841–7856 (read only): 9 OK, 4 small fixes (7841, 7843, 7846, 7853), 3 fixes (7842, 7845, 7847). Figures in 7851 and 7856 were not re-checked against the source files. List: reports/d070-20261219/ARTICLES-7841-7856.md (local).
+- Open / next: programming window to make the text fixes; all 16 have no featured image; the "Trust box" label is visible on them and on 25 older posts.
+- Risks / notes: backups ~/backups-daan/plugins-20261219/ (RESTORE.txt has the commands) and daan-backups/plugins-20261219/. WooCommerce "UCP" feature is off, keep it off (D-046).
