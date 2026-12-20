@@ -6,6 +6,9 @@
  *   one "execution" mail 72 hours after the order became Completed.
  * Rule B (Ration Kit / Ration Kit (Interest Money)), same limit: three mails, day 2 / 4 / 7 after Completed
  *   (packed, scheduled, delivered). No distribution date or day is ever named in a mail.
+ * Rule C (D-072, owner 2026-12-20): Lihaf / Blanket orders completed from option daan_upd_winter_from on: three mails
+ *   0 / 24 / 48 hours after Completed (received, ready, delivered). Earlier ones keep rule B's days and their old text.
+ *   Switch "Hold lihaf/blanket delivered mails" stops only the automatic delivered mail; it goes out on the next run after OFF.
  * Exceptions: Iftar outside the Ramadan dates = one "reserved for Ramadan 2027" mail at 72h (inside = rule A);
  *   Fitrana Ration Kit, Eid Gifts, Fidyah/Kaffarah: no automatic mail; over the limit: no automatic mail,
  *   admin buttons "Send update" on the order page (each once).
@@ -25,6 +28,9 @@ const DAAN_UPD_RAM_END      = 'daan_ramadan_end';
 const DAAN_UPD_PAUSE_META   = '_daan_updates_paused';
 const DAAN_UPD_ALERT_META   = '_daan_upd_alert_at';
 const DAAN_UPD_STEP_META    = '_daan_rk_step_'; // + 1 / 2 / 3
+const DAAN_UPD_WINTER_HOURS = 'daan_upd_winter_hours'; // D-072
+const DAAN_UPD_WINTER_FROM  = 'daan_upd_winter_from';
+const DAAN_UPD_WINTER_HOLD  = 'daan_upd_winter_hold';
 const DAAN_UPD_RATION_IDS   = array( 7357, 7349 );
 const DAAN_UPD_FITRANA_IDS  = array( 7350 );
 const DAAN_UPD_IFTAR_IDS    = array( 6808, 5920 );
@@ -54,6 +60,56 @@ function daan_upd_ration_days() {
 	}
 	sort( $parts );
 	return $parts;
+}
+
+/** D-072: the moment the lihaf/blanket hours went live: set once, never moved. */
+function daan_upd_winter_from() {
+	$t = (int) get_option( DAAN_UPD_WINTER_FROM, 0 );
+	if ( ! $t ) {
+		$t = time();
+		add_option( DAAN_UPD_WINTER_FROM, $t, '', 'no' );
+		$t = (int) get_option( DAAN_UPD_WINTER_FROM, $t );
+	}
+	return (int) apply_filters( 'daan_upd_winter_from', $t ); // filter used only by the test script
+}
+add_action( 'init', 'daan_upd_winter_from' );
+
+/** "0,24,48" => [0, 24, 48]; null unless exactly three whole numbers (0 to 720) in rising order. */
+function daan_upd_parse_hours( $v ) {
+	if ( ! preg_match( '/^\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*$/', (string) $v, $m ) ) {
+		return null;
+	}
+	$h = array( (int) $m[1], (int) $m[2], (int) $m[3] );
+	return $h[0] < $h[1] && $h[1] < $h[2] && $h[2] <= 720 ? $h : null;
+}
+
+/** Lihaf / Blanket mail hours after Completed, e.g. [0, 24, 48]. */
+function daan_upd_winter_hours() {
+	return daan_upd_parse_hours( get_option( DAAN_UPD_WINTER_HOURS, '0,24,48' ) ) ?? array( 0, 24, 48 );
+}
+
+function daan_upd_is_winter( $order ) {
+	return in_array( daan_upd_kind( $order ), array( 'lihaf', 'blanket' ), true );
+}
+
+/** True when this lihaf/blanket order follows the hours. An order whose mails began on the old days stays on them, even if completed again. */
+function daan_upd_winter_new( $order ) {
+	$from = daan_upd_winter_from();
+	if ( ! daan_upd_is_winter( $order ) || daan_upd_completed_at( $order ) < $from ) {
+		return false;
+	}
+	foreach ( array( 1, 2, 3 ) as $i ) {
+		$sent = (int) $order->get_meta( DAAN_UPD_STEP_META . $i );
+		if ( $sent && $sent < $from ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/** True when the automatic delivered mail of this order is held by the switch. */
+function daan_upd_held( $order, $key ) {
+	return 'rk3' === $key && 'yes' === get_option( DAAN_UPD_WINTER_HOLD, 'no' ) && daan_upd_is_winter( $order );
 }
 
 /** True when the order was created inside the Ramadan dates set in the settings (empty = never). */
@@ -136,8 +192,9 @@ function daan_upd_steps( $order ) {
 	$at   = daan_upd_completed_at( $order );
 	if ( 'ration' === $kind || 'lihaf' === $kind || 'blanket' === $kind ) {
 		$steps = array();
-		foreach ( daan_upd_ration_days() as $i => $d ) {
-			$steps[] = array( 'rk' . ( $i + 1 ), DAAN_UPD_STEP_META . ( $i + 1 ), $at + $d * DAY_IN_SECONDS );
+		$new   = daan_upd_winter_new( $order ); // D-072: hours for lihaf/blanket, days for everything else.
+		foreach ( $new ? daan_upd_winter_hours() : daan_upd_ration_days() as $i => $n ) {
+			$steps[] = array( 'rk' . ( $i + 1 ), DAAN_UPD_STEP_META . ( $i + 1 ), $at + $n * ( $new ? HOUR_IN_SECONDS : DAY_IN_SECONDS ) );
 		}
 		return $steps;
 	}
@@ -153,6 +210,13 @@ function daan_upd_message( $order, $key ) {
 	$amount = wp_strip_all_tags( wc_price( $order->get_total(), array( 'currency' => $order->get_currency() ) ) );
 	$cause  = daan_upd_cause( $order );
 	$lead   = 'Thank you for your donation of ' . $amount . ' to ' . $cause . ' (Donation #' . $no . ').';
+	if ( 'rk1' !== $key && daan_upd_winter_new( $order ) ) { // D-072
+		$w = daan_upd_kind( $order );
+		if ( 'rk2' === $key ) {
+			return array( 'Your ' . $w . ' is ready – Donation #' . $no, array( $lead, 'Your ' . $w . ' is packed in Amroha and ready for distribution.' ) );
+		}
+		return array( 'Your ' . $w . ' has been delivered – Donation #' . $no, array( $lead, 'lihaf' === $w ? 'Thank you for your kindness. Your lihaf has reached a family in need and will keep them warm on cold winter nights.' : 'Thank you for your kindness. Your blanket has reached a person in need and will keep them warm this winter.' ) );
+	}
 	if ( 'blanket' === daan_upd_kind( $order ) ) { // D-057
 		switch ( $key ) {
 			case 'rk1':
@@ -261,7 +325,7 @@ function daan_upd_process_order( $order ) {
 		return false;
 	}
 	$step = daan_upd_next_due( $order );
-	return $step && 'completed' === daan_ot_status_in_db( $order->get_id() ) && daan_upd_send( $order, $step );
+	return $step && ! daan_upd_held( $order, $step[0] ) && 'completed' === daan_ot_status_in_db( $order->get_id() ) && daan_upd_send( $order, $step );
 }
 
 add_action( 'daan_ot_hourly', function () {
@@ -310,9 +374,10 @@ function daan_upd_metabox( $post_or_order ) {
 		echo '<p class="description">No automatic update for this cause (Fitrana, Eid Gifts, Fidyah/Kaffarah).</p>';
 		return;
 	}
+	$names = daan_upd_winter_new( $order ) ? array( 'rk1' => '1. Received', 'rk2' => '2. Ready', 'rk3' => '3. Delivered' ) : array( 'rk1' => '1. Packed', 'rk2' => '2. Scheduled', 'rk3' => '3. Delivered' );
 	foreach ( daan_upd_steps( $order ) as $step ) {
 		list( $key, $flag, $due ) = $step;
-		$label = 'exec' === $key ? 'Update' : array( 'rk1' => '1. Packed', 'rk2' => '2. Scheduled', 'rk3' => '3. Delivered' )[ $key ];
+		$label = 'exec' === $key ? 'Update' : $names[ $key ];
 		$sent  = (int) $order->get_meta( $flag );
 		echo '<p style="margin:6px 0;">' . esc_html( $label ) . ': ';
 		if ( $sent ) {
@@ -322,6 +387,8 @@ function daan_upd_metabox( $post_or_order ) {
 		} elseif ( (float) $order->get_total() > daan_upd_limit() ) {
 			$url = wp_nonce_url( admin_url( 'admin-post.php?action=daan_upd_send&order=' . $order->get_id() . '&step=' . $key ), 'daan_upd_send_' . $order->get_id() . '_' . $key );
 			echo '<a class="button button-small" href="' . esc_url( $url ) . '">Send update</a>';
+		} elseif ( daan_upd_held( $order, $key ) ) {
+			echo 'on hold (Order Automation setting)';
 		} else {
 			echo 'automatic, ' . esc_html( wp_date( 'j M, g:i A', $due ) );
 		}
@@ -372,6 +439,15 @@ add_action( 'admin_init', function () {
 		sort( $d );
 		return 3 === count( $d ) ? implode( ',', $d ) : '2,4,7';
 	} ) );
+	register_setting( 'daan_ot_automation', DAAN_UPD_WINTER_HOURS, array( 'type' => 'string', 'sanitize_callback' => function ( $v ) {
+		$h = daan_upd_parse_hours( $v );
+		if ( null === $h ) {
+			add_settings_error( DAAN_UPD_WINTER_HOURS, 'daan_upd_winter_hours', 'Lihaf / Blanket mail hours not changed: enter three whole numbers in rising order (0 to 720), for example 0,24,48.' );
+			$h = daan_upd_winter_hours();
+		}
+		return implode( ',', $h );
+	} ) );
+	register_setting( 'daan_ot_automation', DAAN_UPD_WINTER_HOLD, array( 'type' => 'string', 'default' => 'no', 'sanitize_callback' => function ( $v ) { return 'yes' === $v ? 'yes' : 'no'; } ) );
 	foreach ( array( DAAN_UPD_RAM_START, DAAN_UPD_RAM_END ) as $opt ) {
 		register_setting( 'daan_ot_automation', $opt, array( 'type' => 'string', 'sanitize_callback' => function ( $v ) { return preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $v ) ? (string) $v : ''; } ) );
 	}
@@ -381,10 +457,13 @@ add_action( 'admin_init', function () {
 function daan_upd_settings_rows() {
 	?>
 	<h2>Donor update emails (D-042)</h2>
+	<?php settings_errors( DAAN_UPD_WINTER_HOURS ); // not shown by itself on a WooCommerce submenu page ?>
 	<p class="description">Only for orders completed after <?php echo esc_html( wp_date( 'j M Y, g:i A', daan_upd_live_at() ) ); ?>. Per order: "Pause updates" box on the order page. No mail ever names a distribution date.</p>
 	<table class="form-table" role="presentation">
 		<tr><th>Auto update limit (₹)</th><td><input type="number" min="0" step="1" style="width:110px" name="<?php echo esc_attr( DAAN_UPD_LIMIT_OPTION ); ?>" value="<?php echo esc_attr( (string) daan_upd_limit() ); ?>"> <span class="description">Orders up to this total get automatic updates; above it, use the "Send update" buttons on the order.</span></td></tr>
 		<tr><th>Ration kit mail days</th><td><input type="text" style="width:110px" name="<?php echo esc_attr( DAAN_UPD_DAYS_OPTION ); ?>" value="<?php echo esc_attr( implode( ',', daan_upd_ration_days() ) ); ?>"> <span class="description">Three numbers: days after Completed for "packed", "scheduled", "delivered" (default 2,4,7).</span></td></tr>
+		<tr><th>Lihaf / Blanket mail hours</th><td><input type="text" style="width:110px" name="<?php echo esc_attr( DAAN_UPD_WINTER_HOURS ); ?>" value="<?php echo esc_attr( implode( ',', daan_upd_winter_hours() ) ); ?>"> <span class="description">Three numbers in rising order: hours after Completed for "received", "ready", "delivered" (default 0,24,48). Mails go out with the hourly run. Only for orders completed from <?php echo esc_html( wp_date( 'j M Y, g:i A', daan_upd_winter_from() ) ); ?> on; earlier ones keep the ration kit days.</span></td></tr>
+		<tr><th>Hold lihaf/blanket delivered mails</th><td><label><input type="checkbox" name="<?php echo esc_attr( DAAN_UPD_WINTER_HOLD ); ?>" value="yes" <?php checked( get_option( DAAN_UPD_WINTER_HOLD, 'no' ), 'yes' ); ?>> Hold</label> <span class="description">While ticked, only the automatic "delivered" mail waits; due ones go out on the next run after you untick it. The "Send update" buttons still work.</span></td></tr>
 		<tr><th>Ramadan start / end</th><td><input type="date" name="<?php echo esc_attr( DAAN_UPD_RAM_START ); ?>" value="<?php echo esc_attr( (string) get_option( DAAN_UPD_RAM_START, '' ) ); ?>"> – <input type="date" name="<?php echo esc_attr( DAAN_UPD_RAM_END ); ?>" value="<?php echo esc_attr( (string) get_option( DAAN_UPD_RAM_END, '' ) ); ?>"> <span class="description">Iftar orders made between these dates get the normal 72-hour mail; outside (or while empty), the "reserved for Ramadan 2027" mail.</span></td></tr>
 	</table>
 	<?php

@@ -234,3 +234,11 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - The live payment method is still upq_manual_qr (plugin simple-upi-qr-code), same UPI ID and QR. The gateway of the updated UPI plugin (wc-upi) stays off.
 - WooCommerce 11.4 brings an experimental checkout for AI agents ("UCP"). It is off. Keep it off: the India rules (D-046) have not been tested with it.
 - Articles 7841–7856 were only read. Suggestions are for the programming window; no redirect, draft, delete, slug change or noindex without the owner.
+
+## D-072 — Lihaf / Blanket donor mails at 0 / 24 / 48 hours (owner, 2026-12-20)
+(D-071 is already given to the "Trust box" label / share images prompt.)
+- Lihaf Daan and Blanket Daan have their own setting "Lihaf / Blanket mail hours" (default 0,24,48; three whole numbers in rising order, 0 to 720; a wrong entry keeps the old value). Hours count from the order becoming Completed: received (old text), ready, delivered. Mails go out with the hourly run.
+- Ration kit unchanged: days 2,4,7 and the same texts. Auto limit ₹9,999 unchanged.
+- Only orders completed from 20 Dec 2026, 4:36 PM IST on (option daan_upd_winter_from, set once). Earlier orders keep 2/4/7 days and their old text, also if they are completed again.
+- Switch "Hold lihaf/blanket delivered mails" (default OFF) stops only the automatic delivered mail, for earlier orders too; after OFF it goes out on the next run. "Send update" buttons and "Pause updates" work as before.
+- The website must not promise 48 hours (no page text was changed).

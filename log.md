@@ -963,3 +963,12 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: owner made Claude the social media head. Strategy written; private "Social Media Hub" page created (https://claude.ai/artifact/3qDc8kKG7dm8bJuvKXhcdQ): week's posts, Thursday video script, owner's notes, tasks, reply bank, strategy. Drafts for 21-27 Dec and the script for the 24 Dec video are in it.
 - Owner actions: create the YouTube channel; approve the reply bank; film on Thu 24 Dec; website link in the Instagram app.
 - Open / next: Mon 21 Dec schedule 7 posts (14 entries). Nothing was posted or replied today.
+
+## 2026-12-20 (window: execution, D-072)
+- Done (live): wp-content/plugins/daan-order-tools/donor-updates.php: lihaf/blanket donor mails at 0/24/48 hours after Completed, own setting, hold switch, cutoff 20 Dec 2026 16:36 IST. Ration kit and the ₹9,999 limit unchanged. Details: docs/fiqh/decisions.md D-072.
+- Verified: an order is not Completed right after payment: it waits on-hold until "Payment received" is pressed in admin (last 60 orders: from minutes to about 2 days). The hours start there.
+- Verified (mail-block probed first, only inside the test process, owner test email): 48 checks, 0 failed: 0/24/48 hours, hold ON/OFF, pause, old orders, re-completed old order, ration 2/4/7, over-limit buttons, setting validation. The time was simulated by moving the completed date back. No mail was sent. Test orders 7874-7893 (20) are in the trash; the first 10 had no product because of an error in the test script.
+- Verified: main pages and checkout with an item 200; guard 1 hit, the same as last night (article 7871, "two meals a day"), not from this change.
+- Earlier orders on the old timing: 1 (7801, blanket, last mail due 23 Dec 11:35). Blanket order 7872 is on-hold; it gets the new timing when completed.
+- Open / next: /lihaf-vs-blanket/ says the mail comes when the lihaf is "made and packed"; the new 24-hour mail says "packed ... ready for distribution". Not changed. Article 7871 guard hit for the programming window.
+- Risks / notes: the delivered mail goes out by itself 48 hours after Completed; if distribution is late, tick the hold switch first. Backups: server ~/backups-daan/d072-20261220/, PC daan-backups/d072-20261220/.
