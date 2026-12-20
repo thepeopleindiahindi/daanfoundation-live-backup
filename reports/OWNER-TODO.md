@@ -24,6 +24,8 @@ Last updated: 2026-12-19 — सफ़ाई: पुराने हो चु�
 |---|---|
 | Claude (इसी window में, खुलते ही सबसे पहले) | सोमवार से रविवार तक की 7 posts Instagram + Facebook पर schedule करे, शाम 7 बजे। क्रम: नई video → नई photo → पुरानी photo नए text के साथ → लिखा हुआ card। फिर पूरी list आपको दे। Plan: reports/social/SOCIAL-PLAN.md |
 | आप | यह window खोलें, Chrome चालू रखें (Instagram/Facebook login)। नई video/photo हो तो d:\claude\daan-social\1-naya में डालकर बताएँ |
+Claude सोमवार को गुरुवार की video का विषय + script भी देगा; आप गुरुवार को kitchen में video बनाएँ और link दें (अगले हफ़्ते लगेगी)। Social Media Hub: https://claude.ai/artifact/3qDc8kKG7dm8bJuvKXhcdQ
+एक बार का काम (आप): YouTube channel बनाना; comments के आम जवाबों पर हाँ।
 पहली बार: सोमवार 21 दिसंबर 2026 (21–27 दिसंबर की posts)।
 
 ## बाद में (समय आने पर)
