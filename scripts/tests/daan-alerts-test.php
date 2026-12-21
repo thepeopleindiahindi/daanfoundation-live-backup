@@ -86,14 +86,14 @@ $o=new WC_Order(1,'on-hold',[new IT('Donation — Community Kitchen','fee',1,10)
 fire('woocommerce_order_status_on-hold',1);fire('woocommerce_order_status_changed',1,'pending','on-hold');fire('shutdown');fire('woocommerce_order_status_on-hold',1);fire('shutdown');
 ok('exactly one message and one row',cnt('sendMessage')===1&&count($G['sheet'])===1&&cnt('editMessageText')===0);
 $c=last('sendMessage');$kb=kb('sendMessage');echo $c['text'],"\n",rawurldecode(btn($kb,'WhatsApp')['url']),"\n";
-ok('two buttons, no cancel yet',btn($kb,'Payment received')&&btn($kb,'Not received')&&!btn($kb,'Cancel'));
+ok('two buttons, no cancel yet',btn($kb,'✅ Payment received')&&btn($kb,'Not received')&&!btn($kb,'Cancel'));
 ok('html escaped',str_contains($c['text'],'Asha &lt;b&gt;'));
 $all=json_encode($G['tg']);ok('no PAN or e-mail in Telegram',!str_contains($all,'ABCDE')&&!str_contains($all,'example.com'));
 ok('no PAN in the sheet',!str_contains(json_encode($G['sheet']),'ABCDE'));
-ok('button data within 64 bytes',strlen(str_replace('1.K','12345678.K',btn($kb,'Payment received')['callback_data']))<=64);
+ok('button data within 64 bytes',strlen(str_replace('1.K','12345678.K',btn($kb,'✅ Payment received')['callback_data']))<=64);
 ok('sheet row',$G['sheet'][0]['status']==='Payment pending'&&$G['sheet'][0]['cause']==='Community Kitchen (10 meals)'&&$G['sheet'][0]['amount']==='₹600');
 
-$K=btn($kb,'Payment received')['callback_data'];$N=btn($kb,'Not received')['callback_data'];
+$K=btn($kb,'✅ Payment received')['callback_data'];$N=btn($kb,'Not received')['callback_data'];
 ok('other chat refused',str_contains(press($K,'-5'),'no longer valid')&&$o->st==='on-hold');
 ok('changed data refused',str_contains(press(preg_replace('/^1/','2',$K)),'no longer valid'));
 $G['member']='left';ok('person who left refused',str_contains(press($K),'Only members')&&$o->st==='on-hold');$G['member']='member';
@@ -101,10 +101,10 @@ press($K);$e=last('editMessageText');ok('asks first, nothing changed',$o->st==='
 press(btn(kb('editMessageText'),'Back')['callback_data']);ok('back restores the buttons',(bool)btn(kb('editMessageText'),'Not received'));
 press($N);press(btn(kb('editMessageText'),'Yes')['callback_data']);$e=last('editMessageText');
 ok('not received: message and sheet',str_contains($e['text'],'Payment not received')&&str_contains($e['text'],'Telegram, Ali')&&end($G['sheet'])['status']==='Payment not received');
-ok('no second "not received"',!btn(kb('editMessageText'),'Not received')&&(bool)btn(kb('editMessageText'),'Payment received'));
-ok('WhatsApp text follows the state',str_contains(rawurldecode(btn(kb('editMessageText'),'WhatsApp')['url']),'could not find'));
+ok('no second "not received"',!btn(kb('editMessageText'),'Not received')&&(bool)btn(kb('editMessageText'),'✅ Payment received'));
+ok('WhatsApp text follows the state',str_contains(rawurldecode(btn(kb('editMessageText'),'WhatsApp')['url']),'have not received the payment yet')&&str_contains(rawurldecode(btn(kb('editMessageText'),'WhatsApp')['url']),'Community Kitchen'));
 press($K);$yes=btn(kb('editMessageText'),'Yes')['callback_data'];press($yes);$e=last('editMessageText');
-ok('received: message and sheet',$o->st==='completed'&&str_contains($e['text'],'✅')&&!btn(kb('editMessageText'),'Payment received')&&end($G['sheet'])['status']==='Payment received');
+echo rawurldecode(btn(kb('editMessageText'),'WhatsApp: Payment received')['url']??''),"\n";ok('WhatsApp text for received',str_contains(rawurldecode(btn(kb('editMessageText'),'WhatsApp: Payment received')['url']??''),'₹600 for Community Kitchen'));ok('received: message and sheet',$o->st==='completed'&&str_contains($e['text'],'✅')&&!btn(kb('editMessageText'),'✅ Payment received')&&end($G['sheet'])['status']==='Payment received');
 $r=count($G['ran']);ok('second press changes nothing',press($yes)==='Already done'&&count($G['ran'])===$r);
 $p='1.k.'.(time()-5);ok('expired button refused',str_contains(press($p.'.'.daan_al_sig($p)),'no longer valid'));
 

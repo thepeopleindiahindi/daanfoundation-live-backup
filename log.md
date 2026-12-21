@@ -1017,3 +1017,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - LIVE (owner approved): Privacy Policy (page 3, post_content and _elementor_data) now says data is not sent to Google Analytics, and names Google Sheets, Telegram and WhatsApp; "Last updated: December 21, 2026". Plugin daan-alerts active, file hash same as repo. It sends nothing until the real keys are in wp-config.php (Telegram off, sheet off).
 - Verified: home, /donate/, /cart/, /privacy-policy/, login 200; webhook without secret 401. No order placed, no message sent. Rollback: deactivate daan-alerts; page backup page3-content.html and page3-elementor.json in ~/backups-daan/alerts-20261221/.
 - Open / next: owner fills the token and SECRET; rotate salts (owner's yes pending); connect the webhook, /start in the group, sheet check, one test order.
+
+### 2026-12-21, evening (window: thinking, Telegram live)
+- Done: bot token typed by the owner in wp-config.php (new Hostinger editor saves with the "Deploy" button, Ctrl+S does not save). Webhook connected, team group connected with /start, window closed. daan-alerts 1.0.1: WhatsApp texts name the cause and amount, for pending, not received and received; the button label shows which text it opens.
+- Verified: getMe ok, webhook no error, 42 of 42 stub checks, test order 7910 (Rs 1, name TEST, owner's own e-mail) reached the group.
+- Open / next: owner tests the buttons; then move 7910 to trash. Sheet SECRET not typed yet. Salts and DB password rotation still open (new salts: press "Connect the bot" again).

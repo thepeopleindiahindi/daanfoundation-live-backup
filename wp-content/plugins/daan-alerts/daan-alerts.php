@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Daan Alerts (Telegram + Google Sheet)
  * Description: Sends each new donation to the team's Telegram group with buttons, a ready WhatsApp text and a row in the Google Sheet. Rollback: deactivate this plugin; donations and e-mails keep working.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires Plugins: woocommerce
  *
  * This plugin decides nothing itself. State, allowed buttons and actions come from upi-qr-payment
@@ -105,18 +105,19 @@ function daan_al_status( $order ) {
 /** Ready WhatsApp text for the current state; a person presses Send. */
 function daan_al_whatsapp_url( $order ) {
 	$phone = daan_al_phone( $order );
-	$ref   = '#' . $order->get_order_number() . ' of ' . daan_al_amount( $order );
+	$no    = '#' . $order->get_order_number();
+	$what  = daan_al_amount( $order ) . ' for ' . daan_al_cause( $order );
 	$text  = array(
-		'Payment pending'      => 'thank you for your donation request ' . $ref . ' to Daan Foundation. We are checking your payment and will confirm soon.',
-		'Payment not received' => 'we could not find the payment for your donation ' . $ref . '. If you have paid, please send us the screenshot or UTR.',
-		'Payment received'     => 'we have received your donation ' . $ref . '. Thank you. Your receipt has been sent to your email.',
+		'Payment pending'      => 'thank you for your donation request ' . $no . ' of ' . $what . '. We are checking your payment and will confirm soon.',
+		'Payment not received' => 'you made a donation request ' . $no . ' of ' . $what . ' on our website. We have not received the payment yet. If you have already paid, please send us the payment screenshot or UTR here.',
+		'Payment received'     => 'we have received your payment of ' . $what . ' (donation ' . $no . '). Thank you. Your donation will be used for this cause. Your receipt has been sent to your email.',
 	);
 	$status = daan_al_status( $order );
 	if ( '' === $phone || ! isset( $text[ $status ] ) ) {
 		return '';
 	}
 	$name = trim( $order->get_billing_first_name() ) ?: 'Donor';
-	return 'https://wa.me/91' . $phone . '?text=' . rawurlencode( 'Hello ' . $name . ', ' . $text[ $status ] );
+	return 'https://wa.me/91' . $phone . '?text=' . rawurlencode( 'Hello ' . $name . ', ' . $text[ $status ] . "\n\nDaan Foundation\nhttps://daanfoundation.in/" );
 }
 
 /** Buttons allowed now: upi-qr-payment decides; Cancel only after 7 days, Not received only once. */
@@ -212,7 +213,7 @@ function daan_al_card( $order, $ask = '' ) {
 	}
 	$wa = daan_al_whatsapp_url( $order );
 	if ( $wa ) {
-		$rows[] = array( array( 'text' => '💬 WhatsApp', 'url' => $wa ) );
+		$rows[] = array( array( 'text' => '💬 WhatsApp: ' . $status, 'url' => $wa ) );
 	}
 	return array( 'text' => implode( "\n", $lines ), 'rows' => $rows );
 }
