@@ -1105,3 +1105,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Checked by eye: the 5 ready ones show no face; w4 is not to be used. All 9 are lihaf; no blanket distribution photo was found.
 - Plan: social on Wednesdays 30 Dec, 6 Jan, 13 Jan. Nothing uploaded yet; website prompt (D-075) given to the execution window.
 - Open: blanket photo from the owner; the 8 conflicts listed in D-074 need the owner's decision.
+
+### 2026-12-21, night (window: thinking) — D-074 report checked, wording for the 8 conflicts decided
+- Verified read-only: md5 of functions.php, inc/d074.php, inc/seo-fixes.php live = report; the new Terms sections (20.1–20.3, 23, 28, 30) and the notes on /where-most-needed/, /ration-kit-distribution-india/, /community-kitchen/ are live. Accepted.
+- Conflicts: the other pages follow the new Terms. Exact wording given as D-076 (execution window: pages, products, Terms 20.3, 32, 33, 35) and a separate prompt for articles 7432, 7436, 7847, 6967, 7525, 6910 (programming window).
+- Owner has to confirm before running: the ration kit price of ₹1,536 really covers only the kit and transport. If website costs are inside it, the Terms (section 30) must change instead of the pages.
+- Owner approves the rest by running the prompts. Hadith text stays as it is.
