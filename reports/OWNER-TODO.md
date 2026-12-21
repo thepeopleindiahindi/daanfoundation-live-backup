@@ -13,7 +13,7 @@ Last updated: 2026-12-19 — सफ़ाई: पुराने हो चु�
 | 5 | ✅ Community Kitchen photos: 2 live; 05, 06, 07, 09 की इजाज़त मिल गई (2026-12-18) | December monthly post में लगेंगी | कुछ नहीं करना; files: daan-backups/ck-photos-20261218/monthly-post |
 | 6 | "Ration kits delivered" कुल आँकड़ा | Numbers bar (home) + December monthly post | WooCommerce → Order Automation में भरें |
 | 7 | December monthly post के लिए: दिसंबर में कितनी ration kits बाँटीं + kits की 1–2 photo (बिना चेहरे) | Phase 5 भरोसा; kitchen की 3 photo तैयार हैं | महीने के आख़िर में |
-| 8 | Blanket की असली photo + specs | Blanket product पर अभी lihaf standee photo है | photo यहाँ भेजें |
+| 8 | Blanket की असली photo + specs | Blanket product पर अभी lihaf standee photo है | photo यहाँ भेजें। 21 दिसंबर की 9 photos सब lihaf की निकलीं, blanket की कोई नहीं |
 | 9 | Phase 6 listings: Justdial, IndiaMART, Bing Places | बाहर ज़िक्र = AI में नाम | PHASE6-KIT.md का NAP/description copy करें |
 | 10 | Search Console: Request indexing — home, /about/, /winter-appeal/, /product/lihaf-daan/, /product/blanket-daan/, /terms-conditions/, /llms.txt नहीं | नाम (Amroha), photos, 3 kg बदले | URL Inspection → Request indexing |
 | 11 | GA4: Realtime में अपनी visit दिखे; Search Console को GA4 से link | traffic देखना | analytics.google.com → Admin → Product links → Search Console |

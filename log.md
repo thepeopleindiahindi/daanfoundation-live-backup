@@ -1206,3 +1206,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - D-077 part B: closed by the owner; list stays as a file only, nothing live.
 - Open: owner's yes for the /ramadan/ draft (reports/tone-2026-12-21/RAMADAN-DRAFT.md). It also shows an error on the page: "365 days a year" against "closed during Ramadan".
 - Backups: server ~/backups-daan/d079-20261221/, PC daan-backups/d079-20261221/.
+
+### 2026-12-21, night (window: thinking) — full scan of all prompts; D-079 checked
+- D-079 checked read-only on 11 main pages and 102 posts: "buys" for a donation 0, "packed in Amroha" 0 (three "buys" left are real shopping: 7869, 7806, 7614). Cart is named "Your Donation".
+- Done and closed: D-074, D-075, D-076, D-077 part A, D-078, D-079, both article prompts of 21 Dec. D-077 part B stays closed (owner).
+- Never done (prompts of 19 Dec did not reach the windows): text fixes in 7841, 7842, 7843, 7845, 7846, 7847, 7853, and D-071 ("Trust box" label in 57 posts, share image = logo on the 7 checked). Old sentences are still live, among them "Strain it" in 7853 (swallowing, safety).
+- New prompts given, without overlap: programming window = the 7 articles including their label, and the article template; execution window = D-080 /ramadan/ draft live, then D-071 for the other posts and all share images.
+- Open for the owner: sheet SECRET, website cost inside ₹60/₹91/₹450/₹300, rotation of salts and DB password, blanket photo, WordPress login for article #38.
