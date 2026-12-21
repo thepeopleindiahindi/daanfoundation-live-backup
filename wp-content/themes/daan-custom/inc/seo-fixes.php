@@ -124,7 +124,7 @@ function daan_get_faq_data() {
 		array( // D-048 (owner, 2026-12-09): help for everyone; Zakat/Sadaqah sections removed.
 			'topic' => 'Who We Help',
 			'faqs'  => array(
-				array( 'Can I give under a religious head?', 'Daan Foundation receives every contribution as a general donation and does not record or allocate donations under any religious or other head. If you wish to give under a particular head, please confirm with a scholar or adviser of your choice whether the purpose is suitable. Our commitment is to carry out the work your donation is made for. See section 20.1 of our Terms & Conditions.', '/terms-conditions/#general-donations' ), // D-054
+				array( 'Can I give under a religious head?', 'Daan Foundation receives every contribution as a general donation and does not record or allocate donations under any religious head. If you wish to give under a particular head, please confirm with a scholar or adviser of your choice whether the purpose is suitable. Our commitment is to carry out the work your donation is made for. See section 20.1 of our Terms & Conditions.', '/terms-conditions/#general-donations' ), // D-054
 			),
 		),
 		array( // D-046 (owner, 2026-12-07): India only.

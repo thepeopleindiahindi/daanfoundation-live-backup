@@ -254,3 +254,14 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
   1. Put the line `RewriteRule ^product/fidyah-kaffarah/?$ / [R=301,L]` back above the ration-kit-interest-money line in .htaccess (copy before the change: $B/htaccess.before). This alone closes the page.
   2. Meta: `RFK_PACK=$B/rollback-20261221-065749.json RFK_MODE=apply RFK_SCOPE=all wp --skip-plugins --skip-themes eval-file ~/backups-daan/restore-fidya-kaffarah/db_restore.php`
   3. Code: git revert the D-073 commit and upload the 6 changed files, or take them from $B/files.tgz; delete inc/fk-page.php last. Then flush the cache.
+
+## D-074 — Terms: what each donation is used for, ration kit, meal quantity, Iftar (owner, 2026-12-21; live 2026-12-21)
+- Named cause (section 20.2): the money is used only for that cause and its direct cost. Exceptions only as stated in the Terms (section 29: late Iftar money goes to the kitchen).
+- Where Most Needed / General Donation (20.3): the Foundation decides. Office, website, payment and other running costs come only from these two (30, 31).
+- Iftar (23): kits are for fasting people; fasting cannot be confirmed for every person, nobody is turned away, no refund or claim for this.
+- Kitchen meal (26): about two plates for one person. Ration kit (28): weight may vary by up to 10%; an item may be replaced with one of equivalent value or weight.
+- 20.1 and /faq/: "under any religious head" (not "or other head"). Medical help is only a possible use, not a running programme (D-045, D-051). The name stays "Where Most Needed".
+- One small note with a link to the Terms section: /where-most-needed/, /ration-kit-distribution-india/, /community-kitchen/, /ramadan/ and their four products; on /donate/ and in the donation widgets only while Where Most Needed is chosen. Not on checkout, not in mails.
+- Code: inc/d074.php (new), functions.php, inc/seo-fixes.php (FAQ line). Terms = page 693, post_content and _elementor_data. Anchors: #named-cause (20.2), #where-most-needed (20.3).
+- When the Terms change again: delete the transient daan_d055_terms_version, or new orders keep the old version for up to 12 hours.
+- Rollback: remove the d074.php require; page 693 from ~/backups-daan/d074-20261221/ (693-content.html, 693-elementor.json); then delete the transient.

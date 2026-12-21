@@ -1083,3 +1083,18 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner gave the text for 4 parts and asked for polite legal wording, in the Terms and on the pages concerned. Read-only comparison with the live Terms done; final wording and prompt given to the execution window (D-074).
 - Conflicts found: "exclusively for that purpose" against sections 20.1, 30 and 31 (any reallocation, office costs from any donation). Decision proposed: money for a named cause only for that cause and its direct cost; office costs only from Where Most Needed and General; section 29 (late Iftar money to the kitchen) stays as a named exception. The owner approves by running the prompt.
 - Kept: name "Where Most Needed" as on the site; medical help only as possible help, not a running programme (D-045); no wording that children are untruthful.
+
+### 2026-12-21, night (window: execution) — D-074: Terms and small notes on the cause pages
+- Done (live): Terms (693) sections 20.1, 20.2, 20.3, 23, 26, 28, 30, 31 with the owner's text; Last Updated December 21, 2026. /faq/ line "under any religious head" (text and JSON-LD). Notes with a link to the Terms on 4 pages and 4 products; on /donate/ and the donation widgets only while Where Most Needed is chosen (inc/d074.php).
+- Verified: each new Terms text 1 time, old text 0; only these sections differ from the copy taken before; 51 of 51 "On this page" links work; 12 pages at 375/768/1366: overflow 0, JS errors 0; 8 note pages again on the cached URL, 24 of 24; JSON-LD valid, titles and meta unchanged on 16 pages; checkout has no note. Test order 7914 got version "December 21, 2026" (mail blocked), now in trash; versions of older orders unchanged. Guard: 1 hit before and after (7895 "customer"), new 0. PHP 8.1/8.2 lint clean; md5 of 3 files live = repo. "Last updated" on the 6 money pages still 18 December.
+- Found while testing: right after the upload some cached pages still had the old HTML; they renewed by themselves within the 10-minute cache.
+- Conflicts found, not changed (owner decides):
+  1. Ration kit price "including transport and our website costs" (product 7357, hub, article 7432 three times) against section 30: website costs only from Where Most Needed / General.
+  2. /why-transparency/: website, payment and admin costs described for every donation, "medical help" and "educational support" as if running; against 20.2, 30 and D-045/D-051.
+  3. "The kit list is fixed: 18 essential items, the same for every kit" (Rules on the ration product and hub, inc/d046.php) against 28.3; article 7432 "equivalent or better item" against "equivalent value or weight".
+  4. "Each person receives a full plate" (/community-kitchen/, articles 7436, 7847) next to "two plates".
+  5. Iftar "each kit is given to a fasting person" (/ramadan/, product 6808, articles 6967, 7525, 6910 "every rupee reaches a fasting family") against 23.
+  6. /where-most-needed/: "every contribution translates directly into nourishment" against 20.3 and 30.
+  7. Terms: Winter Relief (free amount on /donate/) is in neither 20.2 nor 20.3; sections 32 and 33 say "unrestricted donation funds" without saying which.
+  8. /refund-policy/: 2-day refund; Terms 35 says refunds may be considered before the work begins. Older difference, not from D-074.
+- Backups: server ~/backups-daan/d074-20261221/, PC daan-backups/d074-20261221/.
