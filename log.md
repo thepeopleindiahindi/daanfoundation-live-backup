@@ -1184,3 +1184,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-21, night (window: thinking) — tone order (PLAN.md) reviewed, goes to the execution window as D-079
 - The owner pasted the tone order here; nothing built from this window. Plan accepted, with additions: hub "Where" line without "in India" (no India-wide delivery claim), the D-078 commitment line in the Rules must stay, cart page slug to be checked after the rename, all file changes in one deploy with an immediate cache purge.
 - D-077 part B (list only) comes after D-079. The programming window has finished the five kitchen articles and the 6910 excerpt (its own log entry; not checked here yet).
+
+### 2026-12-21, night (window: execution) — D-077 part B: list only, nothing live changed
+- Done: before/after list for /zakat/, /zakat-al-fitr/, /zakat-calculator/, /sadaqah/, /sadaqah-jariyah/, /bank-interest/, /fidya/, /kaffarah/, the plugin text and the published articles: docs/fiqh/d077-list-2026-12-21.md. Read from the live pages (169 published items). A guard rule (d077) is suggested there, not installed.
+- Found: articles with such sentences: 6767, 6768, 6919, 6946, 6978, 7433, 7435, 7437, 7447, 7448. 6946 is the most serious: its JSON-LD (not visible on the page) still offers to take oath Kaffara; the guard does not read JSON-LD. /bank-interest/ and 7433 also say the website cost is paid from general funds, against D-078.
+- Verified: the suggested rule, tried in Python on saved copies of the live pages, hits 17 of 169 items, exactly these pages and articles (/fidya/ has no hit); 0 on the other 152.
+- Open: owner's yes to sections 1-9, and the decisions in section 12 (Iftar FAQ on /zakat/, post 6919, JSON-LD of 6946, articles to the programming window). D-079 (tone) has not been received in this window.
+- Risks: switch the guard rule on only after the wording is changed, or it mails every hit.
