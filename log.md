@@ -1048,3 +1048,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-21, later (window: thinking) — "Daan guard" mail decided
 - Owner asked about the daily mail "1 text hit(s) to check". Cause: rule "figure" flags "two meals a day" (a wrong figure for our kitchen); article 7871 uses it for a local dhaba, so it is a false alarm. The article stays as it is.
 - Decision, prompt given to the execution window: allow this phrase only in a sentence about a dhaba; mail only for new hits, unchanged hits at most once in 7 days. Rules themselves are not weakened.
+
+### 2026-12-21, later (window: thinking) — daan-alerts 1.1.0 report checked
+- Verified read-only: live file md5 = repo (2e53c60a...), 7911 untouched (mail times unchanged) and its card has "Send receipt again" and the WhatsApp button, 7912 in trash, webhook no error, site 200. Commit 1ec6a61 is on backup. Accepted.
+- Decision: the e-mail on the receipt page is to be partly hidden (first 2 letters + domain), because group members can open the receipt link. Prompt given; run after the guard prompt.
+- Open: 7911 receipt again by the owner in Telegram (/order 7911); guard prompt; sheet SECRET (still not in wp-config.php).
