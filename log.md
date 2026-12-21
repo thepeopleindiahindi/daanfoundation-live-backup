@@ -1138,3 +1138,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Not right yet: /why-transparency/ at its normal URL still gives visitors the old page (4 of 4 requests about 18:30-19:05 IST); the new paragraph shows only with a ?v= query. Cache to be cleared.
 - Found: /zakat/, /sadaqah/, /sadaqah-jariyah/, /bank-interest/, /zakat-al-fitr/, /zakat-calculator/, /kaffarah/ still say how Daan uses that head's money ("Zakat is kept in a separate account", "used only for ration kits", "Choose Sadaqah Jariyah on our donation page"). This is against Terms 20.1, D-048 and D-060. Prompt D-077 given: cache now, page wording first as a before/after list for the owner's yes.
 - Articles (programming window) not changed yet: 7432, 7436, 7847, 6967, 7525, 6910, 7895; new in the list: 7852, 7864, 7868, 7871, 7899.
+
+### 2026-12-21, night (window: thinking) — ration kit price: owner's answer, D-078 wording
+- Owner: the ₹1,536 package was made so that the website cost is covered in it. The commitment to the donor is the result: 18 items, about 18 kg, delivered to a person in need as the Terms say.
+- So Terms 20.2 and 30 and the new /why-transparency/ paragraph (D-074, D-076) are not correct for the ration kit: they say running costs come only from Where Most Needed / General. The thinking window had chosen that side of the conflict without the owner's answer.
+- Prompt D-078 given: new Terms 28.4 (fixed price, what we commit to, website cost inside the price), exceptions in 20.2 and 30, /why-transparency/ paragraph, one commitment line on the ration hub and product. "including transport" stays (true).
+- Open: is it the same for the meal (₹60), Iftar (₹91), lihaf and blanket? Owner to say.
+- Seven articles are done by the programming window (f3faf77); not checked yet.
