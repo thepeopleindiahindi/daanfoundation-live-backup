@@ -1245,3 +1245,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Not touched, reported: 6919 and 6978 (Zakat, Kaffarah): their share image zakat-distribution-drive-community-kitchen-1.jpg shows a boy's face. The 6 logo posts (6767, 6768, 6986, 7437, 7447, 7448) keep the logo.
 - Verified on all 102 posts: HTTP 200, og:image and twitter:image 200, JSON-LD valid, title/description/canonical/robots same, number of photos on the page same. Guard 0. No text, featured image or old media changed.
 - Backups: server ~/backups-daan/d081-20261221/ (db, social-meta.tsv), PC daan-backups/d081-20261221/.
+
+### 2026-12-21, night (window: thinking) — D-081 checked
+- Checked read-only the share images of 11 posts (3 of the 19 kitchen posts and the 8 older ones); result in the reply to the owner.
+- 6919 and 6978: a child's face is still in the share image. Advice to the owner: logo for the share image only, page text not touched. The owner approves by pasting the short answer.
+- After that no open order in the execution window. Programming window: pending, reminder given.
