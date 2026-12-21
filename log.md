@@ -1275,3 +1275,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-21, night (window: thinking) — 6997 photo checked (8d94f92)
 - Checked read-only on 6997, /news/page/8/ and /category/blog/page/8/ for the old photo; result in the reply to the owner. The execution window has only the refresh-cron check left (D-082).
 - Open: owner's yes or no for the one line in 7853.
+
+### 2026-12-21, night (window: execution) — D-082 cron check
+- Checked: the Mon/Thu refresh of old articles was already off. No scheduled job in this session, no cloud scheduled task, no refresh job in WP-Cron or Windows Task Scheduler. Nothing had to be stopped; nothing changed on the site.
+- Found: the weekly read-only check (Mon 12:13) is also not scheduled any more (it was a job of the session). Not set up again; owner to say yes.
+- Not visible from here: jobs held by another open Claude window; the hPanel cron list.
