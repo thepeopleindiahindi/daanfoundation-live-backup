@@ -992,3 +992,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: owner rule: phone number off social media as far as possible (added to SOCIAL-PLAN.md rules). Wednesday 23 Dec lihaf post replaced with a cropped photo without the number; the two old entries moved to Drafts (not deleted). Number removed from three ready replies in the Hub.
 - Verified: Scheduled list 14 entries, both 23 Dec entries use the new photo.
 - Open / next: the number still shows on the published 19 Dec lihaf post (both accounts) and in the Facebook Page contact info; owner to decide.
+
+### 2026-12-21, evening (window: thinking, booking-alerts kit, read-only check)
+- Request: owner wants the "universal-booking-alerts-kit" (Telegram buttons, WhatsApp ready texts, Google Sheets, reminders, daily summary) on this site. Plan and questions first; nothing live changed.
+- Found already here: state machine in upi-qr-payment (upq_state / upq_actions_allowed / upq_run_action / hook upq_state_changed), signed email buttons, "Not received" donor mail + 24 h auto-cancel, two digests (9 AM, 6 PM), 7-day hold warning, cron heartbeat, mail retry, donor progress mails, order cutoff 1 Nov 2026. Extend these; do not add a second timer, reminder or auto-cancel.
+- Missing: Telegram, WhatsApp texts per donation, Sheets, unfinished-form alert. 57 of 59 orders since 1 Nov come from the /donate/ form (wc_create_order, fee lines), so new-order hooks must use status on-hold, and the lead script must be on /donate/ too.
+- Hosting: Telegram and Google reachable, HPOS on, server cron works (Action Scheduler jobs about 7 minutes late on average, 62 max). Default CLI PHP is 7.4; use 8.1 for WP-CLI.
+- Before leads: the Privacy Policy says updates only with opt-in and does not name Google Sheets or Telegram.
+- Open / next: owner's answers, then build phase by phase.
