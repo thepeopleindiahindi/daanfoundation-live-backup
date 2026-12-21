@@ -1213,3 +1213,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Never done (prompts of 19 Dec did not reach the windows): text fixes in 7841, 7842, 7843, 7845, 7846, 7847, 7853, and D-071 ("Trust box" label in 57 posts, share image = logo on the 7 checked). Old sentences are still live, among them "Strain it" in 7853 (swallowing, safety).
 - New prompts given, without overlap: programming window = the 7 articles including their label, and the article template; execution window = D-080 /ramadan/ draft live, then D-071 for the other posts and all share images.
 - Open for the owner: sheet SECRET, website cost inside ₹60/₹91/₹450/₹300, rotation of salts and DB password, blanket photo, WordPress login for article #38.
+
+### 2026-12-21, night (window: thinking) — owner: programming window work pending, execution window first
+- PENDING (do not start until the owner says so): text fixes of the 7 articles 7841, 7842, 7843, 7845, 7846, 7847, 7853, and the article template/validator without the "Trust box" label. The full prompt is in the thinking window's reply of 2026-12-21 ("Prompt 2: Programming window"); first item is 7853 (swallowing, health).
+- Now: only the execution window, D-080 (/ramadan/ draft live) and D-071 (label in all 57 posts, also the 7, because nobody else is editing them now; share images).
