@@ -1035,3 +1035,12 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: look in the sending mailbox (Sent + "Address not found"), ask the donor for spam and the right address.
 - Next: prompt to the execution window: receipt link in the WhatsApp "Payment received" text, and a "Send receipt again" button.
 - Rule from the owner: log, memory/MD and commit after every command (added to CLAUDE.md).
+
+### 2026-12-21, evening (window: execution) — daan-alerts 1.1.0: receipt link and "Send receipt again"
+- Done (live): WhatsApp "Payment received" text now has the donor's receipt link (daan_receipt_url), only for a Completed order; the Pending and Not received texts are unchanged. Telegram card of a Completed order has "Send receipt again" with the "sure?" step: sends WooCommerce's customer_completed_order mail to the billing e-mail, at most once in 10 minutes per order (a failed try counts too), order note with the name, answer says sent or failed. Same signature, member check, lock and 30-day expiry as the other buttons.
+- Verified: stub checks 63 of 63 on PHP 8.1 and 8.2. On the live server with WooCommerce (mail-block and Telegram/Google block probed first, only inside the test process): 20 checks, 0 failed; status, dates, other order meta and scheduled jobs same before and after the resend. Test order 7912 (name TEST, owner's test e-mail) is in the trash. No mail and no Telegram message was sent. 7911 same before and after. Live file md5 2e53c60a9a850c024e00439a6947f2d0 = repo.
+- Receipt page (read only, not changed) shows: donor name, full e-mail, amount, cause, frequency, city/state/PIN code, date, donation number, payment method. Not shown: PAN, phone, street address, UTR.
+- Not tested: a press by a person in Telegram.
+- Open / next: messages already in the group get the button only when they are redrawn; /order <number> sends a fresh one.
+- Risks / notes: the receipt link opens without a login or an e-mail check, and anybody in the Telegram group can open it from the WhatsApp button, so the group can see the donor's e-mail and city there. If a resend fails, mail-reliability.php also tries again by itself.
+- Backups and rollback: server ~/backups-daan/alerts110-20261221/, PC daan-backups/alerts110-20261221/ (daan-alerts.tgz = 1.0.1, database).

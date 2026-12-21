@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Daan Alerts (Telegram + Google Sheet)
  * Description: Sends each new donation to the team's Telegram group with buttons, a ready WhatsApp text and a row in the Google Sheet. Rollback: deactivate this plugin; donations and e-mails keep working.
- * Version: 1.0.1
+ * Version: 1.1.0
  * Requires Plugins: woocommerce
  *
  * This plugin decides nothing itself. State, allowed buttons and actions come from upi-qr-payment
@@ -11,6 +11,7 @@
  *
  * wp-config.php only (never git or chat): DAAN_SHEET_URL, DAAN_SHEET_SECRET, DAAN_TG_BOT_TOKEN.
  * A part whose constants are missing stays off. Never sent out: PAN, address, UTR, screenshot, order notes.
+ * The WhatsApp button of a paid donation carries the donor's own receipt link (theme: daan_receipt_url).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -20,6 +21,8 @@ const DAAN_AL_CHAT         = 'daan_al_chat';   // the one Telegram group
 const DAAN_AL_WINDOW       = 'daan_al_window'; // until when /start may store the group
 const DAAN_AL_MSGS         = '_daan_al_msgs';  // order meta: message id => hash of what it shows
 const DAAN_AL_SHEET        = '_daan_al_sheet'; // order meta: hash of the last row sent
+const DAAN_AL_RECEIPT      = '_daan_al_receipt_at'; // order meta: last "Send receipt again"
+const DAAN_AL_RECEIPT_GAP  = 10 * MINUTE_IN_SECONDS;
 const DAAN_AL_EXPIRY       = 30 * DAY_IN_SECONDS;
 const DAAN_AL_CANCEL_AFTER = 7 * DAY_IN_SECONDS; // the Cancel button appears after this
 
@@ -113,6 +116,10 @@ function daan_al_whatsapp_url( $order ) {
 		'Payment received'     => 'we have received your payment of ' . $what . ' (donation ' . $no . '). Thank you. Your donation will be used for this cause. Your receipt has been sent to your email.',
 	);
 	$status = daan_al_status( $order );
+	$link   = $order->has_status( 'completed' ) && function_exists( 'daan_receipt_url' ) ? (string) daan_receipt_url( $order ) : '';
+	if ( '' !== $link ) { // only a paid donation gets the link
+		$text['Payment received'] = str_replace( ' Your receipt has been sent to your email.', "\n\nYour receipt: " . $link . "\nWe have also sent it to your email.", $text['Payment received'] );
+	}
 	if ( '' === $phone || ! isset( $text[ $status ] ) ) {
 		return '';
 	}
@@ -138,6 +145,50 @@ function daan_al_hold_button( $order ) {
 	return $order->get_meta( DAAN_UPD_PAUSE_META ) ? 'resume' : 'hold';
 }
 
+/** Sends WooCommerce's own "Completed order" e-mail (with the receipt) once more. Status, timers and donor updates are not touched. Call it inside the order's lock. */
+function daan_al_send_receipt( $order, $who ) {
+	if ( ! $order->has_status( 'completed' ) ) {
+		return 'Not sent: this donation is not marked as received.';
+	}
+	$next = (int) $order->get_meta( DAAN_AL_RECEIPT ) + DAAN_AL_RECEIPT_GAP;
+	if ( time() < $next ) {
+		return 'Not sent: this was already done in the last 10 minutes. Try again after ' . wp_date( 'g:i A', $next + 59 ) . '.';
+	}
+	$mail = null;
+	foreach ( WC()->mailer()->get_emails() as $e ) {
+		if ( 'customer_completed_order' === $e->id ) {
+			$mail = $e;
+		}
+	}
+	if ( ! $mail || ! $mail->is_enabled() || ! is_email( $order->get_billing_email() ) ) {
+		return 'Failed: the receipt e-mail is switched off or the donor\'s address is not valid. Nothing was sent.';
+	}
+	$order->update_meta_data( DAAN_AL_RECEIPT, time() );
+	$order->save_meta_data();
+	$ok  = false;
+	$got = function ( $sent, $email_id ) use ( &$ok ) {
+		if ( 'customer_completed_order' === $email_id ) {
+			$ok = (bool) $sent;
+		}
+	};
+	add_action( 'woocommerce_email_sent', $got, 99, 2 );
+	try {
+		$mail->trigger( $order->get_id(), $order );
+	} catch ( Throwable $e ) {
+		$ok = false;
+		error_log( 'daan-alerts: receipt e-mail: ' . $e->getMessage() ); // phpcs:ignore
+	}
+	remove_action( 'woocommerce_email_sent', $got, 99 );
+	$order->add_order_note( 'Receipt e-mail ' . ( $ok ? 'sent again' : 'could NOT be sent again' ) . ' via ' . $who . '.' );
+	if ( $ok ) {
+		return '✅ Receipt sent again to the donor\'s e-mail.';
+	}
+	// The theme (mail-reliability.php) queues a failed order mail and tries it again.
+	$now   = wc_get_order( $order->get_id() );
+	$retry = $now && defined( 'DAAN_MAIL_QUEUE_META' ) && ! empty( ( (array) $now->get_meta( DAAN_MAIL_QUEUE_META ) )['customer_completed_order'] );
+	return '❌ Failed: the receipt e-mail could not be sent now. ' . ( $retry ? 'The website will try it again by itself.' : 'Please check the order notes on the website.' );
+}
+
 /* ---- Buttons: order id, action, expiry, signature (Telegram allows 64 bytes) ---- */
 
 /** code => [ action, label, question ]. An upper-case code asks "are you sure?"; the lower-case one acts. */
@@ -146,6 +197,7 @@ function daan_al_actions() {
 		'k' => array( 'pay_ok', '✅ Payment received', 'Is the money in the bank / UPI app? The donor gets the confirmation e-mail.' ),
 		'n' => array( 'pay_no', '❌ Not received', 'The donor gets one e-mail, and the donation is cancelled after 24 hours.' ),
 		'c' => array( 'cancel', '🚫 Cancel donation', 'Cancel this donation?' ),
+		's' => array( 'receipt', '📧 Send receipt again', 'The donor gets the receipt e-mail one more time. Are you sure?' ),
 		'h' => array( 'hold', '⏸ Hold donor e-mails', '' ),
 		'r' => array( 'resume', '▶️ Resume donor e-mails', '' ),
 		'b' => array( 'back', '↩️ Back', '' ),
@@ -167,7 +219,7 @@ function daan_al_button( $order, $code, $label = '' ) {
 
 /** @return array|null [ order id, code ] */
 function daan_al_parse( $data ) {
-	if ( ! preg_match( '/^((\d+)\.([knchrboKNC])\.(\d+))\.([a-f0-9]{16})$/', (string) $data, $m )
+	if ( ! preg_match( '/^((\d+)\.([kncshrboKNCS])\.(\d+))\.([a-f0-9]{16})$/', (string) $data, $m )
 		|| ! hash_equals( daan_al_sig( $m[1] ), $m[5] ) || (int) $m[4] < time() ) {
 		return null;
 	}
@@ -192,6 +244,9 @@ function daan_al_card( $order, $ask = '' ) {
 		$lines[] = 'By ' . daan_al_h( $last['by'] ) . ', ' . daan_al_h( wp_date( 'j M, g:i A', (int) $last['at'] ) );
 	}
 	$allowed = daan_al_allowed( $order );
+	if ( $order->has_status( 'completed' ) ) {
+		$allowed[] = 'receipt';
+	}
 	if ( $ask && in_array( $defs[ $ask ][0], $allowed, true ) ) {
 		$lines[] = "\n❓ " . daan_al_h( $defs[ $ask ][2] );
 		return array(
@@ -200,7 +255,7 @@ function daan_al_card( $order, $ask = '' ) {
 		);
 	}
 	$row = array();
-	foreach ( array( 'k', 'n', 'c' ) as $code ) {
+	foreach ( array( 'k', 'n', 'c', 's' ) as $code ) {
 		if ( in_array( $defs[ $code ][0], $allowed, true ) ) {
 			$row[] = daan_al_button( $order, strtoupper( $code ) );
 		}
@@ -602,6 +657,8 @@ function daan_al_press( $q ) {
 				$order->add_order_note( ( 'hold' === $action ? 'Donor update e-mails put on hold' : 'Donor update e-mails resumed' ) . ' via ' . $who . '.' );
 				$reply = 'hold' === $action ? 'Donor e-mails are on hold.' : 'Donor e-mails will continue.';
 			}
+		} elseif ( 'receipt' === $action ) {
+			$reply = daan_al_send_receipt( $order, $who );
 		} else {
 			$reply = in_array( $action, daan_al_allowed( $order ), true ) ? upq_run_action( $order, $action, $who )[1] : upq_already_text( $order );
 		}

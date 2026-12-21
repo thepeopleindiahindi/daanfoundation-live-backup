@@ -3,6 +3,13 @@ error_reporting(E_ALL);
 define('ABSPATH','/');define('MINUTE_IN_SECONDS',60);define('DAY_IN_SECONDS',86400);
 define('DAAN_SHEET_URL','https://script.google.com/x');define('DAAN_SHEET_SECRET','SSECRET');define('DAAN_TG_BOT_TOKEN','TTOKEN');define('DAAN_UPD_STEP_META','_rk_');define('DAAN_UPD_PAUSE_META','_pause');
 $G=['opt'=>[],'tr'=>[],'act'=>[],'tg'=>[],'sheet'=>[],'as'=>[],'mail'=>[],'orders'=>[],'tgfail'=>0,'sheetfail'=>0,'member'=>'member','route'=>null,'mid'=>100,'ran'=>[],'migrate'=>0,'gone'=>0];
+function remove_action($h,$f,$p=10){global $G;$G['act'][$h]=array_values(array_filter($G['act'][$h]??[],fn($x)=>$x[0]!==$f));}
+function is_email($e){return str_contains($e,'@');}
+function daan_receipt_url($o){return 'https://daanfoundation.in/?receipt='.$o->id.'&key=wc_order_K'.$o->id;}
+class ML{public $id='customer_completed_order';public $on=true;public $ok=true;public $boom=false;public $sent=[];function is_enabled(){return $this->on;}function trigger($id,$o){if($this->boom)throw new Exception('x');$this->sent[]=$id;fire('woocommerce_email_sent',$this->ok,$this->id,$this);}}
+class ML2 extends ML{public $id='customer_on_hold_order';}
+$ML=new ML;$ML2=new ML2;
+function WC(){return new class{function mailer(){return $this;}function get_emails(){global $ML,$ML2;return [$ML2,$ML];}};}
 function add_action($h,$f,$p=10,$n=1){global $G;$G['act'][$h][]=[$f,$n];}
 function register_activation_hook(...$a){} function register_deactivation_hook(...$a){}
 function fire($h,...$a){global $G;foreach($G['act'][$h]??[] as [$f,$n])$f(...array_slice($a,0,$n));}
@@ -134,4 +141,31 @@ $a=cnt('sendMessage');fire('daan_pending_digest');ok('daily summary',cnt('sendMe
 fire('rest_api_init');$req=fn($h)=>new class($h){function __construct(public $h){}function get_header($x){return $this->h;}};$pc=$G['route']['permission_callback'];
 ok('webhook secret',!$pc($req(null))&&!$pc($req('x'))&&$pc($req(daan_al_hook_secret())));
 define('T_PH','TOKEN-YAHAN');ok('placeholder counts as missing',daan_al_const('T_PH')===''&&daan_al_const('NOPE')===''&&daan_al_const('DAAN_TG_BOT_TOKEN')==='TTOKEN');
+// 1.1.0: receipt link in the WhatsApp text, "Send receipt again"
+$wt=fn($o)=>rawurldecode(btn(daan_al_card($o)['rows'],'WhatsApp')['url']??'');
+$q=new WC_Order(20,'on-hold',[new IT('Donation — Community Kitchen','fee',1,10)],600.0);$q->m['_pan']='ABCDE1234F';
+ok('pending: text unchanged, no receipt link, no button',str_contains($wt($q),'We are checking your payment and will confirm soon.')&&!str_contains($wt($q),'receipt')&&!btn(daan_al_card($q)['rows'],'Send receipt'));
+$q->m['_upq_pay_not_received_at']=1;ok('not received: text unchanged, no receipt link, no button',str_contains($wt($q),'please send us the payment screenshot or UTR here.')&&!str_contains($wt($q),'receipt')&&!btn(daan_al_card($q)['rows'],'Send receipt'));unset($q->m['_upq_pay_not_received_at']);
+$p='20.s.'.(time()+500);$early=$p.'.'.daan_al_sig($p);ok('signed receipt button on an unpaid donation sends nothing',str_contains(press($early,'-1',920),'Not sent')&&!$ML->sent&&$q->st==='on-hold');
+$q->st='cancelled';ok('cancelled: no button',!btn(daan_al_card($q)['rows'],'Send receipt')&&!$wt($q));
+$q->st='completed';echo $wt($q),"\n";
+ok('received: receipt link and the new text',str_contains($wt($q),"Your receipt: https://daanfoundation.in/?receipt=20&key=wc_order_K20\nWe have also sent it to your email.")&&!str_contains($wt($q),'has been sent to your email'));
+$cd=daan_al_card($q);$S=btn($cd['rows'],'Send receipt again');ok('received: button there, within 64 bytes',$S&&strlen(str_replace('20.S','12345678.S',$S['callback_data']))<=64);
+ok('card text without PAN, e-mail, receipt key',!preg_match('/ABCDE|example\.com|wc_order|receipt=/',$cd['text']));
+ok('receipt: other chat refused',str_contains(press($S['callback_data'],'-5',920),'no longer valid'));
+ok('receipt: changed data refused',str_contains(press(preg_replace('/^20/','4',$S['callback_data']),'-1',920),'no longer valid'));
+$p='20.s.'.(time()-5);ok('receipt: expired button refused',str_contains(press($p.'.'.daan_al_sig($p),'-1',920),'no longer valid'));
+$G['member']='left';ok('receipt: person who left refused',str_contains(press($S['callback_data'],'-1',920),'Only members'));$G['member']='member';
+$ran=count($G['ran']);$meta=$q->m;press($S['callback_data'],'-1',920);$e=last('editMessageText');
+ok('receipt: asks first, nothing sent',!$ML->sent&&str_contains($e['text'],'Are you sure?')&&btn(kb('editMessageText'),'Yes')&&btn(kb('editMessageText'),'Back'));
+$Y=btn(kb('editMessageText'),'Yes')['callback_data'];$a=press($Y,'-1',920);
+ok('receipt: sent once, only the completed mail',str_contains($a,'✅ Receipt sent again')&&$ML->sent===[20]&&!$ML2->sent);
+ok('receipt: note says who',end($q->notes)==='Receipt e-mail sent again via Telegram, Ali.');
+ok('receipt: status, timers and donor updates untouched',$q->st==='completed'&&count($G['ran'])===$ran&&!array_diff(array_keys($q->m),array_keys($meta),['_daan_al_msgs','_daan_al_sheet','_daan_al_receipt_at']));
+ok('receipt: normal buttons are back',(bool)btn(kb('editMessageText'),'Send receipt again')&&!btn(kb('editMessageText'),'Yes'));
+$k=count($q->notes);ok('receipt: second time within 10 minutes refused',str_contains(press($Y,'-1',920),'last 10 minutes')&&$ML->sent===[20]&&count($q->notes)===$k);
+$q->m['_daan_al_receipt_at']=time()-601;$ML->ok=false;$a=press($Y,'-1',920);ok('receipt: failure is told and noted',str_contains($a,'❌ Failed')&&str_contains(end($q->notes),'could NOT be sent again via Telegram, Ali'));
+$q->m['_daan_al_receipt_at']=0;$ML->ok=true;$ML->boom=true;ok('receipt: a crash in the mail counts as failed',str_contains(press($Y,'-1',920),'❌ Failed'));$ML->boom=false;
+$q->m['_daan_al_receipt_at']=0;$ML->on=false;$k=count($ML->sent);ok('receipt: mail switched off is told',str_contains(press($Y,'-1',920),'Nothing was sent')&&count($ML->sent)===$k);$ML->on=true;
+ok('receipt: listener removed',empty($G['act']['woocommerce_email_sent']));
 echo "checks: $n, failed: $bad\n";
