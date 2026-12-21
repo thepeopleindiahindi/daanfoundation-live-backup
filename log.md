@@ -1167,3 +1167,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Validator and CLAUDE.md in d:/SEO Claude/News Daan SEO corrected to D-078: the kit price also covers the website cost; articles must not say that the price is only kit and transport, or that website costs come from elsewhere. The earlier rule there ("never website cost") was wrong and is replaced.
 - Closes both open points of the previous programming entry (full plate / excerpt, kit price).
 - Backups: d:/SEO Claude/News Daan SEO/backups/d074b-2026-12-21/.
+
+### 2026-12-21, night (window: programming) — donation wording: no "buys", less "packed in Amroha", softer tone
+- Owner: a donor gives, does not buy; do not show everywhere where kits are packed; main pages in a kind, soft, polished donation tone.
+- Done (live, REST): "money/donation/gift buys" -> "gives/provides" in 9 posts: 7901, 7897, 7796, 7763, 7762, 7619, 7615, 7432, 6967. Real shopping sentences ("we do not buy clothes") not touched.
+- Verified: 9 of 9 HTTP 200, stored text = planned text, old sentences 0, title and slug unchanged.
+- Validator in d:/SEO Claude/News Daan SEO: new articles are stopped for "donation buys" and "packed in Amroha".
+- Open: main pages, titles/meta and donor mails are only a draft with before/after: reports/tone-2026-12-21/PLAN.md. Waits for the owner's yes, then theme + plugin deploy. The line "₹1,536 buys one complete ration kit" (inc/seo-p2.php) is still live until then. Post 7763 FAQ 1 (meta daan_faq) needs wp-cli.
+- Backups: d:/SEO Claude/News Daan SEO/backups/buywords-2026-12-21/.
