@@ -1226,3 +1226,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified at plain URLs: /ramadan/ 3 times HTTP 200, "365 days" 0; all 102 posts HTTP 200, JSON-LD valid, title/canonical/robots same, no new photo on any page; every og:image 200. 18 browser runs: overflow 0, JS errors 0. Guard 0. PHP 8.1/8.2 lint clean, md5 live = repo.
 - Open: a kitchen photo without a face, and a larger iftar photo without a face. Older share images with faces were not part of this job: 6530, 6536, 6919, 6967, 6978, 6997, 7431, 7436.
 - Backups: server ~/backups-daan/d080-d071-20261221/ (db, posts.json, social-meta.json, 2 theme files), PC daan-backups/d080-d071-20261221/.
+
+### 2026-12-21, night (window: execution) — D-071 A finished: label removed in the last 7 posts
+- Done (live), after the owner's newer prompt: label "Trust box" also removed in 7841, 7842, 7843, 7845, 7846, 7847, 7853. Now 57 of 57. This replaces the line "Not touched" in the entry above. Only the label: the pending text fixes of these 7 (first 7853) still wait for the programming window; read the live text first.
+- Verified: "Trust box" 0 in all published posts (database and live); 102 posts HTTP 200, JSON-LD valid, title/canonical/robots same; 21 browser runs on the 7 posts: overflow 0, JS errors 0; guard 0.
