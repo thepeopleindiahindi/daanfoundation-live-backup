@@ -1014,3 +1014,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: site 200 after the wp-config change; stub checks 41 of 41 on PHP 8.1 and 8.2 (the site runs 8.2).
 - Owner actions: type the sheet SECRET and the bot token in File Manager.
 - Risks / notes: the owner pasted wp-config.php into the chat, so the DB password, salts and UPQ_LINK_SECRET should be rotated (new salts log everyone out; a new UPQ_LINK_SECRET ends the buttons in old e-mails). Rotate salts before connecting the Telegram webhook. traveliveholidays.com has no website backup in Hostinger.
+- LIVE (owner approved): Privacy Policy (page 3, post_content and _elementor_data) now says data is not sent to Google Analytics, and names Google Sheets, Telegram and WhatsApp; "Last updated: December 21, 2026". Plugin daan-alerts active, file hash same as repo. It sends nothing until the real keys are in wp-config.php (Telegram off, sheet off).
+- Verified: home, /donate/, /cart/, /privacy-policy/, login 200; webhook without secret 401. No order placed, no message sent. Rollback: deactivate daan-alerts; page backup page3-content.html and page3-elementor.json in ~/backups-daan/alerts-20261221/.
+- Open / next: owner fills the token and SECRET; rotate salts (owner's yes pending); connect the webhook, /start in the group, sheet check, one test order.
