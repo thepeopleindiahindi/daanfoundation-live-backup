@@ -1098,3 +1098,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
   7. Terms: Winter Relief (free amount on /donate/) is in neither 20.2 nor 20.3; sections 32 and 33 say "unrestricted donation funds" without saying which.
   8. /refund-policy/: 2-day refund; Terms 35 says refunds may be considered before the work begins. Older difference, not from D-074.
 - Backups: server ~/backups-daan/d074-20261221/, PC daan-backups/d074-20261221/.
+
+### 2026-12-21, night (window: thinking) — new winter photos stored, permanent photo rule
+- Done: 9 photos from the owner copied to d:/claude/daan-social/photo-store/2026-12-21-winter (originals untouched); 5 improved versions for the website (webp 1600x1200) and 5 for social (1080x1080, phone number covered), INDEX.md written.
+- Owner rule (permanent): before any upload no face as far as possible, and improve light and quality. Written in CLAUDE.md, memory, SOCIAL-PLAN and the Hub.
+- Checked by eye: the 5 ready ones show no face; w4 is not to be used. All 9 are lihaf; no blanket distribution photo was found.
+- Plan: social on Wednesdays 30 Dec, 6 Jan, 13 Jan. Nothing uploaded yet; website prompt (D-075) given to the execution window.
+- Open: blanket photo from the owner; the 8 conflicts listed in D-074 need the owner's decision.
