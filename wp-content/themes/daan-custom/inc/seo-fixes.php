@@ -349,6 +349,11 @@ add_action( 'wp_head', function () {
 		);
 	}
 
+	// D-081 (owner, 2026-12-21): these two posts share the logo, not their featured photo. Without Rank Math's image tags the logo below is used.
+	if ( is_single( array( 6919, 6978 ) ) ) {
+		$head = preg_replace( '#[ \t]*<meta (?:property|name)="(?:og:image(?::[a-z_]+)?|twitter:image)" content="[^"]*" ?/?>\R?#', '', $head ) ?? $head;
+	}
+
 	if ( false === strpos( $head, 'property="og:image"' ) ) {
 		$logo = home_url( '/images/daan-foundation-logo.png' );
 		$tags = '<meta property="og:image" content="' . esc_url( $logo ) . '" />' . "\n";

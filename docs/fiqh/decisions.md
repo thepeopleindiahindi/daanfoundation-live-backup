@@ -302,3 +302,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ## D-081 (owner, 2026-12-21): kitchen share image, no children's faces in share images
 - Kitchen articles share media 7942 (hot rice served from the pot, hands only). Ration = 7791, iftar = 5796 (D-071).
 - Zakat, Fidya, Kaffarah, Fitrana and Qurbani articles are not touched: the 6 with the logo keep the logo.
+- Last part (owner, same day): 6919 and 6978 show media 7942 on the page (featured, and in the content of 6919) and share the logo (rule in inc/seo-fixes.php; Rank Math would otherwise share the featured photo). The old photo 6918 stays in the library.

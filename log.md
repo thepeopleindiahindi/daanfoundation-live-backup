@@ -1250,3 +1250,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Checked read-only the share images of 11 posts (3 of the 19 kitchen posts and the 8 older ones); result in the reply to the owner.
 - 6919 and 6978: a child's face is still in the share image. Advice to the owner: logo for the share image only, page text not touched. The owner approves by pasting the short answer.
 - After that no open order in the execution window. Programming window: pending, reminder given.
+
+### 2026-12-21, night (window: execution) — D-081 last part: 6919 and 6978
+- Done (live): featured image of 6919 and 6978, and the photo in the content of 6919, changed from 6918 (boy's face) to 7942 with its alt. Share image = logo: inc/seo-fixes.php removes Rank Math's image tags on these two posts, the existing logo fallback fills in (a Rank Math meta with the logo URL did not work, removed again). post_modified unchanged.
+- Verified: both HTTP 200, old photo 0 (JSON-LD too), og:image and twitter:image = logo, visible text, title, meta, canonical, robots same; 375/1366 overflow 0, JS errors 0; share images of the other posts unchanged; guard 0; PHP 8.1/8.2 lint clean, md5 live = repo.
+- Found, not changed: the old photo 6918 is still the featured image of 6997 (/ration-kit-distribution-volunteers/), so it shows there and on its card: /news/page/8/, /category/blog/page/8/ and 7 tag pages. Checked 208 URLs.
+- Backups: server ~/backups-daan/d081b-20261221/ (db, posts.json, seo-fixes.php), PC daan-backups/d081b-20261221/.
