@@ -1060,3 +1060,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Live run daan_guard_run( false ): 1 hit, not 0. The 7871 false alarm is gone; new hit post 7895, rule "preferred", word "customer": "The family collects it like any customer." Not changed, reported to the owner.
 - Open / next: owner decides on 7895 (change the word in the article, or an exception). Until then the run at 03:30 IST sends one mail about it, then at most one in 7 days.
 - Backups: server ~/backups-daan/guard-20261221/, PC daan-backups/guard-20261221/.
+
+### 2026-12-21, later (window: thinking) — guard report checked (3b54b28)
+- Verified read-only: live md5 = repo (fbf93223...); live scan gives 1 hit, post 7895 "like any customer"; post 7871 is no longer a hit. Accepted.
+- Decision: change the sentence in article 7895 to "The family collects it like anyone else." (programming window); no new exception in the guard. If not changed by 3:30 AM, one mail comes.
+- Next in the execution window: receipt page e-mail masking.
