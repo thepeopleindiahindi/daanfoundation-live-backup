@@ -1132,3 +1132,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backups: d:/SEO Claude/News Daan SEO/backups/d074-2026-12-21/ (7 files).
 - Open: "each person gets/receives a full plate" is still live in articles #15, #20, #25, #30 and #35; the excerpt of 6910 still says "every rupee reaches a fasting family". Not in the prompt, not changed.
 - Owner to confirm: the ration kit price covers only the kit and transport (open point of the D-074 check).
+
+### 2026-12-21, night (window: thinking) — D-075 and D-076 reports checked
+- Verified read-only: photos 1, 3, 5 on /winter-appeal/, 2 and 4 on /product/lihaf-daan/, none on the blanket page; new wording live on the ration hub and product, /community-kitchen/, /ramadan/, /where-most-needed/, Terms 20.2, 33, 35.
+- Not right yet: /why-transparency/ at its normal URL still gives visitors the old page (4 of 4 requests about 18:30-19:05 IST); the new paragraph shows only with a ?v= query. Cache to be cleared.
+- Found: /zakat/, /sadaqah/, /sadaqah-jariyah/, /bank-interest/, /zakat-al-fitr/, /zakat-calculator/, /kaffarah/ still say how Daan uses that head's money ("Zakat is kept in a separate account", "used only for ration kits", "Choose Sadaqah Jariyah on our donation page"). This is against Terms 20.1, D-048 and D-060. Prompt D-077 given: cache now, page wording first as a before/after list for the owner's yes.
+- Articles (programming window) not changed yet: 7432, 7436, 7847, 6967, 7525, 6910, 7895; new in the list: 7852, 7864, 7868, 7871, 7899.
