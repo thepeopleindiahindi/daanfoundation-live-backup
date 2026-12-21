@@ -1256,3 +1256,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: both HTTP 200, old photo 0 (JSON-LD too), og:image and twitter:image = logo, visible text, title, meta, canonical, robots same; 375/1366 overflow 0, JS errors 0; share images of the other posts unchanged; guard 0; PHP 8.1/8.2 lint clean, md5 live = repo.
 - Found, not changed: the old photo 6918 is still the featured image of 6997 (/ration-kit-distribution-volunteers/), so it shows there and on its card: /news/page/8/, /category/blog/page/8/ and 7 tag pages. Checked 208 URLs.
 - Backups: server ~/backups-daan/d081b-20261221/ (db, posts.json, seo-fixes.php), PC daan-backups/d081b-20261221/.
+
+### 2026-12-21, night (window: thinking) — last part of D-081 checked (41663df)
+- Checked read-only: 6919, 6978 and 6997 at their normal URLs; result in the reply to the owner. Decision: yes to the ration kit photo (Media 7791) as the featured image of 6997, so the old photo with a child's face leaves the cards and lists too.
+- After that the execution window has no open order. Programming window stays pending until the owner writes "programming shuru"; then write a new prompt (the "Trust box" label is already done, 57 of 57).
