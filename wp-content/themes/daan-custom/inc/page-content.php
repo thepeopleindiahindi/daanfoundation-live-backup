@@ -638,7 +638,7 @@ function daan_get_page_data( $slug ) {
 
 		'ramadan' => array(
 			'title'         => 'Donate Iftar in India This Ramadan',
-			'subtitle'      => 'Give Iftar kits to fasting people in need in Amroha, Uttar Pradesh. Each kit is given as the person\'s own, after Asr at our Community Kitchen.',
+			'subtitle'      => 'In Ramadan, you can share iftar with a fasting person in need. Each Iftar kit is given with respect, as the person\'s own, after Asr at our Community Kitchen in Amroha, Uttar Pradesh.',
 			'gradient'      => 'from-violet-600 to-purple-700',
 			'image'         => '/images/hero-p-ramadan-iftar.webp',
 			'default_cause' => 'ramadan-iftar',
@@ -653,10 +653,10 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Iftar Donation in India: What, Where, When and How Much',
 					'paragraphs' => array(
-						'What: an Iftar donation with Daan Foundation pays for one Iftar kit, meant for a fasting person in need: ' . rtrim( $iftar_items, '.' ) . '.',
+						'What: your Iftar donation provides one Iftar kit, meant for a fasting person in need: ' . rtrim( $iftar_items, '.' ) . '.',
 						'Where: at our Community Kitchen in Amroha, Uttar Pradesh. The same kitchen serves 100–120 people every day of the year.',
 						'When: every day of Ramadan, after Asr. Ramadan 2027 is expected to begin around February 2027, depending on the moon sighting. If you give before Ramadan, your kits are kept for Ramadan 2027.',
-						'How much: one Iftar kit is ' . $iftar_price . '. You can give one kit or many; the total is worked out for you.',
+						'How much: one Iftar kit is ' . $iftar_price . '. You can give one kit or as many as you wish; the total is worked out for you.',
 						'How: choose the number of kits above and pay by UPI. We accept donations only from within India.',
 					),
 				),
@@ -679,7 +679,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Ration Kits This Ramadan',
 					'paragraphs' => array(
-						'Alongside Iftar, you can give ration kits for poor families (Ration Kit Donation page). Iftar and ration kits are separate donations.',
+						'If you wish, you can also give a ration kit to a family in need, so that they can cook at home (Ration Kit Donation page). Iftar and ration kits are separate donations.',
 					)
 				),
 				array(
@@ -687,7 +687,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'A Journey Built on Compassion & Trust',
 					'paragraphs' => array(
 						'Daan Foundation was born during the blessed month of Ramadan in 2020, emerging from a simple yet powerful humanitarian vision: to provide Iftar meals to those in need. What began as a modest 15-day plan to distribute meals during the holy month has grown into a year-round mission serving families across Amroha. The founders, driven by the spirit of Ramadan, started with a small group of volunteers and limited resources, but their unwavering commitment and the community\'s overwhelming response turned this temporary initiative into a permanent institution of service.',
-						'Today, Daan Foundation stands as a testament to what can be achieved when faith meets action. From that first Ramadan, serving a handful of people each evening, we have expanded to provide not just iftar meals but comprehensive support including a daily Community Kitchen (outside Ramadan), ration kits and winter aid. The seed planted in Ramadan 2020 has grown into a tree of compassion that shelters many families.'
+						'From that first Ramadan, when we served a handful of people each evening, our work has slowly grown. Today it includes iftar in Ramadan, a daily Community Kitchen outside Ramadan, ration kits and winter help. We are grateful to every person who has made this possible.'
 					)
 				),
 				array(
@@ -695,7 +695,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Early Days',
 					'paragraphs' => array(
 						'In the early days, the founders worked without an office, operating from their homes and personal vehicles. They would prepare food in their own kitchens, pack it, and drive to distribution points to serve those in need. There was no infrastructure, no funding, and no certainty — only faith and the burning desire to help others during the blessed month.',
-						'Despite these humble beginnings, the quality and consistency of the service quickly earned the trust of the community. People began donating food, money, and their time. Local businesses offered support. Within weeks, what had started as a small iftar distribution had become a community-wide movement. The founders realised that this was not just a Ramadan project but a calling to serve humanity throughout the year.'
+						'People around us saw the work and began to help. They gave food, money and their time, and local businesses offered support. The founders understood that people needed this help all year, not only in Ramadan.'
 					)
 				),
 				array(
@@ -703,15 +703,15 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Ramadan — A Month of Compassion',
 					'paragraphs' => array(
 						'Ramadan is the holiest month in the Islamic calendar, a time of fasting, prayer, reflection, and heightened charity. During this month, Muslims fast from dawn to sunset, experiencing hunger and thirst to develop empathy for the less fortunate. It is a month of mercy in which the Prophet ﷺ was at his most generous (Sahih al-Bukhari 6), and the act of feeding a fasting person carries immense spiritual merit.',
-						'The Prophet Muhammad (peace be upon him) said: "Whoever gives food to a fasting person to break his fast will have the same reward as him, without the fasting person\'s reward being reduced in the slightest." (Jami\' at-Tirmidhi 807, graded Sahih) This beautiful teaching inspires our donors to contribute generously during Ramadan, ensuring that those who are fasting can break their fast with a nutritious meal provided with love and respect.'
+						'The Prophet Muhammad (peace be upon him) said: "Whoever gives food to a fasting person to break his fast will have the same reward as him, without the fasting person\'s reward being reduced in the slightest." (Jami\' at-Tirmidhi 807, graded Sahih) Many of our donors give iftar with this hadith in mind. Each kit is meant for a fasting person and is given with respect.'
 					)
 				),
 				array(
 					'type'    => 'text',
 					'heading' => 'Iftar Distribution Since 2020',
 					'paragraphs' => array(
-						'Since 2020, Daan Foundation has distributed iftar every evening during Ramadan. During Ramadan, we serve iftar to 200–300 people every day. Our iftar distribution serves daily wage labourers, homeless individuals, orphans, widows, elderly persons, disabled persons, low-income families, students, rickshaw pullers, and construction workers.',
-						'Our volunteers ensure that every person receives their kit with a smile and a greeting of "Ramadan Mubarak," making the distribution a truly compassionate experience.'
+						'Since 2020, Daan Foundation has distributed iftar every evening during Ramadan. During Ramadan, we serve iftar to 200–300 people every day. Those who come include daily wage labourers, rickshaw pullers, construction workers, students, elderly people and families with little income.',
+						'Our volunteers hand over each kit with a smile and a "Ramadan Mubarak".'
 					)
 				),
 				array(
@@ -737,31 +737,31 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Community Kitchen',
 					'paragraphs' => array(
-						'Building on the iftar distribution, we established our year-round Community Kitchen that continues the spirit of Ramadan every single day. The kitchen serves free, nutritious meals to anyone in need, 365 days a year, with the same love and dedication that characterised our first Ramadan distribution. Today it feeds 100–120 people every day, and many more on special days and occasions.',
-						'The Community Kitchen embodies the Ramadan spirit of generosity throughout the year, ensuring that the hunger-alleviating work that began in the holy month never stops. Each meal costs just ₹60, making every contribution a meaningful investment in human dignity.'
+						'The same care continues after Ramadan. Our Community Kitchen serves a free, freshly cooked meal to 100–120 people in need every day outside Ramadan, and many more on special days and occasions. During Ramadan the kitchen is closed, and we serve iftar in its place.',
+						'With ' . $meal . ', you can give one person a full meal, served with respect.'
 					)
 				),
 				array(
 					'type'    => 'text',
 					'heading' => 'Food Without Discrimination',
 					'paragraphs' => array(
-						'At Daan Foundation, we serve all community members without any discrimination of caste, creed, religion, gender, or background. Our iftar distributions and Community Kitchen are open to everyone who is in need. We believe that hunger knows no religion, and neither should compassion.',
-						'Our volunteers come from various backgrounds and faiths, united by the common goal of serving humanity. This spirit of unity and inclusivity is the true essence of Ramadan and the core value of Daan Foundation.'
+						'At Daan Foundation, we serve all community members without any discrimination of caste, creed, religion, gender, or background. Our iftar distributions and Community Kitchen are open to everyone who is in need. Hunger has no religion, and everyone in need is welcome.',
+						'Our volunteers come from different backgrounds and faiths, and serve together.'
 					)
 				),
 				array(
 					'type'    => 'text',
 					'heading' => 'The Spirit of Charity in Ramadan',
 					'paragraphs' => array(
-						'The Prophet Muhammad (peace be upon him) was the most generous of people, and his generosity increased during Ramadan when Angel Jibreel would review the Qur\'an with him each night. The Prophet was "more generous than the blowing wind" during this blessed month (Sahih al-Bukhari 6; Sahih Muslim 2308). This tradition of heightened generosity during Ramadan is one that Daan Foundation strives to embody and facilitate for our donors.',
-						'By donating through Daan Foundation during Ramadan, you are continuing a blessed tradition that dates back to the Prophet himself. Your contributions ensure that the blessings of Ramadan reach those who need them most, creating a chain of generosity that uplifts entire communities.'
+						'The Prophet Muhammad (peace be upon him) was the most generous of people, and his generosity increased during Ramadan when Angel Jibreel would review the Qur\'an with him each night. The Prophet was "more generous than the blowing wind" during this blessed month (Sahih al-Bukhari 6; Sahih Muslim 2308).',
+						'Ramadan is a time when many people wish to give a little more. If you would like to share iftar with a fasting person in need, we will be glad to serve it on your behalf.'
 					)
 				),
 				array(
 					'type'    => 'faq',
 					'heading' => 'Iftar Donation: Frequently Asked Questions',
 					'items'   => array(
-						array( 'q' => 'How much does one Iftar kit cost?', 'a' => 'One Iftar kit is ' . $iftar_price . '. You can give as many kits as you like.' ),
+						array( 'q' => 'How much is one Iftar kit?', 'a' => 'One Iftar kit is ' . $iftar_price . '. You can give as many kits as you like.' ),
 						array( 'q' => 'What is in the Iftar kit?', 'a' => $iftar_items ),
 						array( 'q' => 'Where and when are Iftar kits given?', 'a' => 'At our Community Kitchen in Amroha, Uttar Pradesh, after Asr during Ramadan. Each kit is given to the person as their own, and people may take it home. We do not provide Sehri.' ),
 						array( 'q' => 'Is an Iftar kit Fidyah or Fitrana?', 'a' => 'No. An Iftar kit is not Fidyah or Fitrana.' ),
@@ -795,8 +795,8 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'        => 'cta',
-					'heading'     => 'Continue the Legacy of Ramadan',
-					'description' => 'Support our Ramadan iftar distribution and Community Kitchen. Your contribution continues the blessed tradition of feeding those in need.',
+					'heading'     => 'Share Iftar in Ramadan',
+					'description' => 'You can give iftar to a fasting person in need. Whatever you are able to give is received with thanks.',
 					'button_text' => 'Donate for Ramadan',
 					'button_url'  => $kit_iftar_url,
 				),

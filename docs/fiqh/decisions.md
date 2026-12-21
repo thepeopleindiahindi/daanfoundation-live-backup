@@ -291,3 +291,10 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - The D-074, D-076 and D-078 sentences stay. Cart page is named "Your Donation", URL /cart/. /ramadan/ is only a draft: reports/tone-2026-12-21/RAMADAN-DRAFT.md.
 - D-077 part B is CLOSED (owner, same day): nothing from docs/fiqh/d077-list-2026-12-21.md goes live, also not its guard rule. Do not touch the Zakat, Sadaqah, Fitrana, Fidya, Kaffarah and Bank Interest pages and articles.
 - Rollback: ~/backups-daan/d079-20261221/ (files.tgz = the 11 changed files, db.sql.gz).
+
+## D-080 (owner, 2026-12-21): /ramadan/ in the soft donation tone, live
+- The 16 changes of reports/tone-2026-12-21/RAMADAN-DRAFT.md, with "In Ramadan, you can share iftar..." and the heading "Share Iftar in Ramadan". Hadith, Qur'an, prices, title, meta, photos and the D-074/D-076 sentences unchanged. The kitchen is not called "365 days a year" (closed in Ramadan).
+
+## D-071 (owner, 2026-12-19; done 2026-12-21): "Trust box" label and share images
+- The label "Trust box" is not shown to visitors; the registration/receipt text stays. Do not write the label in new articles.
+- Share image (Rank Math Facebook/Twitter meta only, never on the page) = a real photo of the subject from the media library, no face, no AI/stock. No fitting photo = the logo stays.

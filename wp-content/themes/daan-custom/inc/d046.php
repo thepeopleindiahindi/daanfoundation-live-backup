@@ -287,7 +287,7 @@ add_shortcode( 'daan_rules', function ( $atts ) {
 	} elseif ( 'kitchen' === $a['type'] ) {
 		$r = array( 'One meal costs ' . daan_d046_money( 'daan_meal_price', 60 ) . '.', 'During Ramadan the Community Kitchen is closed; we serve iftar to fasting people instead.', 'Meals are cooked and served in Amroha, Uttar Pradesh.' );
 	} else {
-		$r = array( 'One Iftar kit costs ' . daan_d046_money( 'daan_iftar_kit_price', 91 ) . '. You can give any number of kits.', 'Iftar is handed out after Asr during Ramadan at our Community Kitchen in Amroha; people may take it home.', 'We do not provide Sehri.', 'Kits given before Ramadan are kept for the coming Ramadan.' );
+		$r = array( 'One Iftar kit is ' . daan_d046_money( 'daan_iftar_kit_price', 91 ) . '. You can give any number of kits.', 'Iftar is handed out after Asr during Ramadan at our Community Kitchen in Amroha; people may take it home.', 'We do not provide Sehri.', 'Kits given before Ramadan are kept for the coming Ramadan.' );
 	}
 	return daan_d046_list( array_merge( $r, $common ), false );
 } );

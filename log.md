@@ -1217,3 +1217,12 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-21, night (window: thinking) — owner: programming window work pending, execution window first
 - PENDING (do not start until the owner says so): text fixes of the 7 articles 7841, 7842, 7843, 7845, 7846, 7847, 7853, and the article template/validator without the "Trust box" label. The full prompt is in the thinking window's reply of 2026-12-21 ("Prompt 2: Programming window"); first item is 7853 (swallowing, health).
 - Now: only the execution window, D-080 (/ramadan/ draft live) and D-071 (label in all 57 posts, also the 7, because nobody else is editing them now; share images).
+
+### 2026-12-21, night (window: execution) — D-080 /ramadan/ live, D-071 label and share images
+- D-080 done (live): 16 changes on /ramadan/ (inc/page-content.php) + first Rules line (inc/d046.php, also shown on the iftar product). No. 10 was written as "every day outside Ramadan" in one sentence, because the site filter (d043.php) would have added "outside Ramadan" a second time.
+- D-071 A done (live): label "Trust box" removed in 50 posts (first 7637 and 7897, then 48), only where modified time and text were still as in the backup. post_modified NOT changed. NOTE for the programming window: local copies of these 50 posts are old now; read the live text before the next save. Not touched, label still there: 7841, 7842, 7843, 7845, 7846, 7847, 7853 (the prompt said so; the thinking window log says also these 7: owner to decide).
+- D-071 B done (live): share image for 39 posts: ration photo 7791 in 15, iftar photo 5796 (g8.jpg, 400x250, banner "Ramadan 2024") in 24. Zoomed: no face.
+- Logo stays on 25 posts. Kitchen, 19: 6528, 6534, 6539, 6541, 6544, 7786, 7798, 7800, 7802, 7803, 7804, 7805, 7842, 7847, 7852, 7864, 7868, 7871, 7899 (every kitchen photo in the library shows faces). Other subjects, 6: 6767, 6768, 6986, 7437, 7447, 7448.
+- Verified at plain URLs: /ramadan/ 3 times HTTP 200, "365 days" 0; all 102 posts HTTP 200, JSON-LD valid, title/canonical/robots same, no new photo on any page; every og:image 200. 18 browser runs: overflow 0, JS errors 0. Guard 0. PHP 8.1/8.2 lint clean, md5 live = repo.
+- Open: a kitchen photo without a face, and a larger iftar photo without a face. Older share images with faces were not part of this job: 6530, 6536, 6919, 6967, 6978, 6997, 7431, 7436.
+- Backups: server ~/backups-daan/d080-d071-20261221/ (db, posts.json, social-meta.json, 2 theme files), PC daan-backups/d080-d071-20261221/.
