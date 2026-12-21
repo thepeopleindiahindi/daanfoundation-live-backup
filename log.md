@@ -1271,3 +1271,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Written in CLAUDE.md, decisions.md (D-082), memory and the programming window's CLAUDE.md.
 - Cancelled by it: the pending text fixes of 7 articles, and the 60-day refresh of old articles. If the Mon/Thu refresh cron still runs in the execution window, it has to be stopped there (short prompt given; not checked from here).
 - Kept: 6997 featured image (8d94f92) and everything done until today. No open order in the execution window except the cron check.
+
+### 2026-12-21, night (window: thinking) — 6997 photo checked (8d94f92)
+- Checked read-only on 6997, /news/page/8/ and /category/blog/page/8/ for the old photo; result in the reply to the owner. The execution window has only the refresh-cron check left (D-082).
+- Open: owner's yes or no for the one line in 7853.
