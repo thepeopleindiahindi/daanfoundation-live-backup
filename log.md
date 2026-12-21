@@ -987,3 +987,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: Thursday 24 Dec kitchen video; hold switch ON if blankets are not distributed in time (order 7872 is Completed).
 - Open / next: 28 Dec: next 7 posts + script for the 31 Dec video.
 - Risks / notes: "delivered" mail for lihaf/blanket goes automatically 48 hours after Completed.
+
+### 2026-12-21, later (window: thinking, social media)
+- Done: owner rule: phone number off social media as far as possible (added to SOCIAL-PLAN.md rules). Wednesday 23 Dec lihaf post replaced with a cropped photo without the number; the two old entries moved to Drafts (not deleted). Number removed from three ready replies in the Hub.
+- Verified: Scheduled list 14 entries, both 23 Dec entries use the new photo.
+- Open / next: the number still shows on the published 19 Dec lihaf post (both accounts) and in the Facebook Page contact info; owner to decide.
