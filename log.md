@@ -1191,3 +1191,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: the suggested rule, tried in Python on saved copies of the live pages, hits 17 of 169 items, exactly these pages and articles (/fidya/ has no hit); 0 on the other 152.
 - Open: owner's yes to sections 1-9, and the decisions in section 12 (Iftar FAQ on /zakat/, post 6919, JSON-LD of 6946, articles to the programming window). D-079 (tone) has not been received in this window.
 - Risks: switch the guard rule on only after the wording is changed, or it mails every hit.
+
+### 2026-12-21, night (window: thinking) — D-077 part B stopped by the owner
+- Owner: the Zakat and similar pages are closed causes; that work was not asked for. The only order is the donation wording (no buying/selling words) on the live site. D-077 part B was the thinking window's own proposal.
+- Decision: D-077 part B on hold, nothing goes live; list kept (commit 2905089). Not to be raised again unless the owner asks.
+- Fact for later: these pages are closed for donations but still open on the live site (/zakat/, /sadaqah/, /bank-interest/ give 200).
+- Next: D-079 (tone) only, given as one complete prompt.
