@@ -1053,3 +1053,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified read-only: live file md5 = repo (2e53c60a...), 7911 untouched (mail times unchanged) and its card has "Send receipt again" and the WhatsApp button, 7912 in trash, webhook no error, site 200. Commit 1ec6a61 is on backup. Accepted.
 - Decision: the e-mail on the receipt page is to be partly hidden (first 2 letters + domain), because group members can open the receipt link. Prompt given; run after the guard prompt.
 - Open: 7911 receipt again by the owner in Telegram (/order 7911); guard prompt; sheet SECRET (still not in wp-config.php).
+
+### 2026-12-21, evening (window: execution) — "Daan guard" mail: false alarm and daily repeat fixed
+- Done (live): inc/d047-guard.php. (1) Rule "figure": "two meals a day" is not a hit when the same sentence has "dhaba" and none of we / our / us / Daan / Community Kitchen; everything else in the rules is unchanged. (2) Mail: a hit that was not in the last mail goes the same day; unchanged hits at most once in 7 days; 0 hits no mail. Memory: option daan_guard_mailed (no autoload; place + rule + word + sentence as shown in the mail, first 160 characters), written only when the mail went. daan_guard_run( false ) never mails and never changes it. Article 7871 not changed.
+- Verified: scripts/tests/daan-guard-test.php 25 of 25 on PHP 8.1 and 8.2, 24 of 24 on the live code (mail-block probed first, option put back). Live md5 fbf93223dae81de00a40a8c09453862f = repo. "Last updated" on the 6 money pages still 18 December (p9.php does not look at this file).
+- Live run daan_guard_run( false ): 1 hit, not 0. The 7871 false alarm is gone; new hit post 7895, rule "preferred", word "customer": "The family collects it like any customer." Not changed, reported to the owner.
+- Open / next: owner decides on 7895 (change the word in the article, or an exception). Until then the run at 03:30 IST sends one mail about it, then at most one in 7 days.
+- Backups: server ~/backups-daan/guard-20261221/, PC daan-backups/guard-20261221/.

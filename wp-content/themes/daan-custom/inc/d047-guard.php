@@ -3,8 +3,8 @@
  * D-047 Daily guard (READ-ONLY). Scans user-facing text for:
  * foreign-donation / SENSITIVE words, country names, not-running programmes shown as running (D-045),
  * known false figures, 80G/12A claims, donor-facing shop words (PREFERRED_WORDS).
- * Clean -> silent. Hits -> one mail to DAAN_OT_ALERT_TO (same address as cron heartbeat) + log line.
- * Never writes to posts/options except its own last-run option. Runs daily via WP-Cron (server cron hits wp-cron).
+ * Clean -> silent. New hits -> mail to DAAN_OT_ALERT_TO (same address as cron heartbeat); unchanged hits -> at most one mail in 7 days. Log line on every run.
+ * Never writes to posts/options except its own options (daan_guard_last, daan_guard_mailed). Runs daily via WP-Cron (server cron hits wp-cron).
  * Manual run: wp eval 'print_r( daan_guard_run( false ) );'
  *
  * @package daan-custom
@@ -67,6 +67,14 @@ function daan_guard_mail_regex() {
 	return '/(alhamdu ?lillah|insha.?allah|in sha.?allah|may allah accept|by the grace of allah|jazak.?allah|may allah reward|ameen)/i';
 }
 
+/** "two meals a day" about a local dhaba, not about us (owner, 2026-12-21): the phrase is masked (same length), the rest of the sentence is still checked. */
+function daan_guard_figure_text( $sentence ) {
+	if ( ! preg_match( '/\bdhabas?\b/iu', $sentence ) || preg_match( '/\b(we|ours?|us|daan|community kitchens?)\b/iu', $sentence ) ) {
+		return $sentence;
+	}
+	return preg_replace( '/two meals a day/iu', '----------------', $sentence );
+}
+
 /** Scan one text. Returns list of [rule, word, snippet]. */
 function daan_guard_scan_text( $text, $only = null, $skip = array() ) {
 	if ( ! is_string( $text ) || '' === trim( $text ) ) {
@@ -81,7 +89,7 @@ function daan_guard_scan_text( $text, $only = null, $skip = array() ) {
 			if ( ( null !== $only && ! in_array( $rule, $only, true ) ) || in_array( $rule, $skip, true ) ) {
 				continue;
 			}
-			if ( preg_match( $r[0], $s, $m ) && ! preg_match( $r[1], $s ) && ! daan_guard_allowed( $s ) ) {
+			if ( preg_match( $r[0], 'figure' === $rule ? daan_guard_figure_text( $s ) : $s, $m ) && ! preg_match( $r[1], $s ) && ! daan_guard_allowed( $s ) ) {
 				$out[] = array( $rule, $m[0], mb_substr( $s, 0, 160 ) );
 			}
 		}
@@ -89,7 +97,43 @@ function daan_guard_scan_text( $text, $only = null, $skip = array() ) {
 	return $out;
 }
 
-/** Full read-only run. $send = mail on hits. Returns array of hits. */
+/** One hit = place + rule + word + sentence (as shown in the mail). */
+function daan_guard_hit_key( $h ) {
+	return md5( $h[0] . '|' . $h[1] . '|' . $h[2] . '|' . $h[3] );
+}
+
+/** Mails when a hit was not in the last mail, or 7 days after the last mail. Remembered only when the mail really went. True = sent. */
+function daan_guard_mail( $hits, $now ) {
+	if ( ! $hits || ! defined( 'DAAN_OT_ALERT_TO' ) ) {
+		return false;
+	}
+	$last = (array) get_option( 'daan_guard_mailed', array() );
+	$seen = (array) ( $last['hits'] ?? array() );
+	$new  = array();
+	$old  = array();
+	foreach ( $hits as $h ) {
+		if ( in_array( daan_guard_hit_key( $h ), $seen, true ) ) {
+			$old[] = $h;
+		} else {
+			$new[] = $h;
+		}
+	}
+	// One hour less than 7 days: the daily cron never starts at exactly the same second.
+	if ( ! $new && $now - (int) ( $last['time'] ?? 0 ) < 7 * DAY_IN_SECONDS - HOUR_IN_SECONDS ) {
+		return false;
+	}
+	$rows = '';
+	foreach ( array_slice( array_merge( $new, $old ), 0, 100 ) as $h ) { // new ones first
+		$rows .= '<tr><td>' . esc_html( $h[0] ) . '</td><td>' . esc_html( $h[1] ) . '</td><td><b>' . esc_html( $h[2] ) . '</b></td><td>' . esc_html( $h[3] ) . '</td></tr>';
+	}
+	$ok = wp_mail( DAAN_OT_ALERT_TO, 'Daan guard: ' . count( $hits ) . ' text hit(s) to check – daanfoundation.in', '<p style="font-family:Arial,sans-serif">Daily read-only scan found text that breaks site rules (India-only D-046, Future Projects D-045, figures, 80G, donor words). Nothing was changed. New since the last mail: ' . count( $new ) . '.</p><table border="1" cellpadding="4" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px"><tr><th>Where</th><th>Rule</th><th>Word</th><th>Sentence</th></tr>' . $rows . '</table>', array( 'Content-Type: text/html; charset=UTF-8' ) );
+	if ( $ok ) {
+		update_option( 'daan_guard_mailed', array( 'time' => $now, 'hits' => array_map( 'daan_guard_hit_key', $hits ) ), false );
+	}
+	return (bool) $ok;
+}
+
+/** Full read-only run. $send = mail (new hits, or 7 days after the last mail). Returns array of hits. */
 function daan_guard_run( $send = true ) {
 	global $wpdb;
 	$hits = array();
@@ -182,12 +226,8 @@ function daan_guard_run( $send = true ) {
 	$line = gmdate( 'c' ) . ' hits=' . count( $hits ) . ( $hits ? ' ' . implode( '; ', array_map( function ( $h ) { return $h[0] . ' [' . $h[1] . '] ' . $h[2]; }, array_slice( $hits, 0, 30 ) ) ) : '' ) . "\n";
 	@file_put_contents( $home . '/daan-guard.log', $line, FILE_APPEND ); // phpcs:ignore
 	update_option( 'daan_guard_last', array( 'time' => time(), 'hits' => count( $hits ) ), false );
-	if ( $send && $hits && defined( 'DAAN_OT_ALERT_TO' ) ) {
-		$rows = '';
-		foreach ( array_slice( $hits, 0, 100 ) as $h ) {
-			$rows .= '<tr><td>' . esc_html( $h[0] ) . '</td><td>' . esc_html( $h[1] ) . '</td><td><b>' . esc_html( $h[2] ) . '</b></td><td>' . esc_html( $h[3] ) . '</td></tr>';
-		}
-		wp_mail( DAAN_OT_ALERT_TO, 'Daan guard: ' . count( $hits ) . ' text hit(s) to check – daanfoundation.in', '<p style="font-family:Arial,sans-serif">Daily read-only scan found text that breaks site rules (India-only D-046, Future Projects D-045, figures, 80G, donor words). Nothing was changed.</p><table border="1" cellpadding="4" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px"><tr><th>Where</th><th>Rule</th><th>Word</th><th>Sentence</th></tr>' . $rows . '</table>', array( 'Content-Type: text/html; charset=UTF-8' ) );
+	if ( $send ) {
+		daan_guard_mail( $hits, time() );
 	}
 	return $hits;
 }
