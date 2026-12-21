@@ -298,3 +298,7 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ## D-071 (owner, 2026-12-19; done 2026-12-21): "Trust box" label and share images
 - The label "Trust box" is not shown to visitors; the registration/receipt text stays. Do not write the label in new articles.
 - Share image (Rank Math Facebook/Twitter meta only, never on the page) = a real photo of the subject from the media library, no face, no AI/stock. No fitting photo = the logo stays.
+
+## D-081 (owner, 2026-12-21): kitchen share image, no children's faces in share images
+- Kitchen articles share media 7942 (hot rice served from the pot, hands only). Ration = 7791, iftar = 5796 (D-071).
+- Zakat, Fidya, Kaffarah, Fitrana and Qurbani articles are not touched: the 6 with the logo keep the logo.

@@ -1239,3 +1239,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ### 2026-12-21, night (window: thinking) — photo rule: team faces are allowed
 - Owner: a face of our own team member, or of the owner, may show in photos. Recipients and children stay without a face; if it is not known who a person is, ask the owner. Written in CLAUDE.md, memory, photo-store INDEX.md and SOCIAL-PLAN.
+
+### 2026-12-21, night (window: execution) — D-081 kitchen share image
+- Done (live), Rank Math Facebook/Twitter image meta only: new media 7942 (community-kitchen-amroha-serving-rice-share.jpg, 1200x630, zoomed: no face) on the 19 kitchen posts that had the logo and on 6530, 6536, 7436; ration photo 7791 on 6997; iftar photo 5796 on 6967 and 7431 (their old photo iftaar-distribution.jpg shows parts of children's faces).
+- Not touched, reported: 6919 and 6978 (Zakat, Kaffarah): their share image zakat-distribution-drive-community-kitchen-1.jpg shows a boy's face. The 6 logo posts (6767, 6768, 6986, 7437, 7447, 7448) keep the logo.
+- Verified on all 102 posts: HTTP 200, og:image and twitter:image 200, JSON-LD valid, title/description/canonical/robots same, number of photos on the page same. Guard 0. No text, featured image or old media changed.
+- Backups: server ~/backups-daan/d081-20261221/ (db, social-meta.tsv), PC daan-backups/d081-20261221/.
