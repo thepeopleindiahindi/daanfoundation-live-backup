@@ -1180,3 +1180,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Checked read-only at the plain URLs: Terms 20.2, 28.4, 30, /why-transparency/, ration hub and ration product (results in the reply to the owner; new text live).
 - D-077 part A is done (10-minute page cache). Part B (before/after list for the old head pages) was never pasted in the execution window; prompt given again.
 - Open: owner's answer on the website cost inside ₹60, ₹91, ₹450, ₹300.
+
+### 2026-12-21, night (window: thinking) — tone order (PLAN.md) reviewed, goes to the execution window as D-079
+- The owner pasted the tone order here; nothing built from this window. Plan accepted, with additions: hub "Where" line without "in India" (no India-wide delivery claim), the D-078 commitment line in the Rules must stay, cart page slug to be checked after the rename, all file changes in one deploy with an immediate cache purge.
+- D-077 part B (list only) comes after D-079. The programming window has finished the five kitchen articles and the 6910 excerpt (its own log entry; not checked here yet).
