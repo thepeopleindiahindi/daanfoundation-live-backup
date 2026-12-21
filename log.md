@@ -1265,3 +1265,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): 6997 featured image 6918 -> 7791; the owner's alt set for this post only (daan_p3_alts() in inc/seo-p3.php), so the media alt and the 9 other posts with this photo stay the same. The content did not have the old photo. Share image, text, title, meta, post_modified unchanged.
 - Verified: old photo 0 on 208 URLs (6997, /news/, /category/blog/, all tag pages, all posts, pages and products); 375/1366 overflow 0, JS errors 0; JSON-LD valid; guard 0; PHP 8.1/8.2 lint clean, md5 live = repo.
 - Backups: server ~/backups-daan/d081c-20261221/, PC daan-backups/d081c-20261221/.
+
+### 2026-12-21, night (window: thinking) — strong rule D-082: old content stays as it is
+- Owner: a new strategy or wording counts from the next day and only for new content; SEO articles, titles and meta are never touched by a polish, unless the owner says so in the order.
+- Written in CLAUDE.md, decisions.md (D-082), memory and the programming window's CLAUDE.md.
+- Cancelled by it: the pending text fixes of 7 articles, and the 60-day refresh of old articles. If the Mon/Thu refresh cron still runs in the execution window, it has to be stopped there (short prompt given; not checked from here).
+- Kept: 6997 featured image (8d94f92) and everything done until today. No open order in the execution window except the cron check.

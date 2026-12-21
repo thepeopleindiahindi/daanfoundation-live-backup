@@ -292,6 +292,13 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-077 part B is CLOSED (owner, same day): nothing from docs/fiqh/d077-list-2026-12-21.md goes live, also not its guard rule. Do not touch the Zakat, Sadaqah, Fitrana, Fidya, Kaffarah and Bank Interest pages and articles.
 - Rollback: ~/backups-daan/d079-20261221/ (files.tgz = the 11 changed files, db.sql.gz).
 
+## D-082 (owner, 2026-12-21): old content is not changed unless the owner says so
+- A new strategy, wording or polish counts from the next day, for new content only. Everything published until then stays.
+- SEO articles, titles, meta, focus keywords, slugs: never touched by a polish or a language change.
+- Exception only when the owner names the old content in the order. A wrong fact in old content: report in one line, change nothing.
+- The refresh of old articles (60-day rule, refresh cron) is off. The changes already made up to 2026-12-21 stay.
+- The pending text fixes of 7841, 7842, 7843, 7845, 7846, 7847, 7853 are cancelled by this rule.
+
 ## D-080 (owner, 2026-12-21): /ramadan/ in the soft donation tone, live
 - The 16 changes of reports/tone-2026-12-21/RAMADAN-DRAFT.md, with "In Ramadan, you can share iftar..." and the heading "Share Iftar in Ramadan". Hadith, Qur'an, prices, title, meta, photos and the D-074/D-076 sentences unchanged. The kitchen is not called "365 days a year" (closed in Ramadan).
 
