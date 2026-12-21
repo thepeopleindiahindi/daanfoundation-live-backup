@@ -1024,3 +1024,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: owner tests the buttons; then move 7910 to trash. Sheet SECRET not typed yet. Salts and DB password rotation still open (new salts: press "Connect the bot" again).
 - Later: button path run on the live server with test order 7910 (mails blocked): Not received, Payment received and a second press ("Already done") all right; group message and WhatsApp text changed each time; donor mails would have gone once each. The presses were run from the server, not by a person in Telegram. 7910 is in trash and its group message says the test is finished.
 - Open / next: sheet SECRET by the owner (line 101), then check the sheet connection. Hostinger showed a Cloudflare human check in Chrome; the owner must pass it.
+
+### 2026-12-21, evening (window: thinking) — role correction and handover to the execution window
+- Owner: the thinking window decides, writes prompts and analyses reports; the execution window does all code and live work. From now on the alerts work goes to the execution window by prompt. Social media posting stays here (owner's exception of 19-20 Dec).
+- Handover state: daan-alerts 1.0.1 live and active, Telegram connected; sheet waits for the SECRET on wp-config.php line 101 (owner types it).
+- For the execution window: sheet connection check and one test row; rotate salts, UPQ_LINK_SECRET and the DB password (owner's yes needed; then set the webhook again); unfinished-form leads later.
