@@ -1124,3 +1124,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - "Last updated": 21 December on the ration hub, ration product and Community Kitchen (their text changed); still 18 December on the winter, blanket and lihaf pages.
 - Not changed, owner decides: /zakat/ (page-content.php line 31, "each person receives a full plate of food") was not in the list; articles 7432 (website costs, "equivalent or better item"), 7436, 7847, 7852, 7864, 7868, 7871, 7899 ("a full plate").
 - Backups: server ~/backups-daan/d076-20261221/, PC daan-backups/d076-20261221/.
+
+### 2026-12-21, night (window: programming) — D-074: seven articles aligned with the new Terms
+- Done (live, REST, only the given sentences): 7432 (transport only, 3 places; "one of equivalent value or weight"), 7436 and 7847 ("a full meal, about two plates of food"), 6967, 7525 (sentence, plus "We cannot confirm the fast of every person, and we do not turn anyone away." once in the visible FAQ and once in the FAQ schema), 6910 (2 sentences), 7895 ("like anyone else").
+- Verified: HTTP 200 on 7 of 7; new text present, old text 0 on fresh and normal URL; JSON-LD valid; title, slug and excerpt unchanged. Guard text rules of inc/d047-guard.php run locally on the 7 posts: 7895 "customer" before, 0 after. The full server guard was not run from this window.
+- For the future: the article validator now blocks the old wording (D074_RULES in daan_autopublisher.py, folder d:/SEO Claude/News Daan SEO), and its CLAUDE.md has the rules.
+- Backups: d:/SEO Claude/News Daan SEO/backups/d074-2026-12-21/ (7 files).
+- Open: "each person gets/receives a full plate" is still live in articles #15, #20, #25, #30 and #35; the excerpt of 6910 still says "every rupee reaches a fasting family". Not in the prompt, not changed.
+- Owner to confirm: the ration kit price covers only the kit and transport (open point of the D-074 check).
