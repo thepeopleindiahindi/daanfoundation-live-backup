@@ -1151,3 +1151,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Decided: yes for 7852, 7864, 7868, 7871, 7899 (kitchen "full plate") and the excerpt of 6910. 7637 and 7649: no change; "reaches a fasting person" was not found in their live text, and "full plate" there is the Iftar biryani.
 - 7432 stays: "the price includes transport" is true. The website cost is told in Terms 28.4 and /why-transparency/ (D-078, still to be run).
 - Open: owner logs in to WordPress for the sitemap of article #38; owner's answer on the website cost inside ₹60, ₹91, ₹450, ₹300 (if yes for Iftar, 6967 "real per-person cost of ingredients and preparation" must change too).
+
+### 2026-12-21, night (window: execution) — D-078: fixed price of the ration kit; cache of /why-transparency/
+- Done (live): Terms 693: new 28.4 (anchor #ration-kit-price), one sentence at the end of 20.2 and of 30 (post_content and _elementor_data); /why-transparency/ paragraph (inc/page-content.php); first Rules line on the ration hub and product (inc/d046.php, price from the setting).
+- D-077 part A: its prompt did not reach this window; done from the log entry. The old page at the normal URL was the 10-minute page cache; it had renewed by itself at 19:09 IST. The D-076 report said all cached pages were new, but /why-transparency/ had not been checked at its normal URL.
+- New: the page cache CAN be cleared at once: one web request that answers with the header "X-LiteSpeed-Purge: *" (small temporary PHP file in the web root, called once and deleted; it now gives 404). wp-cli "litespeed_purge_all" does nothing here. This corrects the older note "no purge here".
+- Verified at the normal URLs, no login, 3 times each: Terms, /why-transparency/, /our-work/why-transparency/, ration hub, ration product: new text 1, old 0. In the Terms only 20.2, 28 and 30 differ; 51 of 51 links. 4 pages at 375/768/1366: overflow 0, JS errors 0. JSON-LD valid, title and meta unchanged. Guard 0 hits. PHP 8.1/8.2 lint clean; md5 live = repo. No order since D-076.
+- Open: D-077 rest (wording of the closed religious-head pages, before/after list for the owner) not received here. Owner to say if the fixed-price rule also holds for the meal, Iftar, lihaf and blanket.
+- Backups: server ~/backups-daan/d078-20261221/, PC daan-backups/d078-20261221/.

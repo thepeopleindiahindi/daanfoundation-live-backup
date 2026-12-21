@@ -283,7 +283,7 @@ add_shortcode( 'daan_rules', function ( $atts ) {
 	$a = shortcode_atts( array( 'type' => 'iftar' ), $atts );
 	$common = array( 'Donations are accepted only from donors in India, by Indian UPI.', 'Every confirmed donation gets a receipt by email.' . ( is_page( 'ramadan' ) ? ' Daan Foundation is not registered under Section 80G.' : '' ) ); // Survey 2026-12-14: 80G only in Terms (/ramadan/ untouched)
 	if ( 'ration' === $a['type'] ) {
-		$r = array( 'One ration kit costs ' . daan_d046_money( 'daan_kit_price', 1536 ) . ' and is for one family.', 'Every kit follows the same list of 18 essential items. If an item is not available, it may be replaced with one of equivalent value or weight, and the weight may vary by up to 10%.', 'You can give any number of kits; the total is worked out for you.', 'Kits are packed in Amroha and given to families in need as their own.' );
+		$r = array( 'For ' . daan_d046_money( 'daan_kit_price', 1536 ) . ', we commit to deliver one complete ration kit of 18 items, about 18 kg in total, to one family in need.', 'Every kit follows the same list of 18 essential items. If an item is not available, it may be replaced with one of equivalent value or weight, and the weight may vary by up to 10%.', 'You can give any number of kits; the total is worked out for you.', 'Kits are packed in Amroha and given to families in need as their own.' );
 	} elseif ( 'kitchen' === $a['type'] ) {
 		$r = array( 'One meal costs ' . daan_d046_money( 'daan_meal_price', 60 ) . '.', 'During Ramadan the Community Kitchen is closed; we serve iftar to fasting people instead.', 'Meals are cooked and served in Amroha, Uttar Pradesh.' );
 	} else {

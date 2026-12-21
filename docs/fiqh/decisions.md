@@ -278,3 +278,9 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Terms: 20.2 Winter Relief is a named cause (lihaf and blankets); 32 and 33 name "Where Most Needed" and "General Donation" instead of "unrestricted" funds, direct equipment and wages may be part of a named cause; 35 refund request within 2 days of the donation and before the work begins. /refund-policy/ unchanged.
 - Articles not changed.
 - Rollback: ~/backups-daan/d076-20261221/ (5 theme files, 693/7357/6806 content, 693-elementor.json, modified.txt), then delete the transient daan_d055_terms_version.
+
+## D-078 — Ration kit: fixed price, commitment is the complete kit (owner, 2026-12-21; live 2026-12-21)
+- The price (setting daan_kit_price, now ₹1,536) is a fixed amount for the complete kit: 18 items, about 18 kg, delivered to a family in need. It also covers packing, transport and related running costs, such as the website (Terms 28.4; exceptions named in 20.2 and 30).
+- For the ration kit this cancels the line in D-074 and D-076 that running and website costs come only from Where Most Needed / General Donation. For the other causes that line stays.
+- Pages: "including transport" stays; do not write "website costs" next to the price again. Rules line on the hub and product: "we commit to deliver one complete ration kit". /why-transparency/ says the same as 28.4.
+- Rollback: ~/backups-daan/d078-20261221/ (d046.php, page-content.php, 693-content.html, 693-elementor.json), then delete the transient daan_d055_terms_version.

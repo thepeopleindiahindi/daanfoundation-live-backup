@@ -2056,7 +2056,7 @@ function daan_get_page_data( $slug ) {
 				array( // D-076
 					'type'    => 'shortcode',
 					'heading' => '',
-					'code'    => '<div class="prose max-w-none"><p class="text-gray-700 leading-relaxed mb-3">How these costs are met: when you choose a named cause, your donation is used only for that cause and the direct cost of carrying it out, such as buying, cooking, packing and delivery. Website, payment, office and other general running costs are met from &quot;Where Most Needed&quot; and &quot;General Donation&quot; contributions. See our <a href="' . esc_url( home_url( '/terms-conditions/#30-operational-expenses-policy' ) ) . '" style="color:#C2410C;text-decoration:underline;">Terms, section 30</a>.</p></div>',
+					'code'    => '<div class="prose max-w-none"><p class="text-gray-700 leading-relaxed mb-3">How these costs are met: when you choose a named cause, your donation is used only for that cause and the direct cost of carrying it out, such as buying, cooking, packing and delivery. Website, payment, office and other general running costs are met from &quot;Where Most Needed&quot; and &quot;General Donation&quot; contributions. The ration kit has a fixed price: we commit to deliver the complete kit, and the price also covers packing, transport and related running costs, such as our website. See our <a href="' . esc_url( home_url( '/terms-conditions/#30-operational-expenses-policy' ) ) . '" style="color:#C2410C;text-decoration:underline;">Terms, section 30</a>.</p></div>',
 				),
 				array(
 					'type'    => 'text',
