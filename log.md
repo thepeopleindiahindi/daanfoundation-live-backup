@@ -1280,3 +1280,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Checked: the Mon/Thu refresh of old articles was already off. No scheduled job in this session, no cloud scheduled task, no refresh job in WP-Cron or Windows Task Scheduler. Nothing had to be stopped; nothing changed on the site.
 - Found: the weekly read-only check (Mon 12:13) is also not scheduled any more (it was a job of the session). Not set up again; owner to say yes.
 - Not visible from here: jobs held by another open Claude window; the hPanel cron list.
+
+### 2026-12-21, night (window: thinking) — weekly check moved to the thinking window
+- Execution window: the refresh schedule of old articles does not run anywhere it can see; the weekly read-only check had also stopped.
+- Decision: no new cron. The read-only check of the last 7 days' new articles is done here every Monday after the social posts, first on 2026-12-28. Nothing is changed by it. This also replaces the ~9 January schedule renewal.
+- Execution window: no open order.
