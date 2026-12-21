@@ -230,7 +230,7 @@ add_shortcode( 'daan_hub_steps', function ( $atts ) {
 			array( 'Confirmation and receipt', 'Once your payment is confirmed, you receive a receipt by email showing our PAN.' ),
 			array( 'Reserved for Ramadan', 'If you give before Ramadan, your kits are reserved for Ramadan 2027 (expected around February 2027, by moon sighting).' ),
 			array( 'Cooked in Amroha', 'During Ramadan, the iftar is prepared fresh at our Community Kitchen in Amroha, Uttar Pradesh.' ),
-			array( 'Handed out after Asr', 'Each kit is given to a fasting person as their own, after Asr. People may take it home. During Ramadan we serve iftar to 200–300 people every day.' ),
+			array( 'Handed out after Asr', 'Each kit is meant for a fasting person and is given to the recipient as their own, after Asr. People may take it home. During Ramadan we serve iftar to 200–300 people every day.' ),
 		);
 		$img = '<figure style="margin:18px 0 0;"><img src="/images/hero-r27-768.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w" sizes="(max-width: 768px) 100vw, 720px" width="768" height="432" loading="lazy" decoding="async" alt="A boy holding an iftar kit and a food container from Daan Foundation\'s Community Kitchen" style="width:100%;height:auto;border-radius:14px;"><figcaption style="font-size:0.85rem;color:#64748B;margin-top:6px;">Iftar from our Community Kitchen in Amroha.</figcaption></figure>';
 	} else {

@@ -74,7 +74,7 @@ function daan_p2_data( $k ) {
 			),
 			'faq'   => array(
 				array( 'What is a ration kit?', 'A ration kit is a set of dry food and household items for a family. Our kit has ' . $n . ' essential items: ' . $items . '. It is packed in Amroha and given to a family in need.' ),
-				array( 'Rashan kit kitne ka hai?', 'One complete ration kit is ' . $kit . ', including transport and our website costs.' ),
+				array( 'Rashan kit kitne ka hai?', 'One complete ration kit is ' . $kit . ', including transport.' ),
 				array( 'Rashan kit me kya kya milta hai?', $n . ' essential items: ' . $items . '. The full list with quantities is on this page.' ),
 				array( 'Rashan kit kaise de?', 'Open the Ration Kit page, choose how many kits, and pay by UPI. We deliver each kit to a family in need.' ),
 				array( 'Where does Daan Foundation work?', 'Our ration kits and our Community Kitchen are based in Amroha, Uttar Pradesh, India.' ),
@@ -96,7 +96,7 @@ function daan_p2_data( $k ) {
 			),
 			'faq'   => array(
 				array( 'How do I donate a ration kit online?', 'Choose the number of kits on this page, press Donate and pay by Indian UPI. You receive a receipt by email.' ),
-				array( 'How much is one ration kit?', 'One ration kit is ' . $kit . ', including transport and our website costs.' ),
+				array( 'How much is one ration kit?', 'One ration kit is ' . $kit . ', including transport.' ),
 				array( 'What is in the ration kit?', $n . ' essential items (' . $groups['weight'] . '): ' . $items . '.' ),
 				array( 'Who receives the ration kit?', 'A family in need. Kits are given according to need, and the family receives the kit as their own.' ),
 				array( 'What is the best way to donate food?', 'A ration kit gives a family dry food to cook at home. A meal at our Community Kitchen gives one person a hot meal for ' . $meal . '. You can choose either.' ),

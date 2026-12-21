@@ -711,7 +711,7 @@ function daan_seo27_ration_pairs() {
 function daan_ration_hinglish_pairs() {
 	$kit = daan_seo27_money( 'daan_kit_price', 1536 );
 	return array(
-		array( 'Rashan kit kitne ka hai?', 'One complete ration kit is ' . $kit . ', including transport and our website costs.' ),
+		array( 'Rashan kit kitne ka hai?', 'One complete ration kit is ' . $kit . ', including transport.' ),
 		array( 'Rashan kit me kya kya milta hai?', '18 essential items: aata, chawal, five dals, kala chana, aaloo, refined oil, cheeni, namak, haldi, lal mirch, dhaniya, garam masala, chai patti and surf. The full list with quantities is on this page.' ),
 		array( 'Rashan kit kaise de?', 'Open the Ration Kit page, choose how many kits, and pay by UPI. We deliver each kit to a family in need.' ),
 	);

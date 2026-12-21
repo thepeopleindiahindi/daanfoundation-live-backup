@@ -270,3 +270,11 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - /winter-appeal/: photo section "Lihaf distribution in Amroha" (media 7915, 7917, 7919). /product/lihaf-daan/: 7916 and 7918 added at the end of the gallery. Hero, main photo and old gallery unchanged.
 - They show a lihaf, not a blanket: never on /product/blanket-daan/, no claim about blankets and no number.
 - Code: inc/d075.php (new), functions.php. Rollback: remove its require; set _product_image_gallery of 7653 back to 7814,7813,7783,7784,7785.
+
+## D-076 — Other pages brought in line with the Terms of D-074 (owner, 2026-12-21; live 2026-12-21)
+- Ration kit price: "including transport" only (no "our website costs"). Rules: same list of 18 items; an item may be replaced with one of equivalent value or weight; weight may vary by up to 10%.
+- Kitchen: "a full meal, about two plates of food". The Iftar kit keeps "Veg Biryani (full plate)". Iftar: a kit is "meant for" a fasting person and given to the recipient as their own.
+- /where-most-needed/ and /why-transparency/ say how running costs are met (Terms, section 30).
+- Terms: 20.2 Winter Relief is a named cause (lihaf and blankets); 32 and 33 name "Where Most Needed" and "General Donation" instead of "unrestricted" funds, direct equipment and wages may be part of a named cause; 35 refund request within 2 days of the donation and before the work begins. /refund-policy/ unchanged.
+- Articles not changed.
+- Rollback: ~/backups-daan/d076-20261221/ (5 theme files, 693/7357/6806 content, 693-elementor.json, modified.txt), then delete the transient daan_d055_terms_version.

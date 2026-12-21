@@ -30,7 +30,7 @@ function daan_get_page_data( $slug ) {
 	// Core texts, the same wording on every page (docs/fiqh/decisions.md D-007 to D-010).
 	$zakat_use   = 'Your Zakat is given only to eligible Muslim recipients, and always in a way that makes them its owner. In our Community Kitchen, meals are not served at a shared table: each person receives a full plate of food, or has their own container filled, and takes it as their own. Zakat is never used for staff salaries, gas, packing, rent, transport or any other running cost.';
 	$zakat_who   = 'Zakat can be given only to a Muslim who is genuinely in need, meaning someone who does not own wealth equal to the Nisab beyond their basic needs, and who is not from the family of the Prophet ﷺ (Sayyid / Banu Hashim). Being a widow, an orphan or elderly does not by itself make a person eligible; they must also be in need.';
-	$kitchen_use = 'In our Community Kitchen, meals are not served at a shared table: each person receives a full plate of food, or has their own container filled, and takes it as their own.';
+	$kitchen_use = 'In our Community Kitchen, meals are not served at a shared table: each person receives a full meal, about two plates of food, or has their own container filled, and takes it as their own.';
 	$all_welcome = 'Our kitchen serves everyone in need and turns no one away. Meals for those who are not eligible for Zakat are funded from Sadaqah and general donations, never from Zakat. Zakat is kept in a separate account.';
 	// Iftar kit price and items: settings in plugin daan-order-tools (D-012). ₹91 iftar is never the ₹90 Fitrana rate.
 	$iftar_price = '₹' . number_format( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
@@ -38,7 +38,7 @@ function daan_get_page_data( $slug ) {
 	$kit_iftar_url = function_exists( 'daan_kit_url' ) ? daan_kit_url( 'iftar' ) : '/product/ramadan-iftar/';
 	$iftar_kit   = 'Each Iftar kit is ' . $iftar_price . '. ' . rtrim( $iftar_items, '.' ) . '. Iftar kits are handed out at our Community Kitchen after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.';
 	// D-048 A-3 (owner text, verbatim; price from the setting).
-	$honest_giving = 'Every ' . $iftar_price . ' you give becomes one Iftar kit, delivered to a fasting person in need.'; // D-054
+	$honest_giving = 'Every ' . $iftar_price . ' you give becomes one Iftar kit, meant for a fasting person in need.'; // D-054
 	$iftar_zakat = 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s property. However, we request that you give for Iftar as Sadaqah rather than Zakat. Our Iftar programme is generally funded by Sadaqah, so that it can reach as many fasting people as possible.';
 	$scholar     = 'This page gives general information based on Hanafi fiqh, with reference to rulings of Darul Uloom Deoband. It is not a fatwa. For your own situation, please consult a qualified mufti.';
 
@@ -99,7 +99,7 @@ function daan_get_page_data( $slug ) {
 					'paragraphs' => array(
 						'At Daan Foundation, we believe that how food is served is just as important as the food itself. Every meal is presented with care and respect, served on clean utensils in a dignified manner that honours the person receiving it. We never forget that the individuals we serve are our brothers and sisters, and they deserve nothing less than the utmost respect and compassion.',
 						'Our volunteers are trained to serve with a smile, to make eye contact, and to treat every recipient with the warmth and dignity they deserve. This approach has created an atmosphere of trust and mutual respect that sets our Community Kitchen apart from traditional food distribution programmes.',
-						'We do not seat people at a shared table. Each person receives a full plate, or has their own container filled, and takes the food as their own.'
+						'We do not seat people at a shared table. Each person receives a full meal, about two plates of food, or has their own container filled, and takes the food as their own.'
 					)
 				),
 				array(
@@ -224,7 +224,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'grid',
 					'heading' => 'How Daan Foundation Uses Zakat',
 					'items'   => array(
-						array( 'icon' => 'utensils', 'title' => 'Community Kitchen', 'desc' => 'A full plate of food handed to each eligible person as their own' ),
+						array( 'icon' => 'utensils', 'title' => 'Community Kitchen', 'desc' => 'A full meal handed to each eligible person as their own' ),
 						array( 'icon' => 'moon', 'title' => 'Iftar Kits', 'desc' => 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s own; we request Sadaqah for iftar' ),
 						array( 'icon' => 'package', 'title' => 'Ration Kits', 'desc' => 'Kits go to families based on need and are not kept separately by head; which head you give under is your decision (see About this Ration Kit)' ),
 					)
@@ -653,7 +653,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Iftar Donation in India: What, Where, When and How Much',
 					'paragraphs' => array(
-						'What: an Iftar donation with Daan Foundation pays for one Iftar kit for a fasting person in need: ' . rtrim( $iftar_items, '.' ) . '.',
+						'What: an Iftar donation with Daan Foundation pays for one Iftar kit, meant for a fasting person in need: ' . rtrim( $iftar_items, '.' ) . '.',
 						'Where: at our Community Kitchen in Amroha, Uttar Pradesh. The same kitchen serves 100–120 people every day of the year.',
 						'When: every day of Ramadan, after Asr. Ramadan 2027 is expected to begin around February 2027, depending on the moon sighting. If you give before Ramadan, your kits are kept for Ramadan 2027.',
 						'How much: one Iftar kit is ' . $iftar_price . '. You can give one kit or many; the total is worked out for you.',
@@ -954,7 +954,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Community Kitchen',
 					'paragraphs' => array(
-						'A significant portion of this fund supports our Community Kitchen, which feeds 100–120 people in need every day in Amroha, and many more on special days and occasions. Your donation helps us maintain this vital service daily, ensuring that no one in our community goes hungry. Each meal costs just ₹60, and every contribution translates directly into nourishment for someone in need.',
+						'A significant portion of this fund supports our Community Kitchen, which feeds 100–120 people in need every day in Amroha, and many more on special days and occasions. Your donation helps us maintain this vital service daily, ensuring that no one in our community goes hungry. A Community Kitchen meal costs ₹60. Contributions here may also support our other work and our essential running costs, as our Terms explain.',
 						'The Community Kitchen serves all community members without discrimination, welcoming everyone with dignity and respect. Whether it is a daily wage labourer who earned nothing today, a widow struggling to feed her children, or an elderly person living alone, our kitchen is a reliable source of warmth and nourishment.'
 					)
 				),
@@ -2052,6 +2052,11 @@ function daan_get_page_data( $slug ) {
 						'Documentation, accountability, and transparency systems',
 						'Emergency response arrangements during crises',
 					)
+				),
+				array( // D-076
+					'type'    => 'shortcode',
+					'heading' => '',
+					'code'    => '<div class="prose max-w-none"><p class="text-gray-700 leading-relaxed mb-3">How these costs are met: when you choose a named cause, your donation is used only for that cause and the direct cost of carrying it out, such as buying, cooking, packing and delivery. Website, payment, office and other general running costs are met from &quot;Where Most Needed&quot; and &quot;General Donation&quot; contributions. See our <a href="' . esc_url( home_url( '/terms-conditions/#30-operational-expenses-policy' ) ) . '" style="color:#C2410C;text-decoration:underline;">Terms, section 30</a>.</p></div>',
 				),
 				array(
 					'type'    => 'text',
