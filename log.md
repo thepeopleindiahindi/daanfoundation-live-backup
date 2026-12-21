@@ -1236,3 +1236,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Made: a 1200x630 crop of the owner's kitchen photo 02 (rice served from the pot, hands only, no face, light improved): d:/claude/daan-social/photo-store/2026-12-18-kitchen/web/. No new photo is needed from the owner for the kitchen posts.
 - Prompt D-081 given (share image only): 19 kitchen posts, and a check of the 8 older posts whose share image shows faces.
 - After D-081 the execution window has no open order. Pending by the owner's word: programming window (7 articles, template). Wanted later: a large iftar photo without a face (can wait until Ramadan 2027).
+
+### 2026-12-21, night (window: thinking) — photo rule: team faces are allowed
+- Owner: a face of our own team member, or of the owner, may show in photos. Recipients and children stay without a face; if it is not known who a person is, ask the owner. Written in CLAUDE.md, memory, photo-store INDEX.md and SOCIAL-PLAN.
