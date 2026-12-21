@@ -1175,3 +1175,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Validator in d:/SEO Claude/News Daan SEO: new articles are stopped for "donation buys" and "packed in Amroha".
 - Open: main pages, titles/meta and donor mails are only a draft with before/after: reports/tone-2026-12-21/PLAN.md. Waits for the owner's yes, then theme + plugin deploy. The line "₹1,536 buys one complete ration kit" (inc/seo-p2.php) is still live until then. Post 7763 FAQ 1 (meta daan_faq) needs wp-cli.
 - Backups: d:/SEO Claude/News Daan SEO/backups/buywords-2026-12-21/.
+
+### 2026-12-21, night (window: thinking) — D-078 report checked
+- Checked read-only at the plain URLs: Terms 20.2, 28.4, 30, /why-transparency/, ration hub and ration product (results in the reply to the owner; new text live).
+- D-077 part A is done (10-minute page cache). Part B (before/after list for the old head pages) was never pasted in the execution window; prompt given again.
+- Open: owner's answer on the website cost inside ₹60, ₹91, ₹450, ₹300.
