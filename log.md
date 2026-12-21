@@ -1029,3 +1029,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner: the thinking window decides, writes prompts and analyses reports; the execution window does all code and live work. From now on the alerts work goes to the execution window by prompt. Social media posting stays here (owner's exception of 19-20 Dec).
 - Handover state: daan-alerts 1.0.1 live and active, Telegram connected; sheet waits for the SECRET on wp-config.php line 101 (owner types it).
 - For the execution window: sheet connection check and one test row; rotate salts, UPQ_LINK_SECRET and the DB password (owner's yes needed; then set the webhook again); unfinished-form leads later.
+
+### 2026-12-21, 18:20 (window: thinking) — donation 7911: donor says no receipt (read-only check)
+- Found: paid through the Telegram button at 17:58:22; status Completed; "Completed order" mail with the receipt link accepted by smtp.gmail.com at 17:58:26, no retry, no SMTP error. The Telegram route is not the cause. The address is a valid gmail.com form; whether the donor typed it right is not known. A bounce would only be in the foundation's sending mailbox, which Claude cannot see.
+- Owner actions: look in the sending mailbox (Sent + "Address not found"), ask the donor for spam and the right address.
+- Next: prompt to the execution window: receipt link in the WhatsApp "Payment received" text, and a "Send receipt again" button.
+- Rule from the owner: log, memory/MD and commit after every command (added to CLAUDE.md).

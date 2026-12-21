@@ -84,6 +84,8 @@ Copilot subagents split page-building by concern: `page-coordinator` orchestrate
 
 ## Daily work log — `log.md` (owner rule, 23 Oct 2026)
 
+**Owner rule, 21 Dec 2026:** update `log.md` (and the memory or MD file concerned), commit and push to `backup` main after EVERY command, not only at the end of the day.
+
 At the end of every working day (and before closing any session in which work was done), append that day's entry to `log.md` in the repo root. This applies to every Claude window on this project: the thinking window and each execution window. Never overwrite or rewrite earlier days; only append (if an entry for today already exists, extend it). Format:
 
 ```
