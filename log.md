@@ -1159,3 +1159,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified at the normal URLs, no login, 3 times each: Terms, /why-transparency/, /our-work/why-transparency/, ration hub, ration product: new text 1, old 0. In the Terms only 20.2, 28 and 30 differ; 51 of 51 links. 4 pages at 375/768/1366: overflow 0, JS errors 0. JSON-LD valid, title and meta unchanged. Guard 0 hits. PHP 8.1/8.2 lint clean; md5 live = repo. No order since D-076.
 - Open: D-077 rest (wording of the closed religious-head pages, before/after list for the owner) not received here. Owner to say if the fixed-price rule also holds for the meal, Iftar, lihaf and blanket.
 - Backups: server ~/backups-daan/d078-20261221/, PC daan-backups/d078-20261221/.
+
+### 2026-12-21, night (window: programming) — D-074/D-078: five kitchen articles, excerpt of 6910, validator
+- Done (live, REST): 7852, 7864, 7868, 7871 ("gets") and 7899 ("receives") = articles #15, #20, #25, #30, #35: "a full meal, about two plates of food". 6910 excerpt: "explains the use of iftar donations". Its meta description did not have the old sentence, not changed.
+- 7637 and 7649 not touched. 7432 not touched ("the price includes transport" stays).
+- Verified: 6 of 6 HTTP 200; the 5 new sentences live 1 time, old 0; the excerpt is correct in the REST output (the article page does not show it); title, slug and other text unchanged; JSON-LD valid.
+- Validator and CLAUDE.md in d:/SEO Claude/News Daan SEO corrected to D-078: the kit price also covers the website cost; articles must not say that the price is only kit and transport, or that website costs come from elsewhere. The earlier rule there ("never website cost") was wrong and is replaced.
+- Closes both open points of the previous programming entry (full plate / excerpt, kit price).
+- Backups: d:/SEO Claude/News Daan SEO/backups/d074b-2026-12-21/.
