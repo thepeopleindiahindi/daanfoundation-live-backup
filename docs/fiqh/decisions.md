@@ -303,3 +303,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Kitchen articles share media 7942 (hot rice served from the pot, hands only). Ration = 7791, iftar = 5796 (D-071).
 - Zakat, Fidya, Kaffarah, Fitrana and Qurbani articles are not touched: the 6 with the logo keep the logo.
 - Last part (owner, same day): 6919 and 6978 show media 7942 on the page (featured, and in the content of 6919) and share the logo (rule in inc/seo-fixes.php; Rank Math would otherwise share the featured photo). The old photo 6918 stays in the library.
+- 6997 (owner, same day): featured image is the ration photo 7791, with its own alt in inc/seo-p3.php. The old photo 6918 is now on no live page; it stays in the library.

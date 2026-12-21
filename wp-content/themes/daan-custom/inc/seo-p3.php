@@ -17,6 +17,7 @@ function daan_p3_alts() {
 		'garibon-ko-razai' => 'Ek lihaf lapet kar rakha hua, sardi me baantne ke liye taiyar', // 7785
 		'blanket-donation-for-poor' => 'A thick lihaf (quilt) folded on the floor, showing how much cotton filling it holds', // 7762, media 7784
 		'donate-blanket-online'     => 'Thick cotton-filled lihaf (quilt), folded and ready to be given to a family in winter', // 7763, media 7784
+		'ration-kit-distribution-volunteers' => "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha", // 6997, media 7791 (D-081)
 		'rashan-kit-daan' => 'अमरोहा में हमारे दफ़्तर में पैक की गई राशन किटें, पीछे राशन किट वितरण कार्यक्रम का बैनर',
 	);
 }

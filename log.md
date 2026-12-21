@@ -1260,3 +1260,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-21, night (window: thinking) — last part of D-081 checked (41663df)
 - Checked read-only: 6919, 6978 and 6997 at their normal URLs; result in the reply to the owner. Decision: yes to the ration kit photo (Media 7791) as the featured image of 6997, so the old photo with a child's face leaves the cards and lists too.
 - After that the execution window has no open order. Programming window stays pending until the owner writes "programming shuru"; then write a new prompt (the "Trust box" label is already done, 57 of 57).
+
+### 2026-12-21, night (window: execution) — D-081: 6997 featured image
+- Done (live): 6997 featured image 6918 -> 7791; the owner's alt set for this post only (daan_p3_alts() in inc/seo-p3.php), so the media alt and the 9 other posts with this photo stay the same. The content did not have the old photo. Share image, text, title, meta, post_modified unchanged.
+- Verified: old photo 0 on 208 URLs (6997, /news/, /category/blog/, all tag pages, all posts, pages and products); 375/1366 overflow 0, JS errors 0; JSON-LD valid; guard 0; PHP 8.1/8.2 lint clean, md5 live = repo.
+- Backups: server ~/backups-daan/d081c-20261221/, PC daan-backups/d081c-20261221/.
