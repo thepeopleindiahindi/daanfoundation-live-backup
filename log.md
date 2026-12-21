@@ -980,3 +980,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: 9 other closed product URLs still 301 to home; text of 20 other pages same before and after; product sitemap +1 URL (this one); main pages 200, checkout with an item 200; guard 1 hit, the old one (7871). No order, no donor mail.
 - Risks / notes: "Last updated" on the money pages (inc/p9.php) comes from file times, so any upload of donation-stepper.php and similar files changes that date without a content change. It moved to 21 December for some minutes; the old file times were put back and it shows 18 December again.
 - Backups: server ~/backups-daan/d073-20261220/, PC daan-backups/d073-20261220/. Screenshots: reports/d073-20261220/ (local).
+
+## 2026-12-21 (window: thinking, social media)
+- Done: 7 posts for 21-27 Dec scheduled at 19:00 on Instagram + Facebook (14 entries) through Meta Business Suite; 4 new text cards made in daan-social/2-taiyar/2026-12-21; Hub statuses updated. D-072 report checked against live (file hash same as repo, mail texts, test orders in trash). Prompt B rewritten: restore only product page 6812 as it was, donation hold unchanged. Donor information mail text written for the owner, who will send it manually.
+- Verified: Scheduled list shows 14 rows with full captions, right dates and 19:00. 19 Dec posts: 0 comments on the five rows seen.
+- Owner actions: paste new Prompt B in the execution window; Thursday 24 Dec kitchen video; hold switch ON if blankets are not distributed in time (order 7872 is Completed).
+- Open / next: 28 Dec: next 7 posts + script for the 31 Dec video.
+- Risks / notes: "delivered" mail for lihaf/blanket goes automatically 48 hours after Completed.
