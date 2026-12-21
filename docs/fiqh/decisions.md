@@ -242,3 +242,15 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Only orders completed from 20 Dec 2026, 4:36 PM IST on (option daan_upd_winter_from, set once). Earlier orders keep 2/4/7 days and their old text, also if they are completed again.
 - Switch "Hold lihaf/blanket delivered mails" (default OFF) stops only the automatic delivered mail, for earlier orders too; after OFF it goes out on the next run. "Send update" buttons and "Pause updates" work as before.
 - The website must not promise 48 hours (no page text was changed).
+
+## D-073 — Owner opened only one page again: /product/fidyah-kaffarah/ (owner, 2026-12-20; live 2026-12-21)
+- Owner's words: "Fidya Kaffarah restore karo", for this one product page (6812) only. Exception to D-048, D-058b and D-060 for this URL alone; everything else in them stays.
+- Back as before D-048: owner's update text (D-039, word for word), "no longer accepting" notice, price ₹500, photo community-queue.jpg, meta description, index, product sitemap. Its 301 to home is removed from the server .htaccess (owner OK in the same order).
+- Donations stay on hold (daan_ot_fk_paused = yes). The D-048 purchase block is kept as a second lock: unticking the hold alone does not open donations; that needs a separate owner decision.
+- Shared parts stay as they are today: "Other ways to give" cards and the cause list have no Zakat/Sadaqah/Fitrana/bank interest; site-wide heading and hero styling is the current one.
+- Not changed: /fidya/, /kaffarah/, articles, product 5922, menu, footer, home, /donate/, Terms, mails. Links to this product inside articles still go where they went before.
+- Code: inc/fk-page.php (new), functions.php, inc/d048.php, inc/donation-stepper.php, woocommerce.php, inc/d047-guard.php (rule d060 skipped only for 6812 meta and fk-page.php), plugin daan-order-tools.php.
+- Rollback (server, B=~/backups-daan/d073-20261220, run in public_html):
+  1. Put the line `RewriteRule ^product/fidyah-kaffarah/?$ / [R=301,L]` back above the ration-kit-interest-money line in .htaccess (copy before the change: $B/htaccess.before). This alone closes the page.
+  2. Meta: `RFK_PACK=$B/rollback-20261221-065749.json RFK_MODE=apply RFK_SCOPE=all wp --skip-plugins --skip-themes eval-file ~/backups-daan/restore-fidya-kaffarah/db_restore.php`
+  3. Code: git revert the D-073 commit and upload the 6 changed files, or take them from $B/files.tgz; delete inc/fk-page.php last. Then flush the cache.

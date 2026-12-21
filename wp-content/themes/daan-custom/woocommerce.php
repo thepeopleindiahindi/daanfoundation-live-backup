@@ -37,7 +37,7 @@ if ( $daan_is_product && function_exists( 'daan_product_cause' ) ) {
         <aside class="lg:col-span-1 mt-8 lg:mt-0">
           <div class="lg:sticky lg:top-24 space-y-6">
             <?php if ( $daan_is_product && in_array( get_post_field( 'post_name', get_queried_object_id() ), array( 'lihaf-daan', 'blanket-daan' ), true ) ) : // D-053a / D-057: one donate form only (the one in the page) ?>
-            <?php elseif ( $daan_is_product && function_exists( 'daan_d048_is_closed' ) && daan_d048_is_closed( get_queried_object_id() ) ) : // D-048: closed cause, no amount widget ?>
+            <?php elseif ( $daan_is_product && function_exists( 'daan_d048_is_closed' ) && daan_d048_is_closed( get_queried_object_id() ) && ! daan_fk_page_open() ) : // D-048: closed cause, no amount widget ?>
               <?php echo daan_d048_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
             <?php else : ?>
             <?php get_template_part( 'template-parts/donation-sidebar' ); ?>

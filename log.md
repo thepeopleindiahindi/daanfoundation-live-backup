@@ -972,3 +972,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Earlier orders on the old timing: 1 (7801, blanket, last mail due 23 Dec 11:35). Blanket order 7872 is on-hold; it gets the new timing when completed.
 - Open / next: /lihaf-vs-blanket/ says the mail comes when the lihaf is "made and packed"; the new 24-hour mail says "packed ... ready for distribution". Not changed. Article 7871 guard hit for the programming window.
 - Risks / notes: the delivered mail goes out by itself 48 hours after Completed; if distribution is late, tick the hold switch first. Backups: server ~/backups-daan/d072-20261220/, PC daan-backups/d072-20261220/.
+
+## 2026-12-21 (window: execution, D-073)
+- Done (live): /product/fidyah-kaffarah/ (6812) open again as before D-048, only this page; donations still on hold. Details and rollback: docs/fiqh/decisions.md D-073.
+- Pack: restore.sh --dry-run only (no --apply). Row, terms, price, stock were already the same as the pack; only rank_math_description and rank_math_robots differed and were restored from it for 6812. The pack was not changed.
+- Verified: 200, no redirect; title, meta, robots, canonical, update text, notice, price and photo same as the pack's HTML; 360/375/768/1366 overflow 0, JS errors 0, no add-to-cart button; ?add-to-cart=6812 does not add it. Different from the old HTML: shared cards and cause list (today's list), heading and hero styling (D-067 and later).
+- Verified: 9 other closed product URLs still 301 to home; text of 20 other pages same before and after; product sitemap +1 URL (this one); main pages 200, checkout with an item 200; guard 1 hit, the old one (7871). No order, no donor mail.
+- Risks / notes: "Last updated" on the money pages (inc/p9.php) comes from file times, so any upload of donation-stepper.php and similar files changes that date without a content change. It moved to 21 December for some minutes; the old file times were put back and it shows 18 December again.
+- Backups: server ~/backups-daan/d073-20261220/, PC daan-backups/d073-20261220/. Screenshots: reports/d073-20261220/ (local).

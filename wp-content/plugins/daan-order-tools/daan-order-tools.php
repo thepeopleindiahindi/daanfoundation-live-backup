@@ -906,8 +906,8 @@ function daan_fk_is_product( $product ) {
 	return in_array( (int) $id, DAAN_OT_FK_PRODUCTS, true );
 }
 
-function daan_fk_notice_html() {
-	if ( function_exists( 'daan_current_work_box' ) ) {
+function daan_fk_notice_html( $original = false ) {
+	if ( ! $original && function_exists( 'daan_current_work_box' ) ) {
 		return daan_current_work_box(); // D-060
 	}
 	return '<div class="daan-fk-notice" role="status" style="border:2px solid #F59E0B;background:#FFFBEB;color:#78350F;border-radius:12px;padding:16px 20px;margin:16px 0;text-align:left;font-size:1rem;line-height:1.6;">'
@@ -965,7 +965,7 @@ add_action( 'woocommerce_store_api_checkout_update_order_from_request', function
 add_action( 'woocommerce_single_product_summary', function () {
 	global $product;
 	if ( daan_fk_paused() && $product && daan_fk_is_product( $product ) ) {
-		echo daan_fk_notice_html(); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo daan_fk_notice_html( function_exists( 'daan_fk_page_open' ) && daan_fk_page_open() ); // D-073: old notice on 6812 only. phpcs:ignore WordPress.Security.EscapeOutput
 	}
 }, 25 );
 

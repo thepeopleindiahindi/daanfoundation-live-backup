@@ -109,8 +109,9 @@ function daan_guard_run( $send = true ) {
 	}
 	$keys = "'rank_math_title','rank_math_description','rank_math_facebook_title','rank_math_facebook_description','rank_math_twitter_title','rank_math_twitter_description','_wp_attachment_image_alt'";
 	foreach ( $wpdb->get_results( "SELECT m.post_id, m.meta_key, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id WHERE m.meta_key IN ($keys) AND p.post_status NOT IN ('trash','auto-draft')" ) as $r ) {
+		$fk = 6812 === (int) $r->post_id ? array( 'd060' ) : array(); // D-073: this one page keeps its own old text.
 		$sk = ( in_array( (int) $r->post_id, $band, true ) || ( '_wp_attachment_image_alt' === $r->meta_key && daan_guard_band_only_image( (int) $r->post_id ) ) ) ? array( 'd048', 'd051', 'd058' ) : array();
-		$add( 'meta:' . $r->post_id . ' ' . $r->meta_key, $r->meta_value, $sk );
+		$add( 'meta:' . $r->post_id . ' ' . $r->meta_key, $r->meta_value, array_merge( $sk, $fk ) );
 	}
 	foreach ( $wpdb->get_results( "SELECT t.term_id, t.name, x.description FROM {$wpdb->terms} t JOIN {$wpdb->term_taxonomy} x ON x.term_id=t.term_id" ) as $t ) {
 		$add( 'term:' . $t->term_id, $t->name . '. ' . $t->description );
@@ -129,7 +130,7 @@ function daan_guard_run( $send = true ) {
 			}
 		}
 		// Theme strings also hold the closed pages' own data, so D-048/D-051 are checked on live pages below.
-		$add( 'theme:' . str_replace( get_template_directory() . '/', '', $f ), implode( '. ', $strs ), array( 'd048', 'd051', 'd058' ) );
+		$add( 'theme:' . str_replace( get_template_directory() . '/', '', $f ), implode( '. ', $strs ), 'fk-page.php' === basename( $f ) ? array( 'd048', 'd051', 'd058', 'd060' ) : array( 'd048', 'd051', 'd058' ) ); // D-073
 	}
 	// D-048-M: donor mail code (plugin, mu-plugin, theme mail templates/snippets).
 	$mail_files = array_merge(

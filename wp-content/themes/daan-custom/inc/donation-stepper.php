@@ -204,7 +204,7 @@ add_filter( 'the_content', function ( $content ) {
 }, 20 );
 add_action( 'woocommerce_before_single_product', function () {
 	if ( 'fidyah-kaffarah' === get_post_field( 'post_name', get_queried_object_id() ) ) {
-		echo do_shortcode( '[daan_fk_update]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo function_exists( 'daan_fk_update_original_html' ) ? daan_fk_update_original_html() : do_shortcode( '[daan_fk_update]' ); // D-073. phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 } );
 
@@ -332,6 +332,7 @@ function daan_product_hero( $id ) {
 		'ration-kit-interest-money' => array( $kit . ' per kit · Interest money goes only into ration kits', '/images/hero-p-interest-kit.webp', 'Packed ration kits ready for families' ),
 		'lihaf-daan'                => array( '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 ) . ' per lihaf · A warm cotton quilt for a family in winter', '/images/hero-p-lihaf-daan.webp', 'A thick lihaf (quilt) folded, showing its cotton filling' ), // D-053a: real lihaf photo (owner, 2026-12-15; media 7784, 4:3 crop)
 		'blanket-daan'              => array( '₹' . number_format_i18n( function_exists( 'daan_blanket_price' ) ? daan_blanket_price() : 450 ) . ' per blanket · A warm blanket for a person in need this winter', '/images/hero-p-winter-standee.webp', 'Winter Relief standee by Daan Foundation in Amroha, December 2026' ), // D-057: no photo yet
+		'fidyah-kaffarah'           => array( '', '/images/community-queue.jpg', '' ), // D-073: this page's photo as before D-048
 	);
 	$h = $map[ $slug ] ?? array( '', '/images/hero-p-ration-warehouse-crop.webp', '' );
 	return array( 'subtitle' => $h[0], 'image' => $h[1], 'alt' => $h[2] );

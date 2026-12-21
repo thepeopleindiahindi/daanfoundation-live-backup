@@ -240,6 +240,7 @@ require_once get_template_directory() . '/inc/d045.php';
 require_once get_template_directory() . '/inc/press.php'; // Phase 6: /press/ parts + Organization sameAs setting
 require_once get_template_directory() . '/inc/d046.php';
 require_once get_template_directory() . '/inc/d047-guard.php';
+require_once get_template_directory() . '/inc/fk-page.php'; // D-073: /product/fidyah-kaffarah/ only
 require_once get_template_directory() . '/inc/d048.php';
 require_once get_template_directory() . '/inc/d055.php'; // D-055: Terms consent
 require_once get_template_directory() . '/inc/survey-seo.php'; // Survey 2026-12-14: titles/meta without prices

@@ -61,7 +61,7 @@ function daan_d048_button() {
 
 // Product page of a closed cause: the site's existing WooCommerce info notice + a link to /donate/.
 add_action( 'woocommerce_single_product_summary', function () {
-	if ( daan_d048_is_closed( get_queried_object_id() ) ) {
+	if ( daan_d048_is_closed( get_queried_object_id() ) && ! daan_fk_page_open() ) { // D-073: not on /product/fidyah-kaffarah/
 		$daan_slug = get_post_field( 'post_name', get_queried_object_id() );
 		echo '<div class="woocommerce-info">' . esc_html( 'zakat' === $daan_slug ? DAAN_D048_ZAKAT_PAGE_NOTE : ( in_array( $daan_slug, array( 'ration-kit-interest-money', 'bank-interest' ), true ) ? DAAN_D058_NOTE : DAAN_D048_CLOSED_MSG ) ) . '</div>' . daan_d048_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
