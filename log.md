@@ -1073,3 +1073,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Hash: live = local file, md5 16874882f017f95ea4ae2ddb489989d4. Git stores this file with LF line ends, the server has CRLF, so the md5 of the git copy differs; the content is the same.
 - "Last updated" on the 6 money pages still 18 December.
 - Backups: server ~/backups-daan/receipt-20261221/, PC daan-backups/receipt-20261221/.
+
+### 2026-12-21, evening (window: thinking) — receipt e-mail masking checked (be5d836)
+- Verified read-only: live md5 = repo file; receipt of a real donation opens, full e-mail is not in the source, masked form shown; 7913 in trash. Accepted.
+- 7911: "Send receipt again" was used in Telegram by the team, the first real use of the new button.
+- Open: article 7895 "customer" (programming window, before 3:30 AM), sheet SECRET (owner), rotation of salts and DB password (owner's yes).
