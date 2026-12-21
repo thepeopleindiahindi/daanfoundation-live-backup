@@ -1065,3 +1065,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified read-only: live md5 = repo (fbf93223...); live scan gives 1 hit, post 7895 "like any customer"; post 7871 is no longer a hit. Accepted.
 - Decision: change the sentence in article 7895 to "The family collects it like anyone else." (programming window); no new exception in the guard. If not changed by 3:30 AM, one mail comes.
 - Next in the execution window: receipt page e-mail masking.
+
+### 2026-12-21, evening (window: execution) — receipt page: donor e-mail half hidden
+- Done (live): inc/snippets.php, new daan_receipt_mask_email(). The receipt shows the first 2 characters + "••••" + @domain (first 1 when there are 2 or fewer before the @). Same for donations with an order, for the old table wp_daan_donations, and in print. Only the shown text changed; the order's e-mail, the e-mail form and its check, link, key and mails are the same.
+- Verified live before and after the deploy: link with key, e-mail form (right and wrong address), old-table record, short address, print; 375 and 1366 px; 9 runs, 0 failed. Full address in the HTML source 0 times, overflow 0, JS errors 0, all other receipt text the same. Wrong address still gives no receipt.
+- Test data: order 7913 (TEST) in the trash; 2 TEST rows in wp_daan_donations deleted (the table was empty before and is empty again). Mail-block probed first; no mail sent.
+- Hash: live = local file, md5 16874882f017f95ea4ae2ddb489989d4. Git stores this file with LF line ends, the server has CRLF, so the md5 of the git copy differs; the content is the same.
+- "Last updated" on the 6 money pages still 18 December.
+- Backups: server ~/backups-daan/receipt-20261221/, PC daan-backups/receipt-20261221/.

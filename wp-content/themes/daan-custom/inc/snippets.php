@@ -620,6 +620,17 @@ function daan_receipt_url( $order ) {
     );
 }
 
+/** E-mail as shown on the receipt: ab••••@gmail.com. Display only (owner, 2026-12-21). */
+function daan_receipt_mask_email( $email ) {
+    $email = trim( (string) $email );
+    if ( '' === $email ) {
+        return '';
+    }
+    $at    = strrpos( $email, '@' );
+    $local = false === $at ? $email : substr( $email, 0, $at );
+    return mb_substr( $local, 0, mb_strlen( $local, 'UTF-8' ) > 2 ? 2 : 1, 'UTF-8' ) . '••••' . ( false === $at ? '' : substr( $email, $at ) );
+}
+
 function daan_receipt_client_ip() {
     // The server's own value: forwarded-IP headers can be set by the visitor and would dodge the limits.
     return isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
@@ -734,7 +745,7 @@ function daan_generate_donation_receipt_page() {
     header( 'X-Robots-Tag: noindex, nofollow' );
 
     $donor_name       = $record['name'];
-    $donor_email      = $record['email'];
+    $donor_email      = daan_receipt_mask_email( $record['email'] ); // the full address never reaches the page
     $donor_amount     = $record['amount'];
     $donor_cause      = $record['cause'];
     $donor_frequency  = $record['frequency'];
