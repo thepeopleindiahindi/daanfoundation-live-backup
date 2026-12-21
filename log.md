@@ -1145,3 +1145,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Prompt D-078 given: new Terms 28.4 (fixed price, what we commit to, website cost inside the price), exceptions in 20.2 and 30, /why-transparency/ paragraph, one commitment line on the ration hub and product. "including transport" stays (true).
 - Open: is it the same for the meal (₹60), Iftar (₹91), lihaf and blanket? Owner to say.
 - Seven articles are done by the programming window (f3faf77); not checked yet.
+
+### 2026-12-21, night (window: thinking) — seven articles checked (f3faf77)
+- Verified live, read-only: 7432, 7436, 7847, 6967, 7525, 6910, 7895 have the new wording; "website cost" and "like any customer" 0 on all.
+- Decided: yes for 7852, 7864, 7868, 7871, 7899 (kitchen "full plate") and the excerpt of 6910. 7637 and 7649: no change; "reaches a fasting person" was not found in their live text, and "full plate" there is the Iftar biryani.
+- 7432 stays: "the price includes transport" is true. The website cost is told in Terms 28.4 and /why-transparency/ (D-078, still to be run).
+- Open: owner logs in to WordPress for the sitemap of article #38; owner's answer on the website cost inside ₹60, ₹91, ₹450, ₹300 (if yes for Iftar, 6967 "real per-person cost of ingredients and preparation" must change too).
