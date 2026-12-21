@@ -1044,3 +1044,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: messages already in the group get the button only when they are redrawn; /order <number> sends a fresh one.
 - Risks / notes: the receipt link opens without a login or an e-mail check, and anybody in the Telegram group can open it from the WhatsApp button, so the group can see the donor's e-mail and city there. If a resend fails, mail-reliability.php also tries again by itself.
 - Backups and rollback: server ~/backups-daan/alerts110-20261221/, PC daan-backups/alerts110-20261221/ (daan-alerts.tgz = 1.0.1, database).
+
+### 2026-12-21, later (window: thinking) — "Daan guard" mail decided
+- Owner asked about the daily mail "1 text hit(s) to check". Cause: rule "figure" flags "two meals a day" (a wrong figure for our kitchen); article 7871 uses it for a local dhaba, so it is a false alarm. The article stays as it is.
+- Decision, prompt given to the execution window: allow this phrase only in a sentence about a dhaba; mail only for new hits, unchanged hits at most once in 7 days. Rules themselves are not weakened.
