@@ -102,7 +102,7 @@ function daan_entity_llms() {
 	$l[] = '- Contact: +91 95282 06525 · daanfoundationindia@gmail.com';
 	$l[] = '';
 	$l[] = '## Our work and how to donate';
-	$l[] = '- [Ration kit for a family](' . $u( '/product/ration-kit-donation/' ) . '): ' . $r( 'daan_kit_price', 1536 ) . ' per kit, packed in Amroha. About ration kits: ' . $u( '/ration-kit-distribution-india/' );
+	$l[] = '- [Ration kit for a family](' . $u( '/product/ration-kit-donation/' ) . '): ' . $r( 'daan_kit_price', 1536 ) . ' per kit. About ration kits: ' . $u( '/ration-kit-distribution-india/' );
 	$l[] = '- [Community Kitchen](' . $u( '/community-kitchen/' ) . '): a hot meal for ' . $r( 'daan_meal_price', 60 ) . ', served every day in Amroha outside Ramadan. Donate meals: ' . $u( '/donate/?cause=community-kitchen' );
 	$l[] = '- [Blanket](' . $u( '/product/blanket-daan/' ) . '): ' . $r( 'daan_blanket_price', 450 ) . ' per blanket, in the winter season (' . $sea . ').';
 	$l[] = '- [Lihaf (cotton quilt)](' . $u( '/product/lihaf-daan/' ) . '): ' . $r( 'daan_lihaf_price', 1000 ) . ' per lihaf, in the winter season (' . $sea . '). Winter relief: ' . $u( '/winter-appeal/' );

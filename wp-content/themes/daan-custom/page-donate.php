@@ -45,7 +45,7 @@ get_header();
 	<div style="position:relative;max-width:1280px;margin:0 auto;padding:48px 16px;">
 		<div style="max-width:768px;">
 			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Make a Donation</h1>
-			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">Your generosity transforms lives. Give by UPI from within India; every confirmed donation gets a receipt by email.</p>
+			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">Thank you for thinking of someone in need. You can give by UPI from within India, and every confirmed donation gets a receipt by email.</p>
 		</div>
 	</div>
 </section>
@@ -278,7 +278,7 @@ get_header();
 			</button>
 
 			<div id="donation-processing" style="display:none;text-align:center;padding:16px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;margin-bottom:24px;">
-				<p style="font-size:0.9375rem;color:#0369A1;margin:0;">Creating your donation order...</p>
+				<p style="font-size:0.9375rem;color:#0369A1;margin:0;">Preparing your donation...</p>
 			</div>
 
 			<div style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:12px 16px;margin-bottom:24px;">

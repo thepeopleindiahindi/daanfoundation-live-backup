@@ -1197,3 +1197,12 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Decision: D-077 part B on hold, nothing goes live; list kept (commit 2905089). Not to be raised again unless the owner asks.
 - Fact for later: these pages are closed for donations but still open on the live site (/zakat/, /sadaqah/, /bank-interest/ give 200).
 - Next: D-079 (tone) only, given as one complete prompt.
+
+### 2026-12-21, night (window: execution) — D-079 donation wording live; D-077 part B closed
+- Done (live, one deploy): PLAN.md A, B, C in seo-p2.php, d046.php, seo-2027.php, entity.php, donation-stepper.php, seo-fixes.php, front-page.php, page-donate.php, page-about.php, donation-sidebar.php; D: 4 mail lines in donor-updates.php; E: posts 7619, 7761, 7762, meta description of 7619, FAQ 1 of 7763; page 39 title "Your Donation", post_name still cart.
+- Not changed: 7675, 7800, 7803, 7805: they do not say that kits are packed in Amroha (only "lihaf made locally" and "meals cooked in our Amroha kitchen").
+- Verified at plain URLs without login, 3 times each, 16 URLs: HTTP 200, new text present, old text 0, JSON-LD valid. All 169 published items: titles changed only on /cart/, meta only on the 4 pages of the plan + 7619. 36 browser runs (375/768/1366): overflow 0, JS errors 0. Ration kit to cart to checkout works (stopped before placing; no test order). Mail texts read with unsaved orders, nothing sent. Guard 0 hits. PHP 8.1/8.2 lint clean, md5 live = repo for 11 files.
+- Left on purpose: "buys one" 0. "packed ... head office in Amroha" only in photo alt/caption (press page too) and one direct FAQ of 7619 ("Where are the kits packed?").
+- D-077 part B: closed by the owner; list stays as a file only, nothing live.
+- Open: owner's yes for the /ramadan/ draft (reports/tone-2026-12-21/RAMADAN-DRAFT.md). It also shows an error on the page: "365 days a year" against "closed during Ramadan".
+- Backups: server ~/backups-daan/d079-20261221/, PC daan-backups/d079-20261221/.

@@ -41,7 +41,7 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     <div class="hero-iftar-text">
         <div class="hero-iftar-inner">
             <h1 id="hero-iftar-title">One ration kit, one family's month.</h1>
-            <p class="hero-iftar-sub">18 essential items for a family · Amroha, Uttar Pradesh · Since 2020</p>
+            <p class="hero-iftar-sub">18 essential items, given with care to a family in need · Since 2020</p>
             <div class="hero-iftar-btns">
                 <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/ration-kit-donation/' ) ); ?>">Donate a Ration Kit (<?php echo esc_html( $daan_kit_price_txt ); ?>)</a>
                 <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/community-kitchen/' ) ); ?>">Community Kitchen</a>
@@ -126,7 +126,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
     <div class="container" style="display:flex;justify-content:center;">
         <div class="donation-widget" data-daan-donate>
             <h2>Make a Donation</h2>
-            <p class="widget-sub">Every contribution makes a difference</p>
+            <p class="widget-sub">Your kindness, big or small, helps someone today</p>
 
             <div data-daan-free>
             <div class="amount-grid">

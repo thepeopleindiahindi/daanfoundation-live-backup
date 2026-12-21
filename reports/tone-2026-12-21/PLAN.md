@@ -1,5 +1,5 @@
 # Wording plan: donation tone, no buy/sell words, less "packed in Amroha" (owner, 2026-12-21)
-Status: DRAFT. Theme and mail texts below are NOT live. Needs the owner's yes, then deploy (backup, lint, md5, cache clear, check).
+Status: A to E LIVE since 2026-12-21 (D-079, see log.md). /ramadan/ is only a draft: RAMADAN-DRAFT.md.
 
 ## Rules
 1. A donor gives; nobody buys. "₹X buys" -> "₹X gives / provides". Real shopping (a family buying dal, "we do not buy clothes") stays.

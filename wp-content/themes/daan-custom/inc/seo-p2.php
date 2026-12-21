@@ -63,17 +63,17 @@ function daan_p2_data( $k ) {
 	$d = array(
 		'hub'     => array(
 			'name'  => 'Ration Kit Donation for Poor Families in India',
-			'lead'  => 'Ration kit donation with Daan Foundation: ' . $kit . ' gives one family in need a complete ration kit of ' . $n . ' essential items (' . $groups['weight'] . '), such as aata, chawal, dal, oil, cheeni and spices. We pack every kit at our head office in Amroha, Uttar Pradesh, India, and hand it to a family in need as their own, all year. You pay by Indian UPI and receive a receipt by email.',
+			'lead'  => 'Ration kit donation is a simple, kind way to stand beside a family in need. With ' . $kit . ', you give one family a complete kit of ' . $n . ' essential items (' . $groups['weight'] . '), such as aata, chawal, dal, oil, cheeni and spices. Our team packs it with care and hands it over with respect, all year. You can give by Indian UPI, and we will email you a receipt.',
 			'box_t' => 'What your ' . $kit . ' does',
-			'box'   => array( 'One complete ration kit for one family: ' . $n . ' essential items, ' . $groups['weight'] . '.', 'Packed at our head office in Amroha, with the full list on this page.', 'Handed to a family in need as their own.' ),
+			'box'   => array( 'One complete ration kit for one family: ' . $n . ' essential items, ' . $groups['weight'] . '.', 'Packed with care by our team, with the full list on this page.', 'Handed to a family in need as their own.' ),
 			'steps' => array(
 				array( 'You donate', 'Choose the number of ration kits (' . $kit . ' each) and pay by Indian UPI.' ),
 				$receipt,
-				array( 'Packed in Amroha', 'Your kit is packed at our head office in Amroha with all ' . $n . ' items.' ),
+				array( 'Packed with care', 'Our team packs your kit with all ' . $n . ' items.' ),
 				array( 'Delivered, with updates', 'The kit is handed to a family in need. For most donations, we email you updates when your kit is packed, scheduled and delivered.' ),
 			),
 			'faq'   => array(
-				array( 'What is a ration kit?', 'A ration kit is a set of dry food and household items for a family. Our kit has ' . $n . ' essential items: ' . $items . '. It is packed in Amroha and given to a family in need.' ),
+				array( 'What is a ration kit?', 'A ration kit is a set of dry food and household items for a family. Our kit has ' . $n . ' essential items: ' . $items . '. It is packed with care and given to a family in need.' ),
 				array( 'Rashan kit kitne ka hai?', 'One complete ration kit is ' . $kit . ', including transport.' ),
 				array( 'Rashan kit me kya kya milta hai?', $n . ' essential items: ' . $items . '. The full list with quantities is on this page.' ),
 				array( 'Rashan kit kaise de?', 'Open the Ration Kit page, choose how many kits, and pay by UPI. We deliver each kit to a family in need.' ),
@@ -85,13 +85,13 @@ function daan_p2_data( $k ) {
 		),
 		'ration'  => array(
 			'name'  => 'Ration Kit Donation',
-			'lead'  => 'Donate ration kit online: ' . $kit . ' buys one complete ration kit of ' . $n . ' essential items (' . $groups['weight'] . ') for a family in need. Each kit is packed at our head office in Amroha, Uttar Pradesh, India, and handed to the family as their own. Choose the number of kits, pay by Indian UPI and receive a receipt by email.',
+			'lead'  => 'Donate ration kit online and help a family in need cook at home with dignity. Your gift of ' . $kit . ' provides one complete ration kit of ' . $n . ' essential items (' . $groups['weight'] . '), packed with care and handed to the family as their own. Choose how many kits you would like to give, and pay safely by Indian UPI. We will email you a receipt.',
 			'box_t' => 'What your ' . $kit . ' does',
-			'box'   => array( 'One complete ration kit for one family: ' . $n . ' essential items, ' . $groups['weight'] . '.', 'Packed at our head office in Amroha.', 'Handed to a family in need as their own.' ),
+			'box'   => array( 'One complete ration kit for one family: ' . $n . ' essential items, ' . $groups['weight'] . '.', 'Packed with care by our team.', 'Handed to a family in need as their own.' ),
 			'steps' => array(
 				array( 'You donate', 'Choose the number of kits on this page and pay by Indian UPI.' ),
 				$receipt,
-				array( 'Packed in Amroha', 'Your kit is packed at our head office in Amroha with all ' . $n . ' items listed above.' ),
+				array( 'Packed with care', 'Our team packs your kit with all ' . $n . ' items listed above.' ),
 				array( 'Delivered, with updates', 'The kit is handed to a family in need. For most donations, we email you updates when your kit is packed, scheduled and delivered.' ),
 			),
 			'faq'   => array(
@@ -107,7 +107,7 @@ function daan_p2_data( $k ) {
 		),
 		'kitchen' => array(
 			'name'  => 'Community Kitchen',
-			'lead'  => 'Our community kitchen in Amroha, Uttar Pradesh, India, serves a hot, freshly cooked meal to 100–120 people in need every day outside Ramadan, and has run since 2020. Just ' . $meal . ' feeds one person a full meal. You choose the number of meals and pay by Indian UPI.',
+			'lead'  => 'Our community kitchen in Amroha, Uttar Pradesh, India, welcomes 100–120 people in need to a hot, freshly cooked meal every day outside Ramadan, and has done so since 2020. With ' . $meal . ', you can give one person a full meal, served with respect. Choose how many meals you would like to give, by Indian UPI.',
 			'box_t' => 'What your ' . $meal . ' does',
 			'box'   => array( 'One hot, freshly cooked meal for one person in need.', 'Cooked every day in our kitchen in Amroha.', 'Part of the 100–120 meals we serve every day outside Ramadan.' ),
 			'steps' => array(
@@ -118,7 +118,7 @@ function daan_p2_data( $k ) {
 			),
 			'faq'   => array(
 				array( 'What is a community kitchen?', 'A kitchen that cooks and serves free meals to people in need. Ours in Amroha, Uttar Pradesh, serves a hot, freshly cooked meal to 100–120 people every day outside Ramadan.' ),
-				array( 'How much does one meal cost?', $meal . ' feeds one person a full meal.' ),
+				array( 'How much is one meal?', $meal . ' feeds one person a full meal.' ),
 				array( 'How many people do you feed?', '100–120 people in need every day outside Ramadan, and on special days and occasions, many more.' ),
 				array( 'Since when has the kitchen been running?', 'Since 2020. We have kept it running, day after day.' ),
 				array( 'Is the kitchen open during Ramadan?', 'No. During Ramadan our Community Kitchen is closed. In its place, we serve iftar to fasting people every day.' ),
@@ -129,18 +129,18 @@ function daan_p2_data( $k ) {
 		),
 		'winter'  => array(
 			'name'  => 'Blanket Donation for the Poor',
-			'lead'  => 'Blanket donation for poor people this winter: ' . $blanket . ' gives one warm blanket to a person in need, and ' . $lihaf . ' gives a thick cotton lihaf for the harshest cold. We pack them in Amroha, Uttar Pradesh, India, where winter nights get very cold, and give them to people and families in need. You pay by Indian UPI and receive a receipt by email.',
+			'lead'  => 'Blanket donation for poor people can make a cold night gentler. ' . $blanket . ' gives one warm blanket to a person in need, and ' . $lihaf . ' gives a thick cotton lihaf for the harshest cold. Our team hands them over with care and respect. You can give by Indian UPI, and we will email you a receipt.',
 			'box_t' => 'What your ' . $blanket . ' or ' . $lihaf . ' does',
 			'box'   => array( $blanket . ': one warm blanket for one person in need this winter.', $lihaf . ': one thick cotton lihaf, filled with cotton, about 3 kg including cover, made locally in Amroha.', 'Each family receives at most 2 lihaf.' ),
 			'steps' => array(
 				array( 'You donate', 'Choose a blanket or a lihaf and the number, and pay by Indian UPI.' ),
 				$receipt,
-				array( 'Packed or made in Amroha', 'Blankets are packed in Amroha. Each lihaf is made locally in Amroha.' ),
+				array( 'Prepared with care', 'Our team gets your blanket or lihaf ready for distribution.' ),
 				array( 'Given, with updates', 'It is given to a person or family in need. ' . $winter_upd ),
 			),
 			'faq'   => array(
-				array( 'Where can I donate blankets in India?', 'You can donate a blanket online on this page from anywhere in India, by Indian UPI. We pack the blankets in Amroha, Uttar Pradesh, and give them to people in need.' ),
-				array( 'How much does a donation blanket cost?', 'One blanket is ' . $blanket . '. One lihaf is ' . $lihaf . '.' ),
+				array( 'Where can I donate blankets in India?', 'You can donate a blanket online on this page from anywhere in India, by Indian UPI. Our team gives it to a person in need.' ),
+				array( 'How much is one blanket or lihaf?', 'One blanket is ' . $blanket . '. One lihaf is ' . $lihaf . '.' ),
 				array( 'Blanket ya lihaf, kya dein?', 'A blanket is a warm blanket for a person in need this winter. A lihaf is a thick cotton quilt for harsh cold, warmer than a blanket. You can give either, or both.' ),
 				array( 'When can I donate a blanket or a lihaf?', 'In the winter season, from ' . $season . '. Outside the season this page stays open.' ),
 				array( 'Can I donate warm clothes?', 'We do not buy clothes. Donors give clean warm clothes in good condition, and we pass them to people in need. Call or WhatsApp +91 95282 06525.' ),
@@ -151,19 +151,19 @@ function daan_p2_data( $k ) {
 		),
 		'blanket' => array(
 			'name'  => 'Blanket Daan (Winter Blanket)',
-			'lead'  => 'Donate blanket online: ' . $blanket . ' gives one warm blanket to a person in need this winter. We pack the blankets in Amroha, Uttar Pradesh, India, and give them to people who face cold nights. Blanket Daan is open from ' . $season . '. You pay by Indian UPI and receive a receipt by email.',
+			'lead'  => 'Donate blanket online and share a little warmth this winter. Your gift of ' . $blanket . ' provides one warm blanket to a person facing cold nights, given with care by our team. Blanket Daan is open from ' . $season . '. You can give by Indian UPI, and we will email you a receipt.',
 			'box_t' => 'What your ' . $blanket . ' does',
-			'box'   => array( 'One warm blanket for one person in need this winter.', 'Packed in Amroha and given by our team.' ),
+			'box'   => array( 'One warm blanket for one person in need this winter.', 'Packed with care and given by our team.' ),
 			'steps' => array(
 				array( 'You donate', 'Choose the number of blankets (' . $blanket . ' each) and pay by Indian UPI.' ),
 				$receipt,
-				array( 'Packed in Amroha', 'Your blanket is packed in Amroha, ready for distribution.' ),
+				array( 'Packed with care', 'Our team gets your blanket ready for distribution.' ),
 				array( 'Given, with updates', 'It is given to a person in need this winter. ' . $winter_upd ),
 			),
 			'faq'   => array(
 				array( 'How do I donate a blanket online?', 'Choose the number of blankets on this page, press Donate and pay by Indian UPI. You receive a receipt by email.' ),
-				array( 'How much does one blanket cost?', 'One blanket is ' . $blanket . '. You can donate 1 to 50 blankets at a time.' ),
-				array( 'Who receives the blanket?', 'A person in need this winter. We pack the blankets in Amroha, Uttar Pradesh.' ),
+				array( 'How much is one blanket?', 'One blanket is ' . $blanket . '. You can donate 1 to 50 blankets at a time.' ),
+				array( 'Who receives the blanket?', 'A person in need this winter.' ),
 				array( 'When is Blanket Daan open?', 'In the winter season, from ' . $season . '.' ),
 				array( 'Will I know when my blanket is given?', 'You receive a receipt by email. ' . $winter_upd ),
 			),
@@ -172,18 +172,18 @@ function daan_p2_data( $k ) {
 		),
 		'lihaf'   => array(
 			'name'  => 'Lihaf Daan (Winter Quilt)',
-			'lead'  => 'Lihaf daan for families in need: ' . $lihaf . ' gives one thick cotton lihaf (quilt), filled with cotton, about 3 kg including cover and made locally in Amroha, Uttar Pradesh, India, to a family facing cold winter nights. Each family receives at most 2 lihaf. It is open from ' . $season . '. You pay by Indian UPI and receive a receipt by email.',
+			'lead'  => 'Lihaf daan is a warm gift for a family facing cold winter nights. Your gift of ' . $lihaf . ' provides one thick cotton lihaf (quilt), about 3 kg including cover, made locally in Amroha. Each family receives at most 2 lihaf. It is open from ' . $season . '. You can give by Indian UPI, and we will email you a receipt.',
 			'box_t' => 'What your ' . $lihaf . ' does',
 			'box'   => array( 'One thick cotton lihaf, filled with cotton, about 3 kg including cover.', 'Made locally in Amroha, warmer than a blanket.', 'Given to a family in need (at most 2 lihaf per family).' ),
 			'steps' => array(
 				array( 'You donate', 'Choose the number of lihaf (' . $lihaf . ' each) and pay by Indian UPI.' ),
 				$receipt,
-				array( 'Made and packed in Amroha', 'Your lihaf is made locally in Amroha and packed for distribution.' ),
+				array( 'Made and packed with care', 'Our team gets your lihaf ready for distribution.' ),
 				array( 'Given, with updates', 'It is given to a family in need. ' . $winter_upd ),
 			),
 			'faq'   => array(
 				array( 'What is lihaf daan?', 'Giving a lihaf, a thick cotton quilt, to a family in need for winter. Ours are filled with mixed cotton, about 3 kg including cover, stitched so the filling stays in place, and made locally in Amroha.' ),
-				array( 'How much does one lihaf cost?', 'One lihaf is ' . $lihaf . '. You can donate 1 to 50 lihaf at a time.' ),
+				array( 'How much is one lihaf?', 'One lihaf is ' . $lihaf . '. You can donate 1 to 50 lihaf at a time.' ),
 				array( 'How many lihaf does one family get?', 'Each family receives at most 2 lihaf.' ),
 				array( 'Is a lihaf warmer than a blanket?', 'Yes. A lihaf filled with cotton is warmer, so we give it for the harshest cold.' ),
 				array( 'When can I donate a lihaf?', 'In the winter season, from ' . $season . '.' ),
@@ -296,11 +296,11 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 
 function daan_p2_meta() {
 	return array(
-		'ration'  => array( 'Donate Ration Kit Online for a Family in Need | Daan', 'Donate ration kit online: one complete kit of 18 essential items for a family in need, packed in Amroha, India. Pay by Indian UPI, get a receipt by email.' ),
+		'ration'  => array( 'Donate Ration Kit Online for a Family in Need | Daan', 'Donate ration kit online: one complete kit of 18 essential items, given with care to a family in need. Pay by Indian UPI, get a receipt by email.' ),
 		'kitchen' => array( 'Community Kitchen: Free Hot Meals for People in Need', 'Our community kitchen in Amroha, India, serves a hot meal to 100–120 people in need every day outside Ramadan, since 2020. Sponsor meals by Indian UPI.' ),
-		'blanket' => array( 'Donate Blanket Online for the Poor This Winter | Daan', 'Donate blanket online: a warm blanket for a person in need this winter, packed in Amroha, India. Pay by Indian UPI and get a receipt by email.' ),
-		'hub'     => array( 'Ration Kit Donation for Poor Families in India | Daan', 'Ration kit donation for poor families in India: a complete kit of 18 essential items, packed in Amroha and given to a family in need. Pay by Indian UPI.' ),
-		'winter'  => array( 'Blanket Donation for the Poor | Winter Relief | Daan', 'Blanket donation for poor people this winter: a warm blanket or a thick cotton lihaf, packed or made in Amroha, India. Pay by Indian UPI, get a receipt.' ),
+		'blanket' => array( 'Donate Blanket Online for the Poor This Winter | Daan', 'Donate blanket online: a warm blanket for a person in need this winter, given with care by our team. Pay by Indian UPI and get a receipt by email.' ),
+		'hub'     => array( 'Ration Kit Donation for Poor Families in India | Daan', 'Ration kit donation for poor families in India: a complete kit of 18 essential items, given with care and respect. Pay by Indian UPI, get a receipt.' ),
+		'winter'  => array( 'Blanket Donation for the Poor | Winter Relief | Daan', 'Blanket donation for poor people this winter: a warm blanket or a thick cotton lihaf, given with care. Pay by Indian UPI, get a receipt by email.' ),
 		'lihaf'   => array( 'Lihaf Daan: Donate a Winter Quilt for the Poor', 'Lihaf daan: a thick cotton quilt filled with cotton, about 3 kg including cover, made locally in Amroha, for a family facing cold winter nights. Pay by Indian UPI.' ),
 	);
 }

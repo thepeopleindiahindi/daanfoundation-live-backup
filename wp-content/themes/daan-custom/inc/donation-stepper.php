@@ -295,7 +295,7 @@ function daan_ration_appeal() {
 	$price = '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 );
 	return array(
 		'title' => 'Ration Kits for Families in Need',
-		'text'  => 'For many families in Amroha, putting food on the table every day is a struggle. One ration kit gives a family ' . (int) $d['count'] . ' essential items (' . $d['weight'] . '): grains, pulses, oil, spices and daily essentials, delivered by our team to a household in need.',
+		'text'  => 'For many families, putting food on the table every day is a struggle. Your ration kit brings them ' . (int) $d['count'] . ' essential items (' . $d['weight'] . '): grains, pulses, oil, spices and daily essentials, handed over by our team with respect.',
 		'price' => $price . ' per kit',
 		'url'   => '/product/ration-kit-donation/',
 	);

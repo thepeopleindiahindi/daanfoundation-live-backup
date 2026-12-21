@@ -213,7 +213,7 @@ function daan_upd_message( $order, $key ) {
 	if ( 'rk1' !== $key && daan_upd_winter_new( $order ) ) { // D-072
 		$w = daan_upd_kind( $order );
 		if ( 'rk2' === $key ) {
-			return array( 'Your ' . $w . ' is ready – Donation #' . $no, array( $lead, 'Your ' . $w . ' is packed in Amroha and ready for distribution.' ) );
+			return array( 'Your ' . $w . ' is ready – Donation #' . $no, array( $lead, 'Your ' . $w . ' is packed with care and ready for distribution.' ) );
 		}
 		return array( 'Your ' . $w . ' has been delivered – Donation #' . $no, array( $lead, 'lihaf' === $w ? 'Thank you for your kindness. Your lihaf has reached a family in need and will keep them warm on cold winter nights.' : 'Thank you for your kindness. Your blanket has reached a person in need and will keep them warm this winter.' ) );
 	}
@@ -222,7 +222,7 @@ function daan_upd_message( $order, $key ) {
 			case 'rk1':
 				return array( 'Your Blanket Daan has been received – Donation #' . $no, array( $lead, 'We have received your Blanket Daan. Your blanket will be given to a person in need this winter.' ) );
 			case 'rk2':
-				return array( 'Your blanket is packed – Donation #' . $no, array( $lead, 'Your blanket has been packed in Amroha, ready for distribution.' ) );
+				return array( 'Your blanket is packed – Donation #' . $no, array( $lead, 'Your blanket has been packed with care and is ready for distribution.' ) );
 			case 'rk3':
 				return array( 'Your blanket has been distributed – Donation #' . $no, array( $lead, 'Thank you for your kindness. Your blanket has reached a person in need and will keep them warm this winter.' ) );
 		}
@@ -232,14 +232,14 @@ function daan_upd_message( $order, $key ) {
 			case 'rk1':
 				return array( 'Your Lihaf Daan has been received – Donation #' . $no, array( $lead, 'We have received your Lihaf Daan. Your lihaf will be made locally in Amroha.' ) );
 			case 'rk2':
-				return array( 'Your lihaf is being made and packed – Donation #' . $no, array( $lead, 'Your lihaf is being made and packed in Amroha, ready for distribution.' ) );
+				return array( 'Your lihaf is being made and packed – Donation #' . $no, array( $lead, 'Your lihaf is being made and packed with care for distribution.' ) );
 			case 'rk3':
 				return array( 'Your lihaf has been distributed – Donation #' . $no, array( $lead, 'Thank you for your kindness. Your lihaf has reached a family in need and will keep them warm on cold winter nights.' ) );
 		}
 	}
 	switch ( $key ) {
 		case 'rk1':
-			return array( 'Your ration kit is packed – Donation #' . $no, array( $lead, 'Your ration kit has been packed at our Amroha head office and is ready for distribution.' ) );
+			return array( 'Your ration kit is packed – Donation #' . $no, array( $lead, 'Your ration kit has been packed with care and is ready for distribution.' ) );
 		case 'rk2':
 			return array( 'Your ration kit is scheduled for distribution – Donation #' . $no, array( $lead, 'Your ration kit has been scheduled for distribution to a family in need.' ) );
 		case 'rk3':

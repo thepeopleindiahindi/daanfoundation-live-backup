@@ -230,7 +230,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 /* ---- Key pages (Phase 6): titles/meta without price, <= 60 chars; one main keyword per page ---- */
 function daan_d046_seo() {
 	return array(
-		'post:ration-kit-distribution-india' => array( 'Ration Kit Donation for Poor Families in India | Daan', 'Donate a monthly ration kit for a poor family in India: atta, rice, dal, oil and more, 18 essentials packed in Amroha, UP. Registered trust, UPI receipt.' ),
+		'post:ration-kit-distribution-india' => array( 'Ration Kit Donation for Poor Families in India | Daan', 'Donate a monthly ration kit for a poor family in India: atta, rice, dal, oil and more, 18 essentials, given with care. Registered trust, UPI receipt.' ),
 		'product:ration-kit-donation'        => array( 'Donate a Ration Kit for a Poor Family | Daan Foundation', 'Give a dry ration kit to a poor family in India: 18 essential items such as atta, rice, dal and oil. Pay by UPI from India and get a receipt by email.' ),
 		'page:ramadan'                       => array( 'Iftar Donation India: Sponsor Ramadan 2027 Iftar Kits', 'Donate iftar in India this Ramadan: sponsor iftar kits (veg biryani, dates, fruit, egg) for fasting people at our Amroha kitchen, 200–300 served daily.' ),
 		'product:ramadan-iftar'              => array( 'Sponsor an Iftar Kit for a Fasting Person | Daan', 'Sponsor iftar for a fasting person in India: each iftar kit has veg biryani, dates, fruit and an egg, handed out at our Amroha kitchen after Asr.' ),
@@ -283,7 +283,7 @@ add_shortcode( 'daan_rules', function ( $atts ) {
 	$a = shortcode_atts( array( 'type' => 'iftar' ), $atts );
 	$common = array( 'Donations are accepted only from donors in India, by Indian UPI.', 'Every confirmed donation gets a receipt by email.' . ( is_page( 'ramadan' ) ? ' Daan Foundation is not registered under Section 80G.' : '' ) ); // Survey 2026-12-14: 80G only in Terms (/ramadan/ untouched)
 	if ( 'ration' === $a['type'] ) {
-		$r = array( 'For ' . daan_d046_money( 'daan_kit_price', 1536 ) . ', we commit to deliver one complete ration kit of 18 items, about 18 kg in total, to one family in need.', 'Every kit follows the same list of 18 essential items. If an item is not available, it may be replaced with one of equivalent value or weight, and the weight may vary by up to 10%.', 'You can give any number of kits; the total is worked out for you.', 'Kits are packed in Amroha and given to families in need as their own.' );
+		$r = array( 'For ' . daan_d046_money( 'daan_kit_price', 1536 ) . ', we commit to deliver one complete ration kit of 18 items, about 18 kg in total, to one family in need.', 'Every kit follows the same list of 18 essential items. If an item is not available, it may be replaced with one of equivalent value or weight, and the weight may vary by up to 10%.', 'You can give any number of kits; the total is worked out for you.', 'Kits are packed with care and given to families in need as their own.' );
 	} elseif ( 'kitchen' === $a['type'] ) {
 		$r = array( 'One meal costs ' . daan_d046_money( 'daan_meal_price', 60 ) . '.', 'During Ramadan the Community Kitchen is closed; we serve iftar to fasting people instead.', 'Meals are cooked and served in Amroha, Uttar Pradesh.' );
 	} else {

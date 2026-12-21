@@ -284,3 +284,10 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - For the ration kit this cancels the line in D-074 and D-076 that running and website costs come only from Where Most Needed / General Donation. For the other causes that line stays.
 - Pages: "including transport" stays; do not write "website costs" next to the price again. Rules line on the hub and product: "we commit to deliver one complete ration kit". /why-transparency/ says the same as 28.4.
 - Rollback: ~/backups-daan/d078-20261221/ (d046.php, page-content.php, 693-content.html, 693-elementor.json), then delete the transient daan_d055_terms_version.
+
+## D-079 (owner, 2026-12-21): donation wording of the running causes
+- A donor gives, does not buy: "gives / provides", "How much is one ...". Real shopping sentences ("we do not buy clothes") stay.
+- Kits and blankets are "packed with care by our team"; the packing place is not named. No claim of delivery all over India. Amroha stays for the kitchen, iftar, address, registration, Terms and photo captions/alt; "made locally in Amroha" only for the lihaf.
+- The D-074, D-076 and D-078 sentences stay. Cart page is named "Your Donation", URL /cart/. /ramadan/ is only a draft: reports/tone-2026-12-21/RAMADAN-DRAFT.md.
+- D-077 part B is CLOSED (owner, same day): nothing from docs/fiqh/d077-list-2026-12-21.md goes live, also not its guard rule. Do not touch the Zakat, Sadaqah, Fitrana, Fidya, Kaffarah and Bank Interest pages and articles.
+- Rollback: ~/backups-daan/d079-20261221/ (files.tgz = the 11 changed files, db.sql.gz).

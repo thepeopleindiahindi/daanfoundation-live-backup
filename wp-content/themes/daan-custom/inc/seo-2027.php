@@ -75,7 +75,7 @@ add_filter( 'the_content', function ( $content ) {
 		$kp = function_exists( 'daan_kit_price' ) ? daan_hub_money( daan_kit_price() ) : '₹1,536';
 		$f  = '<h2>Ration Kit Donation: What, Where, When and How Much</h2>'
 			. '<p><strong>What:</strong> one ration kit is a complete set of 18 essential food and household items (aata, chawal, dal, oil, spices and more; full list above) that a family in need receives as their own.</p>'
-			. '<p><strong>Where:</strong> kits are packed at our head office in Amroha, Uttar Pradesh, and given to families in need.</p>'
+			. '<p><strong>Where:</strong> kits are given to families in need, according to need.</p>'
 			. '<p><strong>When:</strong> all year, not only in Ramadan. Kits are given according to need.</p>'
 			. '<p><strong>How much:</strong> one ration kit is ' . esc_html( $kp ) . '. You can give one kit or many.</p>'
 			. '<p><strong>How:</strong> choose the number of kits and pay by UPI. We accept donations only from within India.</p>'
@@ -237,7 +237,7 @@ add_shortcode( 'daan_hub_steps', function ( $atts ) {
 		$s = array(
 			array( 'Choose and pay', 'Pick the number of ration kits and pay by UPI. We accept donations only from within India (UPI).' ),
 			array( 'Confirmation and receipt', 'Once your payment is confirmed, you receive a receipt by email showing our PAN.' ),
-			array( 'Packed in Amroha', 'Your kit is packed at our head office in Amroha with the full list of 18 essential items.' ),
+			array( 'Packed with care', 'Our team packs your kit with the full list of 18 essential items.' ),
 			array( 'Scheduled for distribution', 'The kit is scheduled for a family in need.' ),
 			array( 'Delivered', 'The kit is handed to the family as their own.' ),
 		);
