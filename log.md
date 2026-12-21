@@ -1078,3 +1078,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified read-only: live md5 = repo file; receipt of a real donation opens, full e-mail is not in the source, masked form shown; 7913 in trash. Accepted.
 - 7911: "Send receipt again" was used in Telegram by the team, the first real use of the new button.
 - Open: article 7895 "customer" (programming window, before 3:30 AM), sheet SECRET (owner), rotation of salts and DB password (owner's yes).
+
+### 2026-12-21, evening (window: thinking) — four new Terms (allocation, ration kit, meal quantity, Iftar)
+- Owner gave the text for 4 parts and asked for polite legal wording, in the Terms and on the pages concerned. Read-only comparison with the live Terms done; final wording and prompt given to the execution window (D-074).
+- Conflicts found: "exclusively for that purpose" against sections 20.1, 30 and 31 (any reallocation, office costs from any donation). Decision proposed: money for a named cause only for that cause and its direct cost; office costs only from Where Most Needed and General; section 29 (late Iftar money to the kitchen) stays as a named exception. The owner approves by running the prompt.
+- Kept: name "Where Most Needed" as on the site; medical help only as possible help, not a running programme (D-045); no wording that children are untruthful.
