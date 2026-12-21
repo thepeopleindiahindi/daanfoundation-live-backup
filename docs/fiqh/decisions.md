@@ -265,3 +265,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Code: inc/d074.php (new), functions.php, inc/seo-fixes.php (FAQ line). Terms = page 693, post_content and _elementor_data. Anchors: #named-cause (20.2), #where-most-needed (20.3).
 - When the Terms change again: delete the transient daan_d055_terms_version, or new orders keep the old version for up to 12 hours.
 - Rollback: remove the d074.php require; page 693 from ~/backups-daan/d074-20261221/ (693-content.html, 693-elementor.json); then delete the transient.
+
+## D-075 — Lihaf photos of December 2026 on the winter pages (owner, 2026-12-21; live 2026-12-21)
+- /winter-appeal/: photo section "Lihaf distribution in Amroha" (media 7915, 7917, 7919). /product/lihaf-daan/: 7916 and 7918 added at the end of the gallery. Hero, main photo and old gallery unchanged.
+- They show a lihaf, not a blanket: never on /product/blanket-daan/, no claim about blankets and no number.
+- Code: inc/d075.php (new), functions.php. Rollback: remove its require; set _product_image_gallery of 7653 back to 7814,7813,7783,7784,7785.

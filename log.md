@@ -1111,3 +1111,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Conflicts: the other pages follow the new Terms. Exact wording given as D-076 (execution window: pages, products, Terms 20.3, 32, 33, 35) and a separate prompt for articles 7432, 7436, 7847, 6967, 7525, 6910 (programming window).
 - Owner has to confirm before running: the ration kit price of ₹1,536 really covers only the kit and transport. If website costs are inside it, the Terms (section 30) must change instead of the pages.
 - Owner approves the rest by running the prompts. Hadith text stays as it is.
+
+### 2026-12-21, night (window: execution) — D-075: lihaf photos on the winter pages
+- Done (live): 5 owner photos in the media library (7915-7919) with alt text and 480/768/1200 sizes. relief-1, -3, -5 on /winter-appeal/, relief-2, -4 last in the gallery of /product/lihaf-daan/ (inc/d075.php, functions.php).
+- Verified: each photo zoomed, no face shows. Both pages at 375/768/1366: overflow 0, JS errors 0, no broken photo, no 4xx. Weight at load: /winter-appeal/ 229-301 KB before, 230-302 KB after (photos are lazy; about 47-66 KB when scrolled to). Product 379 KB before, 386 KB after (421 KB at 768). Title, meta, og:image and "Last updated" (18 December) unchanged. Blanket page has none of these photos. JSON-LD valid. Guard: new hits 0. PHP 8.1/8.2 lint clean; md5 live = repo.
+- Backups: server ~/backups-daan/d075-20261221/, PC daan-backups/d075-20261221/.
