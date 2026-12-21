@@ -1000,3 +1000,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Hosting: Telegram and Google reachable, HPOS on, server cron works (Action Scheduler jobs about 7 minutes late on average, 62 max). Default CLI PHP is 7.4; use 8.1 for WP-CLI.
 - Before leads: the Privacy Policy says updates only with opt-in and does not name Google Sheets or Telegram.
 - Open / next: owner's answers, then build phase by phase.
+- Later: Telegram bot @daanfoundation_alerts_bot created by the owner; the first token was pasted in chat, so the owner revoked it (new token stays in BotFather). Group not made yet. Google receiver written: scripts/google-sheets/donations-sheet.gs (tabs Donations and Leads, 30-day lead removal, no secret in the file); 15 local checks with a simulated Google environment passed, not yet run in Google. Chrome is signed in only to the owner's personal Google account; waiting for the owner's choice of account.
