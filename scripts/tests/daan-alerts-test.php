@@ -133,4 +133,5 @@ $msg('/order 5');ok('old donation not opened',str_contains(last('sendMessage')['
 $a=cnt('sendMessage');fire('daan_pending_digest');ok('daily summary',cnt('sendMessage')===$a+1);
 fire('rest_api_init');$req=fn($h)=>new class($h){function __construct(public $h){}function get_header($x){return $this->h;}};$pc=$G['route']['permission_callback'];
 ok('webhook secret',!$pc($req(null))&&!$pc($req('x'))&&$pc($req(daan_al_hook_secret())));
+define('T_PH','TOKEN-YAHAN');ok('placeholder counts as missing',daan_al_const('T_PH')===''&&daan_al_const('NOPE')===''&&daan_al_const('DAAN_TG_BOT_TOKEN')==='TTOKEN');
 echo "checks: $n, failed: $bad\n";

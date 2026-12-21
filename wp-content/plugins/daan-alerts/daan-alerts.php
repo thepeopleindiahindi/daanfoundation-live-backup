@@ -43,8 +43,10 @@ function daan_al_safe( $fn ) {
 	};
 }
 
+/** A wp-config.php value; '' when it is missing or still the "...-YAHAN" placeholder. */
 function daan_al_const( $name ) {
-	return defined( $name ) ? (string) constant( $name ) : '';
+	$v = defined( $name ) ? trim( (string) constant( $name ) ) : '';
+	return '-YAHAN' === substr( $v, -6 ) ? '' : $v;
 }
 
 function daan_al_h( $s ) {

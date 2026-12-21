@@ -1008,3 +1008,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - NOT live: the plugin is not on the server; no constant is in wp-config.php.
 - Owner actions: OK for the Privacy Policy text; type the two DAAN_SHEET lines in wp-config.php; make the Telegram group; type the bot token line.
 - Risks / notes: Privacy Policy section 3A says name, phone and e-mail "are not sent to Google". That becomes untrue with the sheet, so the policy must change BEFORE the plugin is activated. Unfinished-form leads are not built.
+
+### 2026-12-21, afternoon (window: thinking, booking-alerts kit)
+- Done: three DAAN_ lines with placeholders added to live wp-config.php (100-102) after a backup (server ~/backups-daan/alerts-20261221/). daan-alerts now treats a "-YAHAN" placeholder as missing. Owner shared the Hostinger account with a second login of their own; it opens in the owner's Chrome.
+- Verified: site 200 after the wp-config change; stub checks 41 of 41 on PHP 8.1 and 8.2 (the site runs 8.2).
+- Owner actions: type the sheet SECRET and the bot token in File Manager.
+- Risks / notes: the owner pasted wp-config.php into the chat, so the DB password, salts and UPQ_LINK_SECRET should be rotated (new salts log everyone out; a new UPQ_LINK_SECRET ends the buttons in old e-mails). Rotate salts before connecting the Telegram webhook. traveliveholidays.com has no website backup in Hostinger.
