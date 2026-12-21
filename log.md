@@ -1001,3 +1001,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Before leads: the Privacy Policy says updates only with opt-in and does not name Google Sheets or Telegram.
 - Open / next: owner's answers, then build phase by phase.
 - Later: Telegram bot @daanfoundation_alerts_bot created by the owner; the first token was pasted in chat, so the owner revoked it (new token stays in BotFather). Group not made yet. Google receiver written: scripts/google-sheets/donations-sheet.gs (tabs Donations and Leads, 30-day lead removal, no secret in the file); 15 local checks with a simulated Google environment passed, not yet run in Google. Chrome is signed in only to the owner's personal Google account; waiting for the owner's choice of account.
+
+### 2026-12-21, night (window: thinking, booking-alerts kit, built but not live)
+- Done: Google web app deployed by the owner; GET and a POST without the secret both answer "forbidden". Plugin wp-content/plugins/daan-alerts written (Telegram message + buttons with "sure?" step, WhatsApp ready texts, sheet row, /pending /today /order, daily summary at the 9 AM digest, retry 3 times). It reuses upq_actions_allowed / upq_run_action and adds no timer, auto-cancel or donor mail. The webhook secret is derived from the site salts, so only three constants are needed: DAAN_SHEET_URL, DAAN_SHEET_SECRET, DAAN_TG_BOT_TOKEN.
+- Verified: PHP 8.1 lint and 40 of 40 stub checks (scripts/tests/daan-alerts-test.php; run: php daan-alerts-test.php path/to/daan-alerts.php). No test with real WooCommerce, Telegram or Google yet.
+- NOT live: the plugin is not on the server; no constant is in wp-config.php.
+- Owner actions: OK for the Privacy Policy text; type the two DAAN_SHEET lines in wp-config.php; make the Telegram group; type the bot token line.
+- Risks / notes: Privacy Policy section 3A says name, phone and e-mail "are not sent to Google". That becomes untrue with the sheet, so the policy must change BEFORE the plugin is activated. Unfinished-form leads are not built.
