@@ -1230,3 +1230,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-21, night (window: execution) — D-071 A finished: label removed in the last 7 posts
 - Done (live), after the owner's newer prompt: label "Trust box" also removed in 7841, 7842, 7843, 7845, 7846, 7847, 7853. Now 57 of 57. This replaces the line "Not touched" in the entry above. Only the label: the pending text fixes of these 7 (first 7853) still wait for the programming window; read the live text first.
 - Verified: "Trust box" 0 in all published posts (database and live); 102 posts HTTP 200, JSON-LD valid, title/canonical/robots same; 21 browser runs on the 7 posts: overflow 0, JS errors 0; guard 0.
+
+### 2026-12-21, night (window: thinking) — D-080 and D-071 checked, kitchen share photo made
+- Checked read-only: /ramadan/ has the new text, "365 days" 0; "Trust box" 0 in the content of 102 posts; the registration text is still there on the 10 posts opened; share images changed for ration and iftar posts, kitchen posts still have the logo. Accepted.
+- Made: a 1200x630 crop of the owner's kitchen photo 02 (rice served from the pot, hands only, no face, light improved): d:/claude/daan-social/photo-store/2026-12-18-kitchen/web/. No new photo is needed from the owner for the kitchen posts.
+- Prompt D-081 given (share image only): 19 kitchen posts, and a check of the 8 older posts whose share image shows faces.
+- After D-081 the execution window has no open order. Pending by the owner's word: programming window (7 articles, template). Wanted later: a large iftar photo without a face (can wait until Ramadan 2027).
