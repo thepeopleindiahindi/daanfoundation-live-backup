@@ -1350,3 +1350,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done read-only: 20 pages (text rules) and 6 pages screenshotted at 390 and 1366 px (headless Chrome). Scores and the list: psychology-desk/reviews/2026-12-22-site-audit.md; full list in the reply to the owner.
 - Main points: /appeals/ (Emergency/Urgent/across India), product community kitchen and /about/ (hunger-free India, no one sleeps hungry), /where-most-needed/ (urgent, across India, speed), ration hub donate box preselects Blanket, /donate/ preselects Where Most Needed and ₹1,000.
 - Nothing changes until the owner names the pages (D-082).
+
+### 2026-12-22 (window: thinking) — owner approved the desk audit changes (D-086), except /why-transparency/
+- Owner: do the required changes; do NOT change the /why-transparency/ heading. Prompt D-086 given for: /appeals/, product community kitchen, /about/, /where-most-needed/, ration hub (donate box default, blog look, Ramadan headings), /donate/ (no preselected cause, Monthly explained after a check), bottom donate box (amount line), /community-kitchen/ one line, /ramadan/ 80G line once.
+- Not changed: /why-transparency/, winter hero colour, "poor" in SEO titles/H1, the two kitchen stories (owner to confirm consent only).
