@@ -1390,3 +1390,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-22 (window: execution) — E-1222 /where-most-needed/ one sentence
 - Done (live): "...respond with care, where help is needed most." (inc/page-content.php). Backup server ~/backups-daan/e1222-20261222/, PC daan-backups/e1222-20261222/.
 - Verified: md5 live = repo before and after; lint 8.1/8.2; cache purged; plain URL: new 1, old 0; title/meta/canonical/JSON-LD same; 375/768/1366 overflow 0, JS errors 0; guard 0. Desk: quick-check 10/10.
+- Verified (thinking): E-1222 (c5a86ca) checked live; /where-most-needed/ shows the new line once and "rapidly" 0 times. The execution window has no pending work now.
