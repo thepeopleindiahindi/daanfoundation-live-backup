@@ -1438,3 +1438,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): #43 "Ration Kit for Disabled Families: 18 Items, 6 Ways to Help", https://daanfoundation.in/ration-kit-for-disabled/, keyword "ration kit for disabled" (new in KEYWORD-MAP). Says plainly the kit is the same for every family (no separate kit); selection as the owner told on 2026-12-21; no medical, legal or scheme advice.
 - Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live score 8.7/10 (10/12): the WordPress login expired again, so the Rank Math sitemap save waits for the owner; featured photo from the owner.
 - Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-22-article-43-ration-kit-for-disabled.md.
+
+### 2026-12-22 (window: execution) — E-1222-B tagline size and places
+- Done (live): see decisions.md D-087 "E-1222-B". Files: assets/css/theme.css, assets/css/theme.min.css, footer.php, 404.php, inc/d087.php. Backup server ~/backups-daan/e1222b-20261222/, PC daan-backups/e1222b-20261222/.
+- Verified: md5 live = repo before and after; lint; cache purged; header at 320/360/375/390/412/768/1280: tagline 12px (14px at 1280), no capitals, name, Donate and menu fully in view, overflow 0; header 1 + footer 1 on home, /donate/, ration kit product, /new-year-donation/, 404 (+1 on 404 body); JS errors 0; thank-you hook prints 1 line (tested without an order); mail-block test: receipt 1, update 1, alert 0, Woo customer 1, new order 0; llms 1; guard 0. Desk: score 9/10, checklist design (button-colour-layout).
+- Note: a test call of do_action('woocommerce_thankyou', 0) made the cart-abandonment plugin throw on order 0 (test only, CLI); real orders are not affected.

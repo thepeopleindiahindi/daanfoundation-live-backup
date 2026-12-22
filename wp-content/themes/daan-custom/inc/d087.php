@@ -1,7 +1,7 @@
 <?php
 /**
  * D-087 (owner, 2026-12-22, changed same day): tagline "Daan — insaan se insaan tak" in Roman only.
- * On the site in one place: under the logo in the header (header.php), also on phones.
+ * Site: header under the logo (header.php, size in theme.css), footer, thank-you page, 404 (E-1222-B).
  * Donor mails: one line near the signature. Schema slogan and /llms.txt line: inc/entity.php.
  * Never in SEO title/meta.
  */
@@ -16,10 +16,16 @@ function daan_tagline_text() {
 	return DAAN_TAGLINE;
 }
 
-/* ---------- Header: show the tagline on phones too (theme.css hides it at 420px and below) ---------- */
+/* ---------- Footer, thank-you page, 404: one line each (E-1222-B) ---------- */
 
-add_action( 'wp_head', function () {
-	echo '<style id="daan-d087">.site-logo-tagline{text-transform:none;letter-spacing:0}@media (max-width:420px){.site-logo-text{min-width:0}.site-logo-tagline{display:block!important;font-size:.5625rem;line-height:1.2;white-space:normal}}</style>' . "\n";
+function daan_tagline_line_html( $style ) {
+	return '<p class="daan-tagline" style="' . esc_attr( $style ) . '">' . esc_html( DAAN_TAGLINE ) . '</p>';
+}
+function daan_tagline_footer_html() {
+	return daan_tagline_line_html( 'margin:10px 0 16px;font-size:0.875rem;line-height:1.5;font-weight:600;color:#FDBA74;' );
+}
+add_action( 'woocommerce_thankyou', function () {
+	echo daan_tagline_line_html( 'margin:20px 0 0;font-size:0.875rem;line-height:1.5;font-weight:600;color:#9A3412;text-align:center;' ); // phpcs:ignore WordPress.Security.EscapeOutput
 }, 99 );
 
 /* ---------- Donor mails ---------- */
