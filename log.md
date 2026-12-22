@@ -1366,3 +1366,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: lint 8.1/8.2; md5 live = repo; cache purged; plain URLs: every new text 1, every old text 0 (visible); /ramadan/ 80G only in the FAQ; title/meta/canonical same where a before-copy existed (home, kitchen, hub, donate, where-most-needed product), focus keywords same; JSON-LD valid on 9 pages; 8 pages x 375/768/1366 overflow 0, JS errors 0; /donate/: no cause = message, step 2 blocked; Community Kitchen -> ₹60 -> step 2; Where Most Needed ₹2,500 -> step 2 (no order made); hub sidebar = Ration Kit, price line shown, Donate Now -> /donate/?amount=500&cause=Where Most Needed; guard 0.
 - Header Donate Now at 390px (iPhone 13 emulation) and Pixel 7: fully visible (93px wide, right edge 322/390).
 - Desk scores in the chat report.
+
+### 2026-12-22 (window: thinking) — social bios: tagline does not fit as is
+- Owner said yes to the tagline in both bios. Read only, nothing saved: Instagram bio is 135 of 150 characters; with the full tagline it would be over 150. Facebook Page intro is about 150 characters and says "100–120 meals a day" without "outside Ramadan".
+- Shorter bio drafts given to the owner; waiting for the choice before saving.
