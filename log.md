@@ -1404,3 +1404,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: HTTP 200 (fresh and normal URL), title correct, JSON-LD valid (2), guard text rules 0. Validator OK, pre-score 9.3; live score 8.7/10 (10/12): sitemap waits for the owner's WordPress login (Chrome), featured photo from the owner.
 - Desk: full review 9/10, checklist seo-article, saved as psychology-desk/reviews/2026-12-22-article-39-food-drive-india.md (+ INDEX line).
 - Part 2 (#38 sitemap) still waits: the Chrome tab shows the WordPress login; the owner logs in.
+
+### 2026-12-22 (window: programming) — P-1222 part 2: sitemap for #38 and #39
+- Done: owner logged in; Rank Math > Sitemap Settings: "Images in Sitemaps" off and on again (stays ON), Save Changes. No setting changed.
+- Verified: --verify 38 and 39: sitemap PASS, both 9.3/10 (11/12); HTTP 200. Only the featured photo (owner) is left.
+- Desk: seo-article checklist, 9/10 (part 3 review); P-1222 complete.
