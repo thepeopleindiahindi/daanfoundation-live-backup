@@ -70,7 +70,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'A Daily Mission Against Hunger',
 					'paragraphs' => array(
-						'Daan Foundation\'s Community Kitchen in Amroha is a daily mission to fight hunger. Every single evening, our dedicated team prepares and distributes freshly cooked meals, ensuring that no one in our community goes to bed hungry. What began as a small iftar distribution effort during Ramadan 2020 has blossomed into a full-scale, year-round feeding programme that touches countless lives.',
+						'Daan Foundation\'s Community Kitchen in Amroha is a daily mission to fight hunger. Every single evening, our dedicated team prepares and distributes freshly cooked meals, so that more people in need get a hot meal. What began as a small iftar distribution effort during Ramadan 2020 has blossomed into a regular feeding programme that serves 100–120 people every day outside Ramadan.',
 						$ck_long . ' Each meal is prepared with care and delivered with dignity. Our kitchen operates on the simple yet profound belief that access to food is a fundamental human right, and we are committed to upholding that right for every person who comes to us.',
 						'We serve all community members without any discrimination of caste, creed, religion, or background. Every person who walks through our doors is welcomed with respect and offered a warm, nutritious meal. Our commitment to inclusive service has made the Community Kitchen a trusted and beloved institution in the communities we serve.'
 					)
@@ -89,7 +89,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Hunger Is a Daily Struggle',
 					'paragraphs' => array(
-						'For millions of people across India, hunger is not a temporary inconvenience but a daily struggle that affects every aspect of life. The inability to afford even one square meal forces families to make impossible choices between food, medicine, and education for their children. This harsh reality is what drives our Community Kitchen to operate with unwavering dedication every single day.',
+						'For many people, hunger is not a temporary inconvenience but a daily struggle that affects every aspect of life. The inability to afford even one square meal forces families to make impossible choices between food, medicine, and education for their children. This harsh reality is what drives our Community Kitchen to operate with unwavering dedication every single day.',
 						'We have seen firsthand how a single nutritious meal can transform a person\'s entire day, giving them the strength to work, children the energy to study, and families the hope to keep going. By providing free meals, we are not just filling empty stomachs — we are restoring dignity, enabling productivity, and creating a foundation upon which people can begin to rebuild their lives.'
 					)
 				),
@@ -186,7 +186,7 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Join This Mission of Humanity',
-					'description' => 'Your contribution of just ₹60 can provide a nutritious meal to someone in need. Together, we can ensure that no one goes to bed hungry.',
+					'description' => 'Your contribution of just ₹60 can provide a nutritious meal to someone in need. Together, we can help more people get a warm meal.',
 					'button_text' => 'Support the Kitchen',
 					'button_url'  => '/donate/?cause=community-kitchen',
 				),

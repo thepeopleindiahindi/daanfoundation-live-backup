@@ -348,7 +348,6 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 <img src="/images/hero-p-lihaf-standee-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-lihaf-standee.webp' ) ); ?>" sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" alt="Lihaf distribution by Daan Foundation in Amroha, December 2026 — Winter Relief standee" width="800" height="500" loading="lazy" decoding="async"><?php /* D-066: lihaf distribution photo, no faces */ ?>
                 <div class="gradient-overlay-dark daan-emergency-shade"></div>
                 <div class="daan-emergency-body">
-                    <span class="daan-emergency-tag">Urgent</span>
                     <h3>Winter Relief</h3>
                     <p>A warm blanket for a person in need this winter, or a cotton lihaf for harsh cold.</p>
                     <p class="daan-emergency-price">Blanket <?php echo esc_html( daan_menu_price( 'daan_blanket_price', 450 ) ); ?> · Lihaf <?php echo esc_html( daan_menu_price( 'daan_lihaf_price', 1000 ) ); ?></p>
@@ -364,7 +363,6 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 <img src="/images/hero-p-ration-warehouse-crop-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-ration-warehouse-crop.webp' ) ); ?>" sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" alt="<?php echo esc_attr( daan_ration_photo()['alt'] ); ?>" width="800" height="500" loading="lazy" decoding="async">
                 <div class="gradient-overlay-dark daan-emergency-shade"></div>
                 <div class="daan-emergency-body">
-                    <span class="daan-emergency-tag">Urgent</span>
                     <h3><?php echo esc_html( $daan_rk['title'] ); ?></h3>
                     <p><?php echo esc_html( $daan_rk['text'] ); ?></p>
                     <p class="daan-emergency-price"><?php echo esc_html( $daan_rk['price'] ); ?></p>
@@ -490,7 +488,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
         <div class="header-with-link">
             <div>
                 <h2 class="h2" style="margin-bottom:0.5rem">Latest News</h2>
-                <p class="text-slate-600">Updates from our work across India</p>
+                <p class="text-slate-600">Updates from our work</p>
             </div>
             <a href="<?php echo esc_url( home_url( '/news/' ) ); ?>" class="view-all">
                 View All News
@@ -541,7 +539,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
     <div class="container">
         <div class="section-header">
             <h2>Our Work in Action</h2>
-            <p>See the impact of your donations across India</p>
+            <p>See the impact of your donations</p>
         </div>
 
         <div class="gallery-grid-1">
@@ -582,7 +580,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             <div class="cta-overlay"></div>
             <div class="cta-content">
                 <h2>Make a Difference Today</h2>
-                <p>Your donation can provide food, warmth, and hope to those in need across India. Every contribution matters.</p>
+                <p>Your donation can provide food and warmth to people in need.</p>
                 <a href="<?php echo esc_url( home_url( '/donate/' ) ); ?>"
                    style="display:inline-flex;align-items:center;gap:0.5rem;border-radius:9999px;background:#fff;padding:1rem 2rem;font-weight:700;color:#C2410C;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);transition:box-shadow 0.2s"
                    onmouseover="this.style.boxShadow='0 10px 15px -3px rgba(0,0,0,0.1)'"

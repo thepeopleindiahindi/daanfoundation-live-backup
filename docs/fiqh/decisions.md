@@ -317,3 +317,9 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Runs before every NEW text, page, button, email, social post, photo or video: quick-check (small), checklist (normal), full review with score /10 (big). A broken RULE = no publish; score below 7 = fix first. Report line "Desk: score X/10, checklist Y".
 - New work only (D-082). The desk advises; the owner decides.
 - Rule added to CLAUDE.md, reports/social/SOCIAL-PLAN.md and "d:/SEO Claude/News Daan SEO/CLAUDE.md" (new articles only).
+
+## D-084 (owner, 2026-12-22): home and /community-kitchen/ claims softened (owner named both pages)
+- Home: "Urgent" badge removed from the 2 Emergency Appeal cards (cards, buttons and the heading "Emergency Appeal" unchanged); "across India" removed from "Updates from our work" and "See the impact of your donations"; CTA line now "Your donation can provide food and warmth to people in need." ("Your kindness, big or small, helps someone today" is already on the page once, so not repeated).
+- /community-kitchen/: "For many people, hunger is..."; "...so that more people in need get a hot meal"; "...a regular feeding programme that serves 100–120 people every day outside Ramadan."; CTA "Together, we can help more people get a warm meal."
+- Title, meta, slug unchanged. The kitchen's "Last updated" and JSON-LD dateModified moved to 2026-12-22 by the theme's own rule (p9.php, file date).
+- Code: front-page.php, inc/page-content.php. Rollback: ~/backups-daan/d084-20261222/.

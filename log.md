@@ -1305,3 +1305,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-22 (window: thinking) — D-083 Psychology Desk checked (a52152f)
 - Checked: 46 MD files in psychology-desk/, 10 principle files, 3 reviews, rule in CLAUDE.md line 13. Live read-only: home "Urgent" 2, home "across India" (see reply), /community-kitchen/ "goes to bed hungry" 2, "countless lives" 1, "across India" 1.
 - Owner decides on the 3 suggestions (D-082: only pages the owner names). Social posts of Mon 28 Dec are made by this window (not a separate social window).
+
+### 2026-12-22 (window: execution) — D-084 home + /community-kitchen/ wording
+- Done (live): see decisions.md D-084. Files front-page.php, inc/page-content.php. Backup server ~/backups-daan/d084-20261222/, PC daan-backups/d084-20261222/.
+- Verified: PHP 8.1/8.2 lint clean; md5 live = repo; cache purged; plain URLs: every new text 1, every old text 0, "outside Ramadan outside Ramadan" 0; title/meta same; JSON-LD same except the kitchen dateModified (theme rule); 375/768/1366 overflow 0, JS errors 0 on both pages; guard 0.
+- Desk: quick-check 10/10.
+- Note for the owner: the home section heading "Emergency Appeal" stays (not in the order).
