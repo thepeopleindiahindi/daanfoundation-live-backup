@@ -1290,3 +1290,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner asked for a psychology-desk/ folder (principles, library notes, checklists, reviews) and a CLAUDE.md rule; first a plan for approval.
 - Plan given in chat: light desk, Daan's own rules on top (D-046, D-074-D-082, photo rule, no "buy" wording), no book downloads (notes in own words with source), reviews by the thinking window, new content only (D-082).
 - Waiting for the owner's yes and 3 choices.
+
+### 2026-12-22 (window: thinking) — Psychology Desk prompt (D-083)
+- Owner: desk = backend help for everything we update; put it in the to-do list. Prompt written for the execution window: reports/psychology-desk-2026-12-22/PROMPT.md (local, reports/ is gitignored). OWNER-TODO "Psychology Desk" P1-P4 and memory added.
+- Additions to the owner's draft: RULES.md on top of all principles, one-line QUICK-CHECK for small work, score in 5 parts (truth, dignity, clarity, trust, easy step), no book downloads, D-082 (new content only), 3 sample reviews without going live.
