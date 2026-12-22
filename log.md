@@ -1323,3 +1323,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ### 2026-12-22 (window: thinking) — home heading checked (ac81bfb)
 - Checked read-only: home shows "Current Appeals"; "Emergency Appeal" is left only as the name of a column in the Donate menu (header.php:44, every page). Owner asked whether to rename it too.
+
+### 2026-12-22 (window: execution) — D-084: header menu column
+- Done (live): header.php Donate menu column "Emergency Appeal" -> "Current Appeals"; links unchanged. Backup ~/backups-daan/d084c-20261222/, PC daan-backups/d084c-20261222/.
+- Verified: lint 8.1/8.2, md5 live = repo, cache purged; "Emergency Appeal" 0 on /, /community-kitchen/, /donate/, /product/ration-kit-donation/; titles same. Desk: quick-check 10/10.
+- Not changed: the /appeals/ page itself still says "Emergency Appeals" (page-appeals.php).
