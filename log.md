@@ -1301,3 +1301,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Sample reviews (report only, nothing live): /donate/ top 8/10, ration kit product lead 9/10, draft social post Mon 28 Dec 5/10 -> 9/10 after the fix (not scheduled).
 - Seen in old content (reported to the owner, not changed, D-082): "Urgent" badges on the home Emergency Appeal cards; "across India" twice on home; "ensuring that no one in our community goes to bed hungry" and "countless lives" on /community-kitchen/.
 - Open: owner's choice on the 3 suggestions; the Monday social window uses the desk from 28 Dec.
+
+### 2026-12-22 (window: thinking) — D-083 Psychology Desk checked (a52152f)
+- Checked: 46 MD files in psychology-desk/, 10 principle files, 3 reviews, rule in CLAUDE.md line 13. Live read-only: home "Urgent" 2, home "across India" (see reply), /community-kitchen/ "goes to bed hungry" 2, "countless lives" 1, "across India" 1.
+- Owner decides on the 3 suggestions (D-082: only pages the owner names). Social posts of Mon 28 Dec are made by this window (not a separate social window).
