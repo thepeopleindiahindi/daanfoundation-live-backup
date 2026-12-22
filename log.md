@@ -1458,3 +1458,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: md5 live = repo before; lint 8.1/8.2; md5 after = repo. Every customer mail rendered with an unsaved test order and mail-block (nothing sent, no order saved): "order/purchase/bought/customer" 0 in all 12 active donor mails and the receipt; invoice subject/heading new; verify mail "past donations" 1, "Thanks for reading" 0; receipt "Donation No." 1, "Order ID" 0; POS mails off (their text still has purchase/bought).
 - Desk: score 9/10, checklist email.
 - Done (thinking): owner asked for a "trying to donate" alert plus a WhatsApp reminder to a donor who leaves. Recorded as D-088 (Telegram alert after 20 min unpaid; WhatsApp sent by hand through a ready button, once). Prompt E-1222-D given.
+
+### 2026-12-22 (window: execution) — E-1222-D / D-088 unfinished donation alert + WhatsApp button
+- Done (live): wp-content/plugins/daan-alerts/daan-alerts.php (D-088 block at the end; details in decisions.md D-088 "Live"). Existing alerts, sheet and buttons unchanged. Backup server ~/backups-daan/e1222d-20261222/, PC daan-backups/e1222d-20261222/.
+- Fix during the test: admin-post.php is redirected to home for logged-out visitors, so the button uses a REST route; wp_redirect dropped the line breaks, so the Location header is sent directly.
+- Verified: md5 live = repo before and after; lint 8.1/8.2. Test donations 7951 (unpaid) and 7952 (paid at once), mail-block (5 mails blocked, none sent): 7951 alert sent 3:45 PM (21 min after start), a second run sends nothing; 7952 no alert; WhatsApp link: first open 302 to wa.me with the exact text (3 lines) and the note "WhatsApp reminder opened", second open shows the warning. Both test donations trashed; 0 pending checks left; guard 0; cache purged. The first card of each test donation (existing alert) and its sheet row stay with the name TEST.
+- Desk: score 9/10, checklist email.
