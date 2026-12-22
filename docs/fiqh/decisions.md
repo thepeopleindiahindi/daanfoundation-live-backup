@@ -364,3 +364,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Verify-email mail: "past orders" -> "past donations" (gettext in inc/email-brand.php); "Thanks for reading." removed (additional content empty).
 - POS mails (customer_pos_completed_order, customer_pos_refunded_order): were off; "enabled = no" now saved in their settings. Their words were not changed (they are not sent).
 - WooCommerce core files and mail design unchanged. Rollback: ~/backups-daan/e1222c-20261222/files.tgz; delete the 2 POS settings options.
+
+### D-088 (owner, 2026-12-22): "Started but not finished" alert + one WhatsApp reminder
+- When a donor fills in the /donate/ form and presses Continue (an order is made) but has not paid within 20 minutes: one Telegram message to the team group ("Someone tried to donate"), showing first name, amount, cause and time; no full phone number, address or email.
+- With that message a WhatsApp button carries a ready, polite text. A team member sends it by hand from the Foundation's WhatsApp, at most once per donation. No automatic WhatsApp (no WhatsApp Business API, no new account).
+- Wording: neutral and secular, no pressure, no guilt; the words "order", "deliver" and "buy" are not used. Desk check: email/social checklist.
