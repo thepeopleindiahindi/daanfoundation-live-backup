@@ -1,30 +1,31 @@
 <?php
 /**
- * D-087 (owner, 2026-12-22): tagline "दान — इंसान से इंसान तक। | From one human to another."
- * Footer (both parts), donor mails (one line near the signature). Header text is in header.php,
- * schema slogan and /llms.txt line in inc/entity.php. Max once per page or mail; never in SEO title/meta.
+ * D-087 (owner, 2026-12-22, changed same day): tagline "Daan — insaan se insaan tak" in Roman only.
+ * On the site in one place: under the logo in the header (header.php), also on phones.
+ * Donor mails: one line near the signature. Schema slogan and /llms.txt line: inc/entity.php.
+ * Never in SEO title/meta.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DAAN_TAGLINE_HI', 'दान — इंसान से इंसान तक।' );
-define( 'DAAN_TAGLINE_EN', 'From one human to another.' );
+define( 'DAAN_TAGLINE', 'Daan — insaan se insaan tak' );
 
 function daan_tagline_text() {
-	return DAAN_TAGLINE_HI . ' | ' . DAAN_TAGLINE_EN;
+	return DAAN_TAGLINE;
 }
 
-/** One line of HTML; the Hindi part gets lang="hi" so a Devanagari font is used where Open Sans has none. */
-function daan_tagline_html( $style ) {
-	return '<p class="daan-tagline" style="' . esc_attr( $style ) . '"><span lang="hi" style="display:inline-block;white-space:nowrap;font-family:\'Noto Sans Devanagari\',\'Nirmala UI\',\'Mangal\',sans-serif;">' . esc_html( DAAN_TAGLINE_HI ) . '</span> <span style="display:inline-block;white-space:nowrap;">| ' . esc_html( DAAN_TAGLINE_EN ) . '</span></p>';
-}
+/* ---------- Header: show the tagline on phones too (theme.css hides it at 420px and below) ---------- */
+
+add_action( 'wp_head', function () {
+	echo '<style id="daan-d087">.site-logo-tagline{text-transform:none;letter-spacing:0}@media (max-width:420px){.site-logo-text{min-width:0}.site-logo-tagline{display:block!important;font-size:.5625rem;line-height:1.2;white-space:normal}}</style>' . "\n";
+}, 99 );
 
 /* ---------- Donor mails ---------- */
 
-function daan_tagline_mail_html() {
-	return daan_tagline_html( 'margin:12px 0 0;font-size:14px;line-height:1.6;color:#9A3412;' );
+function daan_tagline_mail_html( $style = 'margin:12px 0 0;font-size:14px;line-height:1.6;color:#9A3412;' ) {
+	return '<p class="daan-tagline" style="' . esc_attr( $style ) . '">' . esc_html( DAAN_TAGLINE ) . '</p>';
 }
 
 /** True when every recipient is one of our own addresses (alerts, digests, admin): those mails get no tagline. */
@@ -73,13 +74,7 @@ add_filter( 'wp_mail', function ( $args ) {
 // WooCommerce mails to the donor: the line above the footer (no signature in those templates).
 add_filter( 'woocommerce_email_footer_text', function ( $text, $email = null ) {
 	if ( is_object( $email ) && method_exists( $email, 'is_customer_email' ) && $email->is_customer_email() ) {
-		return daan_tagline_html( 'margin:0 0 10px;font-size:14px;line-height:1.6;color:#9A3412;' ) . $text;
+		return daan_tagline_mail_html( 'margin:0 0 10px;font-size:14px;line-height:1.6;color:#9A3412;' ) . $text;
 	}
 	return $text;
 }, 31, 2 );
-
-/* ---------- Site footer ---------- */
-
-function daan_tagline_footer_html() {
-	return daan_tagline_html( 'margin:10px 0 16px;font-size:0.875rem;line-height:1.5;color:#FDBA74;' );
-}

@@ -1426,3 +1426,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: HTTP 200, JSON-LD valid, guard text rules 0; sitemap saved (toggle off/on, stays ON); --verify result in the reply.
 - Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-22-article-42-village-iftar.md.
 - Done (thinking): owner asked for donor emails since 1 Nov 2026. Read-only DB export: 51 completed + 9 cancelled orders, 39 unique emails. Files saved only on the PC, outside the repo: d:\claude\daan-backups\donor-emails-2026-12-22\ (no personal data in git or log). Nothing was sent.
+
+### 2026-12-22 (window: execution) — D-087 changed: Roman tagline, one place, visible on phones
+- Owner: tagline only in Roman, "Daan — insaan se insaan tak", in one place under the logo; not visible on mobile.
+- Cause found: theme.css hides .site-logo-tagline at 420px and below (to keep the Donate button in view), not a cache problem.
+- Done (live): header.php text; inc/d087.php (Roman constant, small CSS so it shows on phones, mails); footer line removed (footer.php); schema slogan and /llms.txt Roman; psychology-desk/RULES.md 8a. Backup ~/backups-daan/d087b-20261222/, PC daan-backups/d087b-20261222/.
+- Verified: lint; md5 live = repo; cache purged; header tagline visible and not touching the Donate button at 360/375/390/412/768/1280 (320: shows on 2 lines; the site name "Daan Foundation" there already ran under the Donate button before this change); tagline 1 per page, footer 0, Hindi 0, old English 0 on 4 pages; overflow 0, JS errors 0; slogan valid; llms 1; mail-block test: receipt 1, update 1, alert 0, Woo customer 1, new order 0; guard 0.

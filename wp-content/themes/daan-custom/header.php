@@ -24,7 +24,7 @@
                          width="152" height="52">
                     <div class="site-logo-text">
                         <span class="site-logo-title">Daan Foundation</span>
-                        <span class="site-logo-tagline">From one human to another</span>
+                        <span class="site-logo-tagline"><span style="white-space:nowrap">Daan —</span> <span style="white-space:nowrap">insaan se insaan tak</span></span>
                     </div>
                 </a>
 
