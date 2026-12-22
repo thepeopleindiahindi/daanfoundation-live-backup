@@ -550,7 +550,7 @@ body{font-family:'Open Sans',Arial,sans-serif;color:#333;line-height:1.6;margin:
                         <dt>Pincode</dt><dd>$pincode</dd>
                         <dt>Date</dt><dd>" . current_time( 'F j, Y g:i A' ) . "</dd>
 <dt>Payment ID</dt><dd>$payment_id</dd>
-<dt>Order ID</dt><dd>$order_id</dd>
+<dt>Donation No.</dt><dd>$order_id</dd>
 </dl>
 </div>
 

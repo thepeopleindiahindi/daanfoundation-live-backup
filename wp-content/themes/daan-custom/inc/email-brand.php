@@ -18,7 +18,8 @@ function daan_email_brand_titles() {
 		'customer_refunded_order'   => array( 'Your donation #%s has been refunded', 'Your donation has been refunded' ),
 		'customer_failed_order'     => array( 'Your donation #%s could not be completed', 'Your donation could not be completed' ),
 		'customer_cancelled_order'  => array( 'Your donation #%s has been cancelled', 'Your donation has been cancelled' ),
-		'customer_invoice'          => array( 'Please complete your donation #%s', 'Thank you for your donation' ),
+		'customer_invoice'          => array( 'Details of your donation #%s', 'Your donation details' ), // E-1222-C
+		'customer_invoice_paid'     => array( 'Details of your donation #%s', 'Your donation details' ), // E-1222-C
 		'customer_note'             => array( 'An update on your donation #%s', 'An update on your donation' ),
 		'cancelled_order'           => array( '[Daan Foundation] Donation #%s has been cancelled', 'Donation cancelled: #%s' ),
 		'failed_order'              => array( '[Daan Foundation] Donation #%s has failed', 'Donation failed: #%s' ),
@@ -53,7 +54,7 @@ add_filter( 'woocommerce_email_heading_customer_reset_password', function () { r
 add_filter( 'woocommerce_email_heading_customer_new_account', function () { return 'Welcome to Daan Foundation'; }, 30 );
 
 // Closing lines such as "We look forward to fulfilling your order soon". The invoice keeps its saved payment text.
-foreach ( array( 'customer_on_hold_order', 'customer_processing_order', 'customer_refunded_order', 'customer_failed_order', 'customer_cancelled_order', 'customer_note', 'customer_reset_password', 'customer_new_account', 'new_order', 'cancelled_order', 'failed_order' ) as $daan_email_id ) {
+foreach ( array( 'customer_on_hold_order', 'customer_processing_order', 'customer_refunded_order', 'customer_failed_order', 'customer_cancelled_order', 'customer_note', 'customer_reset_password', 'customer_new_account', 'customer_verify_email', 'new_order', 'cancelled_order', 'failed_order' ) as $daan_email_id ) {
 	add_filter( 'woocommerce_email_additional_content_' . $daan_email_id, '__return_empty_string', 30 );
 }
 add_filter(
@@ -69,6 +70,7 @@ function daan_email_brand_strings() {
 	return array(
 		'Hi %s,'  => 'Dear %s,',
 		'Hi,'     => 'Dear donor,',
+		"Once you've confirmed that %s is your email address, we'll link any past orders to your account." => "Once you've confirmed that %s is your email address, we'll link any past donations to your account.", // E-1222-C
 		'[Donation Receipt #%s]' => 'Donation #%s',
 		'[Donation #%s]'         => 'Donation #%s',
 		'Just to let you know &mdash; we\'ve received your order #%s, and it is now being processed:' => 'We have received your donation #%s. We will confirm it once the payment has been received.',

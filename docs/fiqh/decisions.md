@@ -357,3 +357,10 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - The tagline is now ONE line in Roman script only: "Daan — insaan se insaan tak". The Hindi script and English versions are retired everywhere (site, mails, schema, llms.txt, social bios).
 - It must be easy to read: at least 12px on mobile and 14px on desktop, normal case (not all capitals), contrast at least 4.5:1.
 - Where it goes (industry practice): header next to the logo; footer brand block; donor mails (signature); thank-you page after a donation; 404 page; schema slogan; llms.txt; social bios; default share image only if made new. Never in SEO titles, meta, slugs or old article text (D-082). Once per page area.
+
+## E-1222-C (owner, 2026-12-22): no shop words in donor mails (live 2026-12-22)
+- WooCommerce invoice / details mail (customer_invoice, paid and unpaid): subject "Details of your donation #N", heading "Your donation details".
+- Receipt mail (inc/snippets.php): label "Order ID" -> "Donation No.".
+- Verify-email mail: "past orders" -> "past donations" (gettext in inc/email-brand.php); "Thanks for reading." removed (additional content empty).
+- POS mails (customer_pos_completed_order, customer_pos_refunded_order): were off; "enabled = no" now saved in their settings. Their words were not changed (they are not sent).
+- WooCommerce core files and mail design unchanged. Rollback: ~/backups-daan/e1222c-20261222/files.tgz; delete the 2 POS settings options.
