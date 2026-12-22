@@ -99,6 +99,7 @@ function daan_p2_data( $k ) {
 				array( 'How much is one ration kit?', 'One ration kit is ' . $kit . ', including transport.' ),
 				array( 'What is in the ration kit?', $n . ' essential items (' . $groups['weight'] . '): ' . $items . '.' ),
 				array( 'Who receives the ration kit?', 'A family in need. Kits are given according to need, and the family receives the kit as their own.' ),
+				array( 'Do you give ration kits outside Amroha?', 'Mainly in Amroha, Uttar Pradesh. Where there is need, and the arrangements allow, we can also arrange kits for families in other cities of India.' ), // D-085
 				array( 'What is the best way to donate food?', 'A ration kit gives a family dry food to cook at home. A meal at our Community Kitchen gives one person a hot meal for ' . $meal . '. You can choose either.' ),
 				array( 'Will I know when my kit is delivered?', 'For most donations, we email you updates when your kit is packed, scheduled and delivered.' ),
 			),

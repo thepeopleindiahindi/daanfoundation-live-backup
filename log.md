@@ -1335,3 +1335,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-22 (window: thinking) — D-085 Pan India strategy
 - Owner gave the new strategy (Pan India reach, honest status per service; only product pages). Recorded as D-085 in decisions.md; prompt for the execution window given in chat.
 - 18 published products; 12 indexed; the ones open for donation are ration kit 7357, community kitchen 5925, blanket 7695, lihaf 7653, where most needed 6813, iftar 6808 (+ serving iftar 5920, education aid 5903 to be checked). Closed head products not touched.
+
+### 2026-12-22 (window: execution) — D-085 reach outside Amroha, 3 product pages
+- Done (live): see decisions.md D-085 "Live". Files: inc/d085.php (new), functions.php (require), inc/seo-p2.php (1 FAQ). Backup ~/backups-daan/d085-20261222/, PC daan-backups/d085-20261222/.
+- Verified: lint 8.1/8.2, md5 live = repo, cache purged; plain URLs: new text 1 on each of the 3 pages, 0 on home, kitchen, lihaf, iftar products; title/meta/canonical same; focus keywords same; ration FAQ schema 7 = visible 7; 375/768/1366 overflow 0, JS errors 0; guard 0.
+- Desk: score 9/10, checklist donation-page (the ration page says it twice: note + FAQ, as ordered).
+- Found: 5920 Serving Iftar and 5903 Education Aid have no Donate button (closed for donation).
