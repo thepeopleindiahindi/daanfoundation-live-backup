@@ -45,5 +45,8 @@ Koi principle, kitab ya research in niyamon ke khilaf kahe, to niyam jeetega. Ek
 - Purane me galti dikhe: owner ko ek line, kuch mat badlo. Owner us page ka naam le, tabhi.
 - SEO title, meta, focus keyword, slug: polish ke liye kabhi nahi.
 
+## 8a. Tagline (D-087)
+- "दान — इंसान से इंसान तक। | From one human to another." Shabd wahi; page/mail me max 1 baar; SEO title/meta me nahi.
+
 ## 9. Aakhri faisla owner ka
 Desk sujhav deti hai. Owner ki baat desk se upar.

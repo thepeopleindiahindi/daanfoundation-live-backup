@@ -1357,3 +1357,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ### 2026-12-22 (window: thinking) — tagline options for the owner
 - Owner wants one tagline for every page and social media. 10 options given (Hindi + English), checked against psychology-desk RULES (no false promise, no guilt, no "no one sleeps hungry"). Current header line: "Serving Humanity With Compassion". Owner will pick one; nothing changed.
+
+### 2026-12-22 (window: thinking) — tagline decided (D-087)
+- Owner chose: "दान — इंसान से इंसान तक। | From one human to another." Recorded in decisions.md (D-087), psychology-desk/RULES.md, SOCIAL-PLAN. Prompt D-087 given to the execution window (header, footer, schema slogan, donor mails, llms.txt). Instagram/Facebook bio: by this window after the owner's yes.
