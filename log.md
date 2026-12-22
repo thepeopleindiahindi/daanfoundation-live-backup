@@ -1344,3 +1344,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ### 2026-12-22 (window: thinking) — D-085 checked (3e3d124)
 - Checked read-only at the plain URLs of the ration kit, where-most-needed, blanket and community kitchen products (counts in the reply). Accepted. The second mention on the ration page (line + FAQ) was ordered; it stays.
+
+### 2026-12-22 (window: thinking) — desk audit of main, product and donation pages (report only)
+- Owner: check all main, product and donation pages with the Psychology Desk, content and design; report only, change nothing.
+- Done read-only: 20 pages (text rules) and 6 pages screenshotted at 390 and 1366 px (headless Chrome). Scores and the list: psychology-desk/reviews/2026-12-22-site-audit.md; full list in the reply to the owner.
+- Main points: /appeals/ (Emergency/Urgent/across India), product community kitchen and /about/ (hunger-free India, no one sleeps hungry), /where-most-needed/ (urgent, across India, speed), ration hub donate box preselects Blanket, /donate/ preselects Where Most Needed and ₹1,000.
+- Nothing changes until the owner names the pages (D-082).
