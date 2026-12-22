@@ -1414,3 +1414,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): #40 "Food Waste India vs Hunger: 7 Kitchen Habits That Save Food", https://daanfoundation.in/food-waste-india/ (post 7945), keyword "food waste india" (new in KEYWORD-MAP). Kitchen facts only from the live /community-kitchen/ page; no claim that our kitchen takes leftover food (links to #216); no national waste figures.
 - Verified: HTTP 200 (fresh and normal URL), JSON-LD valid (2), guard text rules 0; sitemap saved in Rank Math (toggle off/on, stays ON) -> --verify 9.3/10 (11/12); featured photo from the owner left.
 - Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-22-article-40-food-waste-india.md.
+
+### 2026-12-22 (window: programming) — new article #41
+- Done (live): #41 "Iftar for Disabled People and Carers: 7 Simple Ways to Help", https://daanfoundation.in/iftar-for-disabled/ (post 7946), keyword "iftar for disabled" (new in KEYWORD-MAP). No medical or diet advice; no home-delivery promise (readers asked to write before Ramadan).
+- Verified: HTTP 200 (fresh and normal URL), JSON-LD valid (2), guard text rules 0; sitemap saved (toggle off/on, stays ON) -> --verify 9.3/10 (11/12); featured photo from the owner left.
+- Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-22-article-41-iftar-for-disabled.md.

@@ -7,3 +7,4 @@
 | 2026-12-22 | Social post draft Som 28 Dec (kitchen) | 5/10 -> 9/10 | execution | [file](2026-12-22-social-mon-28-dec.md) |
 | 2026-12-22 | SEO article #39 /food-drive-india/ (naya) | 9/10 | programming | [file](2026-12-22-article-39-food-drive-india.md) |
 | 2026-12-22 | SEO article #40 /food-waste-india/ (naya) | 9/10 | programming | [file](2026-12-22-article-40-food-waste-india.md) |
+| 2026-12-22 | SEO article #41 /iftar-for-disabled/ (naya) | 9/10 | programming | [file](2026-12-22-article-41-iftar-for-disabled.md) |
