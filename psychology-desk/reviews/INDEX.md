@@ -10,3 +10,4 @@
 | 2026-12-22 | SEO article #41 /iftar-for-disabled/ (naya) | 9/10 | programming | [file](2026-12-22-article-41-iftar-for-disabled.md) |
 | 2026-12-22 | SEO article #42 /village-iftar/ (naya) | 9/10 | programming | [file](2026-12-22-article-42-village-iftar.md) |
 | 2026-12-22 | SEO article #43 /ration-kit-for-disabled/ (naya) | 9/10 | programming | [file](2026-12-22-article-43-ration-kit-for-disabled.md) |
+| 2026-12-22 | SEO article #46 /iftar-gift-ideas/ (naya) | 9/10 | programming | [file](2026-12-22-article-46-iftar-gift-ideas.md) |

@@ -1444,3 +1444,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: md5 live = repo before and after; lint; cache purged; header at 320/360/375/390/412/768/1280: tagline 12px (14px at 1280), no capitals, name, Donate and menu fully in view, overflow 0; header 1 + footer 1 on home, /donate/, ration kit product, /new-year-donation/, 404 (+1 on 404 body); JS errors 0; thank-you hook prints 1 line (tested without an order); mail-block test: receipt 1, update 1, alert 0, Woo customer 1, new order 0; llms 1; guard 0. Desk: score 9/10, checklist design (button-colour-layout).
 - Note: a test call of do_action('woocommerce_thankyou', 0) made the cart-abandonment plugin throw on order 0 (test only, CLI); real orders are not affected.
 - Verified (thinking): E-1222-B (de9dd76) checked live: tagline on home, /donate/ and 404 page; old display:none rules gone from live CSS. Social bios still carry the old Hindi + English tagline, waiting for the owner's yes.
+
+### 2026-12-22 (window: programming) — #44 and #45 skipped, new article #46
+- Owner: #44 (orphan families; the orphan programme is planned, not running) and #45 (birthday meal; clash with /donate-on-birthday/ #202) skipped; state "skipped".
+- Done (live): #46 "Iftar Gift Ideas: 8 Small Gifts That Help People in Need", https://daanfoundation.in/iftar-gift-ideas/, keyword "iftar gift ideas" (plan said "iftar gift for poor"; changed for respectful wording). No Eid/festival content.
+- Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live 8.7/10: sitemap save for #43 and #46 waits, the Claude Chrome tab still shows the WordPress login.
+- Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-22-article-46-iftar-gift-ideas.md.
