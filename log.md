@@ -1398,3 +1398,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: HTTP 200 (fresh and normal URL); "strain" 0 on the live page; JSON-LD valid (2); guard text rules 0 before and after.
 - Desk: quick-check 10/10.
 - Backup: d:/SEO Claude/News Daan SEO/backups/p1222-2026-12-22/7853.json.
+
+### 2026-12-22 (window: programming) — P-1222 part 3: new article #39
+- Done (live): #39 "Food Drive India: 7 Steps to a Ration Collection Near You", https://daanfoundation.in/food-drive-india/ (post 7944), keyword "food drive india" (not in KEYWORD-MAP before; row added by the script). Angle: neighbours and housing societies, kept apart from #34 (office) and #38 (students).
+- Verified: HTTP 200 (fresh and normal URL), title correct, JSON-LD valid (2), guard text rules 0. Validator OK, pre-score 9.3; live score 8.7/10 (10/12): sitemap waits for the owner's WordPress login (Chrome), featured photo from the owner.
+- Desk: full review 9/10, checklist seo-article, saved as psychology-desk/reviews/2026-12-22-article-39-food-drive-india.md (+ INDEX line).
+- Part 2 (#38 sitemap) still waits: the Chrome tab shows the WordPress login; the owner logs in.
