@@ -1385,3 +1385,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner decisions: /where-most-needed/ "flexibly and rapidly … maximum possible impact" line → change (yes; prompt to execution window). Article 7853: owner says avoid health/medical advice; remove the line; new rule: no medical/health advice in new articles (D-082: only named post 7853 changes).
 - Open / next: execution-window prompt (where-most-needed line), programming-window prompt (7853 line); D-087 execution report awaited.
 - Verified (thinking, 2026-12-22): D-087 execution report (2427233) checked live: tagline on home, /donate/ and /llms.txt; schema slogan present. English part shows twice per page (header + footer), as ordered.
+- Done (thinking): programming-window work put on hold in OWNER-TODO; one combined execution prompt E-1222 given (where-most-needed line only).
