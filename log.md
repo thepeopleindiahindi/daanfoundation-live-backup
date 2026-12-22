@@ -1294,3 +1294,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-22 (window: thinking) — Psychology Desk prompt (D-083)
 - Owner: desk = backend help for everything we update; put it in the to-do list. Prompt written for the execution window: reports/psychology-desk-2026-12-22/PROMPT.md (local, reports/ is gitignored). OWNER-TODO "Psychology Desk" P1-P4 and memory added.
 - Additions to the owner's draft: RULES.md on top of all principles, one-line QUICK-CHECK for small work, score in 5 parts (truth, dignity, clarity, trust, easy step), no book downloads, D-082 (new content only), 3 sample reviews without going live.
+
+### 2026-12-22 (window: execution) — D-083 Psychology Desk built
+- Done: psychology-desk/ (MD only, not on the server): README, RULES, QUICK-CHECK (10 questions), principles/ 10 files with 68 principles (strength of evidence each), library/ 20 notes + SOURCES.md (no book downloaded, no long quotes), checklists/ 7, templates/REVIEW-TEMPLATE.md, reviews/ 3 samples + INDEX.
+- Rules added: CLAUDE.md (D-083 block above the photo rule), decisions.md D-083, reports/social/SOCIAL-PLAN.md (local, gitignored), "D:/SEO Claude/News Daan SEO/CLAUDE.md" (new articles only).
+- Sample reviews (report only, nothing live): /donate/ top 8/10, ration kit product lead 9/10, draft social post Mon 28 Dec 5/10 -> 9/10 after the fix (not scheduled).
+- Seen in old content (reported to the owner, not changed, D-082): "Urgent" badges on the home Emergency Appeal cards; "across India" twice on home; "ensuring that no one in our community goes to bed hungry" and "countless lives" on /community-kitchen/.
+- Open: owner's choice on the 3 suggestions; the Monday social window uses the desk from 28 Dec.

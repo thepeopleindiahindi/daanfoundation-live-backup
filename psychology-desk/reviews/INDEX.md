@@ -1,0 +1,7 @@
+# Reviews index (har review ki ek line)
+
+| Tareekh | Kya | Score | Window | File |
+|---|---|---|---|---|
+| 2026-12-22 | /donate/ upar ka hissa (namuna, sirf report) | 8/10 | execution | [file](2026-12-22-donate-top.md) |
+| 2026-12-22 | Ration kit product, pehla para (namuna, sirf report) | 9/10 | execution | [file](2026-12-22-ration-kit-lead.md) |
+| 2026-12-22 | Social post draft Som 28 Dec (kitchen) | 5/10 -> 9/10 | execution | [file](2026-12-22-social-mon-28-dec.md) |

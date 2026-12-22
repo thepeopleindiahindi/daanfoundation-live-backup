@@ -311,3 +311,9 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Zakat, Fidya, Kaffarah, Fitrana and Qurbani articles are not touched: the 6 with the logo keep the logo.
 - Last part (owner, same day): 6919 and 6978 show media 7942 on the page (featured, and in the content of 6919) and share the logo (rule in inc/seo-fixes.php; Rank Math would otherwise share the featured photo). The old photo 6918 stays in the library.
 - 6997 (owner, same day): featured image is the ration photo 7791, with its own alt in inc/seo-p3.php. The old photo 6918 is now on no live page; it stays in the library.
+
+## D-083 (owner, 2026-12-22): Psychology Desk
+- Folder psychology-desk/ (MD only, never on the server): README, RULES (Daan's fixed rules above every principle), QUICK-CHECK (10 questions), principles/ (10 files, 68 principles with strength of evidence), library/ (20 notes in our own words + SOURCES.md, no book downloaded), checklists/ (7), reviews/ (+ INDEX), templates/REVIEW-TEMPLATE.md.
+- Runs before every NEW text, page, button, email, social post, photo or video: quick-check (small), checklist (normal), full review with score /10 (big). A broken RULE = no publish; score below 7 = fix first. Report line "Desk: score X/10, checklist Y".
+- New work only (D-082). The desk advises; the owner decides.
+- Rule added to CLAUDE.md, reports/social/SOCIAL-PLAN.md and "d:/SEO Claude/News Daan SEO/CLAUDE.md" (new articles only).
