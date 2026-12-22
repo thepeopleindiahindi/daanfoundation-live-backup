@@ -1311,3 +1311,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: PHP 8.1/8.2 lint clean; md5 live = repo; cache purged; plain URLs: every new text 1, every old text 0, "outside Ramadan outside Ramadan" 0; title/meta same; JSON-LD same except the kitchen dateModified (theme rule); 375/768/1366 overflow 0, JS errors 0 on both pages; guard 0.
 - Desk: quick-check 10/10.
 - Note for the owner: the home section heading "Emergency Appeal" stays (not in the order).
+
+### 2026-12-22 (window: thinking) — D-084 checked (3e648f7)
+- Checked read-only at the plain URLs of home and /community-kitchen/ (counts in the reply). Accepted.
+- Decided: home heading "Emergency Appeal" -> "Current Appeals" (owner says yes by pasting the short prompt). Kitchen "Last updated" 22 Dec is correct, the text changed.
