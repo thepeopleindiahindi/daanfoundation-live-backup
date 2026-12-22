@@ -246,6 +246,7 @@ require_once get_template_directory() . '/inc/d055.php'; // D-055: Terms consent
 require_once get_template_directory() . '/inc/d074.php'; // D-074: small notes with a link to the Terms
 require_once get_template_directory() . '/inc/d075.php'; // D-075: lihaf photos, December 2026
 require_once get_template_directory() . '/inc/d085.php'; // D-085: reach outside Amroha, 3 product pages
+require_once get_template_directory() . '/inc/d087.php'; // D-087: tagline (footer, donor mails)
 require_once get_template_directory() . '/inc/survey-seo.php'; // Survey 2026-12-14: titles/meta without prices
 require_once get_template_directory() . '/inc/ga4.php'; // D-061: Google Analytics 4 (theme, no plugin)
 require_once get_template_directory() . '/inc/seo-p2.php'; // SEO Phase 2: 6 money pages

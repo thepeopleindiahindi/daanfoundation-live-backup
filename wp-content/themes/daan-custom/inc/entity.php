@@ -55,6 +55,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 			);
 			$n['areaServed']                = array( '@type' => 'Country', 'name' => 'India' );
 			$n['disambiguatingDescription'] = DAAN_ENTITY_DISAMBIG;
+			$n['slogan']                    = 'From one human to another'; // D-087
 			$same                           = isset( $n['sameAs'] ) ? (array) $n['sameAs'] : array();
 			array_unshift( $same, 'https://www.facebook.com/profile.php?id=61572036906613' );
 			$n['sameAs']                    = array_values( array_unique( $same ) );
@@ -90,6 +91,8 @@ function daan_entity_llms() {
 	$l[] = '# Daan Foundation';
 	$l[] = '';
 	$l[] = '> ' . DAAN_ENTITY_DISAMBIG;
+	$l[] = '';
+	$l[] = function_exists( 'daan_tagline_text' ) ? daan_tagline_text() : ''; // D-087
 	$l[] = '';
 	$l[] = 'Official website: daanfoundation.in · Amroha, Uttar Pradesh, India.';
 	$l[] = '';

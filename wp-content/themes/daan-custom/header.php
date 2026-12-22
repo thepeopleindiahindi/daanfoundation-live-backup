@@ -24,7 +24,7 @@
                          width="152" height="52">
                     <div class="site-logo-text">
                         <span class="site-logo-title">Daan Foundation</span>
-                        <span class="site-logo-tagline">Serving humanity with compassion</span>
+                        <span class="site-logo-tagline">From one human to another</span>
                     </div>
                 </a>
 
