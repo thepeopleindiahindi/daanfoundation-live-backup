@@ -1370,3 +1370,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-22 (window: thinking) — social bios: tagline does not fit as is
 - Owner said yes to the tagline in both bios. Read only, nothing saved: Instagram bio is 135 of 150 characters; with the full tagline it would be over 150. Facebook Page intro is about 150 characters and says "100–120 meals a day" without "outside Ramadan".
 - Shorter bio drafts given to the owner; waiting for the choice before saving.
+
+### 2026-12-22 (window: thinking) — D-086 checked (59bc44b)
+- Checked read-only at the plain URLs of /appeals/, product community kitchen, /about/, /where-most-needed/, /donate/, /ramadan/ (counts in the reply). Accepted. Monthly on /donate/ only labels the order; the honest line used is right.
+- Left on /where-most-needed/: "respond flexibly and rapidly ... maximum possible impact" (not in the order; owner to decide).
