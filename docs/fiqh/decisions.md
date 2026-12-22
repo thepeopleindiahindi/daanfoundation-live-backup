@@ -335,3 +335,16 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Final tagline: "दान — इंसान से इंसान तक। | From one human to another." Exactly this wording, with the long dash.
 - English part alone where space is small or the page is English (header under the logo, schema slogan). Both parts where there is room (footer, donor mails, social bio, banners).
 - Max once per page or mail. Not in SEO titles, meta, slugs or old articles (D-082).
+
+## D-086 (owner, 2026-12-22): desk audit fixes on pages the owner named (live 2026-12-22)
+- /appeals/: H1 and breadcrumb "Current Appeals", H2 "Our Appeals", "Urgent" badge removed, subtitle "Your donations provide food and warmth to people in need." (page title "Appeals" unchanged).
+- /product/community-kitchen/ (5925, excerpt + content, direct DB): "free, freshly cooked meals to people in need, every day outside Ramadan"; "join us in this work and help support our Community Kitchen in Amroha. With your help, we can keep serving 100–120 people every day outside Ramadan."
+- /about/: "So that more people in need get a meal."; "Join us in helping more people in need get a meal."; H2 "Together, We Can Help More People"; "many daily wage earners" (2); "Helping families in need".
+- /where-most-needed/: subtitle "Your donation goes where help is needed most."; "Needs change from month to month. ... Our Community Kitchen runs in Amroha."; "This fund lets our team give help where it is needed most, with care."; "Help for a family in need". The rest of that paragraph ("respond flexibly and rapidly ... maximum possible impact") was not in the order and stays.
+- Ration hub (post 6836): sidebar donate box pre-selects Ration Kit; no "Blog" label, date or author on top; breadcrumb Home / Donate / Ration Kit (single.php, this post only); 2 H2s "Be Part of This Work, All Year", "Iftar Kits and Ration Kits: Know the Difference" (direct DB, post_modified kept). URL, category, schema unchanged.
+- /donate/: no cause pre-selected (a ?cause= link still selects one), ₹1,000 stays; "Please choose a cause." shown under the list. Monthly checked: it only saves "monthly" on the order (receipt + CSV); no auto-pay, no reminder. Line: "Monthly: nothing is taken automatically, and we do not send reminders yet. You give each month yourself, by UPI."
+- Bottom "Make a Donation" box (all pages using template-parts/donation-sidebar.php): the price line from settings under the amounts.
+- /community-kitchen/: "A hot meal in the evening means one less worry for a family." The 2 stories stay.
+- /ramadan/: 80G only in the FAQ answer (box line and rules line removed).
+- /our-work/why-transparency/ not touched. Titles, meta, focus keywords, slugs unchanged.
+- Rollback: ~/backups-daan/d086-20261222/ (files.tgz, 5925.json, 6836.json).

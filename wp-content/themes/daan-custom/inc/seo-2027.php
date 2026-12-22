@@ -265,8 +265,8 @@ add_shortcode( 'daan_trust', function () {
 	foreach ( $items as $x ) {
 		$h .= '<div style="border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;background:#F8FAFC;"><strong style="display:block;color:#111827;">' . esc_html( $x[0] ) . '</strong><span style="color:#475569;font-size:0.9rem;">' . esc_html( $x[1] ) . '</span></div>';
 	}
-	// Survey 2026-12-14: 80G line only in Terms (kept on /ramadan/, which is not to be touched).
-	return $h . '</div>' . ( is_page( 'ramadan' ) ? '<p style="margin-top:10px;color:#475569;font-size:0.9rem;">Daan Foundation is not registered under Section 80G, so donations do not give an 80G tax benefit.</p>' : '' );
+	// D-086: on /ramadan/ the 80G line stays only in the FAQ.
+	return $h . '</div>';
 } );
 
 

@@ -90,7 +90,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Hunger Is a Daily Struggle',
 					'paragraphs' => array(
 						'For many people, hunger is not a temporary inconvenience but a daily struggle that affects every aspect of life. The inability to afford even one square meal forces families to make impossible choices between food, medicine, and education for their children. This harsh reality is what drives our Community Kitchen to operate with unwavering dedication every single day.',
-						'We have seen firsthand how a single nutritious meal can transform a person\'s entire day, giving them the strength to work, children the energy to study, and families the hope to keep going. By providing free meals, we are not just filling empty stomachs — we are restoring dignity, enabling productivity, and creating a foundation upon which people can begin to rebuild their lives.'
+						'A hot meal in the evening means one less worry for a family. By providing free meals, we are not just filling empty stomachs — we are restoring dignity, enabling productivity, and creating a foundation upon which people can begin to rebuild their lives.'
 					)
 				),
 				array(
@@ -927,7 +927,7 @@ function daan_get_page_data( $slug ) {
 
 		'where-most-needed' => array(
 			'title'         => 'Where Help Is Needed Most',
-			'subtitle'      => 'Your donation reaches the most urgent humanitarian needs across India.',
+			'subtitle'      => 'Your donation goes where help is needed most.',
 			'gradient'      => 'from-slate-700 to-slate-900',
 			'image'         => '/images/extra-3.jpg',
 			'default_cause' => 'where-needed',
@@ -936,7 +936,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Responding Where Help Is Needed Most',
 					'paragraphs' => array(
-						'In a country as vast and diverse as India, needs are constantly shifting and evolving. From sudden humanitarian crises to chronic poverty that persists generation after generation, there are always communities and individuals who need urgent support. Daan Foundation\'s "Where Help Is Needed Most" fund allows us to respond flexibly and rapidly to the most pressing needs, ensuring that your donation creates the maximum possible impact.',
+						'Needs change from month to month. Daan Foundation can arrange food packets, relief material and other help in different parts of India, according to need. Our Community Kitchen runs in Amroha. Daan Foundation\'s "Where Help Is Needed Most" fund allows us to respond flexibly and rapidly to the most pressing needs, ensuring that your donation creates the maximum possible impact.',
 						'Rather than being restricted to a single programme, this fund gives us the agility to direct resources where they are needed most at any given time. Whether it is a community facing severe food shortage or a family on the brink of collapse, your donation helps us be there when it matters most.'
 					)
 				),
@@ -945,7 +945,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Where Your Donation Goes',
 					'items'   => array(
 						array( 'icon' => 'utensils', 'title' => 'Hunger', 'desc' => 'Providing meals to those who cannot afford food' ),
-						array( 'icon' => 'wallet', 'title' => 'Financial Crisis', 'desc' => 'Emergency financial support for families in crisis' ),
+						array( 'icon' => 'wallet', 'title' => 'Financial Crisis', 'desc' => 'Help for a family in need' ),
 						array( 'icon' => 'package', 'title' => 'Lack of Food', 'desc' => 'Ration kits and essential food supplies' ),
 						array( 'icon' => 'shield', 'title' => 'Difficulties', 'desc' => 'Support for those facing overwhelming challenges' ),
 					)
@@ -977,7 +977,7 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'    => 'notice',
 					'heading' => 'Help Where It Matters Most',
-					'content' => 'Your donation to this fund ensures that we can respond to the most urgent needs, wherever they arise, with speed and compassion.',
+					'content' => 'This fund lets our team give help where it is needed most, with care.',
 				),
 				array(
 					'type'        => 'cta',

@@ -13,7 +13,7 @@ get_header();
 		<nav style="display:flex;align-items:center;gap:8px;font-size:0.875rem;color:#64748B;">
 			<a href="/" style="color:#64748B;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#C2410C'" onmouseout="this.style.color='#64748B'">Home</a>
 			<span>/</span>
-			<span style="color:#111827;font-weight:600;">Emergency Appeals</span>
+			<span style="color:#111827;font-weight:600;">Current Appeals</span>
 		</nav>
 	</div>
 </div>
@@ -21,14 +21,14 @@ get_header();
 <!-- Hero -->
 <section style="background:linear-gradient(135deg,#EA580C,#F97316);padding:48px 16px;text-align:center;">
 	<div style="max-width:768px;margin:0 auto;">
-		<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Emergency Appeals</h1>
-		<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0;">Your donations provide life-saving aid to communities in need across India.</p>
+		<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Current Appeals</h1>
+		<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0;">Your donations provide food and warmth to people in need.</p>
 	</div>
 </section>
 
 <!-- Current Emergency Appeals -->
 <div style="max-width:1280px;margin:0 auto;padding:48px 16px;">
-	<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 32px;text-align:center;">Current Emergency Appeals</h2>
+	<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 32px;text-align:center;">Our Appeals</h2>
 	<div style="display:grid;grid-template-columns:1fr;gap:24px;">
 		<style>@media (min-width:768px){.appeals-grid{grid-template-columns:repeat(3,1fr)!important;}}</style>
 		<?php
@@ -96,7 +96,7 @@ get_header();
 						<?php if ( ! empty( $appeal['panel'] ) ) : ?><div aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1E40AF,#4F46E5);color:#fff;font-size:2rem;font-weight:800;"><?php echo esc_html( $appeal['panel'] ); ?></div><?php else : ?>
 						<img src="<?php echo esc_url( $appeal['image'] ); ?>"<?php if ( ! empty( $appeal['srcset'] ) ) : ?> srcset="<?php echo esc_attr( $appeal['srcset'] ); ?>" sizes="(min-width: 768px) 50vw, calc(100vw - 32px)"<?php endif; ?> alt="<?php echo esc_attr( $appeal['alt'] ); ?>" width="800" height="600" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"><?php endif; ?>
 						<?php if ( ! empty( $appeal['urgent'] ) ) : ?>
-							<div style="position:absolute;top:12px;right:12px;background:#B91C1C;color:#fff;border-radius:9999px;padding:4px 12px;font-size:0.75rem;font-weight:700;">Urgent</div>
+							
 						<?php endif; ?>
 					</div>
 					<div style="padding:20px;">

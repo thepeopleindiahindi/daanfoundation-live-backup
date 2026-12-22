@@ -45,7 +45,7 @@ get_header();
 				<!-- 2. Our Story -->
 				<div>
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Story</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">Daan Foundation was founded in 2020 with a simple yet powerful belief: <strong>No person should sleep hungry.</strong> What began as a humble 15-day Ramadan Iftar effort quickly revealed the overwhelming need in our community. Seeing thousands of daily wage earners and their families struggling without food, a small group of dedicated individuals came together to do more.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">Daan Foundation was founded in 2020 with a simple yet powerful belief: <strong>No person should sleep hungry.</strong> What began as a humble 15-day Ramadan Iftar effort quickly revealed the overwhelming need in our community. Seeing many daily wage earners and their families struggling without food, a small group of dedicated individuals came together to do more.</p>
 					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">That short-term Iftar program evolved into a daily Community Kitchen that has never stopped serving. Today, Daan Foundation runs a Community Kitchen (outside Ramadan), Ramadan iftar and ration kits for families in need — all driven by the principle that every human life matters and deserves dignity.</p>
 				</div>
 
@@ -112,7 +112,7 @@ get_header();
 				<!-- 4. Our Journey -->
 				<div>
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 24px;">Our Journey</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">In 2020, during the COVID-19 lockdown, thousands of daily wage earners in Amroha, UP, found themselves without work, income, or food. A small group of friends and community members started distributing food packets from their own pockets. That small act of kindness grew into the Daan Foundation — a registered charitable organisation whose Community Kitchen in Amroha feeds 100–120 people every day.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">In 2020, during the COVID-19 lockdown, many daily wage earners in Amroha, UP, found themselves without work, income, or food. A small group of friends and community members started distributing food packets from their own pockets. That small act of kindness grew into the Daan Foundation — a registered charitable organisation whose Community Kitchen in Amroha feeds 100–120 people every day.</p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;">
 						<?php
 						$journey_items = array(
@@ -145,7 +145,7 @@ get_header();
 				<!-- 6. Our Mission -->
 				<div style="background:#F8FAFC;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Mission</h2>
-					<p style="font-size:1.25rem;font-weight:600;color:#C2410C;margin:0 0 16px;">"Ensuring that no one sleeps hungry."</p>
+					<p style="font-size:1.25rem;font-weight:600;color:#C2410C;margin:0 0 16px;">"So that more people in need get a meal."</p>
 					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">Our primary mission is to feed the hungry. Our current work:</p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0 0 28px;">
 						<?php
@@ -215,7 +215,7 @@ get_header();
 							'✅ Ramadan iftar for 200–300 people every day',
 							'✅ Regular food and ration distribution drives',
 							'✅ Ongoing support for widows and the elderly',
-							'✅ Helping poor children and families',
+							'✅ Helping families in need',
 							'✅ Run by a dedicated team of staff and volunteers.',
 						);
 						foreach ( $achievements as $a ) : ?>
@@ -271,8 +271,8 @@ get_header();
 
 				<!-- 13. CTA Section -->
 				<div style="background:linear-gradient(135deg, #EA580C, #F97316);border-radius:16px;padding:48px 32px;text-align:center;">
-					<h2 style="font-size:1.875rem;font-weight:700;color:#fff;margin:0 0 16px;">Together, We Can Build a Hunger-Free India</h2>
-					<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0 0 32px;max-width:576px;margin-left:auto;margin-right:auto;">Your support makes everything possible. Join us in our mission to ensure that no one sleeps hungry.</p>
+					<h2 style="font-size:1.875rem;font-weight:700;color:#fff;margin:0 0 16px;">Together, We Can Help More People</h2>
+					<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0 0 32px;max-width:576px;margin-left:auto;margin-right:auto;">Your support makes everything possible. Join us in helping more people in need get a meal.</p>
 					<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Support Our Mission →</a>
 				</div>
 

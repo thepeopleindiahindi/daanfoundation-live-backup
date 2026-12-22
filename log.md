@@ -1360,3 +1360,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ### 2026-12-22 (window: thinking) — tagline decided (D-087)
 - Owner chose: "दान — इंसान से इंसान तक। | From one human to another." Recorded in decisions.md (D-087), psychology-desk/RULES.md, SOCIAL-PLAN. Prompt D-087 given to the execution window (header, footer, schema slogan, donor mails, llms.txt). Instagram/Facebook bio: by this window after the owner's yes.
+
+### 2026-12-22 (window: execution) — D-086 desk audit fixes
+- Done (live): see decisions.md D-086. Files: page-appeals.php, page-about.php, page-donate.php, single.php, template-parts/donation-sidebar.php, inc/page-content.php, inc/seo-2027.php, inc/d046.php; DB 5925 (excerpt, content), 6836 (2 H2). Backup server ~/backups-daan/d086-20261222/, PC daan-backups/d086-20261222/.
+- Verified: lint 8.1/8.2; md5 live = repo; cache purged; plain URLs: every new text 1, every old text 0 (visible); /ramadan/ 80G only in the FAQ; title/meta/canonical same where a before-copy existed (home, kitchen, hub, donate, where-most-needed product), focus keywords same; JSON-LD valid on 9 pages; 8 pages x 375/768/1366 overflow 0, JS errors 0; /donate/: no cause = message, step 2 blocked; Community Kitchen -> ₹60 -> step 2; Where Most Needed ₹2,500 -> step 2 (no order made); hub sidebar = Ration Kit, price line shown, Donate Now -> /donate/?amount=500&cause=Where Most Needed; guard 0.
+- Header Donate Now at 390px (iPhone 13 emulation) and Pixel 7: fully visible (93px wide, right edge 322/390).
+- Desk scores in the chat report.

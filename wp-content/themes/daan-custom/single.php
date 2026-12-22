@@ -10,6 +10,11 @@ while ( have_posts() ) :
     $tags = get_the_tags();
     $author_id = get_the_author_meta('ID');
     $author_avatar = get_avatar_url($author_id, ['size' => 48]);
+    // D-086: the ration hub looks like a donation page (no Blog label, date or author; breadcrumb Home / Donate / Ration Kit). URL, category and schema unchanged.
+    $daan_is_hub = 'ration-kit-distribution-india' === get_post_field( 'post_name', get_the_ID() );
+    if ( $daan_is_hub ) {
+        $GLOBALS['daan_sidebar_cause'] = 'Ration Kit';
+    }
     ?>
     <!-- Breadcrumbs -->
     <div class="bg-slate-50 border-b border-slate-200">
@@ -17,9 +22,15 @@ while ( have_posts() ) :
         <nav class="flex items-center gap-2 text-sm text-slate-500">
           <a href="/" class="hover:text-orange-600 transition-colors">Home</a>
           <span>/</span>
+          <?php if ( $daan_is_hub ) : ?>
+          <a href="/donate/" class="hover:text-orange-600 transition-colors">Donate</a>
+          <span>/</span>
+          <span class="text-slate-900 font-medium">Ration Kit</span>
+          <?php else : ?>
           <a href="/news/" class="hover:text-orange-600 transition-colors">News</a>
           <span>/</span>
           <span class="text-slate-900 font-medium"><?php the_title(); ?></span>
+          <?php endif; ?>
         </nav>
       </div>
     </div>
@@ -28,12 +39,13 @@ while ( have_posts() ) :
     <section class="relative bg-gradient-to-br from-orange-600 to-orange-700">
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div class="max-w-3xl">
-          <?php if ($categories): ?>
+          <?php if ($categories && ! $daan_is_hub): ?>
             <span class="inline-block bg-white/20 text-white text-sm font-semibold px-3 py-1 rounded-full mb-4">
               <?php echo esc_html($categories[0]->name); ?>
             </span>
           <?php endif; ?>
           <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4"><?php the_title(); ?></h1>
+          <?php if ( ! $daan_is_hub ) : ?>
           <div class="flex flex-wrap items-center gap-4 text-white/80 text-sm">
             <span class="flex items-center gap-1">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/></svg>
@@ -44,6 +56,7 @@ while ( have_posts() ) :
               <?php the_author(); ?>
             </span>
           </div>
+          <?php endif; ?>
         </div>
       </div>
     </section>

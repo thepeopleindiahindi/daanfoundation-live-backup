@@ -281,7 +281,7 @@ add_shortcode( 'daan_kitchen_steps', function () {
 } );
 add_shortcode( 'daan_rules', function ( $atts ) {
 	$a = shortcode_atts( array( 'type' => 'iftar' ), $atts );
-	$common = array( 'Donations are accepted only from donors in India, by Indian UPI.', 'Every confirmed donation gets a receipt by email.' . ( is_page( 'ramadan' ) ? ' Daan Foundation is not registered under Section 80G.' : '' ) ); // Survey 2026-12-14: 80G only in Terms (/ramadan/ untouched)
+	$common = array( 'Donations are accepted only from donors in India, by Indian UPI.', 'Every confirmed donation gets a receipt by email.' ); // D-086: on /ramadan/ the 80G line stays only in the FAQ
 	if ( 'ration' === $a['type'] ) {
 		$r = array( 'For ' . daan_d046_money( 'daan_kit_price', 1536 ) . ', we commit to deliver one complete ration kit of 18 items, about 18 kg in total, to one family in need.', 'Every kit follows the same list of 18 essential items. If an item is not available, it may be replaced with one of equivalent value or weight, and the weight may vary by up to 10%.', 'You can give any number of kits; the total is worked out for you.', 'Kits are packed with care and given to families in need as their own.' );
 	} elseif ( 'kitchen' === $a['type'] ) {

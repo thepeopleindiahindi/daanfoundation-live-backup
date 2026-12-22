@@ -16,6 +16,7 @@
 			<button type="button" data-amount="<?php echo $amt; ?>" onclick="selectAmount(this, <?php echo $amt; ?>)" class="amount-btn <?php echo $amt === 1000 ? 'active' : ''; ?>" style="padding:10px 0;border-radius:12px;font-size:0.875rem;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;background:<?php echo $amt === 1000 ? '#C2410C' : '#F1F5F9'; ?>;color:<?php echo $amt === 1000 ? '#fff' : '#334155'; ?>">₹<?php echo $amt; ?></button>
 		<?php endforeach; ?>
 	</div>
+	<?php if ( function_exists( 'daan_p8_impact_html' ) ) { echo daan_p8_impact_html( 'margin-top:-4px;' ); } // phpcs:ignore WordPress.Security.EscapeOutput -- D-086 ?>
 
 	<div style="position: relative; margin-bottom: 20px;">
 		<span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #475569; font-weight: 500;">₹</span>

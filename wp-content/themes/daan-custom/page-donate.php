@@ -7,7 +7,7 @@
  */
 $preset_amount = isset($_GET['amount']) ? min( DAAN_MAX_DONATION, max(1, intval($_GET['amount'])) ) : 1000;
 // No ?cause= keeps the default. A value we do not recognise selects nothing, and the donor chooses.
-$preset_cause  = isset($_GET['cause']) ? daan_cause_from_link( sanitize_text_field( wp_unslash( $_GET['cause'] ) ) ) : 'Where Most Needed';
+$preset_cause  = isset($_GET['cause']) ? daan_cause_from_link( sanitize_text_field( wp_unslash( $_GET['cause'] ) ) ) : ''; // D-086: no cause chosen until the donor chooses
 $causes        = daan_donate_form_causes();
 // Fidyah & Kaffarah on hold: a link for it shows the notice and the donor chooses a cause themself.
 $fk_link_held  = 'Fidyah & Kaffarah' === $preset_cause && daan_fk_hold_on();
@@ -85,6 +85,7 @@ get_header();
 				<button type="button" id="giving-monthly" onclick="setGivingType('monthly')" style="flex:1;padding:12px 0;border-radius:12px;border:2px solid #E2E8F0;background:#fff;color:#64748B;font-weight:600;font-size:0.9375rem;cursor:pointer;transition:all 0.2s;">Monthly</button>
 			</div>
 
+			<p id="giving-monthly-note" style="margin:-20px 0 28px;color:#475569;font-size:0.875rem;line-height:1.5;">Monthly: nothing is taken automatically, and we do not send reminders yet. You give each month yourself, by UPI.</p>
 			<h3 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 16px;">Choose a Cause</h3>
 			<?php if ( $fk_link_held ) { echo daan_fk_notice_html(); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( $ck_link_closed ) { echo daan_ck_closed_notice_html(); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -97,6 +98,7 @@ get_header();
 					</label>
 				<?php endforeach; ?>
 			</div>
+			<p id="donate-cause-err" role="alert" style="display:none;margin:-20px 0 24px;color:#B91C1C;font-weight:600;">Please choose a cause.</p>
 
 			<div id="donate-amount-free">
 			<h2 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 16px;">Select Amount</h2>
@@ -374,6 +376,7 @@ get_header();
 
 	window.selectCause = function(radio) {
 		causeText = radio.value;
+		document.getElementById('donate-cause-err').style.display = 'none';
 		document.querySelectorAll('input[name="cause"]').forEach(function(r) {
 			r.closest('label').style.background = '#fff';
 			r.closest('label').style.borderColor = '#E2E8F0';
@@ -389,7 +392,7 @@ get_header();
 
 	window.goToStep = function(step) {
 		if (step > 1 && selectedAmount > maxDonation) { alert(maxDonationText); return; }
-		if (step > 1 && !causeText) { alert('Please choose a cause.'); return; }
+		if (step > 1 && !causeText) { var ce = document.getElementById('donate-cause-err'); ce.style.display = 'block'; ce.scrollIntoView({block: 'center'}); return; }
 		var fx = fixedNow();
 		if (step > 1 && fx && (qty < 1 || qty > maxQty(fx))) { alert('Please choose between 1 and ' + maxQty(fx) + ' ' + fx.many + '.'); return; }
 		[1,2,3].forEach(function(s) {
