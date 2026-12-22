@@ -1285,3 +1285,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Execution window: the refresh schedule of old articles does not run anywhere it can see; the weekly read-only check had also stopped.
 - Decision: no new cron. The read-only check of the last 7 days' new articles is done here every Monday after the social posts, first on 2026-12-28. Nothing is changed by it. This also replaces the ~9 January schedule renewal.
 - Execution window: no open order.
+
+### 2026-12-22 (window: thinking) — "Psychology Desk": plan shown, nothing built
+- Owner asked for a psychology-desk/ folder (principles, library notes, checklists, reviews) and a CLAUDE.md rule; first a plan for approval.
+- Plan given in chat: light desk, Daan's own rules on top (D-046, D-074-D-082, photo rule, no "buy" wording), no book downloads (notes in own words with source), reviews by the thinking window, new content only (D-082).
+- Waiting for the owner's yes and 3 choices.
