@@ -349,3 +349,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - /ramadan/: 80G only in the FAQ answer (box line and rules line removed).
 - /our-work/why-transparency/ not touched. Titles, meta, focus keywords, slugs unchanged.
 - Rollback: ~/backups-daan/d086-20261222/ (files.tgz, 5925.json, 6836.json).
+- E-1222 (owner, same day): /where-most-needed/ only: "...fund allows us to respond with care, where help is needed most." (was "respond flexibly and rapidly ... maximum possible impact"). Live 2026-12-22, inc/page-content.php; backup ~/backups-daan/e1222-20261222/.

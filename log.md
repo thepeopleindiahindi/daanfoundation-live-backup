@@ -1386,3 +1386,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: execution-window prompt (where-most-needed line), programming-window prompt (7853 line); D-087 execution report awaited.
 - Verified (thinking, 2026-12-22): D-087 execution report (2427233) checked live: tagline on home, /donate/ and /llms.txt; schema slogan present. English part shows twice per page (header + footer), as ordered.
 - Done (thinking): programming-window work put on hold in OWNER-TODO; one combined execution prompt E-1222 given (where-most-needed line only).
+
+### 2026-12-22 (window: execution) — E-1222 /where-most-needed/ one sentence
+- Done (live): "...respond with care, where help is needed most." (inc/page-content.php). Backup server ~/backups-daan/e1222-20261222/, PC daan-backups/e1222-20261222/.
+- Verified: md5 live = repo before and after; lint 8.1/8.2; cache purged; plain URL: new 1, old 0; title/meta/canonical/JSON-LD same; 375/768/1366 overflow 0, JS errors 0; guard 0. Desk: quick-check 10/10.

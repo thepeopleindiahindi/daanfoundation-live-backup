@@ -936,7 +936,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Responding Where Help Is Needed Most',
 					'paragraphs' => array(
-						'Needs change from month to month. Daan Foundation can arrange food packets, relief material and other help in different parts of India, according to need. Our Community Kitchen runs in Amroha. Daan Foundation\'s "Where Help Is Needed Most" fund allows us to respond flexibly and rapidly to the most pressing needs, ensuring that your donation creates the maximum possible impact.',
+						'Needs change from month to month. Daan Foundation can arrange food packets, relief material and other help in different parts of India, according to need. Our Community Kitchen runs in Amroha. Daan Foundation\'s "Where Help Is Needed Most" fund allows us to respond with care, where help is needed most.',
 						'Rather than being restricted to a single programme, this fund gives us the agility to direct resources where they are needed most at any given time. Whether it is a community facing severe food shortage or a family on the brink of collapse, your donation helps us be there when it matters most.'
 					)
 				),
