@@ -1354,3 +1354,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-22 (window: thinking) — owner approved the desk audit changes (D-086), except /why-transparency/
 - Owner: do the required changes; do NOT change the /why-transparency/ heading. Prompt D-086 given for: /appeals/, product community kitchen, /about/, /where-most-needed/, ration hub (donate box default, blog look, Ramadan headings), /donate/ (no preselected cause, Monthly explained after a check), bottom donate box (amount line), /community-kitchen/ one line, /ramadan/ 80G line once.
 - Not changed: /why-transparency/, winter hero colour, "poor" in SEO titles/H1, the two kitchen stories (owner to confirm consent only).
+
+### 2026-12-22 (window: thinking) — tagline options for the owner
+- Owner wants one tagline for every page and social media. 10 options given (Hindi + English), checked against psychology-desk RULES (no false promise, no guilt, no "no one sleeps hungry"). Current header line: "Serving Humanity With Compassion". Owner will pick one; nothing changed.
