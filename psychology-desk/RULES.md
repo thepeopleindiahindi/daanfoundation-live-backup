@@ -46,7 +46,7 @@ Koi principle, kitab ya research in niyamon ke khilaf kahe, to niyam jeetega. Ek
 - SEO title, meta, focus keyword, slug: polish ke liye kabhi nahi.
 
 ## 8a. Tagline (D-087)
-- "Daan — insaan se insaan tak" (sirf Roman, owner 2026-12-22). Site par sirf ek jagah: header me logo ke neeche. Mail me max 1 baar; SEO title/meta me nahi.
+- "Daan — insaan se insaan tak" (sirf Roman, owner 2026-12-22). Padhne layak: mobile 12px+, desktop 14px+, capital letters nahi, contrast 4.5:1+. Jagah: header, footer, donor mail, thank-you page, 404, schema, llms.txt, social bio; har hisse me max 1 baar. SEO title/meta/slug aur purane articles me nahi (D-082).
 
 ## 9. Aakhri faisla owner ka
 Desk sujhav deti hai. Owner ki baat desk se upar.

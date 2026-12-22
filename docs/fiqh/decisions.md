@@ -351,3 +351,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - /our-work/why-transparency/ not touched. Titles, meta, focus keywords, slugs unchanged.
 - Rollback: ~/backups-daan/d086-20261222/ (files.tgz, 5925.json, 6836.json).
 - E-1222 (owner, same day): /where-most-needed/ only: "...fund allows us to respond with care, where help is needed most." (was "respond flexibly and rapidly ... maximum possible impact"). Live 2026-12-22, inc/page-content.php; backup ~/backups-daan/e1222-20261222/.
+
+### D-087 change (owner, 2026-12-22)
+- The tagline is now ONE line in Roman script only: "Daan — insaan se insaan tak". The Hindi script and English versions are retired everywhere (site, mails, schema, llms.txt, social bios).
+- It must be easy to read: at least 12px on mobile and 14px on desktop, normal case (not all capitals), contrast at least 4.5:1.
+- Where it goes (industry practice): header next to the logo; footer brand block; donor mails (signature); thank-you page after a donation; 404 page; schema slogan; llms.txt; social bios; default share image only if made new. Never in SEO titles, meta, slugs or old article text (D-082). Once per page area.
