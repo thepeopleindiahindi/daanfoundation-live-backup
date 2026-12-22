@@ -1419,3 +1419,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): #41 "Iftar for Disabled People and Carers: 7 Simple Ways to Help", https://daanfoundation.in/iftar-for-disabled/ (post 7946), keyword "iftar for disabled" (new in KEYWORD-MAP). No medical or diet advice; no home-delivery promise (readers asked to write before Ramadan).
 - Verified: HTTP 200 (fresh and normal URL), JSON-LD valid (2), guard text rules 0; sitemap saved (toggle off/on, stays ON) -> --verify 9.3/10 (11/12); featured photo from the owner left.
 - Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-22-article-41-iftar-for-disabled.md.
+
+### 2026-12-22 (window: programming) — new article #42
+- Owner (chat, 2026-12-22): iftar stalls are sometimes held in villages too. Added to SEO_MEMORY (iftar_places).
+- Done (live): #42 "Village Iftar: 6 Ways to Share Iftar Where Help Is Rare", https://daanfoundation.in/village-iftar/, keyword "village iftar" (new in KEYWORD-MAP). No village names, counts or dates promised.
+- Verified: HTTP 200, JSON-LD valid, guard text rules 0; sitemap saved (toggle off/on, stays ON); --verify result in the reply.
+- Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-22-article-42-village-iftar.md.
