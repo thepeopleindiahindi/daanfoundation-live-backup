@@ -1425,3 +1425,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): #42 "Village Iftar: 6 Ways to Share Iftar Where Help Is Rare", https://daanfoundation.in/village-iftar/, keyword "village iftar" (new in KEYWORD-MAP). No village names, counts or dates promised.
 - Verified: HTTP 200, JSON-LD valid, guard text rules 0; sitemap saved (toggle off/on, stays ON); --verify result in the reply.
 - Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-22-article-42-village-iftar.md.
+- Done (thinking): owner asked for donor emails since 1 Nov 2026. Read-only DB export: 51 completed + 9 cancelled orders, 39 unique emails. Files saved only on the PC, outside the repo: d:\claude\daan-backups\donor-emails-2026-12-22\ (no personal data in git or log). Nothing was sent.
