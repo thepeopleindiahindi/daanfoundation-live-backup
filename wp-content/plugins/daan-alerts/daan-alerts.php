@@ -437,8 +437,19 @@ function daan_al_sheet_row( $order ) {
 	);
 }
 
+/** E-1222-E: sheet off or a failed send: one warning a day in the Telegram group (no donor data). */
+function daan_al_sheet_warn() {
+	if ( get_transient( 'daan_al_sheet_warned' ) ) {
+		return;
+	}
+	if ( ! empty( daan_al_say( '⚠️ Google Sheet me entry nahi ja rahi' )['ok'] ) ) {
+		set_transient( 'daan_al_sheet_warned', 1, DAY_IN_SECONDS );
+	}
+}
+
 function daan_al_sync_sheet( $order ) {
 	if ( ! daan_al_sheet_on() ) {
+		daan_al_sheet_warn();
 		return true;
 	}
 	$row  = daan_al_sheet_row( $order );
@@ -447,6 +458,7 @@ function daan_al_sync_sheet( $order ) {
 		return true;
 	}
 	if ( 'ok' !== daan_al_sheet_post( $row ) ) {
+		daan_al_sheet_warn();
 		return false;
 	}
 	$order->update_meta_data( DAAN_AL_SHEET, $hash );
@@ -797,7 +809,8 @@ add_action( 'admin_post_daan_al', function () {
 	} elseif ( 'test_sheet' === $do ) {
 		// No id and no known type: the right secret answers "bad request" and writes no row; a wrong one is refused.
 		$r   = daan_al_sheet_on() ? daan_al_sheet_post( array( 'type' => 'check' ) ) : 'the keys are missing in wp-config.php';
-		$msg = 'bad request' === $r ? 'The Google Sheet is connected.' : 'Not connected: ' . $r;
+		// The script does not know the type "check": with the right secret it answers "bad request" (a wrong one: "forbidden").
+		$msg = in_array( $r, array( 'ok', 'bad request' ), true ) ? 'ok: the Google Sheet is connected.' : 'Not connected: ' . $r;
 	}
 	set_transient( 'daan_al_note', $msg, 60 );
 	wp_safe_redirect( admin_url( 'admin.php?page=daan-alerts' ) );
