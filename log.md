@@ -1379,3 +1379,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): see decisions.md D-087 "Live". Backup server ~/backups-daan/d087-20261222/, PC daan-backups/d087-20261222/.
 - Verified: lint 8.1/8.2; md5 live = repo; cache purged; plain URLs (home, /donate/, /product/ration-kit-donation/, /new-year-donation/): header text 1, old header text 0, footer Hindi + English 1 each, titles same; slogan in Organization JSON-LD, JSON-LD valid; /llms.txt line 1; 4 pages x 375/768/1366 overflow 0, JS errors 0; footer at 375px: Hindi on line 1, English on line 2, Devanagari shown. Mail-block test (nothing sent, test address only): receipt 1 after signature, update-style mail 1 after signature, alert to our own address 0, WooCommerce customer footer 1, new-order (admin) 0. Guard 0.
 - Desk: quick-check 10/10.
+
+## 2026-12-22 (window: thinking) — D-087 social bios
+- Done: tagline added to Instagram bio (138/150, saved, verified) and Facebook Page bio (145/255, saved, verified on About tab).
+- Owner decisions: /where-most-needed/ "flexibly and rapidly … maximum possible impact" line → change (yes; prompt to execution window). Article 7853: owner says avoid health/medical advice; remove the line; new rule: no medical/health advice in new articles (D-082: only named post 7853 changes).
+- Open / next: execution-window prompt (where-most-needed line), programming-window prompt (7853 line); D-087 execution report awaited.
