@@ -1341,3 +1341,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: lint 8.1/8.2, md5 live = repo, cache purged; plain URLs: new text 1 on each of the 3 pages, 0 on home, kitchen, lihaf, iftar products; title/meta/canonical same; focus keywords same; ration FAQ schema 7 = visible 7; 375/768/1366 overflow 0, JS errors 0; guard 0.
 - Desk: score 9/10, checklist donation-page (the ration page says it twice: note + FAQ, as ordered).
 - Found: 5920 Serving Iftar and 5903 Education Aid have no Donate button (closed for donation).
+
+### 2026-12-22 (window: thinking) — D-085 checked (3e3d124)
+- Checked read-only at the plain URLs of the ration kit, where-most-needed, blanket and community kitchen products (counts in the reply). Accepted. The second mention on the ration page (line + FAQ) was ordered; it stays.
