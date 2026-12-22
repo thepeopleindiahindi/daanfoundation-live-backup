@@ -1409,3 +1409,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: owner logged in; Rank Math > Sitemap Settings: "Images in Sitemaps" off and on again (stays ON), Save Changes. No setting changed.
 - Verified: --verify 38 and 39: sitemap PASS, both 9.3/10 (11/12); HTTP 200. Only the featured photo (owner) is left.
 - Desk: seo-article checklist, 9/10 (part 3 review); P-1222 complete.
+
+### 2026-12-22 (window: programming) — new article #40
+- Done (live): #40 "Food Waste India vs Hunger: 7 Kitchen Habits That Save Food", https://daanfoundation.in/food-waste-india/ (post 7945), keyword "food waste india" (new in KEYWORD-MAP). Kitchen facts only from the live /community-kitchen/ page; no claim that our kitchen takes leftover food (links to #216); no national waste figures.
+- Verified: HTTP 200 (fresh and normal URL), JSON-LD valid (2), guard text rules 0; sitemap saved in Rank Math (toggle off/on, stays ON) -> --verify 9.3/10 (11/12); featured photo from the owner left.
+- Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-22-article-40-food-waste-india.md.
