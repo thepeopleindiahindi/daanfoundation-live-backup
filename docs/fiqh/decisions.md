@@ -323,3 +323,9 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - /community-kitchen/: "For many people, hunger is..."; "...so that more people in need get a hot meal"; "...a regular feeding programme that serves 100–120 people every day outside Ramadan."; CTA "Together, we can help more people get a warm meal."
 - Title, meta, slug unchanged. The kitchen's "Last updated" and JSON-LD dateModified moved to 2026-12-22 by the theme's own rule (p9.php, file date).
 - Code: front-page.php, inc/page-content.php. Rollback: ~/backups-daan/d084-20261222/.
+
+## D-085 (owner, 2026-12-22): Pan India reach, told honestly (product pages only)
+- What may be said: food packets can be provided outside Amroha too, in different states and cities, as needed; ration kit distribution is planned to grow across India and can be arranged in other cities as needed and as arrangements allow; food, relief material and other help can be arranged in different parts of India.
+- What must not be said: that all services already run across India. Community Kitchen = only Amroha, never Pan India. Blanket = pilot drives at some places, not a regular Pan India service.
+- Scope: only the live product pages that are open for donation. Existing SEO articles, informational pages, titles, focus keywords and SEO structure: no change (D-082). Closed religious-head products: not touched.
+- From 2026-12-23 this is the rule for new content too. India only (D-046) stays.

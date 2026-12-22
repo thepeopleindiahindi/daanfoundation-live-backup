@@ -1331,3 +1331,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ### 2026-12-22 (window: thinking) — menu name checked (0eb3d05)
 - Checked read-only: home has "Current Appeals" and no "Emergency Appeal". /appeals/ still uses "Emergency Appeals" (not named by the owner, unchanged, D-082); told the owner in one line.
+
+### 2026-12-22 (window: thinking) — D-085 Pan India strategy
+- Owner gave the new strategy (Pan India reach, honest status per service; only product pages). Recorded as D-085 in decisions.md; prompt for the execution window given in chat.
+- 18 published products; 12 indexed; the ones open for donation are ration kit 7357, community kitchen 5925, blanket 7695, lihaf 7653, where most needed 6813, iftar 6808 (+ serving iftar 5920, education aid 5903 to be checked). Closed head products not touched.
