@@ -1315,3 +1315,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-22 (window: thinking) — D-084 checked (3e648f7)
 - Checked read-only at the plain URLs of home and /community-kitchen/ (counts in the reply). Accepted.
 - Decided: home heading "Emergency Appeal" -> "Current Appeals" (owner says yes by pasting the short prompt). Kitchen "Last updated" 22 Dec is correct, the text changed.
+
+### 2026-12-22 (window: execution) — D-084 last part: home heading
+- Done (live): home section heading "Emergency Appeal" -> "Current Appeals" (front-page.php); cards, buttons, "View all appeals" unchanged. Backup ~/backups-daan/d084b-20261222/ and PC daan-backups/d084b-20261222/.
+- Verified: lint 8.1/8.2, md5 live = repo, cache purged; plain home URL: new heading 1, old heading 0, title/meta same. Desk: quick-check 10/10.
+- Found, not changed: on /community-kitchen/ (and every page) "Emergency Appeal" is only the column title of the header Donate menu (header.php line 44); also the /appeals/ page title "Emergency Appeals".

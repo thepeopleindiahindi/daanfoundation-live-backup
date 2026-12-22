@@ -339,7 +339,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
 <section class="section daan-emergency" style="padding-top:2rem;padding-bottom:2rem;">
     <div class="container">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:1rem;">
-            <h2 class="h2" style="margin:0;">Emergency Appeal</h2>
+            <h2 class="h2" style="margin:0;">Current Appeals</h2>
             <a href="<?php echo esc_url( home_url( '/appeals/' ) ); ?>" style="font-weight:700;color:#C2410C;text-decoration:none;">View all appeals →</a>
         </div>
         <div class="daan-emergency-grid">
