@@ -1477,3 +1477,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: md5 live = repo before and after; lint 8.1/8.2; sheet_on=1; check answer "bad request" (= connected); warning not triggered (0); guard 0. Backup server ~/backups-daan/e1222e-20261222/, PC daan-backups/e1222e-20261222/. No test donation made in this round (the repeat prompt did not ask for one; the plugin has no way to delete a sheet row).
 - Desk: score 10/10, checklist QUICK-CHECK.
 - Verified (thinking): E-1222-E (cf7f77c) — the sheet sync works; 7911 and 7949 carry the sheet flag; site 200. Telegram group: the 2 test cards (7951/7952) can be removed by hand. There are no TEST rows in the sheet.
+
+### 2026-12-23 (window: programming) — new article #47
+- Done (live): #47 "Iftar Party Alternative: Kit vs Party, 5 Key Differences", https://daanfoundation.in/iftar-party-alternative/, keyword "iftar party alternative" (new in KEYWORD-MAP). A party is not called wrong; "do both" ideas.
+- Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live 8.7/10: the Claude Chrome extension is not connected, so the sitemap save for #43, #46 and #47 waits.
+- Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-47-iftar-party-alternative.md.
