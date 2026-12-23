@@ -1522,3 +1522,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: HTTP 200, JSON-LD valid, guard text rules 0; sitemap saved (toggle off/on, stays ON); --verify result in the reply.
 - Desk: score 10/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-53-group-ration-donation.md.
 - Done (thinking, 2026-12-23): owner set the Blanket Daan price to ₹385 (was ₹300; live product 7695 _price=300). Recorded as D-089. Prompt E-1223-A given to the execution window.
+
+## 2026-12-23 (window: execution) — E-1223-A Blanket ₹300 → ₹385 (D-089)
+- Done: WP-CLI: option daan_blanket_price 385; product 7695 _price/_regular_price 385; lookup table 385. No theme/plugin file changed (md5 of daan-order-tools.php same on server and PC). LiteSpeed cache purged.
+- Verified: plain URLs /, /winter-appeal/, /product/blanket-daan/, /donate/, /appeals/, /llms.txt: ₹385 shown, ₹300 = 0. /donate/ Blanket → "Continue — ₹385" → Your Details (no order made). Product JSON-LD valid, Offer price 385.00. Overflow 0 at 375/1366 on 4 pages. Guard words 0. Lihaf ₹450 unchanged. Mail amount comes from order total (no change).
+- Owner actions: none.
+- Open / next: none.
+- Risks / notes: 21 old blanket/winter posts (and /terms-conditions/) use the [daan_blanket_price] shortcode, so they show ₹385 automatically; none hardcodes ₹300. Backups: server ~/backups/e1223a, PC d:\claude\daan-backups\e1223a-2026-12-23. Desk: score 9/10, checklist donation-page.

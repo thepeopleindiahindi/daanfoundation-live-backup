@@ -374,3 +374,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ### D-089 (owner, 2026-12-23): Blanket Daan price ₹300 → ₹385
 - New blanket donations cost ₹385 per blanket, from today. Change: product 7695, the price setting (daan_menu_price / blanket option), /donate/ amounts, /winter-appeal/ and the blanket text on pages, menus and schema that read the price.
 - Old orders and old donor mails stay as they were. Old SEO articles that say ₹300 are not changed (D-082); list them for the owner.
+- Done 2026-12-23 (E-1223-A): option daan_blanket_price 300→385, product 7695 _price/_regular_price 385 (+ wc_product_meta_lookup). No code change: every page, /donate/, schema and llms.txt read the setting. Old articles do not hardcode ₹300 for blanket; 21 posts + /terms-conditions/ use the [daan_blanket_price] shortcode and now show ₹385 by design. Lihaf stays ₹450. Backups: server ~/backups/e1223a, PC d:\claude\daan-backups\e1223a-2026-12-23.
