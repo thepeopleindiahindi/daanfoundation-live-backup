@@ -1529,3 +1529,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: none.
 - Open / next: none.
 - Risks / notes: 21 old blanket/winter posts (and /terms-conditions/) use the [daan_blanket_price] shortcode, so they show ₹385 automatically; none hardcodes ₹300. Backups: server ~/backups/e1223a, PC d:\claude\daan-backups\e1223a-2026-12-23. Desk: score 9/10, checklist donation-page.
+- Verified (thinking): E-1223-A (302b1f9) — blanket ₹385 live on the product page and /winter-appeal/, ₹300 0 times. 21 old posts + /terms-conditions/ show ₹385 automatically through the [daan_blanket_price] shortcode (this is a fact update, not a wording change). Note to the owner: d:\claude\qubanueasy\SSH-CONNECT.md holds the server password in plain text.
