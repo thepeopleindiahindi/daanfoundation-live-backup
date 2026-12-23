@@ -1502,3 +1502,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - The live check found 760 words (< 800); a short section "How many meals is right for you?" was added the same day (--update 50, backup 7958.json), now 865 words.
 - Verified: HTTP 200, new section live, JSON-LD valid, guard text rules 0. Live 8.7/10: Chrome extension not connected; sitemap waits for #43, #46-#50.
 - Desk: score 10/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-50-monthly-meal-donation.md.
+
+### 2026-12-23 (window: programming) — new article #51
+- Done (live): #51 "Iftar Donation FAQ: 20 Questions to Ask Before Ramadan", https://daanfoundation.in/iftar-donation-faq/, keyword "iftar donation faq" (new in KEYWORD-MAP). Answers only from records, owner answers and D-074; late money points to the Terms; no sehri.
+- Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live 8.7/10: Chrome is connected now but WordPress asks for login; sitemap waits for #43, #46-#51.
+- Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-51-iftar-donation-faq.md.
