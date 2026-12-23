@@ -23,17 +23,25 @@ Last updated: 2026-12-19 — सफ़ाई: पुराने हो चु�
 | किसका | काम |
 |---|---|
 | Claude (इसी window में, खुलते ही सबसे पहले) | सोमवार से रविवार तक की 7 posts Instagram + Facebook पर schedule करे, शाम 7 बजे। क्रम: नई video → नई photo → पुरानी photo नए text के साथ → लिखा हुआ card। फिर पूरी list आपको दे। Plan: reports/social/SOCIAL-PLAN.md |
+| Claude (इसी window में, posts के बाद) | पिछले 7 दिन के नए articles की सिर्फ़ पढ़ने वाली जाँच: खुलते हैं या नहीं, title/meta, links, दाम, photo में चेहरा, नियम। कुछ बदलना नहीं; ग़लती मिले तो एक line में बताना (D-082) |
 | आप | यह window खोलें, Chrome चालू रखें (Instagram/Facebook login)। नई video/photo हो तो d:\claude\daan-social\1-naya में डालकर बताएँ |
 Claude सोमवार को गुरुवार की video का विषय + script भी देगा; आप गुरुवार को kitchen में video बनाएँ और link दें (अगले हफ़्ते लगेगी)। Social Media Hub: https://claude.ai/artifact/3qDc8kKG7dm8bJuvKXhcdQ
 एक बार का काम (आप): YouTube channel बनाना; comments के आम जवाबों पर हाँ।
 पहली बार: सोमवार 21 दिसंबर 2026 (21–27 दिसंबर की posts)।
+
+## Psychology Desk (owner, 2026-12-22)
+| # | काम | कौन | स्थिति |
+|---|---|---|---|
+| P1 | Desk बनाना (D-083): prompt reports/psychology-desk-2026-12-22/PROMPT.md | Execution window | prompt दिया, चलाना बाक़ी |
+| P2 | हर नया text, page, button, email, post, photo/video: publish से पहले desk का नज़रिया (QUICK-CHECK या checklist, report में score) | सब windows | हमेशा, desk बनने के बाद |
+| P3 | 3 नमूना reviews (/donate/, ration kit, अगली social post) पर owner का फ़ैसला | आप | desk की report के बाद |
+| P4 | हर सोमवार: social posts और नए articles की जाँच में desk checklist भी | Thinking window | 28 दिसंबर से |
 
 ## बाद में (समय आने पर)
 | # | काम | कब |
 |---|---|---|
 | 13 | CSP reports की summary (thinking window) → enforce सिर्फ़ owner OK पर | ~23 दिसंबर |
 | 14 | AI search में दोबारा जाँच ("blanket daan kahan karein") | ~1–7 जनवरी |
-| 15 | Execution window: refresh + हफ़्ते की जाँच schedule 30 दिन के लिए फिर | ~9 जनवरी 2027 |
 | 16 | Search Console export (Performance 3 महीने + Coverage) → Phase 7 | ~10 जनवरी 2027 |
 | 17 | Ramadan 2027 की सही तारीख़ें | चाँद दिखने के बाद (अंदाज़न 8 फ़रवरी–9 मार्च 2027) |
 | 18 | Kit duration (एक kit कितने लोगों के लिए कितने दिन) | जब बता सकें |
@@ -60,3 +68,15 @@ Claude सोमवार को गुरुवार की video का व�
 - Ramadan 2026 की photos Ramadan 2027 तक वैसी ही रहेंगी।
 - दूसरी "D.A.A.N." संस्था का नाम site पर कहीं नहीं।
 - Tracker: reports/seo-competitor-plan-2026-12-14/TRACKER.md (Phase 1–9)।
+
+## Programming window: on hold (owner, 2026-12-22)
+1. Article 7853: remove only the line "खाना छानकर दें" (strain it if swallowing is hard); write nothing new. Rule: no medical/health advice in new articles.
+2. Article #38 (sitemap, 8.7/10): needs the owner's WordPress login, then fix #38 and write #39.
+3. Weekly articles: keep to KEYWORD-MAP; desk check seo-article.
+
+## Execution window: one combined prompt sent 2026-12-22 (E-1222)
+- /where-most-needed/ line "rapidly" (owner said yes)
+
+## D-090 (2026-12-23)
+- 30 Dec 2026: agar sab theek, teeno plugin delete (D-090) — upi-qr-code-payment-for-woocommerce, variation-swatches-woo, white-label-cms (abhi sirf deactivate; backup ~/backups/e1223c).
+- 2FA (owner khud): Users → Profile → Two-Factor Options → QR scan (Google Authenticator) → code daal kar Save → Backup codes generate karke kaagaz par likh lo. Scan ke baad hi 2FA chalu hoga.
