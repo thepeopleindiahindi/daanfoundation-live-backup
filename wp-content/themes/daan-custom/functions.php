@@ -272,3 +272,5 @@ add_action( 'init', function () {
     remove_action( 'wp_print_styles', 'print_emoji_styles' );
 } );
 add_filter( 'emoji_svg_url', '__return_false' );
+// E-1223-B: no xmlrpc RSD link in <head> (xmlrpc is blocked, 403).
+remove_action( 'wp_head', 'rsd_link' );

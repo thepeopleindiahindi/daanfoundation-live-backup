@@ -26,7 +26,7 @@
                 <div class="footer-brand">
                     <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="footer-logo-wrap">
                         <img class="footer-logo-light" src="<?php echo esc_url( home_url( '/images/logo-footer-light.png' ) ); ?>"
-                             alt=""
+                             alt="Daan Foundation"
                              width="164" height="56" loading="lazy" decoding="async">
                         <div class="footer-logo-text">
                             <h3>Daan Foundation</h3>
@@ -140,6 +140,7 @@
                     <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
                     <a href="<?php echo esc_url( home_url( '/terms-conditions/' ) ); ?>">Terms of Use</a>
                     <a href="<?php echo esc_url( home_url( '/inclusion-policy/' ) ); ?>">Inclusion Policy</a>
+                    <span class="footer-ga-note">This site uses Google Analytics to count visits. <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy</a></span>
                 </div>
                 <?php echo function_exists( 'daan_social_icons_html' ) ? daan_social_icons_html() : ''; // D-045: official profiles only (Instagram slot empty until owner gives URL). ?>
             </div>

@@ -86,18 +86,18 @@ get_header();
 			</div>
 
 			<p id="giving-monthly-note" style="margin:-20px 0 28px;color:#475569;font-size:0.875rem;line-height:1.5;">Monthly: nothing is taken automatically, and we do not send reminders yet. You give each month yourself, by UPI.</p>
-			<h3 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 16px;">Choose a Cause</h3>
+			<fieldset style="border:0;margin:0;padding:0;min-width:0;"><legend style="display:block;width:100%;padding:0;font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 16px;">Choose a Cause</legend>
 			<?php if ( $fk_link_held ) { echo daan_fk_notice_html(); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( $ck_link_closed ) { echo daan_ck_closed_notice_html(); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px;">
 				<?php foreach ( $causes as $cause ) :
 					$is_selected = $cause === $preset_cause; ?>
-					<label style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1px solid #E2E8F0;cursor:pointer;transition:border-color 0.2s,background 0.2s;background:<?php echo $is_selected ? '#FFF7ED' : '#fff'; ?>;border-color:<?php echo $is_selected ? '#F97316' : '#E2E8F0'; ?>;">
-						<input type="radio" name="cause" value="<?php echo esc_attr( $cause ); ?>" <?php echo $is_selected ? 'checked' : ''; ?> onchange="selectCause(this)" style="accent-color:#F97316;width:18px;height:18px;">
+					<label for="cause-<?php echo esc_attr( sanitize_title( $cause ) ); ?>" style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1px solid #E2E8F0;cursor:pointer;transition:border-color 0.2s,background 0.2s;background:<?php echo $is_selected ? '#FFF7ED' : '#fff'; ?>;border-color:<?php echo $is_selected ? '#F97316' : '#E2E8F0'; ?>;">
+						<input type="radio" id="cause-<?php echo esc_attr( sanitize_title( $cause ) ); ?>" name="cause" value="<?php echo esc_attr( $cause ); ?>" <?php echo $is_selected ? 'checked' : ''; ?> onchange="selectCause(this)" style="accent-color:#F97316;width:18px;height:18px;">
 						<span style="font-size:0.9375rem;font-weight:500;color:#334155;"><?php echo esc_html( $cause ); ?><?php if ( isset( $fixed_causes[ $cause ] ) ) : ?> <span style="color:#C2410C;font-weight:600;white-space:nowrap;">₹<?php echo esc_html( number_format_i18n( $fixed_causes[ $cause ]['unit'] ) ); ?> per <?php echo esc_html( $fixed_causes[ $cause ]['one'] ); ?></span><?php endif; ?></span>
 					</label>
 				<?php endforeach; ?>
-			</div>
+			</div></fieldset>
 			<p id="donate-cause-err" role="alert" style="display:none;margin:-20px 0 24px;color:#B91C1C;font-weight:600;">Please choose a cause.</p>
 
 			<div id="donate-amount-free">
@@ -137,17 +137,17 @@ get_header();
 
 			<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
 				<div>
-					<label style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">First Name *</label>
+					<label for="donor-firstname" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">First Name *</label>
 					<input type="text" id="donor-firstname" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
 				</div>
 				<div>
-					<label style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Last Name *</label>
+					<label for="donor-lastname" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Last Name *</label>
 					<input type="text" id="donor-lastname" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
 				</div>
 			</div>
 
 			<div style="margin-bottom:16px;">
-				<label style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Email Address *</label>
+				<label for="donor-email" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Email Address *</label>
 				<input type="email" id="donor-email" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
 			</div>
 
@@ -166,11 +166,11 @@ get_header();
 
 			<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
 				<div>
-					<label style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">City / Town *</label>
+					<label for="donor-city" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">City / Town *</label>
 					<input type="text" id="donor-city" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
 				</div>
 				<div>
-					<label style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">State *</label>
+					<label for="donor-state" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">State *</label>
 					<select id="donor-state" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;background:#fff;transition:border-color 0.2s;">
 						<option value="">Select State</option>
 						<option value="Andhra Pradesh">Andhra Pradesh</option>
@@ -214,10 +214,11 @@ get_header();
 			</div>
 
 			<div style="margin-bottom:24px;">
-				<label style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">PIN code *</label>
+				<label for="donor-pincode" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">PIN code *</label>
 				<input type="text" id="donor-pincode" maxlength="6" inputmode="numeric" pattern="[1-9][0-9]{5}" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
 			</div>
 
+			<p class="daan-dpdp-note" style="margin:0 0 12px;font-size:0.8125rem;color:#475569;line-height:1.5;">We use your details only for your donation receipt and updates. See our <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" style="color:#C2410C;text-decoration:underline;">Privacy Policy</a>.</p>
 			<div style="display:flex;gap:12px;">
 				<button type="button" onclick="goToStep(1)" style="flex:1;border-radius:12px;border:2px solid #E2E8F0;background:#fff;color:#475569;padding:14px 0;font-size:1rem;font-weight:600;cursor:pointer;transition:border-color 0.2s;">Back</button>
 				<button type="button" onclick="validateAndGoToStep3()" style="flex:3;border-radius:12px;background:#C2410C;color:#fff;padding:14px 0;font-size:1.125rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s;">Continue</button>
@@ -245,15 +246,15 @@ get_header();
 				</div>
 			</div>
 
-			<div style="margin-bottom:20px;">
-				<label style="display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:12px;border:2px solid #F97316;background:#FFF7ED;cursor:pointer;" id="payment-upi-label">
-					<input type="radio" name="payment_method" value="upq_manual_qr" checked onchange="selectPaymentMethod(this)" style="accent-color:#F97316;width:20px;height:20px;margin-top:2px;">
+			<fieldset style="border:0;margin:0 0 20px;padding:0;min-width:0;"><legend class="screen-reader-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0;">Payment method</legend>
+				<label for="pay-upi" style="display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:12px;border:2px solid #F97316;background:#FFF7ED;cursor:pointer;" id="payment-upi-label">
+					<input type="radio" id="pay-upi" name="payment_method" value="upq_manual_qr" checked onchange="selectPaymentMethod(this)" style="accent-color:#F97316;width:20px;height:20px;margin-top:2px;">
 					<div>
 						<span style="font-weight:700;font-size:1rem;color:#111827;">Pay via UPI</span>
 						<p style="font-size:0.8125rem;color:#64748B;margin:4px 0 0;">Pay using GPay / PhonePe / PayTM</p>
 					</div>
 				</label>
-			</div>
+			</fieldset>
 
 			<div id="payment-upi-details" style="margin-bottom:24px;">
 				<?php if ( function_exists( 'upq_box_html' ) && '' !== trim( (string) upq_value( 'qr_url' ) ) ) : ?>
