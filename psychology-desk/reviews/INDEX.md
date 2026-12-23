@@ -14,3 +14,4 @@
 | 2026-12-23 | SEO article #47 /iftar-party-alternative/ (naya) | 9/10 | programming | [file](2026-12-23-article-47-iftar-party-alternative.md) |
 | 2026-12-23 | SEO article #48 /dry-ration-donation/ (naya) | 9/10 | programming | [file](2026-12-23-article-48-dry-ration-donation.md) |
 | 2026-12-23 | SEO article #49 /food-donation-myths/ (naya) | 9/10 | programming | [file](2026-12-23-article-49-food-donation-myths.md) |
+| 2026-12-23 | SEO article #50 /monthly-meal-donation/ (naya) | 10/10 | programming | [file](2026-12-23-article-50-monthly-meal-donation.md) |

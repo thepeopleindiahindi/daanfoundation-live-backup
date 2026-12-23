@@ -1496,3 +1496,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): #49 "Food Donation Myths: 7 Common Beliefs and What Is True", https://daanfoundation.in/food-donation-myths/, keyword "food donation myths" (new in KEYWORD-MAP). No statistics, no NGO names, no tax myth.
 - Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live 8.7/10: Chrome extension not connected; sitemap waits for #43, #46, #47, #48, #49.
 - Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-49-food-donation-myths.md.
+
+### 2026-12-23 (window: programming) — new article #50
+- Done (live): #50 "Monthly Meal Donation: A Simple 5-Step Plan for the Kitchen", https://daanfoundation.in/monthly-meal-donation/, keyword "monthly meal donation" (new in KEYWORD-MAP; separate from #33 ration). Monthly line as on /donate/ (D-086): nothing taken automatically, no reminders yet.
+- The live check found 760 words (< 800); a short section "How many meals is right for you?" was added the same day (--update 50, backup 7958.json), now 865 words.
+- Verified: HTTP 200, new section live, JSON-LD valid, guard text rules 0. Live 8.7/10: Chrome extension not connected; sitemap waits for #43, #46-#50.
+- Desk: score 10/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-50-monthly-meal-donation.md.
