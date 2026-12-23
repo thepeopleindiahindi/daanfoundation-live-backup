@@ -1516,3 +1516,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): #52 "Community Iftar: 7 Simple Steps for Neighbours at Sunset", https://daanfoundation.in/community-iftar/, keyword "community iftar" (new in KEYWORD-MAP; town lane/housing society, separate from #42 village and #39 ration drive).
 - Verified: HTTP 200, JSON-LD valid, guard text rules 0; sitemap saved (toggle off/on, stays ON); --verify result in the reply.
 - Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-52-community-iftar.md.
+
+### 2026-12-23 (window: programming) — new article #53
+- Done (live): #53 "Group Ration Donation: How 5 Friends Can Fund Ration Kits", https://daanfoundation.in/group-ration-donation/, keyword "group ration donation" (new in KEYWORD-MAP; friends/family pooling, separate from #32, #34, #38, #39). Receipt to the payer.
+- Verified: HTTP 200, JSON-LD valid, guard text rules 0; sitemap saved (toggle off/on, stays ON); --verify result in the reply.
+- Desk: score 10/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-53-group-ration-donation.md.
