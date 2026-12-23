@@ -1507,3 +1507,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): #51 "Iftar Donation FAQ: 20 Questions to Ask Before Ramadan", https://daanfoundation.in/iftar-donation-faq/, keyword "iftar donation faq" (new in KEYWORD-MAP). Answers only from records, owner answers and D-074; late money points to the Terms; no sehri.
 - Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live 8.7/10: Chrome is connected now but WordPress asks for login; sitemap waits for #43, #46-#51.
 - Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-51-iftar-donation-faq.md.
+
+### 2026-12-23 (window: programming) — sitemap for #43, #46-#51
+- Done: owner logged in (the Claude tab first opened WordPress's admin-email confirm page; not touched). Rank Math > Sitemap: "Images in Sitemaps" off/on (stays ON), Save Changes.
+- Verified: --verify 43, 46, 47, 48, 49, 50, 51: sitemap PASS, all 9.3/10 (11/12). Only featured photos (owner) left.
