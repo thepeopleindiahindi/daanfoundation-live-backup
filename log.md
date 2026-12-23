@@ -1511,3 +1511,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ### 2026-12-23 (window: programming) — sitemap for #43, #46-#51
 - Done: owner logged in (the Claude tab first opened WordPress's admin-email confirm page; not touched). Rank Math > Sitemap: "Images in Sitemaps" off/on (stays ON), Save Changes.
 - Verified: --verify 43, 46, 47, 48, 49, 50, 51: sitemap PASS, all 9.3/10 (11/12). Only featured photos (owner) left.
+
+### 2026-12-23 (window: programming) — new article #52
+- Done (live): #52 "Community Iftar: 7 Simple Steps for Neighbours at Sunset", https://daanfoundation.in/community-iftar/, keyword "community iftar" (new in KEYWORD-MAP; town lane/housing society, separate from #42 village and #39 ration drive).
+- Verified: HTTP 200, JSON-LD valid, guard text rules 0; sitemap saved (toggle off/on, stays ON); --verify result in the reply.
+- Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-52-community-iftar.md.
