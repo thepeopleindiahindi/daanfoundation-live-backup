@@ -1549,3 +1549,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - white-label-cms: no login-page or admin branding was set (only defaults: dashboard title "Dashboard", RSS 3 items, footer icon flag).
 - Owner actions: scan the 2FA QR (steps in OWNER-TODO); 30 Dec: delete the 3 plugins if all fine.
 - Risks / notes: PHP 8.3 has no sodium ext loaded (WP uses its own sodium_compat). Rollback: hPanel → PHP 8.2. Desk: score 9/10, checklist QUICK-CHECK.
+- Verified (thinking): E-1223-C (5c75ee8): site on PHP 8.3.38, home 200; 3 plugins deactivated (delete on 30 Dec); Two-Factor plugin is ready. The committed OWNER-TODO.md was checked and holds no secrets. Owner: scan the 2FA QR code.
