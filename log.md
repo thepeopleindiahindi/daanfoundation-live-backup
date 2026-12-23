@@ -1551,3 +1551,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Risks / notes: PHP 8.3 has no sodium ext loaded (WP uses its own sodium_compat). Rollback: hPanel → PHP 8.2. Desk: score 9/10, checklist QUICK-CHECK.
 - Verified (thinking): E-1223-C (5c75ee8): site on PHP 8.3.38, home 200; 3 plugins deactivated (delete on 30 Dec); Two-Factor plugin is ready. The committed OWNER-TODO.md was checked and holds no secrets. Owner: scan the 2FA QR code.
 - Done (thinking): owner reported the logo icon has a white spot/base and is off-centre (Chrome shortcut). Checked all icons; recorded D-091; prompt E-1223-D given.
+
+## 2026-12-23 (window: execution) — E-1223-D clean logo and icons (D-091)
+- Done: master "d" mark built from logo_final.png (defringe, white matte removed, centred 1024). New favicon.ico, favicon-32/192, apple-touch-icon, icon-192/512 (any), icon-maskable-192/512, images/daan-foundation-logo.png (transparent, same name). header.php icon links ?v=20261223; inc/p8.php manifest: any + maskable separately. Backups: server ~/backups/e1223d, PC d:\claude\daan-backups\e1223d-2026-12-23. Nothing deleted.
+- Verified: live files = built files (md5); Python: bbox centre 0.500 (all, incl. 16 px), corners transparent on any-icons, halo 0, white box 0; rendered on white/black/orange (photo-store/brand/icons-before-after-2026-12-23.png). Manifest live with 4 icons; all icon URLs 200. Google search still shows the old favicon (updates in some days).
+- Risks / notes: black mark on a dark background is hard to see (transparent by owner order). Site Icon not set (WP site_icon unused). Desk: score 7/10, checklist design.

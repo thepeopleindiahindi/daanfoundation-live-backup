@@ -186,8 +186,11 @@ add_action( 'parse_request', function () {
 		'theme_color'      => DAAN_P8_THEME_COLOR,
 		'background_color' => '#ffffff',
 		'icons'            => array(
-			array( 'src' => $icons . 'icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any maskable' ),
-			array( 'src' => $icons . 'icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+			// D-091: transparent "any" icons + separate white maskable icons (mark in the 80% safe zone).
+			array( 'src' => $icons . 'icon-192.png?v=20261223', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
+			array( 'src' => $icons . 'icon-512.png?v=20261223', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
+			array( 'src' => $icons . 'icon-maskable-192.png?v=20261223', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'maskable' ),
+			array( 'src' => $icons . 'icon-maskable-512.png?v=20261223', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable' ),
 		),
 	), JSON_UNESCAPED_SLASHES );
 	exit;
