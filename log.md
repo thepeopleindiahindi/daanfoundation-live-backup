@@ -1491,3 +1491,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): #48 "Dry Ration Donation: 6 Ways It Protects a Family's Dignity", https://daanfoundation.in/dry-ration-donation/, keyword "dry ration donation" (new in KEYWORD-MAP; different from #3 "dry ration kit", angle dignity, links to #3).
 - Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live 8.7/10: Chrome extension still not connected; sitemap waits for #43, #46, #47, #48.
 - Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-48-dry-ration-donation.md.
+
+### 2026-12-23 (window: programming) — new article #49
+- Done (live): #49 "Food Donation Myths: 7 Common Beliefs and What Is True", https://daanfoundation.in/food-donation-myths/, keyword "food donation myths" (new in KEYWORD-MAP). No statistics, no NGO names, no tax myth.
+- Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live 8.7/10: Chrome extension not connected; sitemap waits for #43, #46, #47, #48, #49.
+- Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-49-food-donation-myths.md.

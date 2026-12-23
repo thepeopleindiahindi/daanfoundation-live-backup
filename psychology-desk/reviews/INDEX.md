@@ -13,3 +13,4 @@
 | 2026-12-22 | SEO article #46 /iftar-gift-ideas/ (naya) | 9/10 | programming | [file](2026-12-22-article-46-iftar-gift-ideas.md) |
 | 2026-12-23 | SEO article #47 /iftar-party-alternative/ (naya) | 9/10 | programming | [file](2026-12-23-article-47-iftar-party-alternative.md) |
 | 2026-12-23 | SEO article #48 /dry-ration-donation/ (naya) | 9/10 | programming | [file](2026-12-23-article-48-dry-ration-donation.md) |
+| 2026-12-23 | SEO article #49 /food-donation-myths/ (naya) | 9/10 | programming | [file](2026-12-23-article-49-food-donation-myths.md) |
