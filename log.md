@@ -1482,3 +1482,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): #47 "Iftar Party Alternative: Kit vs Party, 5 Key Differences", https://daanfoundation.in/iftar-party-alternative/, keyword "iftar party alternative" (new in KEYWORD-MAP). A party is not called wrong; "do both" ideas.
 - Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live 8.7/10: the Claude Chrome extension is not connected, so the sitemap save for #43, #46 and #47 waits.
 - Desk: score 9/10, checklist seo-article; psychology-desk/reviews/2026-12-23-article-47-iftar-party-alternative.md.
+
+### 2026-12-23 (window: programming) — handover for a new window
+- Done: full handover of the SEO programming work (Daan state today + a universal method for any WordPress site): docs/handover/SEO-PROGRAMMING-HANDOVER-2026-12-23.md (same file in the work folder as HANDOVER-2026-12-23.md). No secrets in it.
+- Open: sitemap for #43, #46, #47 (extension not connected); next article #48.
