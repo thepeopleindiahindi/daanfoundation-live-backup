@@ -1563,3 +1563,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: live md5 = built; Python on live files: centre 0.500–0.501, halo 0, counter white, dark-tab check ok; renders on white/black/orange/#202124 in photo-store/brand/icons-before-after-v2-2026-12-23.png. Pages 200. Facebook Sharing Debugger: home re-scraped (home uses its own photo og:image, not the fallback); /kaffara-missed-ramadan-fast/ re-scraped shows the new white 1200x630 logo.
 - Risks / notes: Desk: score 8/10, checklist design.
 - Verified (thinking): E-1223-E (f237a56). Checked the before/after picture: the white circle and the white lines in the hand are back, the outline makes the "d" visible on black, orange and #202124, the og fallback is white 1200x630. The white hand lines are accepted (they match logo_final.png). Owner: Chrome may keep the old icon cached; Google search updates in a few days.
+
+## 2026-12-24 (window: thinking)
+- Owner asked about orders and changes in the last 2 days. SSH now answers "/sbin/nologin" (shell access off) and the Chrome extension is not connected, so the order data could not be read. Site pages answer 200. The changes of 22-23 Dec are listed from git for the owner. Owner: switch SSH back on (hPanel → Advanced → SSH Access) or connect Chrome.
