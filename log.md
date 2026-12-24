@@ -1582,3 +1582,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Blocked: SSH answers "/sbin/nologin" (shell off) and the FTP login in my-sweet-page-09/.env is refused (exit 67, password likely changed). No PHP on the PC, so no lint yet. Nothing on the live site was changed.
 - Owner actions: choose how to deploy (see the reply of 2026-12-24).
 - Risks / notes: before screenshot + new file in d:\claude\daan-backups\e1224a-2026-12-24.
+
+- 2026-12-24: #54 sitemap fixed (9.3). SEO #55 /community-kitchen-faq/ published, sitemap fixed, 9.3/10, HTTP 200, JSON-LD valid, guard 0. Desk 10/10 seo-article.
