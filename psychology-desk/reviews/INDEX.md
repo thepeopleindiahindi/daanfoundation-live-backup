@@ -18,3 +18,4 @@
 | 2026-12-23 | SEO article #51 /iftar-donation-faq/ (naya) | 9/10 | programming | [file](2026-12-23-article-51-iftar-donation-faq.md) |
 | 2026-12-23 | SEO article #52 /community-iftar/ (naya) | 9/10 | programming | [file](2026-12-23-article-52-community-iftar.md) |
 | 2026-12-23 | SEO article #53 /group-ration-donation/ (naya) | 10/10 | programming | [file](2026-12-23-article-53-group-ration-donation.md) |
+| 2026-12-24 | SEO article #54 /ration-kit-faq/ (naya) | 10/10 | programming | [file](2026-12-24-article-54-ration-kit-faq.md) |

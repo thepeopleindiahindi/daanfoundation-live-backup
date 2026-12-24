@@ -1566,3 +1566,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ## 2026-12-24 (window: thinking)
 - Owner asked about orders and changes in the last 2 days. SSH now answers "/sbin/nologin" (shell access off) and the Chrome extension is not connected, so the order data could not be read. Site pages answer 200. The changes of 22-23 Dec are listed from git for the owner. Owner: switch SSH back on (hPanel → Advanced → SSH Access) or connect Chrome.
+
+### 2026-12-24 (window: programming) — new article #54
+- Done (live): #54 "Ration Kit FAQ: 20 Questions Donors Ask Before Giving", https://daanfoundation.in/ration-kit-faq/, keyword "ration kit faq" (new in KEYWORD-MAP). Answers only from the live hub/Terms 28, D-078, D-085 and the owner's answers.
+- Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live 8.7/10: Chrome extension not connected; sitemap waits for #54.
+- Desk: score 10/10, checklist seo-article; psychology-desk/reviews/2026-12-24-article-54-ration-kit-faq.md.
