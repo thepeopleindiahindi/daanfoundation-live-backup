@@ -1585,3 +1585,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 - 2026-12-24: #54 sitemap fixed (9.3). SEO #55 /community-kitchen-faq/ published, sitemap fixed, 9.3/10, HTTP 200, JSON-LD valid, guard 0. Desk 10/10 seo-article.
 - SSH still /sbin/nologin after the owner pressed Disable → Enable (retested after 1 more minute). This needs Hostinger support. Text for the owner to send to support given. The hPanel tab is closed.
+- SSH: the Hostinger AI chat passed the case to human review ("Wait for a human review"). Requested change: u772581407 shell /sbin/nologin → /bin/bash. E-1224-A (D-092) and all server work are on hold until then.
