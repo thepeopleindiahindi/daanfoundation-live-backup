@@ -393,3 +393,11 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Transparent icons get a thin white outline (about 3% of the size) around the whole mark, so the black "d" shows on dark tabs too. On white it cannot be seen.
 - og:image fallback (daan-foundation-logo.png): 1200x630, solid white background, the full logo centred. Social apps must never show it on black.
 - Done 2026-12-23 (E-1223-E): master v2 d:\claude\daan-social\photo-store\brand\daan-mark-master-1024-v2.png (v1 kept): the counter and the thin inner hand lines are solid white #FFFFFF (as logo_final.png shows on white). Transparent icons (favicon.ico 16/32/48, favicon-32/192, icon-192/512 any) have a smooth white outline, max(1 px, 3% of size). Apple touch + maskable: white background, counter white, no outline. /images/daan-foundation-logo.png = 1200x630 white, full logo 60% wide, centred; og:image:width/height 1200/630 and URL ?v=20261223b in inc/seo-fixes.php. All icon URLs ?v=20261223b. Measured (live files): centre 0.500 (0.501 max), halo 0, counter white on every icon, black "d" never touches a #202124 background.
+
+### D-092 (owner, 2026-12-24): easier UPI payment step for new mobile donors
+- Why: from 23 Dec, first-time donors from Google on mobile (#7954, #7964) made a donation but did not pay. A phone cannot scan a QR that is on its own screen, and there is no upi:// button (by design; it stays out).
+- Only additions. The QR, the UPI ID with Copy, the form, team confirmation, mails, receipt and sheet all stay as they are. Everything is in the payment box (upi-qr-payment handover box): checkout, /donate/ and the thank-you page.
+- 1) Trust line just above the QR: "Registered Trust · NGO Darpan UP/2024/0462835 · Amroha".
+- 2) Three plain steps below the QR, larger on mobile.
+- 3) A "Save QR to gallery" button, on mobile only, with a hint for scanning the saved QR from the gallery in the UPI app.
+- Not in mails (no button there). Can be switched off with one setting.
