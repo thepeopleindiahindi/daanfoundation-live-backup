@@ -1571,3 +1571,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done (live): #54 "Ration Kit FAQ: 20 Questions Donors Ask Before Giving", https://daanfoundation.in/ration-kit-faq/, keyword "ration kit faq" (new in KEYWORD-MAP). Answers only from the live hub/Terms 28, D-078, D-085 and the owner's answers.
 - Verified: HTTP 200, JSON-LD valid, guard text rules 0. Live 8.7/10: Chrome extension not connected; sitemap waits for #54.
 - Desk: score 10/10, checklist seo-article; psychology-desk/reviews/2026-12-24-article-54-ration-kit-faq.md.
+- Checked (thinking, read-only, WP Admin via Chrome after the owner logged in): last 2 days = 4 donations: #7953 completed ₹1,200; #7954 on hold ₹1,536 (Organic Google); #7964 on hold ₹1,536 (Organic Google); #7965 on hold ₹30. The 2 weeks before had about 10. On hold = UTR/payment not yet confirmed by the team. Admin notice: the "MCP Adapter" plugin needs 0.7.2. SSH still answers nologin.
