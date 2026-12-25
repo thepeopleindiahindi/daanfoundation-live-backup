@@ -1751,3 +1751,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: owner put E-1226-E part 2 and E-1226-G on hold until the current task is done; listed in docs/drafts/PENDING-PROMPTS.md.
 - Thinking 25 Dec: E-1226-F verified live at 375px (Give Kaffarah button y=676 of 11,957; .kf-sec border 0; mobile text left). Sidebar-note exception accepted. Remaining pending: E-1226-E part 2, E-1226-G.
 - Thinking 25 Dec: D-093r why-2400 FAQ, prompt E-1226-H (pending).
+
+## 2026-12-25 (window: execution) — E-1226-E part 2 + E-1226-G (stopped)
+- Done: backup ~/backups-daan/e1226e2 + d:\claude\daan-backups\e1226e2-2026-12-25. Roza kaffarah (60 people) "two full meals (each) at two separate times of the day" -> "two full meals each, feeding them two times, each time until they are full" (no "may be given together"): 6978 x2 (body list + FAQ), 6767 x1, 6768 x3; seo-fixes.php 6978 schema; page-content.php roza paragraph + "Roza todne" FAQ. content-fixes had no such line left (removed in E-1226-E). Published draft #5 7983 /kaffarah-two-meals-at-once/ (1,015 words): 200, index,follow, self canonical, in sitemap and /kaffarah/ hub.
+- Verified: lint 8.2/8.3, live md5 = repo, purge; rendered scan of 195 URLs + DB scan: "two separate times"/"morning and evening" = 0. Guard 1.
+- Held: #18 7996 (805 words) and #19 7997 (891 words) under D-094 (>=900); 7996 meta still says "what to write" (needs article window). E-1226-G not started live: darulifta-deoband.com shows a Cloudflare "Verify you are human" check in Chrome; Claude may not complete it, so fatwas 2598/18726 are not yet verified.
