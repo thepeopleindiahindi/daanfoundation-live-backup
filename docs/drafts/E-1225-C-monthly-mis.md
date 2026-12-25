@@ -45,3 +45,11 @@ On the 1st of every month, around 9:00 AM IST, send the closing of the previous 
 - The first scheduled run is 1 January 2027, 09:00 IST, for December 2026.
 
 Desk check: internal report (not public); QUICK-CHECK for the email and Telegram wording.
+
+## Addition (owner, 25 Dec, D-095b): Telegram "MIS sent" notice
+- Every time the MIS mail is actually sent (scheduled or manual re-send), post to the owner's Telegram group, after a successful wp_mail and never before:
+  "📊 MIS sent: {Mon YYYY} closing, Foundation Gmail me dekhein. {N} donations, ₹{total}. Kaffarah: {k} order / {n} kaffarah. On-hold/unpaid {h}, cancelled {c}."
+  This replaces the earlier summary line, so there is one message, not two.
+- If the mail fails, post instead: "⚠️ MIS mail NOT sent ({Mon YYYY}), dobara koshish har ghante." Then the hourly retry, and an "MIS sent" notice when it succeeds.
+- Now, once: post the notice for the November 2026 MIS that was already mailed (40 donations, ₹44,546).
+- No names, phone numbers or emails. Test with Telegram blocked first and show the text.
