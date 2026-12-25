@@ -41,8 +41,8 @@ if ( daan_kf_look_v2() ) :
 	.kf-card .price{font-size:2.5rem;font-weight:800;color:#C2410C;line-height:1;margin:.25rem 0 1rem}
 	.kf-calc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;margin:0 0 8px;color:#111827}
 	.kf-calc input{width:90px;border:2px solid #CBD5E1;border-radius:.5rem;padding:8px 10px;font-size:18px}
-	.kf-card .btn{display:block;width:100%;background:#047857;color:#fff;border:0;border-radius:.75rem;padding:14px;font-weight:700;font-size:1.125rem;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
-	.kf-card .btn:hover{background:#065F46}
+	.kf-card .btn{display:block;width:100%;background:#C2410C;color:#fff;border:none;border-radius:12px;padding:16px 0;font-weight:700;font-size:1.125rem;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s}
+	.kf-card .btn:hover{background:#9A3412}
 	@media(max-width:700px){.kf2 .steps{grid-template-columns:1fr 1fr}}
 	</style>
 	<?php
