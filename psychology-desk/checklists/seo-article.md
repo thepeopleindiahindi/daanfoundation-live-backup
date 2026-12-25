@@ -15,6 +15,7 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 10. [ ] Photo asli, alt = scene, bachchon ke chehre nahi?
 11. [ ] Tyohar-vishesh nahi (Ramadan Iftar theek)?
 12. [ ] Desk line report me: 'Desk: score X/10, checklist seo-article'?
+13. [ ] Hamari cheez ka wazan likha hai to paas me ek baar "Weight may be up to 2% more or less (±2%)." (D-097c, RULES 3)?
 
 ## Aam galtiyan
 - Purane article ko 'saath me' sudhaar dena.

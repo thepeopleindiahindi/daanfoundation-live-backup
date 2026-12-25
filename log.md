@@ -1815,3 +1815,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Note: decisions.md has two entries numbered D-097b (Aaloo 3.5 kg, and the ±2% wording). The ±2% change (D-097b/c) is still pending on the live site.
 - Thinking 25 Dec: owner wants site-wide translator -> D-099, prompt E-1226-L (lazy Google, notranslate for religious text/forms).
 - Thinking 25 Dec: E-1226-K preview reviewed (artifact F4TudpgEP91doY4uYWM4Lt, ad7a459). Recommended haan with conditions: verify new facts (2 plates, iftar contents, lihaf hand-filled, Dec 2026 photos), add D-093u (missing), remove home box on products, appeals meta + 6812 title owner choice.
+
+## 2026-12-25 (window: execution) — E-1226-J fix (D-097b wording + D-097c ±2% note): LIVE
+- Done: "vary by up to 2%" -> "up to 2% more or less (±2%)" (Terms 28.2, d046, d074, 7966 body + FAQ schema). Note added once near every weight of what we give: 35 posts/pages/products and 5 theme files. No weight number changed. List: docs/handover/WEIGHT-2-PERCENT-before-after.md. Desk RULES 3 + 5 checklists have the rule.
+- Backup: ~/backups-daan/e1226j2/ and d:\claude\daan-backups\e1226j2-2026-12-25\ (sha256 same).
+- Verified: lint 8.2/8.3, md5 live = repo (5 files), rendered scan of 176 URLs after purge: every page with our weight has the note (49), old wording 0, JSON-LD valid; guard 1 (draft 7997). Desk: quick-check 10/10.
+- Left on purpose: shariah measures, government ration numbers, meta of 7670 and 7653 (no room).
+- Owner to decide: Terms 40E "Weight of lihaf" still says "somewhat more or less than 3 kg", next to the new ±2% line.

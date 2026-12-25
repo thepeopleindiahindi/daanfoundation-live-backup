@@ -13,6 +13,7 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 8. [ ] Koi jhoothi urgency, gadha number, follower/engagement ki chaal nahi?
 9. [ ] 3-5 sahi hashtag?
 10. [ ] Boost band, story band (jab tak owner na kahe)?
+11. [ ] Hamari cheez ka wazan likha hai to paas me ek baar "Weight may be up to 2% more or less (±2%)." (D-097c, RULES 3)?
 
 ## Aam galtiyan
 - Lihaf photo ko blanket kehna.

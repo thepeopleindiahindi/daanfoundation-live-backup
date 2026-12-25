@@ -15,6 +15,7 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 10. [ ] Koi jhoothi urgency, 'Urgent' badge, countdown nahi?
 11. [ ] Mobile 375px par padha ja sake; contrast theek?
 12. [ ] Ye naya kaam hai, ya owner ne is purane page ka naam liya (D-082)?
+13. [ ] Hamari cheez ka wazan likha hai to paas me ek baar "Weight may be up to 2% more or less (±2%)." (D-097c, RULES 3)?
 
 ## Aam galtiyan
 - 'Every rupee reaches' / '100% goes to' likh dena.

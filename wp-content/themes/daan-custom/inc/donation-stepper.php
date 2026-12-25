@@ -258,7 +258,7 @@ function daan_kit_list_html() {
 		}
 		$h .= '</ul></div>';
 	}
-	$h .= '</div><p class="daan-kit-note">Covers a family\'s basic kitchen needs: grains, pulses, oil, spices and daily essentials.</p></div>';
+	$h .= '</div><p class="daan-kit-note">Covers a family\'s basic kitchen needs: grains, pulses, oil, spices and daily essentials. Weight may be up to 2% more or less (±2%).</p></div>';
 	return $h;
 }
 add_action( 'init', function () {
@@ -295,7 +295,7 @@ function daan_ration_appeal() {
 	$price = '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1586 );
 	return array(
 		'title' => 'Ration Kits for Families in Need',
-		'text'  => 'For many families, putting food on the table every day is a struggle. Your ration kit brings them ' . (int) $d['count'] . ' essential items (' . $d['weight'] . '): grains, pulses, oil, spices and daily essentials, handed over by our team with respect.',
+		'text'  => 'For many families, putting food on the table every day is a struggle. Your ration kit brings them ' . (int) $d['count'] . ' essential items (' . $d['weight'] . '): grains, pulses, oil, spices and daily essentials, handed over by our team with respect. Weight may be up to 2% more or less (±2%).',
 		'price' => $price . ' per kit',
 		'url'   => '/product/ration-kit-donation/',
 	);

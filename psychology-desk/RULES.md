@@ -15,7 +15,8 @@ Koi principle, kitab ya research in niyamon ke khilaf kahe, to niyam jeetega. Ek
 
 ## 3. Terms ke saath mel (D-074, D-076, D-078)
 - Named cause ka paisa usi cause aur uske seedhe kharch par. Ration kit: tay daam me poori kit (18 cheezein, ~20 kg), packing, transport aur website jaisa kharch shaamil; "website costs" daam ke paas mat likho; "including transport" theek.
-- Kit me cheez badal sakti hai "equivalent value or weight" se, wazan 2% tak (D-097).
+- Kit me cheez badal sakti hai "equivalent value or weight" se, wazan ±2% tak kam ya zyada (D-097b).
+- **Wazan ke saath ±2% (D-097c, pakka):** jahan bhi hamari di hui cheez ka wazan likho (kit, lihaf, kambal, khana, kuch bhi), usi hisse me ek baar "Weight may be up to 2% more or less (±2%)." (Hinglish: "Wazan ±2% tak kam ya zyada ho sakta hai."). FAQ jawab me ho to schema me bhi. Chhoot: shariat ki miqdaar (1.633 kg / 1.75 kg gehun, nisab) aur sarkari ration ke number; ye hamara wazan nahi.
 - Meal: "a full meal, about two plates of food". "each person gets a full plate" nahi.
 - Iftar kit "meant for a fasting person"; roza confirm nahi kar sakte.
 - Kitchen "every day" ke saath hamesha "outside Ramadan".

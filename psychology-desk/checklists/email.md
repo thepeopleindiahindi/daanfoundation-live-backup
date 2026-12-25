@@ -13,6 +13,7 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 8. [ ] Mobile par ek column, bada text, ek link?
 9. [ ] Test sirf owner/test pate par; asli donor ko test mail nahi?
 10. [ ] 80G/tax ka dawa nahi?
+11. [ ] Hamari cheez ka wazan likha hai to paas me ek baar "Weight may be up to 2% more or less (±2%)." (D-097c, RULES 3)?
 
 ## Aam galtiyan
 - Receipt mail me doosra daan maangna.
