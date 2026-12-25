@@ -35,6 +35,7 @@ $srcset = ( $image && function_exists( 'daan_hero_srcset' ) ) ? daan_hero_srcset
 					<a href="<?php echo esc_url( $button_url ? $button_url : '#' ); ?>" class="inline-flex items-center gap-2 bg-white text-orange-600 font-semibold px-6 py-3 rounded-full hover:bg-orange-50 transition">
 						<?php echo esc_html( $button_text ); ?> &rarr;
 					</a>
+					<?php if ( ! empty( $args['trust'] ) ) { echo daan_k_trust_html( is_string( $args['trust'] ) ? $args['trust'] : DAAN_K_TRUST, 'color:#fff;' ); } // E-1226-P phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<?php endif; ?>
 			</div>
 			<?php if ( $image ) : ?>

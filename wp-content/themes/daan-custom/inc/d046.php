@@ -275,7 +275,7 @@ add_shortcode( 'daan_kitchen_steps', function () {
 	return daan_d046_list( array(
 		array( 'Choose and pay', 'Choose the number of meals (' . daan_d046_money( 'daan_meal_price', 60 ) . ' each) and pay by UPI from India.' ),
 		array( 'Confirmation and receipt', 'Once your payment is confirmed, you receive a receipt by email showing our PAN.' ),
-		array( 'Cooked fresh in Amroha', 'Meals are cooked every day at our Community Kitchen in Amroha, Uttar Pradesh.' ),
+		array( 'Cooked fresh', 'Meals are cooked every day at our Community Kitchen.' ),
 		array( 'Served with dignity', 'A hot meal is served to 100–120 people in need every day.' ),
 	), true );
 } );
@@ -285,9 +285,9 @@ add_shortcode( 'daan_rules', function ( $atts ) {
 	if ( 'ration' === $a['type'] ) {
 		$r = array( 'For ' . daan_d046_money( 'daan_kit_price', 1586 ) . ', we commit to deliver one complete ration kit of 18 items, about 20 kg in total, to one family in need.', 'Every kit follows the same list of 18 essential items. If an item is not available, it may be replaced with one of equivalent value or weight, and the weight may be up to 2% more or less (±2%). We make every effort to make sure the weight is never less.', 'You can give any number of kits; the total is worked out for you.', 'Kits are packed with care and given to families in need as their own.' );
 	} elseif ( 'kitchen' === $a['type'] ) {
-		$r = array( 'One meal costs ' . daan_d046_money( 'daan_meal_price', 60 ) . '.', 'Meals are cooked and served in Amroha, Uttar Pradesh.' );
+		$r = array( 'One meal costs ' . daan_d046_money( 'daan_meal_price', 60 ) . '.', 'Meals are cooked and served at our Community Kitchen.' );
 	} else {
-		$r = array( 'One Iftar kit is ' . daan_d046_money( 'daan_iftar_kit_price', 91 ) . '. You can give any number of kits.', 'Iftar is handed out after Asr during Ramadan in Amroha; people may take it home.', 'We do not provide Sehri.', 'Kits given before Ramadan are kept for the coming Ramadan.' );
+		$r = array( 'One Iftar kit is ' . daan_d046_money( 'daan_iftar_kit_price', 91 ) . '. You can give any number of kits.', 'Iftar is handed out after Asr during Ramadan; people may take it home.', 'We do not provide Sehri.', 'Kits given before Ramadan are kept for the coming Ramadan.' );
 	}
 	return daan_d046_list( array_merge( $r, $common ), false );
 } );

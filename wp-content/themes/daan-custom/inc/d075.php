@@ -45,7 +45,7 @@ add_filter( 'daan_page_data', function ( $data, $slug ) {
 		return $s['heading'] ?? '';
 	}, array_values( $data['sections'] ) ), true );
 	if ( $html && false !== $pos ) {
-		array_splice( $data['sections'], $pos + 1, 0, array( array( 'type' => 'shortcode', 'heading' => 'Lihaf distribution in Amroha', 'code' => $html ) ) );
+		array_splice( $data['sections'], $pos + 1, 0, array( array( 'type' => 'shortcode', 'heading' => 'Our lihaf distribution', 'code' => $html ) ) );
 	}
 	return $data;
 }, 20, 2 );

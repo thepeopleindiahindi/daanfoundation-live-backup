@@ -336,3 +336,6 @@ Izzat: "poor, needy and vulnerable", "beneficiaries", "on the brink of collapse"
 
 ## Faisla
 Desk sujhav deti hai; aakhri faisla owner ka. Owner ki "haan" ke bina kuch live nahi.
+
+## Go-live, 25 December 2026
+Owner ki haan ke baad LIVE (E-1226-P, E-1226-R ke saath). Naye text ka score: Rules 9/10, Convincing 8+ (desk ka andaza). Kya chhoda gaya: docs/handover/E-1226-P-R-before-after.md.

@@ -1869,3 +1869,12 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: home simplification plan E-1226-Q written for owner approval (10->7 sections).
 - Thinking 25 Dec: D-103 PERMANENT India-level voice; prompt E-1226-R (apply with E-1226-P go-live); CLAUDE.md.
 - Thinking 25 Dec: owner approved E-1226-Q whole plan; rollback switch daan_design_v2 + tag pre-design-v2 required (D-104).
+
+## 2026-12-25 (window: execution) — E-1226-P go-live with E-1226-R (India-level voice): LIVE
+- Done: home, menu, footer, side donate box, 19 trust/cause/help pages, Terms 7/27/35/36, privacy, refund, inclusion, first screen + donate block of 6 menu articles. New inc/e1226p.php (buttons, mail/money lines, [daan_ep_cta], [daan_ep_amt]). 9 unproven items out (community-trust 13 people kept by owner order). Footer QR + UPI ID out, Donate button in. Orphan page: hadith out, new H1. Refund "at least 7 working days". Kitchen: "own container" kept, "clean utensils"/eye contact/basmati out.
+- E-1226-R: "Amroha" 714 -> 595 on 176 URLs (header/footer not counted); also in E-1226-K product texts, trust boxes, lihaf mail. RULES.md D-103 added.
+- D-102: post_modified of 36 changed pages = today; visible dates on Terms, privacy, inclusion and the money pages = 25 December 2026.
+- Verified: live = repo before the change; lint 8.2/8.3, md5 same; 176 URLs 200; title/meta/canonical/robots unchanged, only the orphan H1 changed; JSON-LD valid; 25 pages at 375/1366 no overflow; 1 kit = Rs 1,586, cart emptied; kaffarah tests 48/48 + 52/52; guard 1 (draft 7997). Desk: score 9/10, checklist donation-page + website-text.
+- Backup: ~/backups-daan/e1226p and d:\\claude\\daan-backups\\e1226p-2026-12-25 (sha256 same).
+- Note: product 6813 had no own meta description; the old text is now stored so that Google sees no change. Test orders 8058/8059 are in the trash.
+- Open: Terms 22/23/29/40D haan; titles/meta that say Amroha; 6 menu articles' body and other SEO articles still say Amroha (D-082); "for weeks" claims in 9 articles; kaffarah note box not named in the privacy policy. Next: E-1226-Q.

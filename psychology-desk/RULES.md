@@ -27,6 +27,7 @@ Koi principle, kitab ya research in niyamon ke khilaf kahe, to niyam jeetega. Ek
 - STANDARD_LINE ek page par max 1 baar. Pan-India delivery ka dawa nahi.
 
 ## 5. Dharm aur adab (D-048, D-060, D-100)
+- **India-level aawaz (D-103, pakka):** "in India", "families in need in India", "our team", "our Community Kitchen". "Amroha" sirf pata/contact, Terms/kanooni text, aur ek page par zyada se zyada ek baar jahan jagah zaroori fact ho. "We are a national NGO", rajyon ki ginti ya bina record ke shehar kabhi nahi.
 - **Secular site (D-100, pakka):** sadaqah/sadqa, zakat, kaffarah, fidya, fitrana, Allah, Qur'an/hadith jaise shabd sirf Ramadan/iftar pages aur kaffarah hisse me. Aur kahin nahi (home, header, footer, baaki products, /donate/, /appeals/, Terms, mail). Guard naye shabd par alert deta hai.
 - Zakat, Sadaqah, Fitrana, Fidya, Kaffarah, sood: na lene ka dawa, na "ab nahi lete": **chuppi**. Head ka chunav donor ka (Terms 20.1).
 - Qur'an, hadith, fatwa ke shabd kabhi nahi badalte. Mazhabi adab; kisi dharm/jaati par line nahi. Tyohar-vishesh content nahi (Ramadan Iftar theek).

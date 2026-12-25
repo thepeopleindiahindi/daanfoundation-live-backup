@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const DAAN_K_TRUST    = 'Registered Trust, Reg. No. 149/11-20/302 · NGO Darpan UP/2024/0462835 · Receipt by email';
-const DAAN_K_TRUST_KF = 'Registered Trust · NGO Darpan UP/2024/0462835 · Serving Amroha since 2020';
+const DAAN_K_TRUST_KF = 'Registered Trust · NGO Darpan UP/2024/0462835 · Serving since 2020';
 
 function daan_k_trust_html( $text = DAAN_K_TRUST, $style = '' ) {
 	return '<p class="daan-k-trust" style="margin:10px 0 0;font-size:.875rem;line-height:1.5;color:#475569;overflow-wrap:anywhere;' . esc_attr( $style ) . '">' . esc_html( $text ) . '</p>';
@@ -55,7 +55,7 @@ function daan_k_data( $slug ) {
 			'faq'   => array(), // In the page's own FAQ (inc/d043.php).
 		),
 		'where-most-needed'  => array(
-			'lead'  => 'Some days it is a hot meal. Some days it is a ration kit for a family whose kitchen is empty, or warmth on a cold night. Our team in Amroha decides where the need is greatest. Your gift goes there.',
+			'lead'  => 'Some days it is a hot meal. Some days it is a ration kit for a family whose kitchen is empty, or warmth on a cold night. Our team decides where the need is greatest. Your gift goes there.',
 			'idea'  => 'To give you an idea: ' . $meal . ' is one hot meal, ' . $lihaf . $kit . ' is one full ration kit. Any amount helps.',
 			'value' => 'To give without choosing is its own kind of trust. We take it seriously.',
 			'hear'  => $mail,
@@ -65,7 +65,7 @@ function daan_k_data( $slug ) {
 			),
 		),
 		'donation-general-2' => array(
-			'lead'  => 'A general donation joins all our work in Amroha. One day it may be part of someone\'s hot meal. Another day it may help a family fill its kitchen. Our Community Kitchen feeds 100–120 people every day.',
+			'lead'  => 'A general donation joins all our work. One day it may be part of someone\'s hot meal. Another day it may help a family fill its kitchen. Our Community Kitchen feeds 100–120 people every day.',
 			'idea'  => $meal . ' is one hot meal, ' . $iftar . ' is one iftar kit, ' . $kit . ' is one full ration kit. Any amount helps.',
 			'value' => 'Small gifts, given by many people, are how a kitchen stays open.',
 			'hear'  => $mail,

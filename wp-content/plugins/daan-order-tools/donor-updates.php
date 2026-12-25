@@ -230,7 +230,7 @@ function daan_upd_message( $order, $key ) {
 	if ( 'lihaf' === daan_upd_kind( $order ) ) { // D-053
 		switch ( $key ) {
 			case 'rk1':
-				return array( 'Your Lihaf Daan has been received – Donation #' . $no, array( $lead, 'We have received your Lihaf Daan. Your lihaf will be made locally in Amroha.' ) );
+				return array( 'Your Lihaf Daan has been received – Donation #' . $no, array( $lead, 'We have received your Lihaf Daan. Your lihaf will be made locally.' ) );
 			case 'rk2':
 				return array( 'Your lihaf is being made and packed – Donation #' . $no, array( $lead, 'Your lihaf is being made and packed with care for distribution.' ) );
 			case 'rk3':

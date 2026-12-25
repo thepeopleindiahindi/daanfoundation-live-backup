@@ -23,7 +23,7 @@ get_header();
 	<div style="position:relative;max-width:1280px;margin:0 auto;padding:48px 16px;">
 		<div style="max-width:768px;">
 			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Frequently Asked Questions</h1>
-			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">Answers to common questions about donating to Daan Foundation: ration kits, the Community Kitchen, UPI and receipts.</p>
+			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">Straight answers, before you give. If yours is not here, ask us on WhatsApp.</p>
 		</div>
 	</div>
 </section>
@@ -69,8 +69,8 @@ get_header();
 <div style="max-width:1280px;margin:0 auto;padding:0 16px 48px;">
 	<div style="background:linear-gradient(135deg,#EA580C,#F97316);border-radius:16px;padding:48px 32px;text-align:center;">
 		<h2 style="font-size:1.875rem;font-weight:700;color:#fff;margin:0 0 16px;">Still Have Questions?</h2>
-		<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0 0 32px;max-width:576px;margin-left:auto;margin-right:auto;">Our team is happy to help with anything not covered here.</p>
-		<a href="/contact/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Contact Us →</a>
+		<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0 0 32px;max-width:576px;margin-left:auto;margin-right:auto;">A clear answer matters more to us than a quick donation.</p>
+		<span style="display:inline-flex;flex-wrap:wrap;gap:12px;justify-content:center;"><a href="<?php echo esc_url( daan_whatsapp_url() ); ?>" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Ask Us on WhatsApp →</a><a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Choose What to Give →</a></span>
 	</div>
 </div>
 

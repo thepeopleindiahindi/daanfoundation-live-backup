@@ -19,7 +19,7 @@ function daan_get_page_data( $slug ) {
 	$fitra = '₹' . number_format( function_exists( 'daan_fitrana_rate' ) ? daan_fitrana_rate() : 90 );
 	// Community Kitchen facts (owner, 2026-11-23, D-037): 100–120 people a day, Amroha, since 2020; meal price from the setting.
 	$meal    = '₹' . number_format( function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60 );
-	$ck_long = 'Every day, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need, and on special days and occasions, many more. We have kept this kitchen running, day after day, since 2020. Just ' . $meal . ' feeds one person a full meal.';
+	$ck_long = 'Every day, our Community Kitchen serves a hot, freshly cooked meal to 100–120 people in need, and on special days and occasions, many more. We have kept this kitchen running, day after day, since 2020. Just ' . $meal . ' feeds one person a full meal.';
 	// Other Fitrana rates, kit price and kit links: the same settings (docs/fiqh/decisions.md D-021, D-029).
 	$rate_barley      = '₹' . number_format( function_exists( 'daan_rate' ) ? daan_rate( 'barley' ) : 175 );
 	$rate_dates       = '₹' . number_format( function_exists( 'daan_rate' ) ? daan_rate( 'dates' ) : 525 );
@@ -58,7 +58,7 @@ function daan_get_page_data( $slug ) {
 			'hero_description'  => 'Since 2020, Daan Foundation has been operating its Community Kitchen continuously with one simple mission: to ensure that no needy person sleeps hungry.',
 			'gradient'          => 'from-orange-600 to-amber-600',
 			'image'             => '/images/hero-p-ck-serving.webp',
-			'image_alt'         => "Hot rice being served from the pot at Daan Foundation's Community Kitchen in Amroha, December 2026",
+			'image_alt'         => "Hot rice being served from the pot at Daan Foundation's Community Kitchen, December 2026",
 			'button_text'       => $ck_button,
 			'button_url'        => '#donate',
 			'default_cause'     => 'community-kitchen',
@@ -72,7 +72,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'A Daily Mission Against Hunger',
 					'paragraphs' => array(
-						'It began small, in 2020. Today our kitchen in Amroha gives a hot, freshly cooked meal to 100–120 people every day.',
+						'It began small, in 2020. Today our kitchen gives a hot, freshly cooked meal to 100–120 people every day.',
 						$ck_long . ' Each meal is prepared with care and delivered with dignity. Our kitchen operates on the simple yet profound belief that access to food is a fundamental human right, and we are committed to upholding that right for every person who comes to us.',
 						'We serve all community members without any discrimination of caste, creed, religion, or background. Every person who walks through our doors is welcomed with respect and offered a warm, nutritious meal. Anyone who comes in need is served, whatever their caste, religion or background.'
 					)
@@ -99,8 +99,8 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Food Served With Respect',
 					'paragraphs' => array(
-						'At Daan Foundation, we believe that how food is served is just as important as the food itself. Every meal is presented with care and respect, served on clean utensils in a dignified manner that honours the person receiving it. We never forget that the individuals we serve are our brothers and sisters, and they deserve nothing less than the utmost respect and compassion.',
-						'Our volunteers are trained to serve with a smile, to make eye contact, and to treat every recipient with the warmth and dignity they deserve. This approach has created an atmosphere of trust and mutual respect that sets our Community Kitchen apart from traditional food distribution programmes.',
+						'At Daan Foundation, we believe that how food is served is just as important as the food itself. Every meal is given with care and respect, in a dignified manner that honours the person receiving it. We never forget that the individuals we serve are our brothers and sisters, and they deserve nothing less than the utmost respect and compassion.',
+						'Our volunteers serve with warmth and respect. This approach has created an atmosphere of trust and mutual respect that sets our Community Kitchen apart from traditional food distribution programmes.',
 						'We do not seat people at a shared table. Each person receives a full meal, about two plates of food, or has their own container filled, and takes the food as their own.'
 					)
 				),
@@ -115,7 +115,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'grid',
 					'heading' => 'Fresh Meals Prepared Daily',
 					'items'   => array(
-						array( 'icon' => 'rice', 'title' => 'Rice', 'desc' => 'Steamed basmati rice, a staple of every meal' ),
+						array( 'icon' => 'rice', 'title' => 'Rice', 'desc' => 'Steamed rice, a staple of every meal' ),
 						array( 'icon' => 'dal', 'title' => 'Dal', 'desc' => 'Protein-rich lentil preparation' ),
 						array( 'icon' => 'vegetables', 'title' => 'Vegetables', 'desc' => 'Seasonal mixed vegetable curry' ),
 						array( 'icon' => 'roti', 'title' => 'Roti', 'desc' => 'Fresh whole wheat flatbreads' ),
@@ -166,13 +166,13 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'A Vision for the Future',
 					'paragraphs' => array(
-						'Our aim is simple: keep this kitchen in Amroha cooking every day. ' . $meal . ' is one more person\'s dinner.'
+						'Our aim is simple: keep this kitchen cooking every day. ' . $meal . ' is one more person\'s dinner.'
 					)
 				),
 				array(
 					'type'    => 'notice',
 					'heading' => 'Serving Humanity Since 2020',
-					'content' => 'Daan Foundation\'s Community Kitchen in Amroha has been serving free meals with dignity and compassion since 2020: 100–120 people fed every day, and many more on special days and occasions.',
+					'content' => 'Daan Foundation\'s Community Kitchen has been serving free meals with dignity and compassion since 2020: 100–120 people fed every day, and many more on special days and occasions.',
 				),
 				array( // D-046: our process and rules, live price.
 					'type'    => 'shortcode',
@@ -548,7 +548,7 @@ function daan_get_page_data( $slug ) {
 			'subtitle'      => 'Donate Your Bank Interest with Daan Foundation',
 			'gradient'      => 'from-cyan-600 to-teal-700',
 			'image'         => '/images/hero-p-ration-warehouse-crop.webp', // owner 2026-11-27: real ration kit photo
-			'image_alt'     => "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha",
+			'image_alt'     => "Ration kits packed and ready for distribution at Daan Foundation's head office",
 			'default_cause' => 'where-needed', // D-058: bank interest closed
 			'sections'      => array(
 				array( // D-058 (owner, 2026-12-14): bank interest closed for good; page stays as information.
@@ -639,7 +639,7 @@ function daan_get_page_data( $slug ) {
 
 		'ramadan' => array(
 			'title'         => 'Donate Iftar in India This Ramadan',
-			'subtitle'      => 'In Ramadan, you can share iftar with a fasting person in need. Each Iftar kit is given with respect, as the person\'s own, after Asr in Amroha, Uttar Pradesh.',
+			'subtitle'      => 'A long fast is about to end. Someone who has worked all day comes to us after Asr and can take a full iftar home. ' . $iftar_price . ' gives one such kit.',
 			'gradient'      => 'from-violet-600 to-purple-700',
 			'image'         => '/images/hero-p-ramadan-iftar.webp',
 			'default_cause' => 'ramadan-iftar',
@@ -655,7 +655,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Iftar Donation in India: What, Where, When and How Much',
 					'paragraphs' => array(
 						'What: your Iftar donation provides one Iftar kit, meant for a fasting person in need: ' . rtrim( $iftar_items, '.' ) . '.',
-						'Where: in Amroha, Uttar Pradesh. We serve iftar to around 300 people a day in Ramadan.',
+						'Where: in Uttar Pradesh, India. We serve iftar to around 300 people a day in Ramadan.',
 						'When: every day of Ramadan, after Asr. Ramadan 2027 is expected to begin around February 2027, depending on the moon sighting. If you give before Ramadan, your kits are kept for Ramadan 2027.',
 						'How much: one Iftar kit is ' . $iftar_price . '. You can give one kit or as many as you wish; the total is worked out for you.',
 						'How: choose the number of kits above and pay by UPI. We accept donations only from within India.',
@@ -687,15 +687,15 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'A Journey Built on Compassion & Trust',
 					'paragraphs' => array(
-						'Daan Foundation was born during the blessed month of Ramadan in 2020, emerging from a simple yet powerful humanitarian vision: to provide Iftar meals to those in need. What began as a modest 15-day plan to distribute meals during the holy month has grown into a year-round mission serving families across Amroha. The founders, driven by the spirit of Ramadan, started with a small group of volunteers and limited resources, but their unwavering commitment and the community\'s overwhelming response turned this temporary initiative into a permanent institution of service.',
-						'From that first Ramadan, when we served a handful of people each evening, our work has slowly grown. Today we serve iftar to around 300 people a day in Ramadan. We are grateful to every person who has made this possible.'
+						'In Ramadan 2020 a small group planned 15 days of iftar. We have served iftar every Ramadan since. Now it is around 300 people a day.',
+						'We are grateful to every person who has made this possible.',
 					)
 				),
 				array(
 					'type'    => 'text',
 					'heading' => 'Early Days',
 					'paragraphs' => array(
-						'In the early days, the founders worked without an office, operating from their homes and personal vehicles. They would prepare food in their own kitchens, pack it, and drive to distribution points to serve those in need. There was no infrastructure, no funding, and no certainty — only faith and the burning desire to help others during the blessed month.',
+						'In the early days, the founders worked without an office, operating from their homes and personal vehicles. They would prepare food in their own kitchens, pack it, and drive to distribution points to serve those in need. There was no office and no fund, only a few people who wanted to help.',
 						'People around us saw the work and began to help. They gave food, money and their time, and local businesses offered support. The founders understood that people needed this help all year, not only in Ramadan.'
 					)
 				),
@@ -719,7 +719,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'What Is in an Iftar Kit',
 					'paragraphs' => array(
-						'Each Iftar kit is ' . $iftar_price . '. Iftar kits are handed out in Amroha after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.',
+						'Each Iftar kit is ' . $iftar_price . '. Iftar kits are handed out after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.',
 					)
 				),
 				array( // D-043: iftar kit component (items from the setting).
@@ -756,13 +756,13 @@ function daan_get_page_data( $slug ) {
 					'items'   => array(
 						array( 'q' => 'How much is one Iftar kit?', 'a' => 'One Iftar kit is ' . $iftar_price . '. You can give as many kits as you like.' ),
 						array( 'q' => 'What is in the Iftar kit?', 'a' => $iftar_items ),
-						array( 'q' => 'Where and when are Iftar kits given?', 'a' => 'In Amroha, Uttar Pradesh, after Asr during Ramadan. Each kit is given to the person as their own, and people may take it home. We do not provide Sehri.' ),
+						array( 'q' => 'Where and when are Iftar kits given?', 'a' => 'In Uttar Pradesh, after Asr during Ramadan. Each kit is given to the person as their own, and people may take it home. We do not provide Sehri.' ),
 						array( 'q' => 'Is an Iftar kit Fidyah or Fitrana?', 'a' => 'No. An Iftar kit is not Fidyah or Fitrana.' ),
 						// Hinglish questions (D-038).
 						array( 'q' => 'Roza iftar karane ka sawab kya hai?', 'a' => 'The Prophet Muhammad (peace be upon him) said: "Whoever gives food to a fasting person to break his fast will have the same reward as him, without the fasting person\'s reward being reduced in the slightest." (Jami\' at-Tirmidhi 807, graded Sahih)' ),
 						array( 'q' => 'Iftar kit kitne ka hai?', 'a' => 'One Iftar kit is ' . $iftar_price . '. Choose any number of kits; the total is worked out for you.' ),
 						array( 'q' => 'Iftar kit me kya milta hai?', 'a' => $iftar_items ),
-						array( 'q' => 'Iftar kahan aur kab diya jata hai?', 'a' => 'In Amroha, Uttar Pradesh, after Asr during Ramadan. We serve iftar to around 300 people a day.' ),
+						array( 'q' => 'Iftar kahan aur kab diya jata hai?', 'a' => 'In Uttar Pradesh, after Asr during Ramadan. We serve iftar to around 300 people a day.' ),
 						array( 'q' => 'Kya aap sehri bhi dete hain?', 'a' => 'No. We provide iftar only.' ),
 						// Round 4 (2026-11-28).
 						array( 'q' => 'Iftar donation online kaise karein?', 'a' => 'Choose the number of Iftar kits on this page and pay by UPI. One kit is ' . $iftar_price . '.' ),
@@ -789,9 +789,10 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Share Iftar in Ramadan',
-					'description' => 'You can give iftar to a fasting person in need. Whatever you are able to give is received with thanks.',
-					'button_text' => 'Donate for Ramadan',
-					'button_url'  => $kit_iftar_url,
+					'description' => 'One kit is ' . $iftar_price . '. Someone will break their fast with it. ' . DAAN_EP_MAIL,
+					'button_text' => daan_ep_btn( 'iftar' )[0],
+					'button_url'  => daan_ep_btn( 'iftar' )[1],
+					'trust'       => true,
 				),
 			),
 		),
@@ -799,8 +800,8 @@ function daan_get_page_data( $slug ) {
 		// Phase 6 (owner 2026-12-16): /press/ — text from PHASE6-KIT.md section B; figures only via [daan_numbers]; photos without faces.
 		'press' => array(
 			'title'            => 'Press & Media',
-			'subtitle'         => 'Facts, photos and contact for journalists and partners',
-			'hero_description' => 'Daan Foundation is a registered charitable trust working against hunger in India since 2020, from Amroha, Uttar Pradesh.',
+			'subtitle'         => 'Checked facts, real photos and a number that a person answers',
+			'hero_description' => 'Daan Foundation is a registered trust in India. Since 2020 its Community Kitchen has given people a hot meal; today it serves 100–120 people every day.',
 			'gradient'         => 'from-orange-600 to-orange-700',
 			'image'            => '/images/hero-p-press-lihaf.webp', // owner 2026-12-16: lihaf photo 7782 (the warehouse photo shows a Ramadan banner)
 			'image_alt'        => 'A thick cotton-filled lihaf (quilt), rolled and ready for a family in need',
@@ -810,7 +811,7 @@ function daan_get_page_data( $slug ) {
 					'type'       => 'text',
 					'heading'    => 'About Daan Foundation',
 					'paragraphs' => array(
-						'Our Community Kitchen in Amroha serves free, freshly cooked meals to 100–120 people in need every day. We also give ration kits with essential food items to poor families, and in winter we distribute warm blankets and thick cotton lihaf (quilts).',
+						'Our Community Kitchen serves free, freshly cooked meals to 100–120 people in need every day. We also give ration kits with 18 essential items to families in need, and in winter we distribute warm blankets and thick cotton lihaf (quilts).',
 						'Donations are made online by Indian UPI through daanfoundation.in. Every donor receives a receipt by email, and for most donations we also send updates on how the donation was used. Anyone in need is welcome.',
 					),
 				),
@@ -820,27 +821,27 @@ function daan_get_page_data( $slug ) {
 					'type'       => 'text',
 					'heading'    => 'About us in short',
 					'paragraphs' => array(
-						'English: Daan Foundation is a registered trust in Amroha, UP. We run a free Community Kitchen (100–120 meals a day) and distribute ration kits and winter quilts.',
-						'हिंदी: दान फ़ाउंडेशन अमरोहा (उ.प्र.) का पंजीकृत ट्रस्ट है। हम 2020 से रोज़ 100–120 ज़रूरतमंद लोगों को मुफ़्त खाना खिलाते हैं, और गरीब परिवारों को राशन किट और सर्दी में कंबल-लिहाफ़ देते हैं।',
+						'English: Daan Foundation is a registered trust in India. We run a free Community Kitchen (100–120 meals a day) and distribute ration kits and winter quilts.',
+						'हिंदी: दान फ़ाउंडेशन भारत का पंजीकृत ट्रस्ट है। हम 2020 से रोज़ 100–120 ज़रूरतमंद लोगों को मुफ़्त खाना खिलाते हैं, और ज़रूरतमंद परिवारों को राशन किट और सर्दी में कंबल-लिहाफ़ देते हैं।',
 					),
 				),
 				array( 'type' => 'shortcode', 'heading' => 'Photos for media', 'code' => '[daan_press part="photos"]' ),
-				array( 'type' => 'shortcode', 'heading' => 'Media contact', 'code' => '[daan_press part="contact"]' ),
+				array( 'type' => 'shortcode', 'heading' => 'Media contact', 'code' => '<p style="margin:0 0 14px;"><a href="' . esc_url( daan_whatsapp_url() ) . '" target="_blank" rel="noopener" style="display:inline-block;border-radius:9999px;background:#C2410C;color:#fff;padding:12px 24px;font-weight:700;text-decoration:none;">WhatsApp the Media Contact</a></p>[daan_press part="contact"]' ),
 			),
 		),
 
 		'winter-appeal' => array(
 			'title'         => 'Blanket Donation for the Poor', // D-057 (owner): blanket is the SEO focus; URL /winter-appeal/ unchanged
-			'subtitle'      => 'Winter Relief: a warm blanket or a lihaf for people in need this winter',
+			'subtitle'      => 'One cold night can be made easier for ' . $blanket_price,
 			'gradient'      => 'from-blue-800 to-indigo-900',
 			'image'         => '/images/hero-p-lihaf-dist.webp', // D-066 (owner 2026-12-16): lihaf distribution photo, no faces
-			'image_alt'     => 'Lihaf (quilt) distributed by Daan Foundation in Amroha, December 2026 — Winter Relief standee',
+			'image_alt'     => 'Lihaf (quilt) distributed by Daan Foundation, December 2026 — Winter Relief standee',
 			'default_cause' => ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) ? 'blanket' : 'where-needed', // D-053a / D-057
 			'sections'      => array(
 				array( // D-057 (owner, 2026-12-14): Blanket Daan first, Lihaf Daan second; donate in the winter season only.
 					'type'    => 'shortcode',
 					'heading' => 'Blanket Daan and Lihaf Daan',
-					'code'    => '[daan_winter_cards]',
+					'code'    => '[daan_winter_cards]' . daan_k_trust_html(),
 				),
 				array(
 					'type'       => 'text',
@@ -853,14 +854,14 @@ function daan_get_page_data( $slug ) {
 					'type'       => 'text',
 					'heading'    => 'What the lihaf is like',
 					'paragraphs' => array(
-						'Each lihaf is made locally in Amroha. Each family receives at most 2 lihaf.',
+						'Each lihaf is made locally. Each family receives at most 2 lihaf.',
 					),
 				),
 				array(
 					'type'       => 'text',
 					'heading'    => 'How your lihaf reaches a family',
 					'paragraphs' => array(
-						'You donate by Indian UPI and receive a receipt by email. We have the lihaf made locally in Amroha and hand it to a family in need. You receive update emails as your lihaf is made, packed and distributed.',
+						'You donate by Indian UPI and receive a receipt by email. We have the lihaf made locally and hand it to a family in need. You receive update emails as your lihaf is made, packed and distributed.',
 					),
 				),
 				array(
@@ -886,18 +887,14 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Protecting Lives During Harsh Winters',
 					'paragraphs' => array(
-						'Winter in north India can be harsh, especially for people without proper shelter and warm bedding. For homeless people, daily wage labourers and families living in makeshift homes, cold nights are hard and can be dangerous to health.',
+						'Winter in north India can be harsh, especially for people without proper shelter and warm bedding. A family in a makeshift home, or a man who sleeps where he works, feels the night differently. For them a thick cover is not a comfort. It is sleep.',
 					)
 				),
 				array(
-					'type'    => 'grid',
-					'heading' => 'Our Winter Support Initiative',
-					'items'   => array(
-						array( 'icon' => 'users', 'title' => 'Poor Families', 'desc' => 'Families who cannot afford winter essentials' ),
-						array( 'icon' => 'briefcase', 'title' => 'Daily Wage Labourers', 'desc' => 'Workers whose income stops in extreme cold' ),
-						array( 'icon' => 'heart', 'title' => 'Elderly', 'desc' => 'Senior citizens who are most vulnerable to cold' ),
-						array( 'icon' => 'home', 'title' => 'Homeless', 'desc' => 'Individuals living on the streets with no shelter' ),
-						array( 'icon' => 'child', 'title' => 'Children', 'desc' => 'Young children who need protection from winter illnesses' ),
+					'type'    => 'text',
+					'heading' => 'Who We Give To',
+					'paragraphs' => array(
+						'We give to people and families in need: the elderly, daily wage workers, families with young children and those without a proper home.',
 					)
 				),
 				array(
@@ -905,14 +902,15 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Why This Matters',
 					'paragraphs' => array(
 						'Cold nights can bring illness such as chest infections, and the elderly and young children are most at risk. A warm blanket or lihaf can make a cold night safer.',
-						'Beyond the physical protection, your winter donation sends a powerful message of care and solidarity. It tells the recipient that they are not forgotten, that someone cares about their wellbeing, and that they matter. This psychological warmth is just as important as the physical warmth we provide.'
+						'A blanket also says something: a stranger thought of you. That is worth giving too.'
 					)
 				),
 				array(
 					'type'        => 'cta',
-					'heading'     => 'Share the Warmth This Winter',
+					'heading'     => 'Give Someone a Warmer Night',
 					'description' => 'A warm blanket helps a person in need through a cold winter night. Donate a blanket, or a lihaf for harsh cold.',
-					'button_text' => 'Donate a Blanket',
+					'button_text' => 'Donate a Blanket (' . $blanket_price . ')',
+					'trust'       => true,
 					'button_url'  => '/product/blanket-daan/',
 				),
 			),
@@ -920,7 +918,7 @@ function daan_get_page_data( $slug ) {
 
 		'where-most-needed' => array(
 			'title'         => 'Where Help Is Needed Most',
-			'subtitle'      => 'Your donation goes where help is needed most.',
+			'subtitle'      => 'You give. Our team sees where it is needed today.',
 			'gradient'      => 'from-slate-700 to-slate-900',
 			'image'         => '/images/extra-3.jpg',
 			'default_cause' => 'where-needed',
@@ -929,8 +927,8 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Responding Where Help Is Needed Most',
 					'paragraphs' => array(
-						'Needs change from month to month. Daan Foundation can arrange food packets, relief material and other help in different parts of India, according to need. Our Community Kitchen runs in Amroha. Daan Foundation\'s "Where Help Is Needed Most" fund allows us to respond with care, where help is needed most.',
-						'Rather than being restricted to a single programme, this fund gives us the agility to direct resources where they are needed most at any given time. Whether it is a community facing severe food shortage or a family on the brink of collapse, your donation helps us be there when it matters most.'
+						'Some days it is a hot meal. Some days it is a ration kit for a family whose kitchen is empty, or warmth on a cold night. Our team decides where the need is greatest, and your gift goes there.',
+						'To give you an idea: ' . daan_ep_idea() . ' Any amount helps.',
 					)
 				),
 				array(
@@ -947,7 +945,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Community Kitchen',
 					'paragraphs' => array(
-						'A significant portion of this fund supports our Community Kitchen, which feeds 100–120 people in need every day in Amroha, and many more on special days and occasions. Your donation helps us maintain this vital service daily, ensuring that no one in our community goes hungry. A Community Kitchen meal costs ₹60. Contributions here may also support our other work and our essential running costs, as our Terms explain.',
+						'Part of this fund helps our kitchen serve 100–120 people every day, and many more on special days and occasions. A Community Kitchen meal costs ' . $meal . '.',
 						'The Community Kitchen serves all community members without discrimination, welcoming everyone with dignity and respect. Whether it is a daily wage labourer who earned nothing today, a widow struggling to feed her children, or an elderly person living alone, our kitchen is a reliable source of warmth and nourishment.'
 					)
 				),
@@ -956,14 +954,14 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Supporting Communities Beyond Food',
 					'items'   => array(
 						array( 'icon' => 'package', 'title' => 'Ration', 'desc' => 'Essential food supplies for entire families' ),
-						array( 'icon' => 'tshirt', 'title' => 'Clothing', 'desc' => 'New and gently used clothing for all ages' ),
+						array( 'icon' => 'tshirt', 'title' => 'Clothing', 'desc' => 'Clean, warm clothes that donors give us, passed on to people in need' ),
 					)
 				),
 				array(
 					'type'    => 'text',
 					'heading' => 'A Mission Built on Compassion',
 					'paragraphs' => array(
-						'Daan Foundation was founded on the principle of compassionate service to humanity, regardless of background or belief. Our "Where Help Is Needed Most" fund embodies this principle by allowing us to respond to needs as they arise, without being constrained by programme boundaries. This flexibility has enabled us to help countless individuals and families in their moments of greatest need.',
+						'Daan Foundation was founded on the principle of compassionate service to humanity, regardless of background or belief. Our "Where Help Is Needed Most" fund embodies this principle by allowing us to respond to needs as they arise, without being constrained by programme boundaries. To give without choosing is its own kind of trust. We take it seriously.',
 						'From a ration kit for a family in sudden hardship to warm meals for an elderly person — your donation to this fund makes this possible. You are not just donating to a programme; you are becoming a partner in our mission to serve humanity wherever and whenever help is needed.'
 					)
 				),
@@ -973,11 +971,19 @@ function daan_get_page_data( $slug ) {
 					'content' => 'This fund lets our team give help where it is needed most, with care.',
 				),
 				array(
+					'type'    => 'text',
+					'heading' => 'Before You Give',
+					'paragraphs' => array(
+						'Contributions here may also support our other work and our essential running costs, as our Terms explain. This is also the fund that pays our running costs, such as office and website. If you want your gift to go only to food, choose a named cause.',
+					)
+				),
+				array(
 					'type'        => 'cta',
 					'heading'     => 'Donate Where Help Is Needed Most',
-					'description' => 'Your contribution will be directed to the most pressing humanitarian needs, ensuring maximum impact for every rupee you give.',
-					'button_text' => 'Donate Now',
-					'button_url'  => '/donate/?cause=where-needed',
+					'description' => 'Any amount is welcome. ' . DAAN_EP_MAIL,
+					'button_text' => daan_ep_btn( 'where' )[0],
+					'button_url'  => daan_ep_btn( 'where' )[1],
+					'trust'       => true,
 				),
 			),
 		),
@@ -1227,12 +1233,13 @@ function daan_get_page_data( $slug ) {
 
 		'impact' => array(
 			'title'             => 'Our Impact',
-			'subtitle'          => 'A 6-Year Journey of Compassion, Growth & Service',
-			'hero_description'  => 'From a small effort in Amroha in 2020 to a daily Community Kitchen and ration kits for families.',
+			'subtitle'          => 'What we do, in numbers we can stand behind',
+			'hero_description'  => 'From a small effort in 2020 to a daily Community Kitchen and ration kits for families.',
 			'gradient'          => 'from-orange-600 to-orange-700',
 			'image'             => '/images/impact-1.jpg',
-			'button_text'       => 'Donate Now',
-			'button_url'        => '/donate/',
+			'button_text'       => daan_ep_btn( 'meal' )[0],
+			'button_url'        => daan_ep_btn( 'meal' )[1],
+			'trust'             => true,
 			'default_cause'     => 'where-needed',
 			'sections'      => array(
 				array(
@@ -1249,24 +1256,21 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Essential Food Support',
 					'paragraphs' => array(
-						'Many families struggle every day to arrange even basic meals. Financial difficulties, unemployment, illness, and emergencies often leave vulnerable people uncertain about how they will feed their families.',
-						'Daan Foundation works to ensure that needy individuals and families receive essential support with dignity and compassion.'
+						'When a day\'s work does not come, dinner is the first thing to shrink. A hot meal or a full kitchen shelf gives a family one worry less that day.',
 					)
 				),
 				array(
 					'type'    => 'text',
 					'heading' => 'Daily Food Distribution',
 					'paragraphs' => array(
-						'Since 2020, the foundation has continued distributing cooked meals and food support to people in need. What initially began as a temporary 15-day Ramadan effort gradually became a continuous humanitarian mission.',
-						'During emergencies and difficult situations, food assistance acts as an immediate relief for vulnerable communities, especially daily wage workers, elderly individuals, patients, and struggling families.'
+						'Our Community Kitchen cooks every day. 100–120 people eat a full, hot meal, about two plates of food each. One meal is ' . $meal . '. We have done this since 2020.',
 					)
 				),
 				array(
 					'type'    => 'text',
 					'heading' => 'Ramadan & Iftar Support',
 					'paragraphs' => array(
-						'Every Ramadan, Daan Foundation organizes Iftar arrangements for fasting individuals and distributes food support to families who face difficulties arranging meals during the holy month.',
-						'The foundation also provides ration kits containing essential food items to help families prepare for Ramadan with greater ease and dignity.'
+						'In Ramadan we hand out iftar kits after Asr to around 300 people a day. One kit is ' . $iftar_price . '.',
 					)
 				),
 				array(
@@ -1288,70 +1292,19 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'text',
-					'heading' => 'Islamic Social Finance & Community Support',
+					'heading' => 'How You Fit In',
 					'paragraphs' => array(
-						'Daan Foundation continues its charitable activities through the support of donors, volunteers, and well-wishers who believe in helping humanity through compassion and collective responsibility.',
-						'Every contribution — whether food, clothing, ration support, or charity donations — helps bring relief and hope to families in need.'
+						'None of this runs without people who give. ' . DAAN_EP_MONEY,
 					)
 				),
 				array(
-					'type'    => 'text',
-					'heading' => 'Daan Foundation\'s Journey of Humanity (2020–2026)',
-					'paragraphs' => array(
-						'Daan Foundation began with a small humanitarian effort in 2020, when a few volunteers decided to distribute food during Ramadan for only 15 days — from the 15th Roza until the 30th Roza before Eid.',
-						'What started as a temporary Ramadan initiative gradually transformed into a continuous humanitarian mission. During the pandemic and lockdown period, many families faced unemployment, hunger, and financial hardship — and the work continued even after Ramadan ended.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => '2020 — The Beginning of a Mission',
-					'paragraphs' => array(
-						'In 2020, Daan Foundation started its first food distribution effort during Ramadan. The original plan was to provide cooked meals only from the 15th Roza until the 30th Roza — a total of 15 days.',
-						'Despite limited resources, volunteers worked continuously to prepare and distribute meals to people affected by poverty and lockdown conditions. That small initiative became the starting point of a much larger humanitarian journey.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => '2021 — Expanding Food & Iftar Support',
-					'paragraphs' => array(
-						'As awareness about the foundation\'s work increased, more people came forward to support the mission. During Ramadan 2021, Daan Foundation expanded its Iftar arrangements and started reaching larger numbers of fasting individuals and struggling families.',
-						'The organization also began distributing ration kits containing essential food supplies to households facing financial difficulties, and the Community Kitchen initiative became more organized.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => '2022 — Building a Stronger Community Kitchen',
-					'paragraphs' => array(
-						'By 2022, the Community Kitchen had become one of the foundation\'s most important humanitarian initiatives. Meals were being prepared and distributed every day to laborers, elderly individuals, patients, travelers, and poor families.',
-						'The organization also distributed clothes to needy families. The work was no longer limited to Ramadan — it had become a year-round mission of service.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => '2023 — Reaching More People in Need',
-					'paragraphs' => array(
-						'In 2023, Daan Foundation continued to grow with the support of donors and volunteers. Food distribution activities expanded further, and more ration kits were delivered to families facing hardship. The foundation also strengthened its emergency support efforts — every year, the number of people benefiting from its support continued increasing.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => '2024 — Strengthening Humanitarian Efforts',
-					'paragraphs' => array(
-						'By 2024, Daan Foundation had become a trusted community-driven charitable initiative for many vulnerable families. Its daily food distribution and Ramadan Iftar programs expanded significantly, while welfare support activities continued helping people in need with dignity and compassion.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => '2025 — Iftar Every Day in Ramadan',
-					'paragraphs' => array(
-						'During Ramadan, we serve iftar to around 300 people a day. In Ramadan 2025, this support reached fasting people through cooked meals, food distribution and ration assistance.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => '2026 — Continuing the Journey of Humanity',
-					'paragraphs' => array(
-						'By 2026, Daan Foundation\'s Community Kitchen in Amroha was feeding 100–120 people every day, and many more on special days and occasions. From a small 15-day Ramadan effort to a growing charitable foundation, the journey reflects the power of sincere intentions, community support, and consistent humanitarian work.'
+					'type'    => 'checklist',
+					'heading' => 'Our Journey, 2020 to Today',
+					'items'   => array(
+						'2020: a 15-day food effort begins, and does not stop.',
+						'2023: we are registered as a trust.',
+						'2024: we join NGO Darpan (UP/2024/0462835).',
+						'Today: 100–120 people fed every day, and ration kits for families in need.',
 					)
 				),
 				array(
@@ -1388,9 +1341,10 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Every Meal Is More Than Food',
-					'description' => 'It is dignity, hope, and humanity. Together, we can build a future where no one sleeps hungry.',
-					'button_text' => 'Donate Now',
-					'button_url'  => '/donate/',
+					'description' => 'It is one evening on which someone did not have to worry about dinner. ' . DAAN_EP_MAIL,
+					'button_text' => daan_ep_btn( 'meal' )[0],
+					'button_url'  => daan_ep_btn( 'meal' )[1],
+					'trust'       => true,
 				),
 			),
 		),
@@ -1398,47 +1352,37 @@ function daan_get_page_data( $slug ) {
 		'charity-in-action' => array(
 			'title'             => 'Your Charity in Action',
 			'subtitle'          => 'Every Donation Becomes a Meal, a Kit, a Moment of Relief',
-			'hero_description'  => 'See how your charity is transformed into real, everyday support for families across India.',
+			'hero_description'  => 'Follow your gift from your phone to someone\'s plate.',
 			'gradient'          => 'from-amber-600 to-amber-700',
 			'image'             => '/images/food-distribution-ramadan.jpg',
-			'button_text'       => 'Donate Now',
-			'button_url'        => '/donate/',
+			'button_text'       => daan_ep_btn( 'meal' )[0],
+			'button_url'        => daan_ep_btn( 'meal' )[1],
+			'trust'             => true,
 			'default_cause'     => 'where-needed',
 			'sections'      => array(
 				array(
 					'type'    => 'text',
+					'heading' => '',
 					'paragraphs' => array(
-						'Daan Foundation has been working continuously since 2020 to support vulnerable families through food assistance, Ramadan support, community welfare, and humanitarian services. What began as a small Ramadan initiative has grown into a regular community effort powered by the generosity of people who donate their charity and other forms of support to help those in need.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'Supporting Families Through Ramadan',
-					'paragraphs' => array(
-						'Every Ramadan, Daan Foundation arranges Iftar meals and food support for fasting individuals and struggling families. Through the support of donors, the foundation provides essential food items and cooked meals to help people break their fast with dignity.',
-						'The organization also distributes ration kits containing important household food supplies to families facing financial hardship during the holy month.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'Community Kitchen Initiative',
-					'paragraphs' => array(
-						'One of the foundation\'s important ongoing humanitarian efforts is its Community Kitchen, which has continued operating regularly since 2020.',
-						'Through this initiative, cooked meals are prepared and distributed daily to needy individuals, laborers, poor families, patients, travelers, and other vulnerable members of society. Every day, 100–120 people benefit from this food support program. This community kitchen operates through the generosity of people who contribute through:'
+						'You give ' . $meal . '. Our cooks make rice, dal, vegetables and roti. In the evening someone who has worked all day comes in and leaves with a full, hot meal, about two plates of food. That is your charity in action.',
 					)
 				),
 				array(
 					'type'    => 'checklist',
+					'heading' => 'How Your Gift Travels',
 					'items'   => array(
-						'Charity donations',
-						'Food donations',
-						'Community support initiatives',
+						'You choose a cause and pay by Indian UPI.',
+						'We confirm the payment and email your receipt.',
+						'We buy, cook or pack.',
+						'It is given to a person or family in need.',
+						'For most donations, we send you a short mail.',
 					)
 				),
 				array(
 					'type'    => 'text',
+					'heading' => 'Community Kitchen',
 					'paragraphs' => array(
-						'The support of donors helps ensure that food continues reaching those who may otherwise struggle to arrange regular meals.'
+						'Our kitchen has cooked every day since 2020, for 100–120 people a day. Nobody is asked who they are.',
 					)
 				),
 				array(
@@ -1454,6 +1398,20 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'text',
+					'heading' => 'Iftar in Ramadan',
+					'paragraphs' => array(
+						'In Ramadan, ' . $iftar_price . ' gives one iftar kit, meant for a fasting person and handed over after Asr.',
+					)
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'Where the Money Goes',
+					'paragraphs' => array(
+						DAAN_EP_MONEY . ' "Where Most Needed" and general gifts also meet our running costs.',
+					)
+				),
+				array(
+					'type'    => 'text',
 					'heading' => 'Continuing the Mission',
 					'paragraphs' => array(
 						'Since its beginning in 2020, Daan Foundation has remained committed to serving humanity with compassion, dignity, and responsibility.',
@@ -1463,52 +1421,30 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Put Your Charity Into Action',
-					'description' => 'Every donation you make is used to serve those who need it most. Join us in making a real difference.',
-					'button_text' => 'Donate Now',
-					'button_url'  => '/donate/',
+					'description' => 'Someone will sit down to a meal you will never see. That is a good thing to have done today.',
+					'button_text' => daan_ep_btn( 'meal' )[0],
+					'button_url'  => daan_ep_btn( 'meal' )[1],
+					'trust'       => true,
 				),
 			),
 		),
 
 		'community-trust' => array(
 			'title'             => 'Community Trust & Feedback',
-			'subtitle'          => 'The True Strength of Our Work Is Reflected in the Trust of Those We Serve',
+			'subtitle'          => 'What people say about us',
 			'hero_description'  => 'Real voices from the communities, volunteers, and families Daan Foundation has worked alongside since 2020.',
 			'gradient'          => 'from-orange-500 to-red-600',
 			'image'             => '/images/extra-5.jpg',
-			'button_text'       => 'Donate Now',
-			'button_url'        => '/donate/',
+			'button_text'       => daan_ep_btn( 'meal' )[0],
+			'button_url'        => daan_ep_btn( 'meal' )[1],
+			'trust'             => true,
 			'default_cause'     => 'where-needed',
 			'sections'      => array(
 				array(
 					'type'    => 'text',
+					'heading' => '',
 					'paragraphs' => array(
-						'Daan Foundation, Amroha, Uttar Pradesh, India believes that the true strength of humanitarian work is reflected in the trust, prayers, and feedback of the people it serves.',
-						'Since 2020, the foundation has worked closely with communities through food distribution, Community Kitchen services, ration support, and clothing distribution. Because the organization works directly among people and communities, many individuals, volunteers, and local residents have shared positive feedback about the support they received during difficult times.',
-						'For Daan Foundation, this feedback is more than appreciation — it is a responsibility that motivates the organization to continue serving humanity with honesty, compassion, and dignity.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'Our Commitment to Communities',
-					'paragraphs' => array(
-						'Daan Foundation is a small, community-based organisation in Amroha, and it remains deeply committed to helping vulnerable people through transparent and community-focused charitable work. The foundation believes in:'
-					)
-				),
-				array(
-					'type'    => 'checklist',
-					'items'   => array(
-						'Respecting the dignity of every individual',
-						'Listening to community needs',
-						'Providing support without discrimination',
-						'Maintaining honesty and accountability',
-						'Continuously improving humanitarian efforts',
-					)
-				),
-				array(
-					'type'    => 'text',
-					'paragraphs' => array(
-						'Every activity carried out by the organization is guided by compassion, responsibility, and sincere intention to help people facing hardship.'
+						'We can tell you that we serve 100–120 people every day. It means more when you hear it from someone who has seen it. These are the words of people who know our work: some have received help, some have served.',
 					)
 				),
 				array(
@@ -1528,6 +1464,29 @@ function daan_get_page_data( $slug ) {
 						array( 'quote' => 'It is inspiring to see young volunteers coming together to help poor families, organize Iftar arrangements, and support people in need through charitable activities.', 'name' => 'Fatima' ),
 						array( 'quote' => 'The foundation\'s work continues because of the support of donors, volunteers, and local people who believe in helping humanity through charity and kindness.', 'name' => 'Farman Raja' ),
 						array( 'quote' => 'Whether during Ramadan or emergencies, Daan Foundation tries to respond quickly and support struggling families through food assistance and welfare support.', 'name' => 'Adnan Ahmed Khan' ),
+					)
+				),
+				array(
+					'type'    => 'text',
+					'heading' => 'Our Commitment to Communities',
+					'paragraphs' => array(
+						'We are small, and we stay close to our work. The people we serve are people we meet again. That keeps us careful. We believe in:'
+					)
+				),
+				array(
+					'type'    => 'checklist',
+					'items'   => array(
+						'Respecting the dignity of every individual',
+						'Listening to community needs',
+						'Providing support without discrimination',
+						'Maintaining honesty and accountability',
+						'Continuously improving humanitarian efforts',
+					)
+				),
+				array(
+					'type'    => 'text',
+					'paragraphs' => array(
+						'Every activity carried out by the organization is guided by compassion, responsibility, and sincere intention to help people facing hardship.'
 					)
 				),
 				array(
@@ -1554,41 +1513,36 @@ function daan_get_page_data( $slug ) {
 					)
 				),
 				array(
-					'type'    => 'text',
-					'heading' => 'Looking Towards the Future',
-					'paragraphs' => array(
-						'Daan Foundation remains committed to improving its charitable work and continuing to support vulnerable communities with dignity and compassion. As the organization grows, more community stories, reviews, and volunteer experiences will continue becoming part of this journey — reflecting the impact that collective kindness and charity can create in people\'s lives.'
-					)
-				),
-				array(
 					'type'        => 'cta',
-					'heading'     => 'Be Part of This Trust',
-					'description' => 'Every contribution helps Daan Foundation continue serving communities with honesty and compassion.',
-					'button_text' => 'Donate Now',
-					'button_url'  => '/donate/',
+					'heading'     => 'Give Someone a Reason to Trust Tomorrow',
+					'description' => $meal . ' gives one person a hot meal. ' . DAAN_EP_MAIL,
+					'button_text' => daan_ep_btn( 'meal' )[0],
+					'button_url'  => daan_ep_btn( 'meal' )[1],
+					'trust'       => true,
 				),
 			),
 		),
 
 		'history' => array(
 			'title'             => 'The History of Daan Foundation',
-			'subtitle'          => 'From a 15-Day Ramadan Effort to a Lasting Humanitarian Mission',
-			'hero_description'  => 'The story of how Daan Foundation grew from a small food drive into a continuous mission of service, run by a dedicated team of staff and volunteers.',
+			'subtitle'          => 'Fifteen days that never ended',
+			'hero_description'  => 'We planned to give food for 15 days in 2020. This is why we are still here.',
 			'gradient'          => 'from-amber-700 to-orange-800',
 			'image'             => '/images/about-hero.jpg',
-			'button_text'       => 'Donate Now',
-			'button_url'        => '/donate/',
+			'button_text'       => daan_ep_btn( 'meal' )[0],
+			'button_url'        => daan_ep_btn( 'meal' )[1],
+			'trust'             => true,
 			'default_cause'     => 'where-needed',
 			'sections'      => array(
 				array(
 					'type'    => 'text',
+					'heading' => '',
 					'paragraphs' => array(
-						'Daan Foundation was not established through corporate planning or large institutional support. It began with a simple humanitarian effort during Ramadan in 2020.',
-						'At that time, a small group of volunteers started a food distribution project with a very limited plan. The intention was only to distribute meals from the 15th Roza until the 30th Roza — a total of just 15 days — ending on Eid. It was meant to be a temporary Ramadan initiative to help people facing hardship.',
-						'However, as the work continued, the volunteers witnessed the growing needs of poor and vulnerable families. Hunger, unemployment, illness, and financial struggles became increasingly visible, especially during the pandemic period. Because of this, the work did not stop after Eid.',
-						'What started as a 15-day Ramadan food project in 2020 gradually transformed into a continuous humanitarian mission.',
-						'Since then, Daan Foundation has continued serving communities by regularly distributing food and supporting needy individuals with dignity and compassion.',
-						'Over the years, the organization expanded its activities according to community needs. Some of the important humanitarian works carried out by the foundation include:'
+						'There was no office and no big donor. In 2020 a few friends in Amroha decided to give food to people who had lost their daily wage.',
+						'The plan was small: 15 days, then stop. They paid from their own pockets.',
+						'The lockdown had taken people\'s work, and that did not change because our plan was over. So we kept cooking.',
+						'In 2023 we became a registered trust. Today our Community Kitchen serves 100–120 people a hot meal every day.',
+						'Over the years, we added more according to need. This is what we do:',
 					)
 				),
 				array(
@@ -1608,10 +1562,6 @@ function daan_get_page_data( $slug ) {
 					)
 				),
 				array(
-					'type'    => 'quote',
-					'quote'   => 'Necessity is the mother of invention.',
-				),
-				array(
 					'type'    => 'text',
 					'paragraphs' => array(
 						'Daan Foundation adapted its charitable efforts to meet these challenges and continued its food distribution.'
@@ -1621,35 +1571,37 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'A Mission Built on Service',
 					'paragraphs' => array(
-						'Daan Foundation\'s journey is unique because it did not begin as a large planned organization. It grew naturally through direct community service and the sincere efforts of volunteers who simply wanted to help people in need.',
+						'We did not set out to build an organisation. We just kept going. The work grew through direct community service and the sincere efforts of volunteers who simply wanted to help people in need.',
 						'Today, the foundation continues its mission with the same spirit with which it began in 2020 — serving humanity through the Community Kitchen and ration kits. Healthcare support is starting soon, and education, women support, livelihood and marriage support are planned future projects.'
 					)
 				),
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Be Part of the Next Chapter',
-					'description' => 'From a 15-day Ramadan effort to a lasting mission — your support keeps this story going.',
-					'button_text' => 'Donate Now',
-					'button_url'  => '/donate/',
+					'description' => $meal . ' is one more meal in this story. ' . DAAN_EP_MAIL,
+					'button_text' => daan_ep_btn( 'meal' )[0],
+					'button_url'  => daan_ep_btn( 'meal' )[1],
+					'trust'       => true,
 				),
 			),
 		),
 
 		'annual-report' => array(
 			'title'             => 'Annual Impact Report (2023–2026)',
-			'subtitle'          => 'A Transparent Look at Our Journey and Impact',
-			'hero_description'  => 'Founded in 2020 and officially registered in 2023 — from a small volunteer effort to a daily Community Kitchen in Amroha.',
+			'subtitle'          => 'What we did, and what this page does not yet show',
+			'hero_description'  => 'Founded in 2020 and officially registered in 2023 — from a small volunteer effort to a daily Community Kitchen.',
 			'gradient'          => 'from-orange-600 to-amber-600',
 			'image'             => '/images/impact-2.jpg',
-			'button_text'       => 'Donate Now',
-			'button_url'        => '/donate/',
+			'button_text'       => daan_ep_btn( 'meal' )[0],
+			'button_url'        => daan_ep_btn( 'meal' )[1],
+			'trust'             => true,
 			'default_cause'     => 'where-needed',
 			'sections'      => array(
 				array(
 					'type'    => 'text',
 					'heading' => 'Foundation Overview',
 					'paragraphs' => array(
-						'Daan Foundation was founded in 2020 and officially registered in 2023. From humble beginnings, we have grown into an organisation that feeds 100–120 people every day at our Community Kitchen in Amroha.'
+						'Daan Foundation was founded in 2020 and officially registered in 2023. We are a small trust. Our main work is one kitchen that feeds 100–120 people every day.'
 					)
 				),
 				array(
@@ -1664,9 +1616,8 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'checklist',
 					'heading' => 'Core Mission',
 					'items'   => array(
-						'Daily meals through the Community Kitchen — no individual remains hungry',
+						'A hot meal every day for anyone who comes to our kitchen',
 						'Serve all without discrimination, regardless of background',
-						'Expand food access during Ramadan with large-scale iftar programmes',
 						'Support vulnerable families with ration kits throughout the year',
 					)
 				),
@@ -1674,7 +1625,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Community Kitchen',
 					'paragraphs' => array(
-						'The Community Kitchen is at the heart of everything we do. Every evening, freshly cooked meals are prepared and distributed to labourers, families, elderly individuals, and anyone in need.',
+						'Every evening, a labourer coming off work, an elderly person who lives alone or a mother with children can collect a full, hot meal here.',
 						'Approximate cost per meal: ' . $meal . '. Running since 2020, the Community Kitchen feeds 100–120 people every day — one plate at a time.'
 					)
 				),
@@ -1682,7 +1633,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Ramadan Programme',
 					'paragraphs' => array(
-						'What began as a small iftar for a few families has grown into a large-scale Ramadan programme. During Ramadan, we serve iftar to around 300 people a day and distribute ration kits to struggling families throughout the holy month. Daan Foundation is run by a dedicated team of staff and volunteers who work to ensure every family is served.'
+						'In Ramadan we hand out iftar kits after Asr to around 300 people a day.',
 					)
 				),
 				array(
@@ -1696,11 +1647,19 @@ function daan_get_page_data( $slug ) {
 					)
 				),
 				array(
+					'type'    => 'text',
+					'heading' => 'What Is Not Here Yet',
+					'paragraphs' => array(
+						'This page does not carry a statement of accounts. If you want to ask how a donation was used, write to us or call, and we will answer.',
+					)
+				),
+				array(
 					'type'        => 'cta',
 					'heading'     => 'Help Us Grow Our Impact',
-					'description' => 'Your donation fuels our mission to serve more meals, reach more families, and keep doing this work every day.',
-					'button_text' => 'Donate Now',
-					'button_url'  => '/donate/',
+					'description' => $meal . ' is one meal. ' . $kit_price . ' is one ration kit. ' . DAAN_EP_MONEY . ' ' . DAAN_EP_MAIL,
+					'button_text' => daan_ep_btn( 'meal' )[0],
+					'button_url'  => daan_ep_btn( 'meal' )[1],
+					'trust'       => true,
 				),
 			),
 		),
@@ -1708,31 +1667,34 @@ function daan_get_page_data( $slug ) {
 		'serving-with-dignity' => array(
 			'title'             => 'Serving Every Needy Person With Dignity',
 			'subtitle'          => 'Kindness, Respect, and Humanity for Every Person We Serve',
-			'hero_description'  => 'Every person deserves dignity and compassionate support, regardless of financial condition, age, health, or circumstance.',
+			'hero_description'  => 'Asking for food is hard. We try to make it easier.',
 			'gradient'          => 'from-red-600 to-orange-700',
 			'image'             => '/images/aid-distribution-elderly.jpg',
-			'button_text'       => 'Donate Now',
-			'button_url'        => '/donate/',
+			'button_text'       => daan_ep_btn( 'meal' )[0],
+			'button_url'        => daan_ep_btn( 'meal' )[1],
+			'trust'             => true,
 			'default_cause'     => 'where-needed',
 			'sections'      => array(
 				array(
 					'type'    => 'text',
 					'paragraphs' => array(
-						'Daan Foundation believes that every person deserves dignity, compassion, and respectful humanitarian support, regardless of financial condition, age, health, or personal circumstances.',
+						'Imagine asking someone for a meal for the first time. The food matters. So does the way it is put in your hand.',
 						'Since 2020, the foundation has worked among local communities in India through food distribution, Community Kitchen services, ration support, and clothing assistance for vulnerable families.'
+					)
+				),
+				array(
+					'type'    => 'checklist',
+					'heading' => 'What We Do About It',
+					'items'   => array(
+						'We do not ask your religion or caste.',
+						'Each person at the kitchen receives a full meal, about two plates, and takes it as their own.',
+						'A ration kit belongs to the family; they decide what to cook.',
+						'Nobody has to do anything in return.',
 					)
 				),
 				array(
 					'type'    => 'quote',
 					'quote'   => 'The organization\'s mission is simple: to help people facing hardship with kindness, respect, and humanity.',
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'Supporting Vulnerable Communities',
-					'paragraphs' => array(
-						'Many people facing poverty or emergencies also struggle with additional challenges such as old age, illness, disability, unemployment, or lack of family support.',
-						'These difficulties often make it harder for them to arrange food, healthcare, or other basic necessities. Daan Foundation believes humanitarian support should reach every vulnerable person with dignity and compassion.'
-					)
 				),
 				array(
 					'type'    => 'text',
@@ -1746,8 +1708,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Listening to People & Understanding Their Needs',
 					'paragraphs' => array(
-						'Daan Foundation believes real humanitarian work begins with listening to people. The organization regularly interacts with poor families, laborers, elderly individuals, women, patients, and local community members.',
-						'This direct connection helps the foundation understand local needs more effectively and improve its charitable activities responsibly.'
+						'We work close to the people we serve. When something is not right, people tell us, and we want them to. If you ever see someone treated without respect, call or WhatsApp +91 95282 06525.',
 					)
 				),
 				array(
@@ -1772,18 +1733,12 @@ function daan_get_page_data( $slug ) {
 					'content' => 'Daan Foundation operates only within India and focuses entirely on charitable and humanitarian activities for local communities. The organization does not operate internationally and does not conduct activities outside India.',
 				),
 				array(
-					'type'    => 'text',
-					'heading' => 'Continuing the Journey of Humanity',
-					'paragraphs' => array(
-						'Since its beginning in 2020, Daan Foundation has continued growing through the support of local communities, volunteers, and donors. The foundation remains committed to ensuring that no vulnerable person feels ignored and that humanitarian support reaches people with dignity, care, and compassion.'
-					)
-				),
-				array(
 					'type'        => 'cta',
 					'heading'     => 'Help Us Serve With Dignity',
-					'description' => 'Your support helps ensure every person we reach is treated with kindness, respect, and humanity.',
-					'button_text' => 'Donate Now',
-					'button_url'  => '/donate/',
+					'description' => $meal . ' gives one person a hot meal, handed over with respect. ' . DAAN_EP_MAIL,
+					'button_text' => daan_ep_btn( 'meal' )[0],
+					'button_url'  => daan_ep_btn( 'meal' )[1],
+					'trust'       => true,
 				),
 			),
 		),
@@ -1869,18 +1824,19 @@ function daan_get_page_data( $slug ) {
 
 		'donation-is-trust' => array(
 			'title'             => 'Your Donation Is a Trust',
-			'subtitle'          => 'An Amanah — Used Honestly, Carefully, Responsibly',
-			'hero_description'  => 'Every donation given by supporters is a trust that must be used responsibly to help people in need.',
+			'subtitle'          => 'What we do with your money, and what we will not do',
+			'hero_description'  => 'It is still your money until it reaches the person you meant it for. We only carry it.',
 			'gradient'          => 'from-amber-600 to-orange-800',
 			'image'             => '/images/ration-kit-front.jpg',
-			'button_text'       => 'Donate Now',
-			'button_url'        => '/donate/',
+			'button_text'       => daan_ep_btn( 'ration' )[0],
+			'button_url'        => daan_ep_btn( 'ration' )[1],
+			'trust'             => true,
 			'default_cause'     => 'where-needed',
 			'sections'      => array(
 				array(
 					'type'    => 'text',
 					'paragraphs' => array(
-						'Daan Foundation believes that every donation given by supporters is a trust — an amanah — that must be used responsibly, honestly, and carefully to help people in need.',
+						'When you give ' . $kit_price . ' for a ration kit, one family should get one full kit. When you give ' . $meal . ', one person should get one hot meal. This page tells you how we keep to that.',
 						'Since 2020, the foundation has continued serving vulnerable communities within India through food distribution, Community Kitchen services, ration support, and clothing assistance.',
 						'The foundation operates only within India and focuses entirely on helping local communities and families facing hardship.'
 					)
@@ -1894,8 +1850,11 @@ function daan_get_page_data( $slug ) {
 					)
 				),
 				array(
-					'type'    => 'quote',
-					'quote'   => 'To help ensure that no needy person sleeps hungry.',
+					'type'    => 'text',
+					'heading' => '',
+					'paragraphs' => array(
+						'Our kitchen feeds 100–120 people every day. We cannot feed everyone, and we do not say that we do.',
+					)
 				),
 				array(
 					'type'    => 'text',
@@ -1922,7 +1881,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Transparency & Responsibility',
 					'paragraphs' => array(
 						'Daan Foundation understands that donors place trust in the organization when they contribute through charity donations, food support, or community welfare contributions.',
-						'Like every organization involved in regular charitable work, certain operational and management expenses are necessary to continue activities effectively and consistently — including transportation, food preparation, packaging, volunteer coordination, communication, community outreach, and basic operational support.',
+						DAAN_EP_MONEY . ' Office, website and other running costs are met from "Where Most Needed" and general gifts. The price of a ration kit is fixed and is explained in section 28.4.',
 						'The organization believes honesty and transparency are more important than unrealistic promises.'
 					)
 				),
@@ -1931,7 +1890,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Why Trust Matters',
 					'paragraphs' => array(
 						'Daan Foundation believes trust is built through consistent humanitarian work, responsible use of donations, direct community engagement, and sincere service to humanity.',
-						'Since 2020, families across Amroha have benefited from the foundation\'s charitable efforts through daily meal distribution, Ramadan Iftar programs, ration kit support, and clothing distribution.'
+						'Since 2020, families in need have benefited from the foundation\'s charitable efforts through daily meal distribution, Ramadan Iftar programs, ration kit support, and clothing distribution.'
 					)
 				),
 				array(
@@ -1948,11 +1907,21 @@ function daan_get_page_data( $slug ) {
 					'content' => 'Daan Foundation works only within India and focuses entirely on humanitarian and charitable activities for communities in need inside the country. The organization does not operate internationally and is not authorized to receive donations or conduct activities outside India.',
 				),
 				array(
+					'type'    => 'checklist',
+					'heading' => 'What We Do Not Do',
+					'items'   => array(
+						'We do not take anything automatically from your account.',
+						'We do not accept money from outside India.',
+						'We do not promise that "every rupee" goes to food.',
+					)
+				),
+				array(
 					'type'        => 'cta',
 					'heading'     => 'A Mission Built on Compassion',
-					'description' => 'Every meal distributed and every family helped represents the trust of people who believe in helping humanity sincerely.',
-					'button_text' => 'Donate Now',
-					'button_url'  => '/donate/',
+					'description' => 'If anything about your donation is unclear, ask us before you give or after. ' . DAAN_EP_MAIL,
+					'button_text' => daan_ep_btn( 'ration' )[0],
+					'button_url'  => daan_ep_btn( 'ration' )[1],
+					'trust'       => true,
 				),
 			),
 		),
@@ -1998,17 +1967,19 @@ function daan_get_page_data( $slug ) {
 		'why-transparency' => array(
 			'title'             => 'Why Daan Foundation Does Not Follow a "100% Donation Policy"',
 			'subtitle'          => 'Honest About How Your Donation Is Used',
-			'hero_description'  => 'Transparency and effective service matter more to us than unrealistic promises.',
+			'hero_description'  => 'Short answer: because it would not be true.',
 			'gradient'          => 'from-amber-700 to-orange-700',
 			'image'             => '/images/extra-2.jpg',
-			'button_text'       => 'Donate Now',
-			'button_url'        => '/donate/',
+			'button_text'       => daan_ep_btn( 'ration' )[0],
+			'button_url'        => daan_ep_btn( 'ration' )[1],
+			'trust'             => true,
 			'default_cause'     => 'where-needed',
 			'sections'      => array(
 				array(
 					'type'    => 'text',
+					'heading' => '',
 					'paragraphs' => array(
-						'Daan Foundation believes that transparency, honesty, and effective service are essential parts of charitable work. Many people ask an important question when donating:'
+						'It is a fair question, and donors ask it often:',
 					)
 				),
 				array(
@@ -2017,8 +1988,21 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'text',
+					'heading' => '',
 					'paragraphs' => array(
-						'While the intention behind this question is understandable and sincere, the reality of humanitarian work is more practical and complex. Like many responsible charities, Daan Foundation believes that a strict "100% donation policy" is neither fully practical nor sustainable for long-term humanitarian service. Instead, we focus on an even more important question:'
+						'A meal does not cook itself. Rice has to be bought, a stove needs gas, a kit has to be packed and carried to a home. Some of your money pays for that. A charity that says otherwise is leaving something out, and we would rather tell you.',
+					)
+				),
+				array( // D-076
+					'type'    => 'shortcode',
+					'heading' => '',
+					'code'    => '<div class="prose max-w-none"><p class="text-gray-700 leading-relaxed mb-3">How these costs are met: when you choose a named cause, your donation is used only for that cause and the direct cost of carrying it out, such as buying, cooking, packing and delivery. Website, payment, office and other general running costs are met from &quot;Where Most Needed&quot; and &quot;General Donation&quot; contributions. The ration kit has a fixed price: we commit to deliver the complete kit, and the price also covers packing, transport and related running costs, such as our website. See our <a href="' . esc_url( home_url( '/terms-conditions/#30-operational-expenses-policy' ) ) . '" style="color:#C2410C;text-decoration:underline;">Terms, section 30</a>.</p></div>',
+				),
+				array(
+					'type'    => 'text',
+					'heading' => '',
+					'paragraphs' => array(
+						'The question we ask ourselves:',
 					)
 				),
 				array(
@@ -2035,20 +2019,14 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'    => 'checklist',
 					'items'   => array(
-						'Transportation for delivering food and ration kits',
-						'Packaging and storage expenses',
-						'Fuel and travel costs',
-						'Digital payment systems and website maintenance',
-						'Communication and coordination expenses',
-						'Volunteer support and field operations',
-						'Documentation, accountability, and transparency systems',
-						'Emergency response arrangements during crises',
+						'Buying food and other items',
+						'Cooking',
+						'Packing',
+						'Delivery',
+						'Website',
+						'Payment costs',
+						'Office',
 					)
-				),
-				array( // D-076
-					'type'    => 'shortcode',
-					'heading' => '',
-					'code'    => '<div class="prose max-w-none"><p class="text-gray-700 leading-relaxed mb-3">How these costs are met: when you choose a named cause, your donation is used only for that cause and the direct cost of carrying it out, such as buying, cooking, packing and delivery. Website, payment, office and other general running costs are met from &quot;Where Most Needed&quot; and &quot;General Donation&quot; contributions. The ration kit has a fixed price: we commit to deliver the complete kit, and the price also covers packing, transport and related running costs, such as our website. See our <a href="' . esc_url( home_url( '/terms-conditions/#30-operational-expenses-policy' ) ) . '" style="color:#C2410C;text-decoration:underline;">Terms, section 30</a>.</p></div>',
 				),
 				array(
 					'type'    => 'text',
@@ -2068,7 +2046,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Transparency Matters More Than Slogans',
 					'paragraphs' => array(
-						'Sometimes organizations promote "100% donation" claims without clearly explaining how operational costs are actually managed. Daan Foundation believes donors deserve complete honesty regarding how charitable activities are carried out.',
+						'We do not judge how others say it. We only want you to know how it works here, before you give. Daan Foundation believes donors deserve complete honesty regarding how charitable activities are carried out.',
 						'We believe transparency builds stronger trust than unrealistic promises.'
 					)
 				),
@@ -2077,7 +2055,6 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Administrative Support Helps Increase Impact',
 					'paragraphs' => array(
 						'Operational and administrative systems are not separate from humanitarian work — they help make humanitarian work possible, enabling the organization to reach more families, respond during emergencies, and maintain consistent food distribution.',
-						'Without proper infrastructure and coordination, even the best intentions may fail to create lasting impact.'
 					)
 				),
 				array(
@@ -2091,28 +2068,30 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Give With Confidence',
-					'description' => 'Daan Foundation remains committed to serving humanity with compassion, honesty, and responsibility.',
-					'button_text' => 'Donate Now',
-					'button_url'  => '/donate/',
+					'description' => $kit_price . ' gives one family a full ration kit. Since 2020 our kitchen has fed people every day, now 100–120 a day. ' . DAAN_EP_MAIL,
+					'button_text' => daan_ep_btn( 'ration' )[0],
+					'button_url'  => daan_ep_btn( 'ration' )[1],
+					'trust'       => true,
 				),
 			),
 		),
 
 		'our-work' => array(
 			'title'             => 'Our Work',
-			'subtitle'          => 'How Your Donations Become Real, Everyday Support',
-			'hero_description'  => 'Explore how Daan Foundation puts your donations to work — our impact, history, transparency, and the people and causes behind every rupee given.',
+			'subtitle'          => 'See what happens after you give',
+			'hero_description'  => $meal . ' becomes a hot meal. ' . $kit_price . ' becomes a full ration kit in a family\'s kitchen. These pages show how, and how we look after your money.',
 			'gradient'          => 'from-orange-600 to-orange-700',
 			'image'             => '/images/hero-2.jpg',
-			'button_text'       => 'Donate Now',
-			'button_url'        => '/donate/',
+			'button_text'       => daan_ep_btn( 'meal' )[0],
+			'button_url'        => daan_ep_btn( 'meal' )[1],
+			'trust'             => DAAN_K_TRUST . '. For most donations, a short mail when your gift is used.',
 			'default_cause'     => 'where-needed',
 			'sections'      => array(
 				array(
 					'type'    => 'text',
-					'heading' => 'Committed to Transparency and Real Impact',
+					'heading' => 'Small, Steady and Open',
 					'paragraphs' => array(
-						'Since 2020, Daan Foundation has grown from a small effort in Amroha, Uttar Pradesh into a continuous humanitarian mission: a Community Kitchen in Amroha and ration kits, funded by donations from people across India.',
+						'We began in 2020 with a 15-day food effort. Today our Community Kitchen serves 100–120 people every day, and our team packs ration kits for families in need.',
 						'This page brings together our impact, our history, how we handle every donation, and the people whose lives your generosity supports directly.',
 					)
 				),
@@ -2120,14 +2099,14 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'linkgrid',
 					'heading' => 'Explore Our Work',
 					'items'   => array(
-						array( 'title' => 'Our Impact', 'desc' => 'A 6-Year Journey of Compassion, Growth & Service', 'url' => '/our-work/impact/' ),
-						array( 'title' => 'Your Charity in Action', 'desc' => 'Every Donation Becomes a Meal, a Kit, a Moment of Relief', 'url' => '/our-work/charity-in-action/' ),
-						array( 'title' => 'Community Trust & Feedback', 'desc' => 'The True Strength of Our Work Is Reflected in the Trust of Those We Serve', 'url' => '/our-work/community-trust/' ),
-						array( 'title' => 'The History of Daan Foundation', 'desc' => 'From a 15-Day Ramadan Effort to a Lasting Humanitarian Mission', 'url' => '/our-work/history/' ),
-						array( 'title' => 'Annual Impact Report', 'desc' => 'A Transparent Look at Our Journey and Impact', 'url' => '/our-work/annual-report/' ),
-						array( 'title' => 'Serving With Dignity', 'desc' => 'Kindness, Respect, and Humanity for Every Person We Serve', 'url' => '/our-work/serving-with-dignity/' ),
-						array( 'title' => 'Your Donation Is a Trust', 'desc' => 'An Amanah — Used Honestly, Carefully, Responsibly', 'url' => '/our-work/donation-is-trust/' ),
-						array( 'title' => 'Why Transparency Matters', 'desc' => 'Honest About How Your Donation Is Used', 'url' => '/our-work/why-transparency/' ),
+						array( 'title' => 'Our Impact', 'desc' => 'What we do, in numbers we can stand behind', 'url' => '/our-work/impact/' ),
+						array( 'title' => 'Your Charity in Action', 'desc' => 'What ' . $meal . ', ' . ( daan_k_winter() ? $blanket_price . ' or ' : 'or ' ) . $kit_price . ' turns into', 'url' => '/our-work/charity-in-action/' ),
+						array( 'title' => 'Community Trust & Feedback', 'desc' => 'What people say about us', 'url' => '/our-work/community-trust/' ),
+						array( 'title' => 'The History of Daan Foundation', 'desc' => 'How 15 days in 2020 never really ended', 'url' => '/our-work/history/' ),
+						array( 'title' => 'Annual Impact Report', 'desc' => 'Our work from 2023 to 2026', 'url' => '/our-work/annual-report/' ),
+						array( 'title' => 'Serving With Dignity', 'desc' => 'How we treat the person in front of us', 'url' => '/our-work/serving-with-dignity/' ),
+						array( 'title' => 'Your Donation Is a Trust', 'desc' => 'What we do with your money, and what we will not do', 'url' => '/our-work/donation-is-trust/' ),
+						array( 'title' => 'Why Transparency Matters', 'desc' => 'Why we do not promise "100%"', 'url' => '/our-work/why-transparency/' ),
 					)
 				),
 			),

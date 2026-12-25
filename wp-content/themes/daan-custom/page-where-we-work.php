@@ -29,7 +29,7 @@ get_header();
 			</svg>
 		</div>
 		<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Where We Work</h1>
-		<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0;">Serving vulnerable communities across India with compassion and dignity</p>
+		<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0;">Our base, our daily work and our aim</p>
 	</div>
 </section>
 
@@ -40,8 +40,8 @@ get_header();
 			<style>@media (min-width:640px){.ww-stats-grid{grid-template-columns:repeat(4,1fr)!important;}}</style>
 			<div class="ww-stats-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
 				<div>
-					<div style="font-size:2.5rem;font-weight:800;color:#fff;margin:0 0 4px;">Amroha</div>
-					<div style="font-size:0.9375rem;color:#fff;">Uttar Pradesh</div>
+					<div style="font-size:2.5rem;font-weight:800;color:#fff;margin:0 0 4px;">India</div>
+					<div style="font-size:0.9375rem;color:#fff;">We Work Only in India</div>
 				</div>
 				<div>
 					<div style="font-size:2.5rem;font-weight:800;color:#fff;margin:0 0 4px;">~300</div>
@@ -60,37 +60,13 @@ get_header();
 	</div>
 </section>
 
-<!-- Regions Grid -->
+<!-- Base and reach (owner's text, 2026-12-25, E-1226-P) -->
 <section style="padding:48px 16px;">
-	<div style="max-width:1280px;margin:0 auto;">
-		<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 32px;text-align:center;">Our Regions</h2>
-		<div style="display:grid;grid-template-columns:1fr;gap:24px;">
-			<style>@media (min-width:640px){.regions-grid{grid-template-columns:repeat(2,1fr)!important;}}</style>
-			<div class="regions-grid" style="display:grid;grid-template-columns:1fr;gap:24px;">
-				<!-- Uttar Pradesh (Headquarters) -->
-				<div style="background:#F8FAFC;border-radius:16px;padding:24px;">
-					<h3 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 12px;">Uttar Pradesh — Headquarters</h3>
-					<div style="display:flex;flex-wrap:wrap;gap:8px;">
-						<?php
-						$up = array( 'Amroha', 'Moradabad', 'Sambhal', 'Rampur' );
-						foreach ( $up as $c ) : ?>
-							<span style="background:#FFF7ED;color:#9A3412;border-radius:9999px;padding:4px 12px;font-size:0.8125rem;font-weight:600;"><?php echo esc_html( $c ); ?></span>
-						<?php endforeach; ?>
-					</div>
-				</div>
-				<!-- South India -->
-				<div style="background:#F8FAFC;border-radius:16px;padding:24px;">
-					<h3 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 12px;">South India</h3>
-					<div style="display:flex;flex-wrap:wrap;gap:8px;">
-						<?php
-						$south = array( 'Tamil Nadu', 'Karnataka', 'Kerala', 'Andhra Pradesh', 'Telangana' );
-						foreach ( $south as $c ) : ?>
-							<span style="background:#DBEAFE;color:#1E40AF;border-radius:9999px;padding:4px 12px;font-size:0.8125rem;font-weight:600;"><?php echo esc_html( $c ); ?></span>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			</div>
-		</div>
+	<div style="max-width:768px;margin:0 auto;">
+		<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 20px;text-align:center;">Our Base and Our Reach</h2>
+		<p style="font-size:1.125rem;color:#334155;line-height:1.7;margin:0 0 16px;">Our base and daily work: Amroha, Uttar Pradesh. We work across North India, and have run iftar pilot projects in other states, including Odisha and Bihar. Our aim is to serve across India.</p>
+		<p style="font-size:1rem;color:#475569;line-height:1.7;margin:0 0 16px;">Ration kits can go to other places when there is a need and we can arrange it.</p>
+		<p style="font-size:1rem;color:#475569;line-height:1.7;margin:0;">Our address is Katkoi Plot No. 145, Amroha District, Uttar Pradesh, India 244221. Phone and WhatsApp: +91 95282 06525.</p>
 	</div>
 </section>
 
@@ -107,7 +83,7 @@ get_header();
 				<div>
 					<span style="display:inline-block;background:#FFF7ED;color:#9A3412;border-radius:9999px;padding:4px 12px;font-size:0.8125rem;font-weight:600;margin-bottom:12px;">Uttar Pradesh</span>
 					<h3 style="font-size:1.5rem;font-weight:700;color:#111827;margin:0 0 12px;">Ramadan Iftar Distribution</h3>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">What began as a 15-day iftar effort in Amroha in 2020 now serves iftar to around 300 people a day in Ramadan, powered by generous donors.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">What began as a 15-day iftar effort in 2020 now serves iftar to around 300 people a day in Ramadan, powered by generous donors.</p>
 					<a href="/ramadan/" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#C2410C;text-decoration:none;transition:gap 0.2s;" onmouseover="this.style.gap='12px'" onmouseout="this.style.gap='8px'">Learn More →</a>
 				</div>
 			</div>
@@ -118,8 +94,9 @@ get_header();
 <!-- CTA -->
 <section style="padding:48px 16px;">
 	<div style="max-width:1280px;margin:0 auto;text-align:center;">
-		<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#C2410C;padding:16px 32px;font-weight:700;color:#fff;text-decoration:none;box-shadow:0 20px 25px -5px rgba(249,115,22,0.3);transition:background 0.2s;"
-		   onmouseover="this.style.background='#9A3412'" onmouseout="this.style.background='#C2410C'">Support Our Mission →</a>
+		<p style="font-size:1.125rem;color:#334155;margin:0 0 20px;"><?php echo esc_html( daan_k_price( 'daan_meal_price', 60 ) ); ?> gives one person a hot meal.</p>
+		<?php $daan_ep = daan_ep_btn( 'meal' ); ?><a href="<?php echo esc_url( home_url( $daan_ep[1] ) ); ?>" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#C2410C;padding:16px 32px;font-weight:700;color:#fff;text-decoration:none;box-shadow:0 20px 25px -5px rgba(249,115,22,0.3);transition:background 0.2s;"><?php echo esc_html( $daan_ep[0] ); ?> →</a>
+		<?php echo daan_k_trust_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	</div>
 </section>
 

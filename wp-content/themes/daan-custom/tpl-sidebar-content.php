@@ -41,6 +41,7 @@ $page_data = daan_get_page_data( $page_slug );
 			'button_text'   => $page_data['button_text'] ?? '',
 			'button_url'    => $page_data['button_url'] ?? '',
 			'default_cause' => $page_data['default_cause'] ?? 'where-needed',
+			'trust'         => $page_data['trust'] ?? '',
 		) );
 
 		daan_sidebar_page_start( $page_data['default_cause'] ?? 'where-needed' ); ?>
@@ -183,6 +184,7 @@ $page_data = daan_get_page_data( $page_slug );
 						<h2 class="text-2xl font-bold text-white mb-2"><?php echo esc_html( $section['heading'] ?? '' ); ?></h2>
 						<p class="text-white/90 mb-6 max-w-2xl mx-auto"><?php echo esc_html( $section['description'] ?? '' ); ?></p>
 						<a href="<?php echo esc_url( $section['button_url'] ?? '#' ); ?>" class="inline-block bg-white text-orange-600 font-bold px-8 py-3 rounded-lg hover:bg-orange-50 transition"><?php echo esc_html( $section['button_text'] ?? 'Donate Now' ); ?></a>
+						<?php if ( ! empty( $section['trust'] ) ) { echo daan_k_trust_html( DAAN_K_TRUST, 'color:#fff;margin-top:14px;' ); } // E-1226-P phpcs:ignore WordPress.Security.EscapeOutput ?>
 					</section>
 
 				<?php elseif ( 'faq' === $type ) : ?>

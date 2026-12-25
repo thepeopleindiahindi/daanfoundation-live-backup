@@ -13,7 +13,7 @@ get_header();
 		<nav style="display:flex;align-items:center;gap:8px;font-size:0.875rem;color:#64748B;">
 			<a href="/" style="color:#64748B;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#C2410C'" onmouseout="this.style.color='#64748B'">Home</a>
 			<span>/</span>
-			<span style="color:#111827;font-weight:600;">Sponsor an Orphan</span>
+			<span style="color:#111827;font-weight:600;">Orphan Sponsorship (Planned)</span>
 		</nav>
 	</div>
 </div>
@@ -23,60 +23,19 @@ get_header();
 	<div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(15,23,42,0.8),rgba(15,23,42,0.6),rgba(15,23,42,0.4));"></div>
 	<div style="position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:80px 16px;">
 		<div style="max-width:640px;">
-			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Sponsor an Orphan</h1>
-			<p style="font-size:1.25rem;color:rgba(255,255,255,0.9);margin:0 0 16px;">A planned future project of Daan Foundation — not active yet</p>
-			<blockquote style="font-size:1rem;font-weight:500;color:rgba(255,255,255,0.8);font-style:italic;margin:0 0 24px;padding:0 0 0 16px;border-left:4px solid #F97316;">"I and the one who looks after an orphan will be like this in Paradise," and he held his index and middle fingers together. <cite style="display:block;font-size:0.8125rem;font-weight:400;color:rgba(255,255,255,0.6);margin-top:4px;font-style:normal;">— Sahih al-Bukhari 5304</cite></blockquote>
+			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Orphan Sponsorship (Planned)</h1>
+			<p style="font-size:1.25rem;color:#fff !important;margin:0 0 16px;">This has not started yet. We take no money for it.</p>
 			<a href="/ramadan/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">See Our Current Work →</a>
 		</div>
 	</div>
 </section>
 
-<!-- What Sponsorship Will Provide (planned, D-045) -->
+<!-- Planned: what a donor can do today (E-1226-P) -->
 <section style="padding:48px 16px;">
 	<div style="max-width:1280px;margin:0 auto;">
-		<?php echo function_exists( 'daan_planned_note_html' ) ? daan_planned_note_html() : ''; ?>
-		<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 32px;text-align:center;">What Sponsorship Will Provide (Planned)</h2>
-		<div style="display:grid;grid-template-columns:1fr;gap:24px;">
-			<style>@media (min-width:640px){.sponsor-grid{grid-template-columns:repeat(2,1fr)!important;}}@media (min-width:1024px){.sponsor-grid{grid-template-columns:repeat(4,1fr)!important;}}</style>
-			<div class="sponsor-grid" style="display:grid;grid-template-columns:1fr;gap:24px;">
-				<div style="background:#F3F4F6;border-radius:16px;padding:24px;text-align:center;">
-					<div style="width:56px;height:56px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
-						<svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
-							<path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zM12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
-							<path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5"/>
-						</svg>
-					</div>
-					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Education</h3>
-					<p style="font-size:0.9375rem;color:#475569;margin:0;">School fees, books, uniforms, and educational supplies for a brighter future.</p>
-				</div>
-				<div style="background:#F3F4F6;border-radius:16px;padding:24px;text-align:center;">
-					<div style="width:56px;height:56px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
-						<svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
-							<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16 M4 12h16"/>
-						</svg>
-					</div>
-					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Healthcare</h3>
-					<p style="font-size:0.9375rem;color:#475569;margin:0;">Regular medical checkups, medicines, and healthcare support when needed.</p>
-				</div>
-				<div style="background:#F3F4F6;border-radius:16px;padding:24px;text-align:center;">
-					<div style="width:56px;height:56px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
-						<svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
-							<path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/>
-						</svg>
-					</div>
-					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Nutrition</h3>
-					<p style="font-size:0.9375rem;color:#475569;margin:0;">Daily nutritious meals, clean water, and healthy food to support growth.</p>
-				</div>
-				<div style="background:#F3F4F6;border-radius:16px;padding:24px;text-align:center;">
-					<div style="width:56px;height:56px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
-						<svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
-							<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-						</svg>
-					</div>
-					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Support</h3>
-					<p style="font-size:0.9375rem;color:#475569;margin:0;">Emotional care, mentorship, and a loving community environment for every child.</p>
-				</div>
-			</div>
+		<div style="max-width:768px;margin:0 auto;">
+			<p style="font-size:1.125rem;color:#334155;line-height:1.7;margin:0 0 16px;">We hope to sponsor children one day, and we will start only when we can do it properly. Until then, a child whose father has died can still eat at our kitchen, and the family can receive a ration kit. You can help with that today.</p>
+			<p style="font-size:1rem;color:#475569;line-height:1.7;margin:0;"><?php echo esc_html( daan_k_price( 'daan_meal_price', 60 ) ); ?> gives one person a hot meal. <?php echo esc_html( daan_k_price( 'daan_kit_price', 1586 ) ); ?> gives one family a full ration kit. Our kitchen serves 100–120 people every day. <?php echo esc_html( DAAN_EP_MAIL ); ?></p>
 		</div>
 	</div>
 </section>
@@ -86,7 +45,7 @@ get_header();
 	<div style="max-width:1280px;margin:0 auto;">
 		<div style="display:grid;grid-template-columns:1fr;gap:24px;text-align:center;">
 			<style>@media (min-width:640px){.orphan-stats-grid{grid-template-columns:repeat(3,1fr)!important;}}</style>
-			<p style="margin:0;color:#fff;font-size:1.125rem;font-weight:600;">Orphan sponsorship has not started yet. Today, orphaned children and their families can receive meals and ration kits through our current work in Amroha.</p>
+			<p style="margin:0;color:#fff;font-size:1.125rem;font-weight:600;">Orphan sponsorship has not started yet. Today, orphaned children and their families can receive meals and ration kits through our current work.</p>
 			</div>
 		</div>
 </section>
@@ -95,9 +54,9 @@ get_header();
 <section style="padding:48px 16px;">
 	<div style="max-width:1280px;margin:0 auto;">
 		<div style="background:linear-gradient(135deg,#F59E0B,#F97316);border-radius:16px;padding:48px 32px;text-align:center;">
-			<blockquote style="font-size:1.125rem;font-weight:500;color:#fff;font-style:italic;margin:0 0 16px;">"I and the one who looks after an orphan will be like this in Paradise," and he held his index and middle fingers together.</blockquote>
-			<p style="font-size:1rem;color:rgba(255,255,255,0.9);margin:0 0 32px;">— Sahih al-Bukhari 5304</p>
-			<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Donate to Our Current Work →</a>
+			<p style="font-size:1.25rem;font-weight:600;color:#fff;margin:0 0 24px;">A child remembers who fed the family in a hard year.</p>
+			<?php $daan_ep = daan_ep_btn( 'ration' ); ?><a href="<?php echo esc_url( home_url( $daan_ep[1] ) ); ?>" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;"><?php echo esc_html( $daan_ep[0] ); ?> →</a>
+<?php echo daan_k_trust_html( DAAN_K_TRUST, 'color:#fff;margin-top:16px;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		</div>
 	</div>
 </section>

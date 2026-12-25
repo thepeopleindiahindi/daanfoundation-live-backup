@@ -16,7 +16,7 @@ function daan_p9_answer_rows( $k ) {
 	};
 	$season = function_exists( 'daan_winter_season_text' ) ? daan_winter_season_text() : '1 November to 15 February';
 	$open   = function_exists( 'daan_p8_sticky_amount' ) ? (bool) daan_p8_sticky_amount() : true;
-	$where  = 'Families in need in and around Amroha, Uttar Pradesh, India';
+	$where  = 'Families in need in India';
 	switch ( $k ) {
 		case 'hub':
 		case 'ration':

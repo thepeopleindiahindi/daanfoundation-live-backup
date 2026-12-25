@@ -39,7 +39,7 @@
                             'href' => home_url( '/appeals/' ),
                             'featured' => array(
                                 'title' => 'Community Kitchen',
-                                'desc'  => 'Free food for everyone, every day',
+                                'desc'  => 'A hot meal for anyone who comes, every day · ' . daan_menu_price( 'daan_meal_price', 60 ),
                                 'href'  => home_url( '/community-kitchen/' ),
                                 'style' => 'background: linear-gradient(135deg, #F97316, #EA580C);',
                             ),
@@ -65,10 +65,10 @@
                             'columns' => array(
                                 'Give by Kit or Meal' => array(
                                     array( 'Donate Ration Kit', '/product/ration-kit-donation/', daan_menu_price( 'daan_kit_price', 1586 ) ),
-                                    array( 'Community Kitchen', '/donate/?cause=community-kitchen', daan_menu_price( 'daan_meal_price', 60 ) . '/meal' ),
-                                    array( 'Iftar Kit', '/product/ramadan-iftar/', daan_menu_price( 'daan_iftar_kit_price', 91 ) ),
+                                    array( 'Give a Hot Meal', '/donate/?cause=community-kitchen', daan_menu_price( 'daan_meal_price', 60 ) ),
+                                    array( 'Give an Iftar Kit', '/product/ramadan-iftar/', daan_menu_price( 'daan_iftar_kit_price', 91 ) ),
                                 ),
-                                'Programs' => array(
+                                'About Each Cause' => array(
                                     array( 'Community Kitchen', '/community-kitchen/' ),
                                     array( 'Winter Relief', '/winter-appeal/' ),
                                     array( 'Where Most Needed', '/where-most-needed/' ),
@@ -81,22 +81,22 @@
                             'href' => home_url( '/our-work/' ),
                             'featured' => array(
                                 'title' => 'Annual Impact Report',
-                                'desc'  => 'Our journey and work since 2020',
+                                'desc'  => 'What your gifts have done since 2020',
                                 'href'  => home_url( '/our-work/annual-report/' ),
                                 'style' => 'background: linear-gradient(135deg, #F97316, #EA580C);',
                             ),
                             'columns' => array(
-                                'Impact for Good' => array(
+                                'What We Do' => array(
                                     array( 'Our Impact', '/our-work/impact/' ),
-                                    array( 'Your Charity in Action', '/our-work/charity-in-action/' ),
-                                    array( 'Community Trust & Feedback', '/our-work/community-trust/' ),
-                                    array( 'The History of Daan Foundation', '/our-work/history/' ),
+                                    array( 'Where Your Gift Goes', '/our-work/charity-in-action/' ),
+                                    array( 'What People Say', '/our-work/community-trust/' ),
+                                    array( 'How We Began', '/our-work/history/' ),
                                     array( 'Annual Impact Report', '/our-work/annual-report/' ),
                                 ),
                                 'Stories & Values' => array(
                                     array( 'Serving With Dignity', '/our-work/serving-with-dignity/' ),
-                                    array( 'Your Donation Is a Trust', '/our-work/donation-is-trust/' ),
-                                    array( 'Why Transparency Matters', '/our-work/why-transparency/' ),
+                                    array( 'How We Treat Your Money', '/our-work/donation-is-trust/' ),
+                                    array( 'Why We Do Not Promise "100%"', '/our-work/why-transparency/' ),
                                     array( 'Where We Work', '/where-we-work/' ),
                                 ),
                             ),

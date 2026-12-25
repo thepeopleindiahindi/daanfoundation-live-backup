@@ -74,7 +74,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 
 /** /about/: one line at the top (existing text style). */
 function daan_entity_about_line() {
-	return '<p class="daan-entity-line" style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">Daan Foundation is a registered NGO in Amroha, Uttar Pradesh. Official website: <a href="' . esc_url( home_url( '/' ) ) . '" style="color:#C2410C;font-weight:600;">daanfoundation.in</a>.</p>';
+	return '<p class="daan-entity-line" style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">Daan Foundation is a registered NGO in India. Official website: <a href="' . esc_url( home_url( '/' ) ) . '" style="color:#C2410C;font-weight:600;">daanfoundation.in</a>.</p>';
 }
 
 /* ---------- /llms.txt (plain markdown; prices from settings) ---------- */

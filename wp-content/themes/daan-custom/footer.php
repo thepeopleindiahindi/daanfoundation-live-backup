@@ -5,15 +5,15 @@
         <div class="newsletter">
             <div class="container newsletter-inner">
                 <div>
-                    <h3>Join Our Newsletter</h3>
-                    <p>Stay updated on our ration kits, Community Kitchen and stories from the families we serve.</p>
+                    <h3>Hear What Your Gifts Did</h3>
+                    <p>A short mail when we have something real to share from our work. You can stop it any time.</p>
                 </div>
                 <!-- Plugin shortcode placeholders (uncomment when plugin is configured) -->
                 <!-- Mailchimp for WP: <?php echo do_shortcode('[mc4wp_form id="NEWSLETTER_FORM_ID"]'); ?> -->
                 <!-- Newsletter plugin: <?php echo do_shortcode('[newsletter_form]'); ?> -->
                 <form class="newsletter-form" id="daan-newsletter-form" onsubmit="return submitNewsletter(event)">
                     <input type="email" id="newsletter-email" name="email" aria-label="Your email address" placeholder="Enter your email" required>
-                    <button type="submit" id="newsletter-submit-btn">Subscribe</button>
+                    <button type="submit" id="newsletter-submit-btn">Send Me Updates</button>
                 </form>
                 <div id="newsletter-msg" style="margin-top:8px;font-size:0.875rem;"></div>
             </div>
@@ -70,9 +70,9 @@
                     <h4>Ways to Give</h4>
                     <ul><!-- D-048 -->
                         <li><a href="<?php echo esc_url( home_url( '/product/ration-kit-donation/' ) ); ?>">Donate Ration Kit</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/donate/?cause=community-kitchen' ) ); ?>">Sponsor a Meal</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/donate/?cause=community-kitchen' ) ); ?>">Give a Hot Meal (<?php echo esc_html( daan_menu_price( 'daan_meal_price', 60 ) ); ?>)</a></li>
                         <li><a href="<?php echo esc_url( home_url( '/where-most-needed/' ) ); ?>">Where Most Needed</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Give to Charity</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">See All Ways to Give</a></li>
                     </ul>
                 </div>
 
@@ -109,14 +109,12 @@
             </div>
         </div>
 
-        <!-- Pay with UPI (UPI only since 2026-10-27) -->
+        <!-- Donate button instead of the UPI QR (owner 2026-12-25, E-1226-P): a direct scan gives no receipt -->
         <div class="footer-bank">
             <div class="container">
                 <div class="upi-card">
-                    <h4 class="upi-card-title">Pay with UPI</h4>
-                    <img class="upi-card-qr" src="https://daanfoundation.in/wp-content/uploads/2026/08/QR-Code-SBI-Payment-Daan-Foundation.jpeg" alt="UPI QR code - Daan Foundation" loading="lazy" decoding="async">
-                    <p class="upi-card-text">Scan the QR code with any UPI app to donate.</p>
-                    <p class="upi-card-id"><span class="upi-card-label">UPI ID:</span> <span class="upi-card-value" id="footer-upi-id">sbibhim.instant90923460741799790@sbipay</span> <button type="button" class="upi-copy-btn" data-copy="sbibhim.instant90923460741799790@sbipay" aria-label="Copy UPI ID">Copy</button></p>
+                    <h4 class="upi-card-title">Give by UPI, with a receipt</h4>
+                    <p style="margin:12px 0;"><a href="<?php echo esc_url( home_url( '/donate/' ) ); ?>" style="display:inline-block;border-radius:9999px;background:#C2410C;color:#fff;padding:12px 36px;font-weight:700;text-decoration:none;">Donate</a></p>
                     <p class="upi-card-contact">Contact: <a href="tel:+919528206525">+91 95282 06525</a></p>
                     <p class="upi-card-contact">We accept donations only from within India (UPI).</p>
                     <?php if ( is_front_page() || is_page( array( 'about', 'community-kitchen', 'inclusion-policy' ) ) ) : // D-055: only on these 4 pages ?>
@@ -182,12 +180,12 @@ function submitNewsletter(event) {
         } else {
             msg.innerHTML = '<span style="color:#EF4444;">' + (data.data && data.data.message ? data.data.message : 'Subscription failed. Please try again.') + '</span>';
         }
-        btn.textContent = 'Subscribe';
+        btn.textContent = 'Send Me Updates';
         btn.disabled = false;
     })
     .catch(function(err) {
         msg.innerHTML = '<span style="color:#EF4444;">An error occurred. Please try again later.</span>';
-        btn.textContent = 'Subscribe';
+        btn.textContent = 'Send Me Updates';
         btn.disabled = false;
     });
     return false;

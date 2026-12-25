@@ -26,7 +26,7 @@ get_header();
 	<div style="position:relative;max-width:1280px;margin:0 auto;padding:48px 16px;">
 		<div style="max-width:768px;">
 			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Get in Touch</h1>
-			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">We're here to help. Reach out to us with any questions, feedback, or inquiries.</p>
+			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">A question before you give? A receipt that did not come? Ask. A person from our team will answer.</p>
 		</div>
 	</div>
 </section>
@@ -72,7 +72,8 @@ get_header();
 					<div>
 						<h3 style="font-size:1rem;font-weight:700;color:#111827;margin:0 0 4px;">Phone</h3>
 						<a href="tel:+919528206525" style="font-size:0.9375rem;color:#C2410C;text-decoration:none;font-weight:600;">+91 95282 06525</a>
-						<br><a href="<?php echo esc_url( daan_whatsapp_url() ); ?>" target="_blank" rel="noopener" style="font-size:0.9375rem;color:#C2410C;text-decoration:none;font-weight:600;">Chat on WhatsApp</a>
+						<br><a href="<?php echo esc_url( daan_whatsapp_url() ); ?>" target="_blank" rel="noopener" style="font-size:0.9375rem;color:#C2410C;text-decoration:none;font-weight:600;">WhatsApp Us (send your donation number if you have one)</a>
+						<p style="font-size:0.875rem;color:#475569;margin:8px 0 0;text-align:left;">Receipt not here yet? We check each payment before we send it, so it can take a little time. Please look in your spam folder too, then write to us.</p>
 					</div>
 				</div>
 
@@ -154,7 +155,7 @@ get_header();
 					</svg>
 				</div>
 				<h3 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 8px;">Message Sent!</h3>
-				<p style="font-size:0.9375rem;color:#64748B;margin:0;">Thank you for reaching out. We'll get back to you as soon as possible.</p>
+				<p style="font-size:0.9375rem;color:#64748B;margin:0;">Thank you. Your message has reached us, and someone will write back to you.</p>
 			</div>
 		</div>
 	</div>
@@ -164,7 +165,7 @@ get_header();
 <div style="background:#F1F5F9;padding:48px 16px;">
 	<div style="max-width:640px;margin:0 auto;text-align:center;">
 		<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:0 0 12px;">Looking for Quick Answers?</h2>
-		<p style="font-size:1rem;color:#475569;margin:0 0 24px;">Check out our frequently asked questions for instant answers.</p>
+		<p style="font-size:1rem;color:#475569;margin:0 0 24px;">Many answers are already here: where your money goes, what <?php echo esc_html( daan_k_price( 'daan_meal_price', 60 ) ); ?> or <?php echo esc_html( daan_k_price( 'daan_kit_price', 1586 ) ); ?> becomes, and how we send receipts.</p>
 		<a href="/faq/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;border:2px solid #E2E8F0;background:#fff;padding:14px 32px;font-weight:700;color:#334155;text-decoration:none;transition:border-color 0.2s,color 0.2s;"
 		   onmouseover="this.style.borderColor='#F97316';this.style.color='#EA580C'" onmouseout="this.style.borderColor='#E2E8F0';this.style.color='#334155'">
 			View FAQs
@@ -172,6 +173,7 @@ get_header();
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
 			</svg>
 		</a>
+		<?php echo daan_k_trust_html( 'Registered Trust, Reg. No. 149/11-20/302 · NGO Darpan UP/2024/0462835 · Feeding 100–120 people every day since 2020', 'margin-top:20px;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	</div>
 </div>
 

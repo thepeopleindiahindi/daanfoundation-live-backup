@@ -125,10 +125,16 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
  */
 function daan_get_faq_data() {
 	return array(
-		array( // D-048 (owner, 2026-12-09): help for everyone; Zakat/Sadaqah sections removed.
-			'topic' => 'Who We Help',
+		array( // E-1226-P (owner, 2026-12-25)
+			'topic' => 'Before You Give',
 			'faqs'  => array(
-				array( 'Can I give under a religious head?', 'Daan Foundation receives every contribution as a general donation and does not record or allocate donations under any religious head. If you wish to give under a particular head, please confirm with a scholar or adviser of your choice whether the purpose is suitable. Our commitment is to carry out the work your donation is made for. See section 20.1 of our Terms & Conditions.', '/terms-conditions/#general-donations' ), // D-054
+				array( 'Where does my money go?', DAAN_EP_MONEY . ' "Where Most Needed" and general gifts can also meet running costs.' ),
+				array( 'What does my money become?', daan_k_price( 'daan_meal_price', 60 ) . ' is one hot meal. ' . daan_k_price( 'daan_iftar_kit_price', 91 ) . ' is one iftar kit. ' . ( daan_k_winter() ? daan_k_price( 'daan_blanket_price', 385 ) . ' is one blanket. ' . daan_k_price( 'daan_lihaf_price', 450 ) . ' is one lihaf. ' : '' ) . daan_k_price( 'daan_kit_price', 1586 ) . ' is one ration kit of 18 items.' ),
+				array( 'Will I hear from you after I give?', 'Yes, a receipt by email once your payment is confirmed. For most donations, a short mail also tells you when your gift has been put to use.' ),
+				array( 'How do I know you are real?', 'We are a Registered Trust, Reg. No. 149/11-20/302 (Tehsil Amroha), NGO Darpan UP/2024/0462835. Our kitchen has run since 2020 and serves 100–120 people every day.' ),
+				array( 'Is anything taken automatically each month?', 'No. You pay each time yourself.' ),
+				array( 'Do I get a tax benefit?', 'No. Daan Foundation is not registered under Section 80G.' ),
+				array( 'Who receives the help?', 'Anyone in need. We do not ask about religion or caste.' ),
 			),
 		),
 		array( // D-046 (owner, 2026-12-07): India only.
@@ -140,7 +146,13 @@ function daan_get_faq_data() {
 		array( // D-043 (owner, 2026-11-28)
 			'topic' => 'Ramadan Iftar',
 			'faqs'  => array(
-				array( 'What is in an Iftar kit?', ( function_exists( 'daan_iftar_kit_items_text' ) ? rtrim( daan_iftar_kit_items_text(), '.' ) . '. ' : '' ) . 'Served after Asr in Amroha; people may take the kit home.' ),
+				array( 'What is in an Iftar kit?', ( function_exists( 'daan_iftar_kit_items_text' ) ? rtrim( daan_iftar_kit_items_text(), '.' ) . '. ' : '' ) . 'Served after Asr; people may take the kit home.' ),
+			),
+		),
+		array( // D-048 (owner, 2026-12-09): help for everyone; Zakat/Sadaqah sections removed.
+			'topic' => 'Religious Giving',
+			'faqs'  => array(
+				array( 'Can I give under a religious head?', 'Daan Foundation receives every contribution as a general donation and does not record or allocate donations under any religious head. If you wish to give under a particular head, please confirm with a scholar or adviser of your choice whether the purpose is suitable. Our commitment is to carry out the work your donation is made for. See section 20.1 of our Terms & Conditions.', '/terms-conditions/#general-donations' ), // D-054
 			),
 		),
 	);

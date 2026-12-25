@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function daan_d085_text( $id ) {
 	$t = array(
 		7357 => 'Our ration kits are packed and given mainly in Amroha, Uttar Pradesh. Where there is need, and the arrangements allow, we can also arrange kits for families in other cities of India. We plan to grow this work across India, step by step.',
-		6813 => 'Why trust us to choose. We are based in Amroha, and since 2020 our Community Kitchen has fed 100–120 people every day.',
+		6813 => 'Why trust us to choose. Since 2020 our Community Kitchen has fed 100–120 people every day.',
 		7695 => 'We run blanket distribution as pilot drives at selected places, according to need. It is not yet a regular service across India.',
 	);
 	return $t[ (int) $id ] ?? '';

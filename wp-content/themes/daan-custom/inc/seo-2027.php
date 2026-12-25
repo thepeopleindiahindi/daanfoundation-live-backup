@@ -229,10 +229,10 @@ add_shortcode( 'daan_hub_steps', function ( $atts ) {
 			array( 'Choose and pay', 'Pick the number of Iftar kits and pay by UPI. We accept donations only from within India (UPI).' ),
 			array( 'Confirmation and receipt', 'Once your payment is confirmed, you receive a receipt by email showing our PAN.' ),
 			array( 'Reserved for Ramadan', 'If you give before Ramadan, your kits are reserved for Ramadan 2027 (expected around February 2027, by moon sighting).' ),
-			array( 'Cooked in Amroha', 'During Ramadan, the iftar is prepared fresh in Amroha, Uttar Pradesh.' ),
+			array( 'Cooked fresh', 'During Ramadan, the iftar is prepared fresh.' ),
 			array( 'Handed out after Asr', 'Each kit is meant for a fasting person and is given to the recipient as their own, after Asr. People may take it home. During Ramadan we serve iftar to around 300 people a day.' ),
 		);
-		$img = '<figure style="margin:18px 0 0;"><img src="/images/hero-r27-768.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w" sizes="(max-width: 768px) 100vw, 720px" width="768" height="432" loading="lazy" decoding="async" alt="A boy holding an iftar kit and a food container from Daan Foundation" style="width:100%;height:auto;border-radius:14px;"><figcaption style="font-size:0.85rem;color:#64748B;margin-top:6px;">Iftar from Daan Foundation in Amroha.</figcaption></figure>';
+		$img = '<figure style="margin:18px 0 0;"><img src="/images/hero-r27-768.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w" sizes="(max-width: 768px) 100vw, 720px" width="768" height="432" loading="lazy" decoding="async" alt="A boy holding an iftar kit and a food container from Daan Foundation" style="width:100%;height:auto;border-radius:14px;"><figcaption style="font-size:0.85rem;color:#64748B;margin-top:6px;">Iftar from Daan Foundation.</figcaption></figure>';
 	} else {
 		$s = array(
 			array( 'Choose and pay', 'Pick the number of ration kits and pay by UPI. We accept donations only from within India (UPI).' ),
@@ -257,8 +257,8 @@ add_shortcode( 'daan_trust', function () {
 		array( 'Registered Trust', 'Reg. No. 149/11-20/302 (Tehsil Amroha)' ),
 		array( 'NGO Darpan ID', ( function_exists( 'daan_org_ids' ) ? daan_org_ids()['darpan'] : 'UP/2024/0462835' ) . ' (NITI Aayog NGO Darpan)' ),
 		array( 'PAN', 'AAETD5465E (shown on every receipt)' ),
-		array( 'Since 2020', $ram ? 'Founded in Ramadan 2020 in Amroha, Uttar Pradesh' : 'Founded in 2020 in Amroha, Uttar Pradesh' ),
-		$ram ? array( 'Around 300 people a day in Ramadan', 'Iftar served after Asr in Amroha' ) : array( '100–120 people every day', 'Community Kitchen meals, ' . $meal . ' per meal' ),
+		array( 'Since 2020', $ram ? 'Founded in Ramadan 2020' : 'Founded in 2020' ),
+		$ram ? array( 'Around 300 people a day in Ramadan', 'Iftar served after Asr' ) : array( '100–120 people every day', 'Community Kitchen meals, ' . $meal . ' per meal' ),
 		array( 'Only from within India', 'Donations by UPI from India only' ),
 	);
 	$h = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">';

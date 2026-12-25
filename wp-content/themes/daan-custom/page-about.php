@@ -23,7 +23,7 @@ get_header();
 	<div style="position:relative;max-width:1280px;margin:0 auto;padding:48px 16px;">
 		<div style="max-width:768px;">
 			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">About Us</h1>
-			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">Daan Foundation – Serving Humanity With Compassion Since 2020</p>
+			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">A trust that cooks every day</p>
 		</div>
 	</div>
 </section>
@@ -45,8 +45,8 @@ get_header();
 				<!-- 2. Our Story -->
 				<div>
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Story</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">Daan Foundation was founded in 2020 with a simple yet powerful belief: <strong>No person should sleep hungry.</strong> What began as a humble 15-day food effort quickly revealed the overwhelming need in our community. Seeing many daily wage earners and their families struggling without food, a small group of dedicated individuals came together to do more.</p>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">That short-term effort grew into a daily Community Kitchen. Today, Daan Foundation runs a Community Kitchen and gives ration kits to families in need — all driven by the principle that every human life matters and deserves dignity.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">In the 2020 lockdown, a man who earned by the day suddenly had no day's wage. A few friends began giving out food packets, paid for from their own pockets. They planned 15 days. On day 16 people still needed food, so they carried on.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">That is still how we work. Our Community Kitchen serves 100–120 people a hot meal every day. Families who have a stove but little to cook receive a full ration kit, as their own.</p>
 				</div>
 
 				<?php
@@ -61,19 +61,19 @@ get_header();
 				?>
 				<div>
 					<h2 style="<?php echo esc_attr( $daan_h ); ?>">The Team Behind Daan Foundation</h2>
-					<p style="<?php echo esc_attr( $daan_p ); ?>">Daan Foundation was founded in 2020. The people who started it, and who run it today, bring 12–15 years of experience in community service in and around Amroha. The Foundation itself is young; the experience behind it is not. That experience shapes how we work: we stay close to the people we serve, we keep our promises small and concrete, and we tell donors plainly what their money does.</p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>">Daan Foundation was founded in 2020. The people who started it, and who run it today, bring 12–15 years of experience in community service. The Foundation itself is young; the experience behind it is not. That experience shapes how we work: we stay close to the people we serve, we keep our promises small and concrete, and we tell donors plainly what their money does.</p>
 				</div>
 
 				<div>
 					<h2 style="<?php echo esc_attr( $daan_h ); ?>">What We Do Today</h2>
-					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Community Kitchen.</strong> Every day, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need, and many more on special days. <?php echo esc_html( $daan_meal ); ?> gives one person a meal. <a href="/community-kitchen/" style="<?php echo esc_attr( $daan_a ); ?>">About the Community Kitchen</a></p>
-					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ramadan iftar.</strong> During Ramadan, we serve iftar to around 300 people a day, after Asr in Amroha. One Iftar kit is <?php echo esc_html( $daan_iftar ); ?>. <a href="/ramadan/" style="<?php echo esc_attr( $daan_a ); ?>">Iftar donation</a></p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Community Kitchen.</strong> Every day, our Community Kitchen serves a hot, freshly cooked meal to 100–120 people in need, and many more on special days. <?php echo esc_html( $daan_meal ); ?> gives one person a meal. <a href="/community-kitchen/" style="<?php echo esc_attr( $daan_a ); ?>">About the Community Kitchen</a></p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ramadan iftar.</strong> During Ramadan, we serve iftar to around 300 people a day, after Asr. One Iftar kit is <?php echo esc_html( $daan_iftar ); ?>. <a href="/ramadan/" style="<?php echo esc_attr( $daan_a ); ?>">Iftar donation</a></p>
 					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ration kits.</strong> All year, our team packs complete ration kits of 18 essential items and gives them to families in need, as their own. One kit is <?php echo esc_html( $daan_kit ); ?>. <a href="/ration-kit-distribution-india/" style="<?php echo esc_attr( $daan_a ); ?>">Ration kit donation</a></p>
 				</div>
 
 				<div>
 					<h2 style="<?php echo esc_attr( $daan_h ); ?>">Where We Work</h2>
-					<p style="<?php echo esc_attr( $daan_p ); ?>">Our head office and Community Kitchen are in Amroha, Uttar Pradesh (Katkoi Plot No. 145, Amroha District, Uttar Pradesh, India 244221). Our work is based here, among the families and workers we know. We work only in India and accept donations only from within India (UPI).</p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>">Our head office and Community Kitchen are in Uttar Pradesh (Katkoi Plot No. 145, Amroha District, Uttar Pradesh, India 244221). We work only in India and accept donations only from within India (UPI).</p>
 				</div>
 
 				<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:24px;">
@@ -112,7 +112,6 @@ get_header();
 				<!-- 4. Our Journey -->
 				<div>
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 24px;">Our Journey</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">In 2020, during the COVID-19 lockdown, many daily wage earners in Amroha, UP, found themselves without work, income, or food. A small group of friends and community members started distributing food packets from their own pockets. That small act of kindness grew into the Daan Foundation — a registered charitable organisation whose Community Kitchen in Amroha feeds 100–120 people every day.</p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;">
 						<?php
 						$journey_items = array(
@@ -130,7 +129,7 @@ get_header();
 				<!-- 5. Community Kitchen - Our Core Mission -->
 				<div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Community Kitchen — Our Core Mission</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 20px;">The Community Kitchen is the heart of Daan Foundation. Every evening, we serve free, nutritious meals to anyone in need — no questions asked. Labourers, elderly, widows, orphans, homeless individuals, poor families, travellers, and anyone who is hungry is welcome.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 20px;">The Community Kitchen is the heart of Daan Foundation. Every evening, we serve free, nutritious meals to anyone in need — no questions asked. A rickshaw driver after a long day, an elderly person who lives alone, a mother with her children: anyone who comes hungry is welcome.</p>
 					<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
 						<?php
 						$beneficiaries = array( 'Labourers', 'Elderly', 'Widows', 'Orphans', 'Homeless', 'Poor families', 'Travellers', 'Anyone in need' );
@@ -187,7 +186,7 @@ get_header();
 						);
 						$values = array(
 							array( 'Compassion', 'Every human life matters', '#FFF7ED', '#F97316', 0 ),
-							array( 'Transparency', 'Every donation is Amanah (trust)', '#EFF6FF', '#3B82F6', 1 ),
+							array( 'Transparency', 'Your money is held in trust', '#EFF6FF', '#3B82F6', 1 ),
 							array( 'Dignity', 'Everyone deserves respect', '#ECFDF5', '#10B981', 2 ),
 							array( 'Service', 'Selfless service to humanity', '#FEF2F2', '#EF4444', 3 ),
 							array( 'Responsibility', 'Careful use of resources', '#F5F3FF', '#8B5CF6', 4 ),
@@ -213,8 +212,6 @@ get_header();
 						$achievements = array(
 							'✅ 100–120 people fed every day · Since 2020',
 							'✅ Ramadan iftar for around 300 people a day',
-							'✅ Regular food and ration distribution drives',
-							'✅ Ongoing support for widows and the elderly',
 							'✅ Helping families in need',
 							'✅ Run by a dedicated team of staff and volunteers.',
 						);
@@ -245,7 +242,7 @@ get_header();
 						</svg>
 						<div>
 							<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 12px;">Serving With Dignity</h2>
-							<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">At Daan Foundation, we believe that every person deserves to be treated with respect and care. Whether we are serving a meal, handing over an iftar kit or delivering a ration kit, we ensure that every interaction preserves the dignity of those we serve. Our beneficiaries are not just recipients — they are our community, our neighbours, our family.</p>
+							<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">At Daan Foundation, we believe that every person deserves to be treated with respect and care. Whether we are serving a meal, handing over an iftar kit or delivering a ration kit, we ensure that every interaction preserves the dignity of those we serve. The people who come to us are our neighbours. We serve them as we would want to be served.</p>
 						</div>
 					</div>
 				</div>
@@ -271,9 +268,10 @@ get_header();
 
 				<!-- 13. CTA Section -->
 				<div style="background:linear-gradient(135deg, #EA580C, #F97316);border-radius:16px;padding:48px 32px;text-align:center;">
-					<h2 style="font-size:1.875rem;font-weight:700;color:#fff;margin:0 0 16px;">Together, We Can Help More People</h2>
-					<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0 0 32px;max-width:576px;margin-left:auto;margin-right:auto;">Your support makes everything possible. Join us in helping more people in need get a meal.</p>
-					<a href="/donate/" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;">Support Our Mission →</a>
+					<h2 style="font-size:1.875rem;font-weight:700;color:#fff;margin:0 0 16px;">Be Part of the Next Meal</h2>
+					<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0 0 32px;max-width:576px;margin-left:auto;margin-right:auto;"><?php echo esc_html( daan_k_price( 'daan_meal_price', 60 ) ); ?> gives one person a hot meal. <?php echo esc_html( DAAN_EP_MAIL ); ?></p>
+					<?php $daan_ep = daan_ep_btn( 'meal' ); ?><a href="<?php echo esc_url( home_url( $daan_ep[1] ) ); ?>" style="display:inline-flex;align-items:center;gap:8px;border-radius:9999px;background:#fff;padding:16px 32px;font-weight:700;color:#C2410C;text-decoration:none;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);transition:transform 0.2s,box-shadow 0.2s;"><?php echo esc_html( $daan_ep[0] ); ?> →</a>
+<?php echo daan_k_trust_html( DAAN_K_TRUST, 'color:#fff;margin-top:16px;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				</div>
 
 			</div>

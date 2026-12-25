@@ -89,7 +89,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 	$faq   = array(
 		array( 'Iftar kit kitne ka hai?', 'One Iftar kit is ' . $price . '. Choose any number of kits; the total is worked out for you.' ),
 		array( 'Iftar kit me kya milta hai?', function_exists( 'daan_iftar_kit_items_text' ) ? daan_iftar_kit_items_text() : '' ),
-		array( 'Iftar kab aur kahan diya jata hai?', 'After Asr during Ramadan, in Amroha, Uttar Pradesh. People may take the kit home. We do not provide Sehri.' ),
+		array( 'Iftar kab aur kahan diya jata hai?', 'After Asr during Ramadan, in Uttar Pradesh. People may take the kit home. We do not provide Sehri.' ),
 		array( 'Kya ye iftar kit fidya ya fitrana hai?', 'No. An Iftar kit is not Fidyah or Fitrana.' ),
 		array( 'Ramadan se pehle donate karein to?', 'Your kits are kept for Ramadan 2027 (expected around February 2027, by moon sighting).' ),
 		daan_k_where_faq( ' What happens to any iftar money left after Ramadan is explained in section 29.' ), // E-1226-K

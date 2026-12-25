@@ -22,7 +22,7 @@ if ($current_cat instanceof WP_Term) {
 <section class="relative bg-gradient-to-br from-orange-600 to-orange-700">
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 text-center">
     <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4">News & Updates</h1>
-    <p class="text-xl text-white/90 max-w-2xl mx-auto">Stay informed about Daan Foundation's latest activities, campaigns, and impact stories.</p>
+    <p class="text-xl text-white/90 max-w-2xl mx-auto">Plain guides on giving food, ration and warmth, and notes from our work.</p>
     <!-- Search -->
     <div class="max-w-md mx-auto mt-6">
       <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="relative">
@@ -37,6 +37,11 @@ if ($current_cat instanceof WP_Term) {
 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
   <div class="lg:grid lg:grid-cols-3 lg:gap-10">
     <div class="lg:col-span-2">
+      <div style="margin:0 0 24px;padding:16px 18px;border-radius:14px;background:#FFF7ED;border:2px solid #FDBA74;">
+        <p style="margin:0 0 12px;color:#334155;">New here? Start with how our kitchen feeds 100–120 people every day, then choose what you would like to give.</p>
+        <a href="<?php echo esc_url( home_url( '/community-kitchen/' ) ); ?>" style="display:inline-block;border-radius:9999px;background:#C2410C;color:#fff;padding:10px 22px;font-weight:700;text-decoration:none;">See the Community Kitchen</a>
+        <?php echo daan_k_trust_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+      </div>
       <!-- Category filter tabs -->
       <div class="flex flex-wrap gap-2 mb-8">
         <a href="<?php echo get_post_type_archive_link('post'); ?>" class="px-4 py-2 rounded-full text-sm font-semibold transition-colors <?php echo !$cat_slug ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'; ?>">All</a>

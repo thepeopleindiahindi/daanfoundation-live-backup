@@ -1219,7 +1219,7 @@ function daan_winter_season_text() {
 }
 
 function daan_lihaf_description() {
-	return 'A thick cotton quilt filled with mixed cotton, about 3 kg including cover, stitched so the filling stays in place — warmer than a blanket — made locally in Amroha for families facing cold winter nights.';
+	return 'A thick cotton quilt filled with mixed cotton, about 3 kg including cover, stitched so the filling stays in place — warmer than a blanket — made locally for families facing cold winter nights.';
 }
 
 /** D-057: no specs until the owner gives them (no weight, number or limit). */
@@ -1242,7 +1242,7 @@ add_shortcode( 'daan_numbers', function () {
 	$kits  = (string) get_option( 'daan_kits_delivered', '' );
 	$items = array();
 	if ( $since ) {
-		$items[] = array( 'Since ' . $since, 'our Community Kitchen in Amroha has been running' );
+		$items[] = array( 'Since ' . $since, 'our Community Kitchen has been running' );
 	}
 	if ( '' !== $day ) {
 		$items[] = array( $day, 'people fed a hot meal every day' );
@@ -1604,7 +1604,8 @@ add_shortcode( 'daan_iftar_buy', function () {
 			<input type="number" name="quantity" value="1" min="1" max="<?php echo (int) daan_kit_max_qty( 'iftar' ); ?>" step="1" style="width:100px;border:2px solid #E2E8F0;border-radius:8px;padding:6px 8px;" oninput="this.form.querySelector('.daan-iftar-total').textContent='₹'+((parseInt(this.value,10)||0)*<?php echo (int) $price; ?>).toLocaleString('en-IN');">
 			<span>Total: <b class="daan-iftar-total">₹<?php echo esc_html( number_format_i18n( $price ) ); ?></b></span>
 		</label>
-		<button type="submit" name="add-to-cart" value="<?php echo (int) $id; ?>" style="border:none;border-radius:9999px;background:#C2410C;color:#fff;padding:12px 24px;font-weight:700;cursor:pointer;">Donate Iftar Kits</button>
+		<button type="submit" name="add-to-cart" value="<?php echo (int) $id; ?>" style="border:none;border-radius:9999px;background:#C2410C;color:#fff;padding:12px 24px;font-weight:700;cursor:pointer;">Give Iftar Kits (<?php echo daan_rupees( $price ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> each)</button>
+		<?php echo function_exists( 'daan_k_trust_html' ) ? daan_k_trust_html( DAAN_K_TRUST . '. Give before Ramadan and your kits are kept for Ramadan 2027.' ) : ''; // E-1226-P phpcs:ignore WordPress.Security.EscapeOutput ?>
 	</form>
 	<?php
 	return ob_get_clean();
@@ -1718,7 +1719,7 @@ function daan_old_product_html( $kind ) {
 	}
 	if ( 'iftar' === $kind ) {
 		return '<p>Our Iftar programme now gives Iftar kits. Each kit is ' . daan_rupees( daan_iftar_kit_price() ) . ': ' . esc_html( daan_iftar_kit_items_text() ) . '</p>'
-			. '<p>Iftar kits are handed out in Amroha after Asr, and people may take them home.</p>'
+			. '<p>Iftar kits are handed out after Asr, and people may take them home.</p>'
 			. $btn( daan_kit_url( 'iftar' ), 'Donate Iftar Kits (' . html_entity_decode( daan_rupees( daan_iftar_kit_price() ) ) . ' each)' );
 	}
 	if ( 'sadqah' === $kind ) {

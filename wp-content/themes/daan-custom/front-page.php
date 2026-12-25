@@ -41,11 +41,12 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     <div class="hero-iftar-text">
         <div class="hero-iftar-inner">
             <h1 id="hero-iftar-title">18 essentials for one family's kitchen.</h1>
-            <p class="hero-iftar-sub">One ration kit, given with care to a family in need · Since 2020</p>
+            <p class="hero-iftar-sub">Aata, chawal, dal, oil and more, so a family can cook at home tonight. <?php echo esc_html( $daan_kit_price_txt ); ?> gives one full kit.</p>
             <div class="hero-iftar-btns">
                 <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/ration-kit-donation/' ) ); ?>">Donate a Ration Kit (<?php echo esc_html( $daan_kit_price_txt ); ?>)</a>
-                <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/community-kitchen/' ) ); ?>">Community Kitchen</a>
+                <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/community-kitchen/' ) ); ?>">Give a Hot Meal (<?php echo esc_html( daan_menu_price( 'daan_meal_price', 60 ) ); ?>)</a>
             </div>
+            <?php echo daan_k_trust_html( 'Registered Trust · NGO Darpan UP/2024/0462835 · Receipt by email', 'color:#fff;' ); // E-1226-P phpcs:ignore WordPress.Security.EscapeOutput ?>
             <?php if ( $daan_hs_winter ) { daan_hs_controls( 0 ); } ?>
         </div>
     </div>
@@ -57,11 +58,12 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     <div class="hero-iftar-text">
         <div class="hero-iftar-inner">
             <h1 id="hero-iftar-title">Feed a fasting person this Ramadan</h1>
-            <p class="hero-iftar-sub">Around 300 people get iftar every day in Ramadan · Since 2020</p>
+            <p class="hero-iftar-sub"><?php echo esc_html( $daan_iftar_price ); ?> gives one fasting person a full iftar kit. Around 300 people a day receive iftar from us in Ramadan.</p>
             <div class="hero-iftar-btns">
                 <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/ramadan-iftar/' ) ); ?>">Donate Iftar Kit (<?php echo esc_html( $daan_iftar_price ); ?>)</a>
                 <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Other ways to give</a>
             </div>
+            <?php echo daan_k_trust_html( 'Registered Trust · NGO Darpan UP/2024/0462835 · Receipt by email', 'color:#fff;' ); // E-1226-P phpcs:ignore WordPress.Security.EscapeOutput ?>
             <?php if ( $daan_hs_winter ) { daan_hs_controls( 0 ); } ?>
         </div>
     </div>
@@ -69,7 +71,7 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     <?php if ( $daan_hs_winter ) : ?></div>
     <div class="daan-hs-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" hidden>
     <picture class="hero-iftar-media"><?php /* D-066: lihaf distribution photo (owner, 2026-12-16; /images/lihaf-distribution-hero-*). Hidden slide: lazy, so slide 1 stays the LCP. */ ?>
-        <img class="hero-iftar-img" src="/images/lihaf-distribution-hero-1024.webp" srcset="/images/lihaf-distribution-hero-600.webp 600w, /images/lihaf-distribution-hero-1024.webp 1024w, /images/lihaf-distribution-hero-1600.webp 1600w" sizes="(min-width: 1024px) 62vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Lihaf (quilt) distributed by Daan Foundation in Amroha, December 2026 — Winter Relief standee">
+        <img class="hero-iftar-img" src="/images/lihaf-distribution-hero-1024.webp" srcset="/images/lihaf-distribution-hero-600.webp 600w, /images/lihaf-distribution-hero-1024.webp 1024w, /images/lihaf-distribution-hero-1600.webp 1600w" sizes="(min-width: 1024px) 62vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Lihaf (quilt) distributed by Daan Foundation, December 2026 — Winter Relief standee">
     </picture>
     <div class="hero-iftar-shade" aria-hidden="true"></div>
     <div class="hero-iftar-text">
@@ -78,8 +80,9 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
             <p class="hero-iftar-sub">A blanket for a person in need · A cotton lihaf for harsh cold</p>
             <div class="hero-iftar-btns"><?php /* D-057: blanket + lihaf */ ?>
                 <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/blanket-daan/' ) ); ?>">Donate a Blanket (<?php echo esc_html( daan_menu_price( 'daan_blanket_price', 450 ) ); ?>)</a>
-                <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/product/lihaf-daan/' ) ); ?>">Lihaf Daan (<?php echo esc_html( daan_menu_price( 'daan_lihaf_price', 1000 ) ); ?>)</a>
+                <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/product/lihaf-daan/' ) ); ?>">Donate a Lihaf (<?php echo esc_html( daan_menu_price( 'daan_lihaf_price', 1000 ) ); ?>)</a>
             </div>
+            <?php echo daan_k_trust_html( 'Registered Trust · NGO Darpan UP/2024/0462835 · Receipt by email', 'color:#fff;' ); // E-1226-P phpcs:ignore WordPress.Security.EscapeOutput ?>
             <?php daan_hs_controls( 1 ); ?>
         </div>
     </div>
@@ -156,7 +159,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             <p class="daan-impact" style="margin:0 0 14px;font-size:.8125rem;line-height:1.5;color:#475569;text-align:center;"><?php echo esc_html( daan_k_impact_text() ); // E-1226-K ?></p>
             <button type="button" class="donate-now-btn" onclick="daanWidgetGo(this)">Continue to Donate</button>
 
-            <?php echo daan_k_trust_html( 'Registered Trust · NGO Darpan UP/2024/0462835 · Receipt by email · Since 2020, 100–120 people fed every day. Your gift is used only for the cause you choose.', 'text-align:center;margin-top:14px;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+            <?php echo daan_k_trust_html( 'Registered Trust · NGO Darpan UP/2024/0462835 · Receipt by email · Since 2020, 100–120 people fed every day. A gift for a named cause is used only for that cause. For most donations we mail you again when it has been put to use.', 'text-align:center;margin-top:14px;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         </div>
     </div>
 </section>
@@ -168,7 +171,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
     <div class="container">
         <div class="section-header">
             <h2>Choose How to Help</h2>
-            <p>Choose how you'd like to make a difference today</p>
+            <p>Each one tells you what your money becomes.</p>
         </div>
 
         <div class="quick-actions-grid">
@@ -183,12 +186,12 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             );
             // D-048: Ration Kit first; Iftar card only in Ramadan (D-043 dates). Prices from the settings.
             $qa_items = array(
-                array( 'Donate Ration Kit', 'A complete ration kit for a family in need — ' . daan_menu_price( 'daan_kit_price', 1586 ) . ' per kit', '/product/ration-kit-donation/', 'linear-gradient(135deg, #06B6D4, #0D9488)', 3 ),
-                array( 'Community Kitchen', 'A hot meal for anyone in need — ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/community-kitchen/', 'linear-gradient(135deg, #F59E0B, #EA580C)', 0 ),
-                array( 'Where Most Needed', 'Let us use your gift where the need is greatest', '/where-most-needed/', 'linear-gradient(135deg, #F97316, #EA580C)', 5 ),
+                array( 'Donate Ration Kit', 'For a family that has a stove but little to cook: 18 essentials for ' . daan_menu_price( 'daan_kit_price', 1586 ), '/product/ration-kit-donation/', 'linear-gradient(135deg, #06B6D4, #0D9488)', 3 ),
+                array( 'Community Kitchen', 'For anyone who comes hungry in the evening: a full, hot meal for ' . daan_menu_price( 'daan_meal_price', 60 ) . '. We serve 100–120 people every day.', '/community-kitchen/', 'linear-gradient(135deg, #F59E0B, #EA580C)', 0 ),
+                array( 'Where Most Needed', 'Not sure? Leave it to our team. They see the need every day.', '/where-most-needed/', 'linear-gradient(135deg, #F97316, #EA580C)', 5 ),
             );
             // D-059 (owner, 2026-12-14): Winter first (in season), then Ration Kit, Community Kitchen ... Iftar last.
-            $qa_winter = array( 'Winter Relief', 'A blanket (' . daan_menu_price( 'daan_blanket_price', 450 ) . ') or a lihaf (' . daan_menu_price( 'daan_lihaf_price', 1000 ) . ') for people in the cold', '/winter-appeal/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 1 );
+            $qa_winter = array( 'Winter Relief', 'For someone facing a cold night: a blanket for ' . daan_menu_price( 'daan_blanket_price', 450 ) . ', or a thick cotton lihaf for ' . daan_menu_price( 'daan_lihaf_price', 1000 ), '/winter-appeal/', 'linear-gradient(135deg, #3B82F6, #4F46E5)', 1 );
             if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) {
                 array_unshift( $qa_items, $qa_winter );
             } else {
@@ -225,8 +228,8 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
     <div class="container">
         <div class="header-with-link">
             <div>
-                <h2 class="h2" style="margin-bottom:0.5rem">Current Campaigns</h2>
-                <p class="text-slate-600">Support our ongoing humanitarian initiatives</p>
+                <h2 class="h2" style="margin-bottom:0.5rem">What We Are Doing Now</h2>
+                <p class="text-slate-600">This is the work your money reaches today, with its real price.</p>
             </div>
             <a href="<?php echo esc_url( home_url( '/appeals/' ) ); ?>" class="view-all">
                 View All Campaigns
@@ -242,12 +245,12 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             $fk_paused = function_exists( 'daan_fk_hold_on' ) && daan_fk_hold_on();
             // D-048: Zakat and Fidyah cards removed; Ration Kit first, Winter Relief up.
             $campaigns = array(
-                array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1586 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse-crop.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Donate' ),
-                array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/hero-p-ck-serving.webp', '/community-kitchen/', '/product/community-kitchen/', 'Donate' ),
-                array( 'Ramadan Iftar', 'Around 300 people a day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
+                array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1586 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse-crop.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Give a Ration Kit' ),
+                array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/hero-p-ck-serving.webp', '/community-kitchen/', '/product/community-kitchen/', 'Give a Hot Meal' ),
+                array( 'Ramadan Iftar', 'Around 300 people a day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Give an Iftar Kit' ),
             );
             // D-059: Winter first in season (blanket + lihaf), otherwise before Iftar; Iftar always last.
-            $c_winter = array( 'Winter Relief', 'A blanket (' . daan_menu_price( 'daan_blanket_price', 450 ) . ') or a lihaf (' . daan_menu_price( 'daan_lihaf_price', 1000 ) . ') for people in the cold', '/images/hero-p-lihaf-man.webp', '/winter-appeal/', '/winter-appeal/', 'Donate' );
+            $c_winter = array( 'Winter Relief', 'A blanket (' . daan_menu_price( 'daan_blanket_price', 450 ) . ') or a lihaf (' . daan_menu_price( 'daan_lihaf_price', 1000 ) . ') for people in the cold', '/images/hero-p-lihaf-man.webp', '/winter-appeal/', '/winter-appeal/', 'Give a Blanket or Lihaf' );
             if ( function_exists( 'daan_winter_now' ) && daan_winter_now() ) {
                 array_unshift( $campaigns, $c_winter );
             } else {
@@ -257,7 +260,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 <div class="campaign-card">
                     <a href="<?php echo esc_url( home_url( $c[3] ) ); ?>" class="campaign-image-wrap" tabindex="-1" aria-hidden="true">
                         <?php $c_set = function_exists( 'daan_hero_srcset' ) ? daan_hero_srcset( $c[2] ) : ''; ?>
-                        <img src="<?php echo esc_url( $c_set ? str_replace( '.webp', '-640.webp', $c[2] ) : $c[2] ); ?>"<?php if ( $c_set ) : ?> srcset="<?php echo esc_attr( $c_set ); ?>" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 32px)"<?php endif; ?> alt="<?php echo esc_attr( false !== strpos( $c[2], 'lihaf-man' ) ? 'Lihaf distribution by Daan Foundation in Amroha, December 2026' : ( false !== strpos( $c[2], 'ck-serving' ) ? 'Hot rice being served from the pot at Daan Foundation\'s Community Kitchen in Amroha, December 2026' : ( $c_set && function_exists( 'daan_ration_photo' ) ? daan_ration_photo()['alt'] : '' ) ) ); ?>" loading="lazy" decoding="async">
+                        <img src="<?php echo esc_url( $c_set ? str_replace( '.webp', '-640.webp', $c[2] ) : $c[2] ); ?>"<?php if ( $c_set ) : ?> srcset="<?php echo esc_attr( $c_set ); ?>" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 32px)"<?php endif; ?> alt="<?php echo esc_attr( false !== strpos( $c[2], 'lihaf-man' ) ? 'Lihaf distribution by Daan Foundation, December 2026' : ( false !== strpos( $c[2], 'ck-serving' ) ? 'Hot rice being served from the pot at Daan Foundation\'s Community Kitchen, December 2026' : ( $c_set && function_exists( 'daan_ration_photo' ) ? daan_ration_photo()['alt'] : '' ) ) ); ?>" loading="lazy" decoding="async">
                     </a>
                     <div class="campaign-body">
                         <h3><a href="<?php echo esc_url( home_url( $c[3] ) ); ?>"><?php echo esc_html( $c[0] ); ?></a></h3>
@@ -267,6 +270,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 </div>
             <?php endforeach; ?>
         </div>
+        <p class="text-slate-600" style="margin:16px 0 0;text-align:center;"><?php echo esc_html( DAAN_EP_MAIL ); // E-1226-P ?></p>
 
         <div class="view-all-mobile">
             <a href="<?php echo esc_url( home_url( '/appeals/' ) ); ?>">
@@ -285,8 +289,8 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
 <section class="section section-dark">
     <div class="container">
         <div class="section-header">
-            <h2 style="color:#fff">Our Impact</h2>
-            <p style="color:#94A3B8">Together, we are making a meaningful difference in the lives of those who need it most.</p>
+            <h2 style="color:#fff">What We Can Count</h2>
+            <p style="color:#94A3B8">We are a small trust, so we show only the numbers we can stand behind.</p>
         </div>
 
         <div class="impact-grid">
@@ -298,10 +302,10 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2 M9 3a4 4 0 100 8 4 4 0 000-8z M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75',
             );
             $stats = array(
-                array( '100–120', 'People Fed Every Day', 'Community Kitchen in Amroha · Since 2020', '/images/hero-p-ck-handover-640.webp', 0, 'A food packet being handed over at Daan Foundation\'s Community Kitchen in Amroha, December 2026' ),
-                array( 'Around 300', 'Iftar Every Day in Ramadan', 'People served iftar daily during Ramadan', '/images/iftaar-distribution.jpg', 1 ),
-                array( '6+', 'Years of Experience', 'Serving communities with compassion since 2020', '/images/hero-p-ration-warehouse-crop-640.webp', 2 ),
-                array( '12–15', 'Years of Team Experience', 'Founded in 2020 by a team experienced in community service', '/images/aid-distribution-elderly.jpg', 3 ),
+                array( '100–120', 'People Fed Every Day', 'One hot evening meal each, at our Community Kitchen in Amroha, since 2020. One meal is ' . daan_menu_price( 'daan_meal_price', 60 ) . '.', '/images/hero-p-ck-handover-640.webp', 0, 'A food packet being handed over at Daan Foundation\'s Community Kitchen, December 2026' ),
+                array( 'Around 300', 'Iftar Every Day in Ramadan', 'People a day who receive an iftar kit from us in Ramadan', '/images/iftaar-distribution.jpg', 1 ),
+                array( '6+', 'Years of Experience', 'We began in 2020 and have kept going', '/images/hero-p-ration-warehouse-crop-640.webp', 2 ),
+                array( '12–15', 'Years of Team Experience', 'The trust is young. The people who run it are not new to this work.', '/images/aid-distribution-elderly.jpg', 3 ),
             );
             foreach ( $stats as $s ) : ?>
                 <div class="impact-card">
@@ -322,6 +326,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 </div>
             <?php endforeach; ?>
         </div>
+        <p style="margin:24px 0 0;text-align:center;"><a href="<?php echo esc_url( home_url( '/our-work/' ) ); ?>" style="display:inline-block;border-radius:9999px;background:#fff;color:#C2410C;padding:12px 28px;font-weight:700;">See Our Work</a></p>
     </div>
 </section>
 
@@ -338,11 +343,11 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
         <div class="daan-emergency-grid">
             <?php if ( function_exists( 'daan_winter_now' ) && daan_winter_now() && function_exists( 'daan_blanket_price' ) ) : // D-059: Winter Relief first, in season only ?>
             <div class="daan-emergency-card">
-                <img src="/images/hero-p-lihaf-standee-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-lihaf-standee.webp' ) ); ?>" sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" alt="Lihaf distribution by Daan Foundation in Amroha, December 2026 — Winter Relief standee" width="800" height="500" loading="lazy" decoding="async"><?php /* D-066: lihaf distribution photo, no faces */ ?>
+                <img src="/images/hero-p-lihaf-standee-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-lihaf-standee.webp' ) ); ?>" sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" alt="Lihaf distribution by Daan Foundation, December 2026 — Winter Relief standee" width="800" height="500" loading="lazy" decoding="async"><?php /* D-066: lihaf distribution photo, no faces */ ?>
                 <div class="gradient-overlay-dark daan-emergency-shade"></div>
                 <div class="daan-emergency-body">
                     <h3>Winter Relief</h3>
-                    <p>A warm blanket for a person in need this winter, or a cotton lihaf for harsh cold.</p>
+                    <p>In north India, nights in December and January often fall below 10°C. A blanket or a thick lihaf makes one of those nights easier for someone.</p>
                     <p class="daan-emergency-price">Blanket <?php echo esc_html( daan_menu_price( 'daan_blanket_price', 450 ) ); ?> · Lihaf <?php echo esc_html( daan_menu_price( 'daan_lihaf_price', 1000 ) ); ?></p>
                     <div style="display:flex;flex-wrap:wrap;gap:10px;">
                         <a class="daan-emergency-btn" href="<?php echo esc_url( home_url( '/product/blanket-daan/' ) ); ?>">Donate a Blanket</a>
@@ -364,6 +369,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             </div>
             <?php endif; ?>
         </div>
+        <?php echo daan_k_trust_html( DAAN_K_TRUST, 'text-align:center;' ) . daan_k_trust_html( DAAN_EP_MAIL, 'text-align:center;margin-top:4px;' ); // E-1226-P phpcs:ignore WordPress.Security.EscapeOutput ?>
     </div>
 </section>
 <?php if ( '' !== (string) get_option( 'daan_kits_delivered', '' ) && shortcode_exists( 'daan_numbers' ) ) : // Phase 8 step 10: only when the kits total is filled ?>
@@ -384,27 +390,22 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             </div>
         </div>
         <div class="mission-text">
-            <h2>Serving Humanity With Compassion Since 2020</h2>
+            <h2>It Began With 15 Days in 2020</h2>
             <p>
-                Daan Foundation is an India-based charitable organisation committed to helping
-                poor, needy and vulnerable people through food support, community welfare and
-                social assistance programmes. Our Community Kitchen in Amroha feeds 100–120 people
-                every day.
+                During the 2020 lockdown, a small group began giving food for 15 days. The need did not end on day 15,
+                so they did not stop. Today our Community Kitchen gives 100–120 people a hot meal every day.
+                One meal is <?php echo esc_html( daan_menu_price( 'daan_meal_price', 60 ) ); ?>.
             </p>
             <div class="mission-stats">
                 <div>
                     <div class="mission-stat-num">100–120</div>
                     <div class="mission-stat-label">People Fed Every Day · Since 2020</div>
                 </div>
-                <div>
-                    <div class="mission-stat-num">Around 300</div>
-                    <div class="mission-stat-label">Iftar Every Day in Ramadan</div>
-                </div>
             </div>
             <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"
                style="display:inline-flex;align-items:center;gap:0.5rem;font-weight:600;color:#C2410C;transition:gap 0.2s"
                onmouseover="this.style.gap='0.75rem'" onmouseout="this.style.gap='0.5rem'">
-                Learn About Our Story
+                Read How We Began
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -423,11 +424,11 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
     <div class="container">
         <div class="header-with-link">
             <div>
-                <h2 class="h2" style="margin-bottom:0.5rem">How Your Donations Are Changing Lives</h2>
-                <p class="text-slate-600">Real stories from the communities we serve</p>
+                <h2 class="h2" style="margin-bottom:0.5rem">Before You Give: Good to Know</h2>
+                <p class="text-slate-600">Honest answers about our kitchen, our ration kits and giving together</p>
             </div>
             <a href="<?php echo esc_url( home_url( '/news/' ) ); ?>" class="view-all">
-                View all stories
+                Read All Guides
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -470,6 +471,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 </a>
             <?php endforeach; ?>
         </div>
+        <p class="text-slate-600" style="margin:20px 0 0;text-align:center;">We are a Registered Trust (NGO Darpan UP/2024/0462835). If your question is not here, <a href="<?php echo esc_url( daan_whatsapp_url() ); ?>" target="_blank" rel="noopener" style="color:#C2410C;font-weight:600;text-decoration:underline;">ask us on WhatsApp</a> before you give.</p>
     </div>
 </section>
 
@@ -480,11 +482,11 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
     <div class="container">
         <div class="header-with-link">
             <div>
-                <h2 class="h2" style="margin-bottom:0.5rem">Latest News</h2>
-                <p class="text-slate-600">Updates from our work</p>
+                <h2 class="h2" style="margin-bottom:0.5rem">From Our Blog</h2>
+                <p class="text-slate-600">Short guides you can use at home, with friends or in your lane</p>
             </div>
             <a href="<?php echo esc_url( home_url( '/news/' ) ); ?>" class="view-all">
-                View All News
+                See All Posts
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -532,34 +534,34 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
     <div class="container">
         <div class="section-header">
             <h2>Our Work in Action</h2>
-            <p>See the impact of your donations</p>
+            <p>Photos from our own work</p>
         </div>
 
         <div class="gallery-grid-1">
             <div class="gallery-featured">
-                <img src="/images/hero-2.jpg" alt="Aid distribution" width="800" height="600" loading="lazy">
+                <img src="/images/hero-2.jpg" alt="People waiting as food is served from large pots at our free food and iftar stall, Ramadan 2026" width="800" height="600" loading="lazy">
             </div>
             <div class="gallery-thumb">
-                <img src="/images/campaign-1.jpg" alt="Campaign" width="800" height="600" loading="lazy">
+                <img src="/images/campaign-1.jpg" alt="Eggs and dates being handed out at our free food and iftar stall, Ramadan 2026" width="800" height="600" loading="lazy">
             </div>
             <div class="gallery-thumb">
-                <img src="/images/campaign-2.jpg" alt="Campaign" width="800" height="600" loading="lazy">
+                <img src="/images/campaign-2.jpg" alt="Rice being served into a container at our free food and iftar stall, Ramadan 2026" width="800" height="600" loading="lazy">
             </div>
             <div class="gallery-thumb">
-                <img src="/images/campaign-3.jpg" alt="Campaign" width="800" height="600" loading="lazy">
+                <img src="/images/campaign-3.jpg" alt="A pot of food being handed to a woman at our free food stall, Ramadan 2026" width="800" height="600" loading="lazy">
             </div>
             <div class="gallery-thumb">
-                <img src="/images/impact-1.jpg" alt="Impact" width="800" height="600" loading="lazy">
+                <img src="/images/impact-1.jpg" alt="Women receiving iftar food at our stall under a tree, Ramadan 2026" width="800" height="600" loading="lazy">
             </div>
         </div>
 
         <div class="gallery-grid-2">
-            <img src="/images/news-1.jpg" alt="News" width="800" height="600" loading="lazy">
-            <img src="/images/news-2.jpg" alt="News" width="800" height="600" loading="lazy">
-            <img src="/images/news-3.jpg" alt="News" width="800" height="600" loading="lazy">
-            <img src="/images/extra-6.jpg" alt="Community support" width="800" height="360" loading="lazy">
+            <img src="/images/news-1.jpg" alt="A cooked meal being handed over at our free food stall, Ramadan 2026" width="800" height="600" loading="lazy">
+            <img src="/images/news-2.jpg" alt="A woman in front of the Daan Foundation Ramadan 2026 banner" width="800" height="600" loading="lazy">
+            <img src="/images/news-3.jpg" alt="Iftar food being handed out in a lane, Ramadan 2026" width="800" height="600" loading="lazy">
+            <img src="/images/extra-6.jpg" alt="People gathered at a Daan Foundation distribution" width="800" height="360" loading="lazy">
             <img src="/images/hero-p-ration-warehouse-crop-640.webp" srcset="<?php echo esc_attr( daan_hero_srcset( '/images/hero-p-ration-warehouse-crop.webp' ) ); ?>" sizes="(min-width: 1024px) 400px, calc(100vw - 32px)" alt="<?php echo esc_attr( daan_ration_photo()['alt'] ); ?>" width="800" height="360" loading="lazy" decoding="async">
-            <img src="/images/extra-7.jpg" alt="Charity work" width="800" height="360" loading="lazy">
+            <img src="/images/extra-7.jpg" alt="People seated at a Daan Foundation distribution" width="800" height="360" loading="lazy">
         </div>
     </div>
 </section>
@@ -572,8 +574,8 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
         <div class="cta-section" style="background-image:url('/images/hero-1.jpg');background-size:cover;background-position:center">
             <div class="cta-overlay"></div>
             <div class="cta-content">
-                <h2>Make a Difference Today</h2>
-                <p>Your donation can provide food and warmth to people in need.</p>
+                <h2>Someone Will Eat Because of You</h2>
+                <p><?php echo esc_html( daan_menu_price( 'daan_meal_price', 60 ) ); ?> is one hot meal at a kitchen that serves 100–120 people every day. <?php echo esc_html( daan_menu_price( 'daan_kit_price', 1586 ) ); ?> is a full ration kit for one family. You can start with either.</p>
                 <a href="<?php echo esc_url( home_url( '/donate/' ) ); ?>"
                    style="display:inline-flex;align-items:center;gap:0.5rem;border-radius:9999px;background:#fff;padding:1rem 2rem;font-weight:700;color:#C2410C;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);transition:box-shadow 0.2s"
                    onmouseover="this.style.boxShadow='0 10px 15px -3px rgba(0,0,0,0.1)'"
@@ -581,8 +583,10 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                     <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                     </svg>
-                    Donate Now
+                    Choose What to Give
                 </a>
+                <?php echo daan_k_trust_html( DAAN_K_TRUST, 'color:#fff;margin-top:16px;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+                <p style="margin:10px 0 0;font-size:.9375rem;">Giving feels good for a simple reason: somebody is better off this evening.</p>
             </div>
         </div>
     </div>

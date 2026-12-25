@@ -63,7 +63,7 @@ function daan_band_links_html() {
 function daan_current_work_box() {
 	return '<section class="bg-orange-50 rounded-xl p-6 border border-orange-200 daan-current-work" style="margin:0 0 24px;">'
 		. '<h3 class="font-bold text-orange-800 mb-1">Our current work</h3>'
-		. '<p class="text-sm text-orange-700" style="margin:0;">Ration kits for families in need, and hot meals at our Community Kitchen in Amroha.</p>'
+		. '<p class="text-sm text-orange-700" style="margin:0;">Ration kits for families in need, and hot meals at our Community Kitchen.</p>'
 		. daan_band_links_html()
 		. '</section>';
 }
