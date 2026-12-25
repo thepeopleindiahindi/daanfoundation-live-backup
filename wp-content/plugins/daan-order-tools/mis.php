@@ -31,19 +31,8 @@ function daan_mis_month_label( $ym ) {
 }
 
 function daan_mis_is_test( $o ) {
-	// D-095a (owner, PERMANENT): never count "test" or own "Daan Foundation" orders (MIS, Saturday kaffarah count, Step N).
-	$first = (string) $o->get_billing_first_name();
-	$last  = (string) $o->get_billing_last_name();
-	$comp  = (string) $o->get_billing_company();
-	foreach ( array( $first, $last, $comp, (string) $o->get_billing_email() ) as $f ) {
-		if ( false !== stripos( $f, 'test' ) ) {
-			return true;
-		}
-	}
-	$norm = function ( $x ) {
-		return strtolower( trim( preg_replace( '/\s+/u', ' ', $x ) ) );
-	};
-	return 'daan foundation' === $norm( $first . ' ' . $last ) || 'daan foundation' === $norm( $comp );
+	// D-095a / E-1225-G: one shared rule (test-orders.php).
+	return daan_is_test_order( $o );
 }
 
 function daan_mis_paid_ts( $o ) {

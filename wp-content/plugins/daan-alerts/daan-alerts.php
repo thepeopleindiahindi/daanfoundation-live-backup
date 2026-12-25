@@ -685,7 +685,7 @@ function daan_al_press( $q ) {
 /* ---- Commands and the daily summary ---- */
 
 function daan_al_orders( $statuses, $args = array() ) {
-	return wc_get_orders( $args + array(
+	$orders = wc_get_orders( $args + array(
 		'type'         => 'shop_order',
 		'status'       => $statuses,
 		'limit'        => -1,
@@ -693,6 +693,10 @@ function daan_al_orders( $statuses, $args = array() ) {
 		'order'        => 'ASC',
 		'date_created' => '>=' . (int) get_option( DAAN_AL_SINCE, time() ),
 	) );
+	// D-095a / E-1225-G: in-house test orders are never counted.
+	return function_exists( 'daan_is_test_order' ) ? array_values( array_filter( $orders, function ( $o ) {
+		return ! daan_is_test_order( $o );
+	} ) ) : $orders;
 }
 
 function daan_al_sum( $orders ) {
