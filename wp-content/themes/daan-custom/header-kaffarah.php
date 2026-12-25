@@ -18,10 +18,13 @@ $daan_kf_menu += array(
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261223b">
-	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261223b">
-	<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=20261223b">
-	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261223b">
+	<link rel="icon" href="/favicon.ico?v=20261225g" sizes="48x48">
+	<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261225g">
+	<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261225g">
+	<link rel="icon" type="image/png" sizes="144x144" href="/favicon-144.png?v=20261225g">
+	<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=20261225g">
+	<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png?v=20261225g">
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261225g">
 	<?php wp_head(); ?>
 	<style>
 	.kf-head{background:#fff;border-bottom:1px solid #E2E8F0}

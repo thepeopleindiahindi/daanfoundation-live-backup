@@ -191,8 +191,9 @@ add_action( 'parse_request', function () {
 		'background_color' => '#ffffff',
 		'icons'            => array(
 			// D-091: transparent "any" icons + separate white maskable icons (mark in the 80% safe zone).
-			array( 'src' => $icons . 'icon-192.png?v=20261223b', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
-			array( 'src' => $icons . 'icon-512.png?v=20261223b', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
+			// D-091b (2026-12-25): "any" icons = the new white-square set (mark at 72%), same as the favicon.
+			array( 'src' => '/favicon-192.png?v=20261225g', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
+			array( 'src' => '/favicon-512.png?v=20261225g', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
 			array( 'src' => $icons . 'icon-maskable-192.png?v=20261223b', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'maskable' ),
 			array( 'src' => $icons . 'icon-maskable-512.png?v=20261223b', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable' ),
 		),

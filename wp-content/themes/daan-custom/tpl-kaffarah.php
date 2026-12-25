@@ -43,6 +43,10 @@ if ( daan_kf_look_v2() ) :
 	.kf-calc input{width:90px;border:2px solid #CBD5E1;border-radius:.5rem;padding:8px 10px;font-size:18px}
 	.kf-card .btn{display:block;width:100%;background:#C2410C;color:#fff;border:none;border-radius:12px;padding:16px 0;font-weight:700;font-size:1.125rem;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s}
 	.kf-card .btn:hover{background:#9A3412}
+	#kf-donate,#donate{scroll-margin-top:96px}
+	.kf2 .kf-hindi{font-family:'Open Sans','Noto Sans Devanagari','Nirmala UI','Mangal',sans-serif;line-height:1.8}
+	.kf2 .kf-hindi-btn{display:inline-block;background:#C2410C;color:#fff;border-radius:12px;padding:14px 22px;font-weight:700;font-size:1.0625rem;text-decoration:none;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s}
+	.kf2 .kf-hindi-btn:hover{background:#9A3412;color:#fff}
 	@media(max-width:700px){.kf2 .steps{grid-template-columns:1fr 1fr}}
 	</style>
 	<?php
@@ -84,7 +88,7 @@ if ( daan_kf_look_v2() ) :
 		<div class="lg:grid lg:grid-cols-3 lg:gap-10">
 			<div class="lg:col-span-2 space-y-10"><?php echo $main; // phpcs:ignore WordPress.Security.EscapeOutput -- theme file + shortcodes ?></div>
 			<aside class="lg:col-span-1 mt-8 lg:mt-0" id="donate">
-				<div class="lg:sticky lg:top-24"><div class="kf-card"><?php echo $aside; // phpcs:ignore WordPress.Security.EscapeOutput ?></div></div>
+				<div class="lg:sticky lg:top-24"><div class="kf-card" id="kf-donate"><?php echo $aside; // phpcs:ignore WordPress.Security.EscapeOutput ?></div></div>
 			</aside>
 		</div>
 	</div>

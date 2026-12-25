@@ -122,6 +122,10 @@ function daan_kf_v3_parts( $out ) {
 	if ( '' !== $hub ) {
 		$out['sections'][] = $hub;
 	}
+	$hi = trim( (string) @file_get_contents( __DIR__ . '/d093/kaffarah-hindi.html' ) ); // phpcs:ignore -- D-093m Hindi section before the Terms box
+	if ( '' !== $hi ) {
+		$out['sections'][] = $hi;
+	}
 	$out['sections'][] = daan_kf_v3_text( trim( (string) file_get_contents( __DIR__ . '/d093/kaffarah-terms-box.html' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	return $out;
 }
