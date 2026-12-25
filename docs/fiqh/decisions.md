@@ -473,3 +473,9 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093i (owner, 2026-12-25): donate buttons look the same everywhere
 - A donate button always uses the site's own orange donate style (orange-700, as on /donate/ and the header). A section may use its own accent colour elsewhere, but never on the donate button.
+
+### D-095a (owner, 2026-12-25, PERMANENT): MIS never counts test or in-house orders
+- The MIS (and any donation report built from orders) leaves out every order where:
+  - the billing name, company or email contains "test" anywhere (case-insensitive, e.g. "TEST", "UpdTest R5");
+  - the billing first + last name or the company is "Daan Foundation" (any case or spacing).
+- Such orders are not counted, not listed and not mentioned. Nov 2026 example: #7518 and #7505 are out, so November = 41 donations, ₹44,547 (to be re-checked by the execution window).
