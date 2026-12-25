@@ -1867,3 +1867,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: read-only design review (reports/design-review-2026-12-25.md); nothing changed.
 - Thinking 25 Dec: E-1226-P owner answers recorded; go-live message given.
 - Thinking 25 Dec: home simplification plan E-1226-Q written for owner approval (10->7 sections).
+- Thinking 25 Dec: D-103 PERMANENT India-level voice; prompt E-1226-R (apply with E-1226-P go-live); CLAUDE.md.

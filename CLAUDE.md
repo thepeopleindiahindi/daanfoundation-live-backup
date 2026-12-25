@@ -22,6 +22,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 > **Monthly date update (owner, 2026-12-25, PERMANENT, D-102):** on the 1st of every month run docs/drafts/MONTHLY-DATE-UPDATE.md: every visible "Last updated"/"Updated" date on the site is set to that day. Never change "Published on" dates.
 
+> **India-level voice (owner, 2026-12-25, PERMANENT, D-103):** write Daan Foundation as an India-level trust ("in India", "families in need in India"), not a one-city NGO. "Amroha" only for the address/contact, legal text, or at most once where the place matters. No invented places.
+
 ## What this repo is
 
 The website for Daan Foundation (daanfoundation.in), an India-based nonprofit. It is currently **three overlapping things in one tree**, at different stages of a migration:
