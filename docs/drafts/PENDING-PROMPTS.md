@@ -10,4 +10,4 @@ E-1226-E part 2: roze ke kaffare (60 log) ki line 6978 (body, list, schema), 676
 E-1226-G chalao: docs/drafts/E-1226-G-iftar-roza-kaffarah-note.md padho. /product/ramadan-iftar/ par 3 line ka note (roza kaffarah hum nahi lete; 60 roze; khana sirf jo roza na rakh sake; qasam -> /kaffarah/). Pehle fatwa 2598/18726 khol kar shabd milao. Guard chhoot sirf is note ke liye. Title/meta nahi chhedna. Backup pehle, screenshots 375/1366, checkout test.
 ```
 
-(Also not sent yet: E-1226-F mobile card + justify, docs/drafts/E-1226-F-mobile-cards-justify.md. Ask the owner about the order.)
+(E-1226-F done, 00cfee8.)
