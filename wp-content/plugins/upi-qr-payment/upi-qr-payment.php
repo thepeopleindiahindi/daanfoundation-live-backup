@@ -69,6 +69,7 @@ add_action( 'plugins_loaded', function () {
 				'payee_name'   => array( 'title' => 'Payee name shown by UPI apps (reference only)', 'type' => 'text', 'default' => '' ),
 				'payee_note'   => array( 'title' => 'Payee-name note (shown under the UPI ID; empty = hidden)', 'type' => 'textarea', 'default' => '' ),
 				'contact'      => array( 'title' => 'Contact phone (shown on the card)', 'type' => 'text', 'default' => '+91 95282 06525' ),
+				'easy_pay'     => array( 'title' => 'Easy mobile payment (D-092)', 'type' => 'checkbox', 'label' => 'Show the trust line, the 3 steps and the mobile "Save QR to gallery" button in the payment box', 'default' => 'yes' ),
 				'instructions' => array( 'title' => 'Instructions', 'type' => 'textarea', 'description' => 'Placeholder: {upi_id}.', 'default' => 'Scan the QR or pay to {upi_id}, enter the exact amount, then submit your UTR / transaction ID below. Your donation stays pending until our team verifies it.' ),
 			);
 		}
@@ -227,6 +228,49 @@ function upq_contact_html( $style = '' ) {
 	return '<p class="upq-contact" style="' . esc_attr( $style ?: 'text-align:center;margin:8px 0 0;font-size:14px;' ) . '">Contact: <a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $tel ) ) . '">' . esc_html( $tel ) . '</a></p>';
 }
 
+/* ---- D-092 (owner, 2026-12-24): easier UPI payment for new mobile donors. Additions only; one setting turns all three off. Not in mails. ---- */
+
+function upq_easy_on() {
+	return 'no' !== (string) upq_value( 'easy_pay', 'yes' );
+}
+
+/** 1) Trust line just above the QR. */
+function upq_trust_html() {
+	if ( ! upq_easy_on() ) {
+		return '';
+	}
+	return '<p class="upq-trust">Registered Trust &middot; NGO Darpan UP/2024/0462835 &middot; Amroha</p>';
+}
+
+/** 2) Three plain steps below the QR / UPI ID. */
+function upq_steps_html() {
+	if ( ! upq_easy_on() ) {
+		return '';
+	}
+	return '<ol class="upq-steps">'
+		. '<li>Tap &ldquo;Copy&rdquo; to copy our UPI ID.</li>'
+		. '<li>Open any UPI app and choose &ldquo;Pay to UPI ID&rdquo;. Paste the ID and pay the amount shown.</li>'
+		. '<li>That&rsquo;s all. Our team will confirm your donation and email your receipt.</li>'
+		. '</ol>';
+}
+
+/** 3) "Save QR to gallery" (mobile only, via CSS), same-origin download link to the QR image. */
+function upq_save_html() {
+	if ( ! upq_easy_on() ) {
+		return '';
+	}
+	$url = trim( (string) upq_value( 'qr_url' ) );
+	if ( '' === $url || wp_parse_url( $url, PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
+		return ''; // download="" only works for a same-origin file
+	}
+	$ext = strtolower( (string) pathinfo( (string) wp_parse_url( $url, PHP_URL_PATH ), PATHINFO_EXTENSION ) );
+	$ext = in_array( $ext, array( 'png', 'jpg', 'jpeg', 'webp' ), true ) ? ( 'jpeg' === $ext ? 'jpg' : $ext ) : 'png';
+	return '<div class="upq-save">'
+		. '<a class="upq-save-btn" href="' . esc_url( $url ) . '" download="daan-foundation-upi-qr.' . esc_attr( $ext ) . '">Save QR to gallery</a>'
+		. '<p class="upq-save-hint">Then open your UPI app &rarr; Scan &rarr; choose this QR from your gallery.<span class="upq-save-ios"> If the file does not save, press and hold the QR to save it.</span></p>'
+		. '</div>';
+}
+
 /** The handover payment box. $amount_html '' = no amount line (the /donate/ form has no cart). */
 function upq_box_html( $amount_html = '' ) {
 	$h  = '<div class="upq-box">';
@@ -237,7 +281,7 @@ function upq_box_html( $amount_html = '' ) {
 	if ( '' !== $amount_html ) {
 		$h .= '<p class="upq-amount" style="text-align:center;margin:8px 0;font-size:16px;">Amount to pay: <strong>' . wp_kses_post( $amount_html ) . '</strong></p>';
 	}
-	$h .= upq_qr_html() . upq_upi_html() . upq_payee_html();
+	$h .= upq_trust_html() . upq_qr_html() . upq_upi_html() . upq_payee_html() . upq_steps_html() . upq_save_html();
 	$ins = upq_instructions();
 	if ( '' !== $ins ) {
 		$h .= '<p class="upq-instructions"><strong>' . esc_html( $ins ) . '</strong></p>';
@@ -254,7 +298,13 @@ add_action( 'wp_footer', function () {
 	if ( ! upq_needs_assets() ) {
 		return;
 	}
-	echo '<style>.upq-box{text-align:left}.upq-box p{margin:0 0 8px}.upq-box p,.upq-thanks p{text-align:left;hyphens:none;overflow-wrap:anywhere}.upq-instructions{font-size:14px;line-height:1.55}.payment_method_upq_manual_qr .payment_box{background:#FFF7ED!important;border:1px solid #FED7AA}.payment_method_upq_manual_qr .payment_box::before{border-bottom-color:#FFF7ED!important}.upq-upi-id{overflow-wrap:anywhere}.upq-thanks{border:1px solid #E2E8F0;border-left:4px solid #C2410C;border-radius:8px;padding:16px 18px;margin:0 0 24px;background:#fff}.upq-thanks h2{margin:0 0 8px;font-size:1.15rem}</style>';
+	echo '<style>.upq-box{text-align:left}.upq-box p{margin:0 0 8px}.upq-box p,.upq-thanks p{text-align:left;hyphens:none;overflow-wrap:anywhere}.upq-instructions{font-size:14px;line-height:1.55}.payment_method_upq_manual_qr .payment_box{background:#FFF7ED!important;border:1px solid #FED7AA}.payment_method_upq_manual_qr .payment_box::before{border-bottom-color:#FFF7ED!important}.upq-upi-id{overflow-wrap:anywhere}.upq-thanks{border:1px solid #E2E8F0;border-left:4px solid #C2410C;border-radius:8px;padding:16px 18px;margin:0 0 24px;background:#fff}.upq-thanks h2{margin:0 0 8px;font-size:1.15rem}'
+		. '.upq-box p.upq-trust,.upq-thanks p.upq-trust{text-align:center;margin:8px 0 4px;font-size:13px;line-height:1.4;color:#334155;font-weight:600}'
+		. '.upq-steps{margin:10px 0 10px 1.3em;padding:0;font-size:15px;line-height:1.55;color:#1E293B}.upq-steps li{margin:0 0 6px}'
+		. '.upq-save{display:none;text-align:center;margin:6px 0 12px}.upq-save-btn{display:inline-block;padding:8px 16px;border:1px solid #047857;border-radius:4px;background:#fff;color:#047857;font-weight:700;text-decoration:none;font-size:15px}'
+		. '.upq-box p.upq-save-hint,.upq-thanks p.upq-save-hint{text-align:center;margin:6px 0 0;font-size:14px;line-height:1.45;color:#334155}.upq-save-ios{display:none}.upq-ios .upq-save-ios{display:inline}'
+		. '@media (max-width:767px){.upq-steps{font-size:16px}.upq-save{display:block}}</style>';
+	echo '<script>(function(){if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){document.documentElement.classList.add("upq-ios");}})();</script>';
 	echo '<script>(function(){document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".upq-copy");if(!b){return;}e.preventDefault();var v=b.getAttribute("data-upi")||"";var done=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},2000);};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(done,function(){fb(v,done);});}else{fb(v,done);}function fb(t,cb){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="absolute";a.style.left="-9999px";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(x){}document.body.removeChild(a);cb();}});})();</script>';
 }, 50 );
 
@@ -267,7 +317,7 @@ add_action( 'woocommerce_thankyou_' . UPQ_GATEWAY_ID, function ( $order_id ) {
 	echo '<section class="upq-thanks"><h2>Complete your payment</h2>';
 	echo '<p><strong>Donation number: #' . esc_html( $order->get_order_number() ) . '</strong></p>';
 	echo '<p class="upq-amount" style="text-align:center;margin:8px 0;font-size:16px;">Amount to pay: <strong>' . wp_kses_post( $order->get_formatted_order_total() ) . '</strong></p>';
-	echo upq_qr_html() . upq_upi_html() . upq_payee_html(); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo upq_trust_html() . upq_qr_html() . upq_upi_html() . upq_payee_html() . upq_steps_html() . upq_save_html(); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '<p class="upq-instructions">' . esc_html( upq_instructions() ) . '</p>';
 	echo upq_contact_html(); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '</section>';
@@ -282,7 +332,7 @@ add_action( 'woocommerce_thankyou', function ( $order_id ) {
 	echo '<section class="upq-thanks upq-thanks--small"><h2>If you haven\'t paid yet</h2>';
 	echo '<p>' . esc_html( upq_not_paid_text() ) . '</p>';
 	echo '<p class="upq-amount" style="text-align:center;margin:8px 0;font-size:16px;">Donation #' . esc_html( $order->get_order_number() ) . ' &middot; Amount: <strong>' . wp_kses_post( $order->get_formatted_order_total() ) . '</strong></p>';
-	echo upq_qr_html( 180 ) . upq_upi_html() . upq_payee_html(); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo upq_trust_html() . upq_qr_html( 180 ) . upq_upi_html() . upq_payee_html() . upq_steps_html() . upq_save_html(); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo upq_contact_html(); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '</section>';
 }, 20 );
