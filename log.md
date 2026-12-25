@@ -1787,3 +1787,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: E-1226-I live verified (6dfe7b4): /kaffarah/ links to /donate/?cause=kaffarah. Rollback: option daan_kf_ownform=no.
 - Thinking 25 Dec: D-097 ration kit price/oil/weight/2%; prompt E-1226-J.
 - Thinking 25 Dec: D-097a owner: update old SEO articles too for kit facts; E-1226-J step 5 changed.
+
+## 2026-12-25 (window: execution) — E-1226-J (D-097): STOPPED before any change, waiting for owner
+- Stop rule of the prompt: live kit list with oil 2 L (counted as 2 kg) = 19.65 kg, not 20 (without oil 17.65; oil at its real ~0.92 kg/L gives ~19.49, i.e. more than 2% below 20). Oil is "3 pouch" today, so 3 -> 2 pouches. Nothing changed: price still ₹1,536, list, Terms and code as before; no backup taken yet.
+- Found: "policy page 28" is section 28 inside Terms (page 693): 28.2 has "up to 10% above or below", 28.4 "about 18 kg" (content + _elementor_data). Old kit facts in posts: ₹1,536 in 7432 (title, body, RM title/desc), 7433 (RM desc), 7449 (title), 7525, 7527 (title, excerpt), draft 7523; 18 kg in 7948, 7966; 10% in 7966; "Refined Oil 3 pouch" in 7850, 7867, 7897, 7898, 7902, 7948.
+- Owner to answer: which item adds ~350 g (or "about 20 kg"); articles: list only (owner's order in this window) or update (D-097a).
