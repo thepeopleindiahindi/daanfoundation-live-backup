@@ -458,3 +458,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-095 (owner, 2026-12-25): monthly closing MIS
 - On the 1st of every month at ~9 AM IST: the previous month's paid (Completed) donations go by email to the owner, as a summary plus a CSV of every order. A summary without personal data goes to Telegram. Kaffarah is included, and the Saturday kaffarah count stays as it is. CSV columns: order, date paid, cause, qty, ₹, method, ref, name, state (no phone, email or address). Prompt: docs/drafts/E-1225-C-monthly-mis.md.
+
+### D-093e (owner, 2026-12-25): guard exception for the kaffarah segment
+- The D-047 guard does not alert on kaffarah words inside the segment (/kaffarah/, /kaffarah-terms/, product 6812, kaffarah-articles posts, the Step N mail line). Home, /donate/, header, footer and checkout stay guarded as before.
