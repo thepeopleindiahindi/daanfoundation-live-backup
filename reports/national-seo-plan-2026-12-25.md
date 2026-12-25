@@ -42,7 +42,7 @@ Day 1: only Phase 0 (fixes, links, schema): no risk. Titles/metas: in batches of
 ## DATED SCHEDULE (owner 25 Dec: every window must bring up the task due that day)
 | Date | Task | Who |
 |---|---|---|
-| Fri 25 Dec 2026 (today) | Kadam 0a: internal links (info -> donation pages) + NGO/DonateAction schema: prompt E-1226-S | execution |
+| Fri 25 Dec 2026 (today) | Kadam 0a: internal links (info -> donation pages) + NGO/DonateAction schema: prompt E-1226-S. DONE 25 Dec, with the links to the 6 new articles (docs/handover/E-1226-S-links-schema.md) | execution |
 | Sat 26 - Sun 27 Dec | Owner exports GSC lists: 11 "404" + 24 "crawled - not indexed" (Pages > Not indexed > each reason > Export) | owner |
 | Mon 28 Dec | Kadam 0b: fix the 404s (301, owner OK per URL) and the crawled-not-indexed list (improve/merge, list first). Also: Monday social + article check | execution |
 | Tue 29 Dec | Kadam 1 batch 1: money-page titles/metas ("Donate ... Online in India" + price): ration kit product, community kitchen product, /donate/, blanket, lihaf (5 pages). Old values saved | execution |

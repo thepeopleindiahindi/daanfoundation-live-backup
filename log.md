@@ -1911,3 +1911,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open: second ration photo; "Health (Starting soon)" on /about/ and /appeals/; footer brand line "Amroha, Uttar Pradesh".
 - Thinking 25 Dec: E-1226-Q live (e72e728). Owner: remove 'Health (Starting soon)' from /about/ + /appeals/; footer line under logo -> 'India'. 23:44 changes (16 article links, inc/p8.php schema) = E-1226-S, owner's order; p8.php to be committed.
 - Thinking 25 Dec: owner does not like live design v2, prefers old; HOLD all further work; rollback likely (owner to decide).
+
+## 2026-12-25 (window: execution) — E-1226-S links + schema (national SEO Kadam 0a): LIVE
+- Done: 11 information pages got one sentence with a link to the matching donation page; the 6 new articles each got one link from an older related page (16 posts changed, 17 links). These are the "16 articles, 23:44 IST" that the E-1226-Q entry above could not explain. inc/p8.php: DonateAction also on the kitchen product, iftar product and /kaffarah/, with price; schema image on the kitchen and iftar products. List: docs/handover/E-1226-S-links-schema.md.
+- Verified: 37 pages before/after: title, meta, canonical, robots, H1 same, only the planned links added, none lost (checked again after design v2 went on); 171 sitemap URLs 200, JSON-LD valid, one Organization each; lint 8.2/8.3, md5 live = repo; guard 1 (draft 7997, old). Rich Results Test: kitchen, iftar, ration kit, lihaf, /kaffarah/ valid. Desk: score 10/10, checklist QUICK-CHECK.
+- Not done: Google Business Profile could not be read (not in the Google account open in Chrome, not on Search/Maps; suspended per OWNER-TODO). Darpan not in sameAs: no public profile link on record.
+- Backup: ~/backups-daan/e1226s and d:\claude\daan-backups\e1226s-2026-12-25 (sha256 same). LiteSpeed purged.
+- Owner actions: real blanket photo (Google's test still shows 1 invalid item on /product/blanket-daan/, most likely the missing image); Business Profile login or a screenshot.
+- Open / next: Tue 29 Dec titles batch 1; 12 Jan recheck of the 6 new articles in Search Console.

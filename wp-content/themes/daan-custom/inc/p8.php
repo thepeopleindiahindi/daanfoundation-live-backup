@@ -139,23 +139,43 @@ add_action( 'send_headers', function () {
 	}
 } );
 
-/* ---------- Step 7: DonateAction on the 6 money pages (recipient = the one Organization node, D-064) ---------- */
+/* ---------- Step 7: DonateAction on the money pages (E-1226-S: + kitchen, iftar, /kaffarah/, and the price) (recipient = the one Organization node, D-064) ---------- */
+
+/** E-1226-S: what one gift costs on this page and where to give it. Empty = not a donation page, or not accepted right now. */
+function daan_p8_donate_target() {
+	$k = function_exists( 'daan_p2_key' ) ? daan_p2_key() : '';
+	if ( $k ) {
+		$amt = daan_p8_sticky_amount();
+		$to  = array(
+			'hub'     => home_url( '/product/ration-kit-donation/' ),
+			'kitchen' => home_url( '/donate/?cause=community-kitchen' ),
+			'winter'  => home_url( '/product/blanket-daan/' ),
+		)[ $k ] ?? get_permalink( get_queried_object_id() );
+		return $amt ? array( $to, $amt ) : array();
+	}
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$id  = get_queried_object_id();
+		$fn  = array( 'community-kitchen' => 'daan_meal_price', 'ramadan-iftar' => 'daan_iftar_kit_price' )[ get_post_field( 'post_name', $id ) ] ?? '';
+		$p   = $fn && function_exists( $fn ) ? wc_get_product( $id ) : null;
+		return $p && $p->is_purchasable() && $p->is_in_stock() ? array( get_permalink( $id ), (int) $fn() ) : array();
+	}
+	if ( function_exists( 'daan_kf_view' ) && 'page' === daan_kf_view() && function_exists( 'daan_kf_on' ) && daan_kf_on() ) {
+		return array( home_url( '/kaffarah/' ), 2400 ); // Same amount as the Service offer in inc/e1226.php.
+	}
+	return array();
+}
 
 add_filter( 'rank_math/json_ld', function ( $data ) {
-	$k = function_exists( 'daan_p2_key' ) ? daan_p2_key() : '';
-	if ( ! $k || ! is_array( $data ) || ! daan_p8_sticky_amount() ) {
-		return $data; // Not a money page, or closed now (winter out of season / CK in Ramadan).
+	$give = is_array( $data ) ? daan_p8_donate_target() : array();
+	if ( ! $give ) {
+		return $data;
 	}
-	$url    = get_permalink( get_queried_object_id() );
-	$target = array(
-		'hub'     => home_url( '/product/ration-kit-donation/' ),
-		'kitchen' => home_url( '/donate/?cause=community-kitchen' ),
-		'winter'  => home_url( '/product/blanket-daan/' ),
-	)[ $k ] ?? $url;
 	$action = array(
-		'@type'     => 'DonateAction',
-		'target'    => array( '@type' => 'EntryPoint', 'urlTemplate' => $target ),
-		'recipient' => array( '@id' => 'https://daanfoundation.in/#organization' ),
+		'@type'         => 'DonateAction',
+		'target'        => array( '@type' => 'EntryPoint', 'urlTemplate' => $give[0] ),
+		'recipient'     => array( '@id' => 'https://daanfoundation.in/#organization' ),
+		'price'         => (string) $give[1],
+		'priceCurrency' => 'INR',
 	);
 	foreach ( $data as $i => $node ) {
 		$t = isset( $node['@type'] ) ? (array) $node['@type'] : array();
@@ -169,6 +189,23 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	}
 	return $data;
 }, 310 );
+
+/** E-1226-S: Product schema without an image = "invalid" in Google's test. Use the photo already shown on that page. */
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! is_array( $data ) || ! function_exists( 'is_product' ) || ! is_product() ) {
+		return $data;
+	}
+	$img = array(
+		'community-kitchen' => '/images/hero-p-ck-handover.webp',
+		'ramadan-iftar'     => '/images/hero-p-iftar-kit.webp',
+	)[ get_post_field( 'post_name', get_queried_object_id() ) ] ?? '';
+	foreach ( $data as $i => $node ) {
+		if ( $img && is_array( $node ) && 'Product' === ( $node['@type'] ?? '' ) && empty( $node['image'] ) ) {
+			$data[ $i ]['image'] = home_url( $img );
+		}
+	}
+	return $data;
+}, 320 );
 
 /* ---------- Step 8: web app manifest (no service worker), theme-color ---------- */
 
