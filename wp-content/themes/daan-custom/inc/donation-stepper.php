@@ -269,12 +269,15 @@ add_action( 'wp_head', function () {
 	echo '<style id="daan-kit-list-css">.daan-kit-list{margin:12px 0 20px}.daan-kit-hl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:#FFF7ED;border:2px solid #FDBA74;color:#9A3412;font-weight:800;font-size:1.125rem}.daan-kit-grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:640px){.daan-kit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.daan-kit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.daan-kit-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px 16px}.daan-kit-card-h{margin:0 0 8px;font-weight:700;color:#111827}.daan-kit-card ul{list-style:none;margin:0;padding:0}.daan-kit-card li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #F1F5F9;font-size:.9375rem;color:#334155}.daan-kit-card li:first-child{border-top:0}.daan-kit-qty{color:#64748B;text-align:right;white-space:normal;max-width:55%}.daan-kit-note{margin:12px 0 0;color:#475569;font-size:.9375rem}</style>' . "\n";
 }, 6 );
 
-/* [daan_ration_about] (owner text, verbatim; D-048 A-3, replaces the D-040 text). On the Ration Kit product and the ration hub post. */
+/* [daan_ration_about] (E-1226-K, owner 2026-12-25; replaces the D-048 A-3 text). On the Ration Kit product and the ration hub post. */
 add_shortcode( 'daan_ration_about', function () {
+	$hub  = is_singular( 'post' ); // E-1226-K: own words on the product and on the hub
+	$text = $hub
+		? array( 'Why through us. We are based in Amroha. Our team weighs every kit, packs it and hands it to the family as their own. For most donations, we mail you when it is packed, scheduled and delivered.' )
+		: array( 'Why give it through us. We are based in Amroha. Since 2020 our Community Kitchen has fed 100–120 people every day. Our team also weighs, packs and hands over your ration kit.', 'Sharing food with a neighbour is an old habit in Indian homes. A ration kit does the same, a little further from your door.' );
 	return '<section id="ration-kit-note" class="daan-ration-about" style="border:2px solid #F97316;border-left-width:6px;background:#FFF7ED;border-radius:14px;padding:16px 18px;margin:0 0 20px;scroll-margin-top:110px;">'
 		. '<h2 style="margin:0 0 8px;font-size:1.25rem;color:#9A3412;">About this Ration Kit</h2>'
-		. '<p style="margin:0 0 10px;color:#334155;line-height:1.7;">Simple, honest giving.</p>'
-		. '<p style="margin:0;color:#334155;line-height:1.7;">Every ' . esc_html( function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_kit_price', 1586 ) : '₹1,586' ) . ' you give becomes one ration kit, delivered to a family in need.</p>'
+		. '<p style="margin:0;color:#334155;line-height:1.7;">' . implode( '</p><p style="margin:10px 0 0;color:#334155;line-height:1.7;">', array_map( 'esc_html', $text ) ) . '</p>'
 		. '</section>';
 } );
 add_action( 'woocommerce_single_product_summary', function () {
@@ -325,13 +328,15 @@ function daan_product_hero( $id ) {
 	$meal  = '₹' . number_format_i18n( function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60 );
 	$items = function_exists( 'daan_kit_groups' ) ? (int) daan_kit_groups()['count'] : 18;
 	$map   = array(
-		'ration-kit-donation'       => array( $kit . ' per kit · ' . $items . ' essential items', '/images/hero-p-ration-warehouse-crop.webp', "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha" ),
-		'ramadan-iftar'             => array( $iftar . ' per kit · Iftar for fasting people in Amroha', '/images/hero-p-iftar-kit.webp', 'Iftar being served at Daan Foundation in Ramadan' ),
-		'community-kitchen'         => array( $meal . ' per meal · 100–120 people fed every day', '/images/hero-p-ck-handover.webp', 'A food packet being handed over at Daan Foundation\'s Community Kitchen in Amroha, December 2026' ),
+		'ration-kit-donation'       => array( $kit . ' puts ' . $items . ' essentials in one family\'s kitchen, from aata and chawal to dal, oil and spices', '/images/hero-p-ration-warehouse-crop.webp', "Ration kits packed and ready for distribution at Daan Foundation's head office in Amroha" ),
+		'ramadan-iftar'             => array( $iftar . ' gives one person their iftar in Amroha: veg biryani, dates, fruit and an egg', '/images/hero-p-iftar-kit.webp', 'Iftar being served at Daan Foundation in Ramadan' ),
+		'community-kitchen'         => array( $meal . ' gives one person a hot evening meal · 100–120 people every day', '/images/hero-p-ck-handover.webp', 'A food packet being handed over at Daan Foundation\'s Community Kitchen in Amroha, December 2026' ),
 		'fitrana-ration-kit'        => array( $kit . ' per kit · Give your family\'s Fitrana as a ration kit', '/images/hero-p-fitrana-kit.webp', 'Ration delivered to a family by Daan Foundation' ),
 		'ration-kit-interest-money' => array( $kit . ' per kit · Interest money goes only into ration kits', '/images/hero-p-interest-kit.webp', 'Packed ration kits ready for families' ),
-		'lihaf-daan'                => array( '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 ) . ' per lihaf · A warm cotton quilt for a family in winter', '/images/hero-p-lihaf-daan.webp', 'A thick lihaf (quilt) folded, showing its cotton filling' ), // D-053a: real lihaf photo (owner, 2026-12-15; media 7784, 4:3 crop)
-		'blanket-daan'              => array( '₹' . number_format_i18n( function_exists( 'daan_blanket_price' ) ? daan_blanket_price() : 450 ) . ' per blanket · A warm blanket for a person in need this winter', '/images/hero-p-winter-standee.webp', 'Winter Relief standee by Daan Foundation in Amroha, December 2026' ), // D-057: no photo yet
+		'lihaf-daan'                => array( '₹' . number_format_i18n( function_exists( 'daan_lihaf_price' ) ? daan_lihaf_price() : 1000 ) . ' gives a family one thick cotton lihaf, made in Amroha, for the coldest nights', '/images/hero-p-lihaf-daan.webp', 'A thick lihaf (quilt) folded, showing its cotton filling' ), // D-053a: real lihaf photo (owner, 2026-12-15; media 7784, 4:3 crop)
+		'blanket-daan'              => array( '₹' . number_format_i18n( function_exists( 'daan_blanket_price' ) ? daan_blanket_price() : 450 ) . ' gives one person a warm blanket for the cold nights', '', '' ), // E-1226-K: no photo until a real blanket photo comes (the old one showed a lihaf)
+		'where-most-needed'         => array( 'Not sure where to give? Let us put your gift where someone needs it first', '/images/hero-p-ration-warehouse-crop.webp', '' ),
+		'donation-general-2'        => array( 'One gift that keeps food, ration and warmth reaching people in Amroha', '/images/hero-p-ration-warehouse-crop.webp', '' ),
 		'fidyah-kaffarah'           => array( '', '/images/community-queue.jpg', '' ), // D-073: this page's photo as before D-048
 	);
 	$h = $map[ $slug ] ?? array( '', '/images/hero-p-ration-warehouse-crop.webp', '' );

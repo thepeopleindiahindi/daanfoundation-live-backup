@@ -179,7 +179,7 @@
         var custom = root ? root.querySelector('.custom-amount') : null;
         var active = root ? root.querySelector('.amount-btn.active') : null;
         var amount = (custom && parseInt(custom.value, 10) > 0) ? parseInt(custom.value, 10) : (active ? active.getAttribute('data-amount') : 1000);
-        window.location.href = '/donate/?amount=' + amount + '&cause=' + encodeURIComponent(cause);
+        window.location.href = '/donate/?amount=' + amount + (cause ? '&cause=' + encodeURIComponent(cause) : '');
     };
 
     /* ── Smooth Scroll for anchor links ────────────────────────────────── */

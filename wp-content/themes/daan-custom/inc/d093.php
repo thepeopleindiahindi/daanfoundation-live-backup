@@ -123,13 +123,7 @@ function daan_kf_v3_parts( $out ) {
 	if ( '' !== $hub ) {
 		$out['sections'][] = $hub;
 	}
-	$hi = trim( (string) @file_get_contents( __DIR__ . '/d093/kaffarah-hindi.html' ) ); // phpcs:ignore -- D-093m Hindi section before the Terms box
-	if ( '' !== $hi ) {
-		if ( function_exists( 'daan_kf_own_form_on' ) && daan_kf_own_form_on() ) { // D-093t
-			$hi = str_replace( 'href="#kf-donate"', 'href="' . esc_url( daan_kf_donate_url( 1 ) ) . '"', $hi );
-		}
-		$out['sections'][] = $hi;
-	}
+	// D-093u (owner, 2026-12-25): the page is all English; the Hindi section of D-093m is gone.
 	$out['sections'][] = daan_kf_v3_text( trim( (string) file_get_contents( __DIR__ . '/d093/kaffarah-terms-box.html' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	return $out;
 }
@@ -217,13 +211,13 @@ function daan_kf_page_body() {
 /** Parts of the short body on product 6812 (same facts as /kaffarah/, no other causes). */
 function daan_kf_product_parts() {
 	return array(
-		'lead'  => 'Two full meals for each of 10 people in need, cooked fresh and delivered to their homes.',
+		'lead'  => 'You broke an oath and want to put it right. ₹2,400 gives two full meals to each of the same 10 people in need, cooked fresh and taken to their homes.',
 		'list'  => '<ul><li>One kaffarah = <b>10 needy people, 2 full meals each</b>: 20 meals of good-quality ' . ( function_exists( 'daan_kf_food' ) ? daan_kf_food() : 'chicken biryani' ) . '.</li>'
-			. '<li>Each person gets both meals. We never give 1 meal each to 20 people.</li>'
-			. '<li>Our set day is Sunday. Orders received up to Friday night go to the coming Sunday. Saturday orders go to the Sunday after. The payment must also be confirmed by Saturday night; otherwise the kaffarah goes to the Sunday after.</li></ul>',
+			. '<li>The same 10 people get both meals. We never give 1 meal each to 20 people. We hold your payment as an amanat and use it only for kaffarah meals.</li>'
+			. '<li>Our set day is Sunday. If you give your kaffarah by Friday 11:59 PM, the meals are given on the coming Sunday. If you give it on Saturday, the meals are given on the Sunday after. The payment must also be confirmed by Saturday night; otherwise the kaffarah goes to the Sunday after.</li></ul>',
 		'box'   => '<div class="small">1 kaffarah = 20 meals × ₹120</div><div class="price">₹2,400</div>' . do_shortcode( '[daan_kaffarah_donate_box]' )
 			. '<p class="small">Indian UPI only. You get a mail with the Sunday date, and another when your kaffarah has been given.</p>',
-		'links' => '<p><a href="' . esc_url( home_url( '/kaffarah/' ) ) . '">How kaffarah works</a> · <a href="' . esc_url( home_url( '/' . DAAN_KF_TERMS_SLUG . '/' ) ) . '">Kaffarah Terms</a></p>',
+		'links' => '<p><a href="' . esc_url( home_url( '/kaffarah/' ) ) . '">Why 10 people and 20 meals, with the Deoband fatwas</a> · <a href="' . esc_url( home_url( '/' . DAAN_KF_TERMS_SLUG . '/' ) ) . '">Kaffarah Terms</a></p>',
 	);
 }
 

@@ -23,7 +23,7 @@ function daan_kfd_fixed() {
 function daan_kfd_texts() {
 	return array(
 		'h1'   => 'Give Kaffarah',
-		'lead' => 'One kaffarah gives 2 full meals to each of 10 people in need. You can give by UPI from within India, and every confirmed donation gets a receipt by email.',
+		'lead' => 'One kaffarah gives 2 full meals to each of 10 people in need. You can give by UPI from within India, and every confirmed kaffarah gets a receipt by email.',
 	);
 }
 
@@ -37,7 +37,7 @@ function daan_kfd_sunday_html() {
 function daan_kfd_note_html() {
 	return '<div style="margin-bottom:24px;">'
 		. '<label for="donor-note" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Anything you want to tell us? (optional)</label>'
-		. '<textarea id="donor-note" rows="3" maxlength="300" placeholder="For example: a question, or a request about your order" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;resize:vertical;"></textarea></div>';
+		. '<textarea id="donor-note" rows="3" maxlength="300" placeholder="For example: a question, or a request about your kaffarah" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;resize:vertical;"></textarea></div>';
 }
 
 function daan_kfd_terms_label() {

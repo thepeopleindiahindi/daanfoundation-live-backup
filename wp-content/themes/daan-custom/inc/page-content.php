@@ -49,15 +49,17 @@ function daan_get_page_data( $slug ) {
 	$lihaf_season = function_exists( 'daan_winter_season_text' ) ? daan_winter_season_text() : '1 November to 15 February';
 	$lihaf_reopen = function_exists( 'daan_winter_reopens_line' ) ? daan_winter_reopens_line() : 'Winter Relief reopens on 1 November.';
 
+	$ck_button = function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ? 'Support the Kitchen' : 'Give Hot Meals (' . $meal . ' each)'; // E-1226-K
+
 	$pages = array(
 		'community-kitchen' => array(
 			'title'             => 'Community Kitchen',
-			'subtitle'          => 'Serving Free Meals With Dignity & Compassion',
+			'subtitle'          => 'A hot evening meal for anyone in need',
 			'hero_description'  => 'Since 2020, Daan Foundation has been operating its Community Kitchen continuously with one simple mission: to ensure that no needy person sleeps hungry.',
 			'gradient'          => 'from-orange-600 to-amber-600',
 			'image'             => '/images/hero-p-ck-serving.webp',
 			'image_alt'         => "Hot rice being served from the pot at Daan Foundation's Community Kitchen in Amroha, December 2026",
-			'button_text'       => 'Support the Kitchen',
+			'button_text'       => $ck_button,
 			'button_url'        => '#donate',
 			'default_cause'     => 'community-kitchen',
 			'sections'      => array(
@@ -70,9 +72,9 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'A Daily Mission Against Hunger',
 					'paragraphs' => array(
-						'Daan Foundation\'s Community Kitchen in Amroha is a daily mission to fight hunger. Every single evening, our dedicated team prepares and distributes freshly cooked meals, so that more people in need get a hot meal. What began as a small iftar distribution effort during Ramadan 2020 has blossomed into a regular feeding programme that serves 100–120 people every day outside Ramadan.',
+						'It began small, in 2020. Today our kitchen in Amroha gives a hot, freshly cooked meal to 100–120 people every day.',
 						$ck_long . ' Each meal is prepared with care and delivered with dignity. Our kitchen operates on the simple yet profound belief that access to food is a fundamental human right, and we are committed to upholding that right for every person who comes to us.',
-						'We serve all community members without any discrimination of caste, creed, religion, or background. Every person who walks through our doors is welcomed with respect and offered a warm, nutritious meal. Our commitment to inclusive service has made the Community Kitchen a trusted and beloved institution in the communities we serve.'
+						'We serve all community members without any discrimination of caste, creed, religion, or background. Every person who walks through our doors is welcomed with respect and offered a warm, nutritious meal. Anyone who comes in need is served, whatever their caste, religion or background.'
 					)
 				),
 				array(
@@ -89,7 +91,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Hunger Is a Daily Struggle',
 					'paragraphs' => array(
-						'For many people, hunger is not a temporary inconvenience but a daily struggle that affects every aspect of life. The inability to afford even one square meal forces families to make impossible choices between food, medicine, and education for their children. This harsh reality is what drives our Community Kitchen to operate with unwavering dedication every single day.',
+						'When a day\'s wages are small, dinner is often the first thing to go. A free hot meal means that money can go to medicine, rent or a child\'s school. That is why we cook every day.',
 						'A hot meal in the evening means one less worry for a family. By providing free meals, we are not just filling empty stomachs — we are restoring dignity, enabling productivity, and creating a foundation upon which people can begin to rebuild their lives.'
 					)
 				),
@@ -164,8 +166,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'A Vision for the Future',
 					'paragraphs' => array(
-						'Our aim is to keep our Community Kitchen in Amroha running every single day, and to feed many more people on special days and occasions, when the need is greatest.',
-						'With your support, we can scale our operations, improve our infrastructure, and reach even more vulnerable communities. Every contribution, no matter how small, brings us one step closer to a hunger-free India where no one is left behind.'
+						'Our aim is simple: keep this kitchen in Amroha cooking every day. ' . $meal . ' is one more person\'s dinner.'
 					)
 				),
 				array(
@@ -187,7 +188,7 @@ function daan_get_page_data( $slug ) {
 					'type'        => 'cta',
 					'heading'     => 'Join This Mission of Humanity',
 					'description' => 'Your contribution of just ₹60 can provide a nutritious meal to someone in need. Together, we can help more people get a warm meal.',
-					'button_text' => 'Support the Kitchen',
+					'button_text' => $ck_button,
 					'button_url'  => '/donate/?cause=community-kitchen',
 				),
 			),

@@ -365,9 +365,9 @@ function daan_kf_done_message( $order, $given ) {
 	$d     = DateTimeImmutable::createFromFormat( 'Y-m-d', $given, daan_kf_tz() );
 	$date  = $d ? $d->format( 'j F Y' ) : $given;
 	$today = $given === daan_kf_today();
-	$hi    = 'Assalamu alaikum. Aapka kaffarah (order #' . $order->get_order_number() . ') ' . ( $today ? 'aaj ' : '' ) . daan_kf_weekday_hi( $given ) . ' ' . $date . ' ko ada kar diya gaya: '
+	$hi    = 'Assalamu alaikum. Aapka kaffarah (reference number ' . $order->get_order_number() . ') ' . ( $today ? 'aaj ' : '' ) . daan_kf_weekday_hi( $given ) . ' ' . $date . ' ko ada kar diya gaya: '
 		. ( $n * DAAN_KF_PEOPLE ) . ' zaroorat-mand logon ko 2-2 waqt ka khana (' . ( $n * DAAN_KF_MEALS ) . ' diet, ' . daan_kf_food() . ') diya gaya. Allah qubool farmaye.';
-	$en    = 'Your kaffarah (donation #' . $order->get_order_number() . ') was given on ' . ( $d ? $d->format( 'l' ) : '' ) . ', ' . $date . ': '
+	$en    = 'Your kaffarah (reference number ' . $order->get_order_number() . ') was given on ' . ( $d ? $d->format( 'l' ) : '' ) . ', ' . $date . ': '
 		. ( $n * DAAN_KF_PEOPLE ) . ' people in need each received 2 full meals (' . ( $n * DAAN_KF_MEALS ) . ' meals, ' . daan_kf_food() . '). May Allah accept it.';
 	return array( 'Aapka kaffarah ada ho gaya / Your kaffarah has been given (#' . $order->get_order_number() . ')', array( $hi, $en ) );
 }

@@ -55,11 +55,16 @@ get_header();
 	<div style="position:relative;max-width:1280px;margin:0 auto;padding:48px 16px;">
 		<div style="max-width:768px;">
 			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;"><?php echo esc_html( $kf ? $kf_t['h1'] : 'Make a Donation' ); ?></h1>
-			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;"><?php echo esc_html( $kf ? $kf_t['lead'] : 'Thank you for thinking of someone in need. You can give by UPI from within India, and every confirmed donation gets a receipt by email.' ); ?></p>
+			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;"><?php echo esc_html( $kf ? $kf_t['lead'] : 'Thank you for thinking of someone in need. Your gift could be a hot meal, a family\'s ration or a warm blanket. Choose below and give by UPI from within India.' ); ?></p>
 		</div>
 	</div>
 </section>
 
+
+<?php if ( ! $kf ) : ?>
+<!-- E-1226-K: trust line -->
+<div style="background:#FFF7ED;border-bottom:1px solid #FED7AA;padding:10px 16px;text-align:center;"><?php echo daan_k_trust_html( DAAN_K_TRUST, 'margin:0;color:#7C2D12;font-weight:600;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+<?php endif; ?>
 
 <!-- Step Progress Bar -->
 <div style="max-width:800px;margin:0 auto;padding:40px 16px 0;">
@@ -133,9 +138,11 @@ get_header();
 				<p id="donate-rk-note" style="display:none;margin:10px 0 0;font-size:0.9375rem;"><a href="/product/ration-kit-donation/#ration-kit-note" style="color:#9A3412;font-weight:600;text-decoration:underline;">About this Ration Kit</a></p>
 			</div>
 
+			<p id="donate-does" aria-live="polite" style="display:none;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#FFF7ED;color:#7C2D12;font-weight:600;font-size:0.9375rem;line-height:1.5;text-align:center;"></p>
 			<?php echo $kf ? daan_kfd_sunday_html() : ( function_exists( 'daan_p8_impact_html' ) ? daan_p8_impact_html() : '' ); // Phase 8 step 1; D-093t. phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<?php if ( ! $kf ) : // E-1226-K ?><p style="margin:0 0 14px;color:#475569;font-size:0.875rem;line-height:1.6;text-align:center;">Since 2020 our Community Kitchen has fed 100–120 people every day. Your gift is used only for the cause you choose.</p><?php endif; ?>
 			<button type="button" onclick="goToStep(2)" style="width:100%;border-radius:12px;background:#C2410C;color:#fff;padding:16px 0;font-size:1.125rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s;">
-				Continue — <span id="step1-amount-display">₹<?php echo number_format($preset_amount); ?></span>
+				Continue with <span id="step1-amount-display">₹<?php echo number_format($preset_amount); ?></span>
 			</button>
 			<p style="margin:12px 0 0;text-align:center;font-size:0.875rem;color:#475569;">We accept donations only from within India (UPI).</p>
 		</div>
@@ -231,7 +238,7 @@ get_header();
 			</div>
 
 			<?php echo $kf ? daan_kfd_note_html() : ''; // D-093t. phpcs:ignore WordPress.Security.EscapeOutput ?>
-			<p class="daan-dpdp-note" style="margin:0 0 12px;font-size:0.8125rem;color:#475569;line-height:1.5;">We use your details only for your donation receipt and updates. See our <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" style="color:#C2410C;text-decoration:underline;">Privacy Policy</a>.</p>
+			<p class="daan-dpdp-note" style="margin:0 0 12px;font-size:0.8125rem;color:#475569;line-height:1.5;">We use your details only for your <?php echo $kf ? 'kaffarah' : 'donation'; ?> receipt and updates. See our <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" style="color:#C2410C;text-decoration:underline;">Privacy Policy</a>.</p>
 			<div style="display:flex;gap:12px;">
 				<button type="button" onclick="goToStep(1)" style="flex:1;border-radius:12px;border:2px solid #E2E8F0;background:#fff;color:#475569;padding:14px 0;font-size:1rem;font-weight:600;cursor:pointer;transition:border-color 0.2s;">Back</button>
 				<button type="button" onclick="validateAndGoToStep3()" style="flex:3;border-radius:12px;background:#C2410C;color:#fff;padding:14px 0;font-size:1.125rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s;">Continue</button>
@@ -242,7 +249,7 @@ get_header();
 	<!-- STEP 3: Payment -->
 	<div id="step-3" style="display:none;">
 		<div style="background:#fff;border-radius:16px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);padding:32px;">
-			<h3 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 24px;">Confirm Your Donation</h3>
+			<h3 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 24px;">Confirm Your <?php echo $kf ? 'Kaffarah' : 'Donation'; ?></h3>
 
 			<div style="background:#F8FAFC;border-radius:12px;padding:16px;margin-bottom:24px;">
 				<div style="display:flex;justify-content:space-between;margin-bottom:8px;">
@@ -272,7 +279,7 @@ get_header();
 
 			<div id="payment-upi-details" style="margin-bottom:24px;">
 				<?php if ( function_exists( 'upq_box_html' ) && '' !== trim( (string) upq_value( 'qr_url' ) ) ) : ?>
-					<?php echo upq_box_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- UPI QR plugin box (handover look). ?>
+					<?php echo $kf ? daan_kf_words( upq_box_html() ) : upq_box_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- UPI QR plugin box (handover look). ?>
 				<?php else : ?>
 				<div class="upi-card upi-card--light" style="text-align:center;">
 					<h4 class="upi-card-title">Pay with UPI</h4>
@@ -291,15 +298,15 @@ get_header();
 			<p id="donate-terms-error" role="alert" style="display:none;font-size:0.875rem;color:#B91C1C;margin:-8px 0 16px;"></p>
 
 			<button type="button" id="confirm-btn" onclick="confirmDonation()" style="width:100%;border-radius:12px;background:#C2410C;color:#fff;padding:16px 0;font-size:1.125rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s;margin-bottom:16px;">
-				Confirm Donation
+				<?php echo $kf ? 'Confirm My Kaffarah' : 'Confirm My Donation of ₹' . esc_html( number_format( $preset_amount ) ); ?>
 			</button>
 
 			<div id="donation-processing" style="display:none;text-align:center;padding:16px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;margin-bottom:24px;">
-				<p style="font-size:0.9375rem;color:#0369A1;margin:0;">Preparing your donation...</p>
+				<p style="font-size:0.9375rem;color:#0369A1;margin:0;">Preparing your <?php echo $kf ? 'kaffarah' : 'donation'; ?>...</p>
 			</div>
 
 			<div style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:12px 16px;margin-bottom:24px;">
-				<p style="font-size:0.8125rem;color:#0369A1;margin:0;text-align:center;">&#x1f512; 256-bit encryption &mdash; your information is secure</p>
+				<p style="font-size:0.875rem;line-height:1.6;color:#075985;margin:0;"><strong>What happens next:</strong> <?php echo $kf ? 'our team checks your payment and emails your receipt. We also mail you when your kaffarah has been given.' : 'our team checks your payment and emails your receipt. For most donations, we also mail you when your gift is put to use.'; ?></p>
 			</div>
 
 			<button type="button" onclick="goToStep(2)" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;background:#fff;color:#475569;padding:14px 0;font-size:1rem;font-weight:600;cursor:pointer;transition:border-color 0.2s;">Back</button>
@@ -337,7 +344,21 @@ get_header();
 	function inr(n) { return '₹' + n.toLocaleString('en-IN'); }
 	function fixedNow() { return Object.prototype.hasOwnProperty.call(FIXED, causeText) ? FIXED[causeText] : null; }
 	function maxQty(f) { return f.max ? f.max : Math.max(1, Math.floor(maxDonationAll / f.unit)); }
+	var KF = <?php echo $kf ? 'true' : 'false'; ?>;
+	var DOES = <?php echo wp_json_encode( $kf ? new stdClass() : daan_k_does_map(), JSON_HEX_TAG | JSON_HEX_APOS ); ?>; // E-1226-K: what this amount gives
+	function confirmLabel() { return KF ? 'Confirm My Kaffarah' : 'Confirm My Donation of ' + inr(selectedAmount > 0 ? selectedAmount : 0); }
+	function showDoes() {
+		var btn = document.getElementById('confirm-btn');
+		if (btn && !btn.disabled) btn.textContent = confirmLabel();
+		var el = document.getElementById('donate-does'), d = fixedNow() && Object.prototype.hasOwnProperty.call(DOES, causeText) ? DOES[causeText] : null;
+		if (!el) return;
+		el.textContent = d && qty > 0 ? d[qty === 1 ? 0 : 1].replace('{a}', inr(selectedAmount)).replace('{n}', qty.toLocaleString('en-IN')) : '';
+		el.style.display = el.textContent ? 'block' : 'none';
+		var im = document.querySelector('#step-1 .daan-impact');
+		if (im) im.style.display = el.textContent ? 'none' : '';
+	}
 	function showTotal() {
+		showDoes();
 		var f = fixedNow();
 		document.getElementById('step1-amount-display').textContent = inr(selectedAmount > 0 ? selectedAmount : 0);
 		document.getElementById('summary-amount').textContent = f
@@ -376,7 +397,7 @@ get_header();
 		selectedAmount = amt; freeAmount = amt;
 		document.getElementById('custom-donate-amount').value = '';
 		document.getElementById('step1-amount-display').textContent = '\u20b9' + amt.toLocaleString('en-IN');
-		document.getElementById('summary-amount').textContent = '\u20b9' + amt.toLocaleString('en-IN');
+		document.getElementById('summary-amount').textContent = '\u20b9' + amt.toLocaleString('en-IN'); showDoes();
 	};
 
 	window.customDonateAmount = function(input) {
@@ -386,7 +407,7 @@ get_header();
 		var val = parseInt(input.value) || 0;
 		selectedAmount = val; freeAmount = val;
 		document.getElementById('step1-amount-display').textContent = '\u20b9' + (val > 0 ? val.toLocaleString('en-IN') : '0');
-		document.getElementById('summary-amount').textContent = '\u20b9' + (val > 0 ? val.toLocaleString('en-IN') : '0');
+		document.getElementById('summary-amount').textContent = '\u20b9' + (val > 0 ? val.toLocaleString('en-IN') : '0'); showDoes();
 	};
 
 	window.selectCause = function(radio) {
@@ -497,7 +518,7 @@ get_header();
 		formData.append('cause', causeText);
 		var fxc = fixedNow();
 		if (fxc) {
-			if (qty < 1 || qty > maxQty(fxc)) { alert('Please choose between 1 and ' + maxQty(fxc) + ' ' + fxc.many + '.'); processing.style.display = 'none'; btn.disabled = false; btn.textContent = 'Confirm Donation'; return; }
+			if (qty < 1 || qty > maxQty(fxc)) { alert('Please choose between 1 and ' + maxQty(fxc) + ' ' + fxc.many + '.'); processing.style.display = 'none'; btn.disabled = false; btn.textContent = confirmLabel(); return; }
 			formData.append('qty', qty);
 		}
 		var noteBox = document.getElementById('donor-note');
@@ -537,14 +558,14 @@ get_header();
 				alert(data.data && data.data.message ? data.data.message : 'Failed to place donation. Please try again.');
 				processing.style.display = 'none';
 				btn.disabled = false;
-				btn.textContent = 'Confirm Donation';
+				btn.textContent = confirmLabel();
 			}
 		})
 		.catch(function(err) {
-			alert('We could not confirm your donation because of a network problem. No money has been taken. Please check your connection and press Confirm Donation again.');
+			alert('We could not confirm your ' + (KF ? 'kaffarah' : 'donation') + ' because of a network problem. No money has been taken. Please check your connection and press the button again.');
 			processing.style.display = 'none';
 			btn.disabled = false;
-			btn.textContent = 'Confirm Donation';
+			btn.textContent = confirmLabel();
 		});
 	};
 

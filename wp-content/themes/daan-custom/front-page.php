@@ -126,7 +126,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
     <div class="container" style="display:flex;justify-content:center;">
         <div class="donation-widget" data-daan-donate>
             <h2>Make a Donation</h2>
-            <p class="widget-sub">Your kindness, big or small, helps someone today</p>
+            <p class="widget-sub">Who would you like to help today?</p>
 
             <div data-daan-free>
             <div class="amount-grid">
@@ -148,22 +148,15 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             <div class="cause-select">
                 <label for="donate-cause">Select a Cause</label>
                 <select id="donate-cause">
+                    <option value="" selected>Choose a cause</option>
                     <?php echo daan_widget_cause_options(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                 </select>
             </div>
 
-            <?php echo function_exists( 'daan_p8_impact_html' ) ? daan_p8_impact_html() : ''; // Phase 8 step 1 ?>
-            <button type="button" class="donate-now-btn" onclick="daanWidgetGo(this)">Donate Now</button>
+            <p class="daan-impact" style="margin:0 0 14px;font-size:.8125rem;line-height:1.5;color:#475569;text-align:center;"><?php echo esc_html( daan_k_impact_text() ); // E-1226-K ?></p>
+            <button type="button" class="donate-now-btn" onclick="daanWidgetGo(this)">Continue to Donate</button>
 
-            <div class="trust-indicators">
-                <span class="trust-item">
-                    <svg fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
-                    </svg>
-                    Secure
-                </span>
-                <span class="trust-item">Registered Trust · NGO Darpan</span>
-            </div>
+            <?php echo daan_k_trust_html( 'Registered Trust · NGO Darpan UP/2024/0462835 · Receipt by email · Since 2020, 100–120 people fed every day. Your gift is used only for the cause you choose.', 'text-align:center;margin-top:14px;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         </div>
     </div>
 </section>

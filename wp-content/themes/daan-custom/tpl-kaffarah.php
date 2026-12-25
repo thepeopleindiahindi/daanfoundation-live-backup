@@ -44,9 +44,6 @@ if ( daan_kf_look_v2() ) :
 	.kf-card .btn{display:block;width:100%;background:#C2410C;color:#fff;border:none;border-radius:12px;padding:16px 0;font-weight:700;font-size:1.125rem;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s}
 	.kf-card .btn:hover{background:#9A3412}
 	#kf-donate,#donate{scroll-margin-top:96px}
-	.kf2 .kf-hindi{font-family:'Open Sans','Noto Sans Devanagari','Nirmala UI','Mangal',sans-serif;line-height:1.8}
-	.kf2 .kf-hindi-btn{display:inline-block;background:#C2410C;color:#fff;border-radius:12px;padding:14px 22px;font-weight:700;font-size:1.0625rem;text-decoration:none;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s}
-	.kf2 .kf-hindi-btn:hover{background:#9A3412;color:#fff}
 	@media(max-width:700px){.kf2 .steps{grid-template-columns:1fr 1fr}}
 	/* E-1226-F (D-093o): donate card first on mobile; no card inside a card on mobile. */
 	@media(max-width:1023px){.kf2 .kf-top{display:flex;flex-direction:column}.kf2 .kf-top>aside{order:-1;margin-top:0;margin-bottom:2rem}}
@@ -66,7 +63,7 @@ if ( daan_kf_look_v2() ) :
 		foreach ( $p['sections'] as $sec ) {
 			$main .= '<section class="kf-sec">' . $sec . '</section>';
 		}
-		$aside = $p['box'];
+		$aside = $p['box'] . daan_k_trust_html( DAAN_K_TRUST_KF, 'text-align:center;' ); // E-1226-K
 	} elseif ( 'product' === $daan_kf_view ) {
 		$p = daan_kf_product_parts();
 		get_template_part( 'template-parts/hero-banner', null, array(
@@ -77,7 +74,7 @@ if ( daan_kf_look_v2() ) :
 			'button_url'  => function_exists( 'daan_kf_own_form_on' ) && daan_kf_own_form_on() ? daan_kf_donate_url( 1 ) : '#donate', // D-093t
 		) );
 		$main  = '<section class="kf-sec">' . $p['list'] . $p['links'] . '</section>';
-		$aside = $p['box'];
+		$aside = $p['box'] . daan_k_trust_html( DAAN_K_TRUST_KF, 'text-align:center;' ); // E-1226-K
 	} else { // kaffarah article
 		the_post();
 		$p     = daan_kf_product_parts();

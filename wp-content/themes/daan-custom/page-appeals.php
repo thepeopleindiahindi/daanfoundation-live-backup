@@ -22,9 +22,12 @@ get_header();
 <section style="background:linear-gradient(135deg,#EA580C,#F97316);padding:48px 16px;text-align:center;">
 	<div style="max-width:768px;margin:0 auto;">
 		<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Current Appeals</h1>
-		<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0;">Your donations provide food and warmth to people in need.</p>
+		<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);margin:0;">A hot meal, a full kitchen, a warm night. Choose what you would like to give someone today.</p>
 	</div>
 </section>
+
+<!-- E-1226-K: trust line -->
+<div style="background:#FFF7ED;border-bottom:1px solid #FED7AA;padding:10px 16px;text-align:center;"><?php echo daan_k_trust_html( DAAN_K_TRUST, 'margin:0;color:#7C2D12;font-weight:600;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 
 <!-- Current Emergency Appeals -->
 <div style="max-width:1280px;margin:0 auto;padding:48px 16px;">
@@ -47,7 +50,7 @@ get_header();
 				'srcset' => daan_hero_srcset( '/images/hero-p-lihaf-standee.webp' ),
 				'alt'    => 'Lihaf distribution by Daan Foundation in Amroha, December 2026 — Winter Relief standee',
 				'urgent' => true,
-				'desc'   => 'A warm blanket for a person in need this winter, or a cotton lihaf for harsh cold.',
+				'desc'   => 'For someone who feels the cold most after dark: a warm blanket, or a thick cotton lihaf made in Amroha.',
 				'price'  => $daan_winter_on ? 'Blanket ' . daan_menu_price( 'daan_blanket_price', 450 ) . ' · Lihaf ' . daan_menu_price( 'daan_lihaf_price', 1000 ) : '',
 				'href'   => '/winter-appeal/',
 				'button' => 'Donate a Blanket or Lihaf',
@@ -59,7 +62,7 @@ get_header();
 				'srcset' => daan_hero_srcset( '/images/hero-p-ration-warehouse-crop.webp' ),
 				'alt'    => daan_ration_photo()['alt'],
 				'urgent' => true,
-				'desc'   => $daan_rk ? $daan_rk['text'] : '',
+				'desc'   => 'Aata, chawal, five dals, oil, spices and more: ' . ( function_exists( 'daan_kit_groups' ) ? (int) daan_kit_groups()['count'] : 18 ) . ' essentials for one family to cook at home. About 20 kg; weight may be up to 2% more or less (±2%).',
 				'price'  => $daan_rk ? $daan_rk['price'] : '',
 				'href'   => '/product/ration-kit-donation/',
 				'button' => 'Donate Ration Kit',
@@ -69,9 +72,10 @@ get_header();
 			array(
 				'active' => true,
 				'title'  => 'Community Kitchen Daily Meals',
-				'desc'   => 'Every day, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need.',
+				'desc'   => daan_menu_price( 'daan_meal_price', 60 ) . ' gives someone in Amroha a hot dinner. We serve 100–120 people every day.',
 				'price'  => daan_menu_price( 'daan_meal_price', 60 ) . ' per meal',
 				'href'   => '/product/community-kitchen/',
+				'button' => 'Give Hot Meals',
 				'image'  => '/images/hero-p-ck-serving-640.webp', // owner, 2026-12-18
 				'srcset' => function_exists( 'daan_hero_srcset' ) ? daan_hero_srcset( '/images/hero-p-ck-serving.webp' ) : '',
 				'alt'    => 'Hot rice being served from the pot at Daan Foundation\'s Community Kitchen in Amroha, December 2026',
@@ -167,6 +171,9 @@ get_header();
 		</div>
 	</div>
 </section>
+
+<!-- E-1226-K: what the donor gets back -->
+<p style="max-width:768px;margin:0 auto;padding:40px 16px 0;text-align:center;color:#334155;line-height:1.7;"><strong>What you get back:</strong> a receipt by email with our PAN and, for most donations, a short mail when your gift is put to use. Your gift is used only for the cause you choose.</p>
 
 <!-- CTA -->
 <section style="padding:48px 16px;">
