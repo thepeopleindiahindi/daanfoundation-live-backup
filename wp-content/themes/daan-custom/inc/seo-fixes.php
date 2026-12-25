@@ -751,7 +751,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 			break;
 		case 'post:kaffara-missed-ramadan-fast':
 			$data['faqPage'] = daan_seo27_faq( $url, array(
-				array( 'What is kaffara in Islam for a missed fast?', "It\u{2019}s the compensation required for deliberately breaking a Ramadan fast without a valid excuse \u{2014} fasting 60 consecutive days, or, only if a person cannot fast, feeding 60 poor people two full meals each at two separate times of the day." ),
+				array( 'What is kaffara in Islam for a missed fast?', "It\u{2019}s the compensation required for deliberately breaking a Ramadan fast without a valid excuse \u{2014} fasting 60 consecutive days, or, only if a person cannot fast, feeding 60 poor people two full meals each, feeding them two times, each time until they are full." ),
 				array( 'Is kaffara the same as fidyah?', 'No. Fidyah is for people with a lasting reason for not fasting (like chronic illness), equal to sadaqat-ul-fitr (about 1.75 kg of wheat or its price) per missed fast. Kaffara is for deliberately breaking a fast without excuse.' ),
 				array( 'Kya abhi Daan Foundation ke zariye roze ka kaffara de sakte hain?', 'Nahi. Daan Foundation roze ke kaffare aur fidya ki donation nahi leta. Qasam (oath) ka kaffarah hum alag se dete hain: daanfoundation.in/kaffarah/' ),
 			) );

@@ -497,7 +497,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Kaffarah for Breaking a Ramadan Fast',
 					'paragraphs' => array(
-						'If a person deliberately breaks a Ramadan fast without a valid reason, the kaffarah is fasting 60 consecutive days. Only if a person is unable to fast continuously, the kaffarah is feeding 60 poor and needy people two full meals each, at two separate times of the day.',
+						'If a person deliberately breaks a Ramadan fast without a valid reason, the kaffarah is fasting 60 consecutive days. Only if a person is unable to fast continuously, the kaffarah is feeding 60 poor and needy people two full meals each, feeding them two times, each time until they are full.',
 						'The basis is the hadith of the man who came to the Prophet ﷺ after breaking his fast in Ramadan, and was told of the kaffarah in this order (Sahih al-Bukhari 1936).',
 						'A fast that is missed or broken for a valid reason, such as illness, travel or pregnancy, does not need kaffarah. It only needs to be made up later (qaza).',
 					),
@@ -521,7 +521,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Kaffarah: Aapke Sawaal (FAQ)',
 					'items'   => array(
 						array( 'q' => 'Qasam ka kaffara kya hai?', 'a' => 'Feeding ten needy people two full meals each, feeding them two times until they are full (both meals may be given together), or clothing ten needy people; whoever cannot do either fasts three days (Qur\'an 5:89).' ),
-						array( 'q' => 'Roza todne ka kaffara kya hai?', 'a' => 'Fasting 60 consecutive days. Only if a person is unable to fast continuously: feeding 60 poor and needy people two full meals each at two separate times of the day (Sahih al-Bukhari 1936).' ),
+						array( 'q' => 'Roza todne ka kaffara kya hai?', 'a' => 'Fasting 60 consecutive days. Only if a person is unable to fast continuously: feeding 60 poor and needy people two full meals each, feeding them two times, each time until they are full (Sahih al-Bukhari 1936).' ),
 						array( 'q' => 'Kya ek waqt ka khana kaffara ke liye kaafi hai?', 'a' => 'Nahi. Har insaan ko do baar pet bhar khana chahiye; dono khane ek saath bhi diye ja sakte hain.' ),
 						array( 'q' => 'Kaffara aur fidya me kya farq hai?', 'a' => 'Kaffarah is for deliberately breaking a fast or an oath. Fidya is for a person who cannot fast at all because of old age or a lasting illness.' ),
 					),
