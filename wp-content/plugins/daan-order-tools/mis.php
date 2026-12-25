@@ -224,9 +224,14 @@ function daan_mis_html( $ym, $st, $prev ) {
 }
 
 function daan_mis_tg_text( $ym, $st ) {
+	// D-095b: one notice after the mail was really sent. Counts only; no names, phones or e-mails.
 	$k = $st['kf'];
 	$m = ( new DateTimeImmutable( $ym . '-01', daan_mis_tz() ) )->format( 'M Y' );
-	return $m . ' closing: ' . (int) $st['count'] . ' paid donations, ' . daan_mis_rs( $st['total'] ) . '. Kaffarah: ' . (int) $k['orders'] . ' order / ' . (int) $k['n'] . ' kaffarah (' . (int) ( $k['n'] * 10 ) . ' log, ' . (int) ( $k['n'] * 20 ) . ' diet). On-hold/unpaid ' . (int) $st['side']['hold'] . ', cancelled ' . (int) $st['side']['cancelled'] . '. Full list e-mail me.';
+	return '📊 MIS sent: ' . $m . ' closing, Foundation Gmail me dekhein. ' . (int) $st['count'] . ' donations, ' . daan_mis_rs( $st['total'] ) . '. Kaffarah: ' . (int) $k['orders'] . ' order / ' . (int) $k['n'] . ' kaffarah. On-hold/unpaid ' . (int) $st['side']['hold'] . ', cancelled ' . (int) $st['side']['cancelled'] . '.';
+}
+
+function daan_mis_tg_fail_text( $ym ) {
+	return '⚠️ MIS mail NOT sent (' . ( new DateTimeImmutable( $ym . '-01', daan_mis_tz() ) )->format( 'M Y' ) . '), dobara koshish har ghante.';
 }
 
 /**
@@ -252,15 +257,12 @@ function daan_mis_run( $ym, $manual = false ) {
 	add_action( 'phpmailer_init', $attach_hook, 50 );
 	$sent = wp_mail( DAAN_OT_ALERT_TO, $subject, $html, array( 'Content-Type: text/html; charset=UTF-8' ) );
 	remove_action( 'phpmailer_init', $attach_hook, 50 );
-	if ( ! $manual ) {
-		if ( $sent ) {
-			update_option( DAAN_MIS_LAST, $ym, false );
-			if ( function_exists( 'daan_al_say' ) ) {
-				daan_al_say( '📊 ' . esc_html( $tg ) );
-			}
-		} elseif ( function_exists( 'daan_al_say' ) ) {
-			daan_al_say( esc_html( 'Monthly closing ' . daan_mis_month_label( $ym ) . ': e-mail failed, trying again every hour today.' ) );
-		}
+	if ( $sent && ! $manual ) {
+		update_option( DAAN_MIS_LAST, $ym, false );
+	}
+	// D-095b: notice only after a successful wp_mail (scheduled or manual re-send); failure notice otherwise.
+	if ( function_exists( 'daan_al_say' ) ) {
+		daan_al_say( esc_html( $sent ? $tg : daan_mis_tg_fail_text( $ym ) ) );
 	}
 	return array( 'sent' => $sent, 'subject' => $subject, 'html' => $html, 'csv' => $csv, 'tg' => $tg, 'stats' => $st );
 }
