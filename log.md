@@ -1623,3 +1623,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - SSH 25 Dec 12:10: .env now has SSH_HOST=srv1493.main-hosting.eu (set by thinking window); the Qurbani Easy window reports a login with the new password, but from this window a password login to srv1493 and to 93.127.208.39 still says 'Authentication failed' (password field is 10 plain chars, saved 12:04). Pending: find out how the other window connected.
 - SSH WORKING again 25 Dec (host srv1493.main-hosting.eu, new password in qubanueasy/.env): whoami u772581407, ~/backups-daan present, WP 7.2, home https://daanfoundation.in. D-092 (E-1224-A) and E-1225-A can now run in the execution window.
 - Check 25 Dec: daanfoundation.in DNS still points to the old IP 91.108.107.19, but a test file written on the new server (srv1493) was served by the live site → the old IP already forwards to the new server; work over SSH changes the real live site. The test file was deleted.
+
+## 2026-12-25 (window: thinking) — E-1225-B consolidated prompt
+- Done: SSH works on the new server (srv1493.main-hosting.eu). All work blocked since 24 Dec put into one execution prompt: docs/drafts/E-1225-B-after-ssh.md (Part 1 post-move checks: md5, hPanel cron, mail, backups, SSL, alerts; Part 2 E-1224-A D-092 deploy; Part 3 E-1225-A D-093 with 20 articles imported as drafts only; Part 4 reminders: plugin delete 30 Dec).
+- Open / next: owner pastes E-1225-B into the execution window.
