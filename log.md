@@ -1902,3 +1902,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: haan for the new design.
 - Risks / notes: after a change in content-type.css run scripts/make-content-type-v2.py. In Ramadan the home hides the kitchen card and shows the Iftar card by the dates in the settings.
 - Thinking 25 Dec: reviewed E-1226-Q preview (screens 1366/375) + Terms 22/23/29/40D live (141e558); recommended haan for design ON. Open: 2nd ration photo, 'Health (Starting soon)' on /about/ + /appeals/, footer brand line 'AMROHA, UTTAR PRADESH' (D-103).
+
+## 2026-12-25 (window: execution) — E-1226-Q new design LIVE (owner haan)
+- Done: option daan_design_v2=yes, LiteSpeed purged. New home (7 sections), fixes A-D, E1-E7 for everyone.
+- Verified on plain URLs: 176 pages 200; title/meta/canonical/robots same as before; 14 main pages at 1366 and 375 = new design, no overflow, no broken image; home 5,201 px (1366) and 6,977 px (375). 1 kit = Rs 1,586, cart emptied; kaffarah test 48/48; guard 1 (draft 7997). Desk: score 9/10, checklist donation-page + button-colour-layout + photo-video.
+- Rollback: docs/drafts/ROLLBACK-DESIGN-V2.md, step 1 (tested before go-live).
+- Risks / notes: 16 published articles got one new sentence with a link at 23:44:12 IST on 25 Dec. Not from this window and not from the design switch; owner told.
+- Open: second ration photo; "Health (Starting soon)" on /about/ and /appeals/; footer brand line "Amroha, Uttar Pradesh".
