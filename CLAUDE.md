@@ -20,6 +20,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 > **Kitchen and Ramadan (owner, 2026-12-25, PERMANENT, D-101):** never link the Community Kitchen to Ramadan ("outside Ramadan", "closed in Ramadan"). Write "every day". In Ramadan the owner marks it "not accepted" by hand.
 
+> **Fresh "Last updated" dates (owner, 2026-12-25, PERMANENT, D-102):** in every working session, on each page you check or change, a visible "Last updated" date (and schema dateModified) older than 1 month is set to today. Only pages really checked/changed that session; never change "Published on" dates.
+
 ## What this repo is
 
 The website for Daan Foundation (daanfoundation.in), an India-based nonprofit. It is currently **three overlapping things in one tree**, at different stages of a migration:

@@ -1855,3 +1855,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1226n and d:\claude\daan-backups\e1226n-2026-12-25 (sha256 same).
 - Open: Terms 22/23/29/40D NOT live, old | new in docs/drafts/E-1226-N-terms-old-new.md, waits for owner haan. "for weeks" claims in 9 articles listed, not changed. Wide gap on mobile in Terms 42.3 heading line and 1. Introduction (long words), reported.
 - Thinking 25 Dec: D-098c donor-path pages review, prompt E-1226-P (stop at preview).
+- Thinking 25 Dec: D-102 PERMANENT fresh Last-updated dates on pages checked/changed; CLAUDE.md + E-1226-P.

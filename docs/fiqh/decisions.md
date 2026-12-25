@@ -559,3 +559,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-093w LIVE (execution, 2026-12-25, E-1226-O): CSS in e1226f.css (end of file).
 - D-101c NOT LIVE: old | new in docs/drafts/E-1226-N-terms-old-new.md, waits for the owner's haan.
 - D-098c (owner, 2026-12-25): all donor-path pages (home sections, header/footer/menus, every page linked from them; menu-linked articles first screen only) get the full desk + Convincing review and v2 drafts. Prompt E-1226-P.
+
+### D-102 (owner, 2026-12-25, PERMANENT): keep "Last updated" dates fresh
+- Whenever a window works on the site, any visible "Last updated / Updated on" date (and the matching schema dateModified) that is more than 1 month old, on a page we check or change in that session, is set to the current date, so donors see a site that is kept up to date. Honest use: only on pages actually checked/changed in that session (a real review counts); never on a page nobody looked at; publish dates ("Published on") are never changed.
