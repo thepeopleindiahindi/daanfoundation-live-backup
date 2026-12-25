@@ -525,3 +525,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-097 (owner, 2026-12-25): ration kit ₹1,586, oil 2 L, 20 kg, weight ±2%
 - Kit price ₹1,536 -> ₹1,586; refined oil 2 pouches = 2 L; total about 20 kg; terms: weight may vary by up to 2% (was 10%), "we make every effort to make sure the weight is never less". New orders only; old post text listed for the owner, not changed (D-082). Prompt E-1226-J.
+- D-097a (owner, same day): D-082 lifted for this: all published SEO articles/pages/products with the old kit facts (₹1,536, 18 kg, oil 1 L, 10%) are updated too, including a title/meta only where it holds that number.
