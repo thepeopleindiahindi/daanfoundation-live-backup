@@ -46,3 +46,13 @@ Report: what was done, live links, checks, "Desk: score X/10, checklist Y".
 - The order status becomes Completed, with an order note giving the date.
 - Desk check of the text before going live (QUICK-CHECK).
 - Test: mail-block on. Use 2 test orders: one placed before the cut-off (gets the message on Sunday) and one placed on Saturday (gets it the Sunday after). Also test that nothing goes out when the button is not pressed.
+
+## Step O (owner, 2026-12-25, D-093c): Saturday-morning kaffarah count on Telegram
+- In the existing ~9 AM Telegram morning message, on SATURDAY only, add one block for tomorrow's Sunday batch:
+  "Kal Itwar {date} kaffarah: {k} order paid ({n} kaffarah) = {n×10} log, {n×20} diet (chicken biryani). Payment baaki: {p} order."
+  k = orders in this batch whose payment is confirmed. n = the sum of their quantities. p = orders in the batch that are still unpaid.
+- Batch: orders from the last cut-off up to Friday 23:59 IST (same rule as D-093, Q5).
+- Saturday ~10 PM IST: one short "final count" line, because payments can still be confirmed during Saturday. Only send it if the number changed since the morning.
+- If there are no orders, the line still goes: "Kal kaffarah: 0 order".
+- Only counts and order numbers. No donor names, phone numbers or emails in Telegram.
+- Test with mail-block on and 2 test orders (1 paid, 1 unpaid). Run the job by hand, check the text, then trash the orders.

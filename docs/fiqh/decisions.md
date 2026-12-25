@@ -444,3 +444,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Every Sunday 9:00 PM IST an automatic email goes to that Sunday's batch (orders confirmed by Friday night): "ada kar diya gaya, {n×10} logon ko 2-2 waqt, {n×20} diet".
 - It is sent only after staff press "Is Itwar ka kaffarah bat gaya" (by 8:30 PM). If not pressed: no message and an owner alert. Truth before automation.
 - 9 PM chosen over 2-3 AM: the server load is tiny (a few orders), and the donor reads it the same night, on the day it was paid out.
+
+### D-093c (owner, 2026-12-25): Saturday kaffarah count to the owner
+- Every Saturday the ~9 AM Telegram message carries tomorrow's batch: paid orders, number of kaffarah, people (×10), diets (×20), and unpaid count. A final count line goes at ~10 PM on Saturday only if the count changed. Counts only, no personal data.
