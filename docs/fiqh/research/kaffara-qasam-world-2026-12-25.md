@@ -52,7 +52,7 @@ Only the Deoband line is usable, and it already matches D-001: 10 miskeen × 2 w
 Open points: Saudi alifta.gov.sa original page not opened (only a mirror); Indian Barelvi (Bareilly / Jamia Ashrafia) and Jamia Nizamia fatwas not found online. Ask Mufti sahab if needed.
 
 ## 6. Daan Foundation's own position (owner, 2026-12-25), see decisions.md D-093
-- Asked: Mufti sahab, Madrasa Chilla, Amroha, plus other Mufti sahab.
-- Earlier one-time kitchen food was wrongly presented as kaffara (lack of knowledge; may Allah forgive us). Correct: 10 people × 2 waqt.
-- New segment: 20 diets × ₹112 (chicken biryani) = ₹2,240; every Sunday lunch, delivered to homes; 2 diets for each person.
-- Open: are 2 diets given at one time valid, or are two separate times needed (Deoband / D-039a)? Mufti sahab to decide.
+- Wording: "After more enquiry, more study and full research, Daan Foundation has decided…" (no names of any madrasa or Mufti; no mention of an earlier mistake).
+- Not related to the Community Kitchen (one time a day); kaffara = 2 meals of normal home food → chicken biryani, good quality.
+- 20 diets × ₹112 = ₹2,240; every Sunday lunch, delivered to homes; 2 diets for each person.
+- Open: are 2 diets given at one time valid, or are two separate times needed (D-039a)?

@@ -403,9 +403,9 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Not in mails (no button there). Can be switched off with one setting.
 
 ### D-093 (owner, 2026-12-25): new Kaffarah (qasam) segment, separate from the Community Kitchen. STATUS: DRAFT, nothing goes live yet
-- Source: the owner asked Mufti sahab of Madrasa Chilla, Amroha, and the views of other Mufti sahab were also taken (the owner's account). Research for the background: docs/fiqh/research/kaffara-qasam-world-2026-12-25.md.
-- Owner's admission (internal): earlier, plain single-time Community Kitchen food was presented as kaffara. That was a mistake made out of lack of knowledge; may Allah forgive us. Correct: 10 miskeen × 2 waqt full meals (D-001, D-039a).
-- Community Kitchen (one time, vegetarian) has nothing to do with Kaffarah; the two stay fully separate.
+- Source wording (owner, 2026-12-25): no names of any madrasa or Mufti anywhere. Write only: "After more enquiry, more study and full research, Daan Foundation has decided on the following."
+- Do NOT mention any earlier mistake. Write only: this food has nothing to do with the Community Kitchen, because the Community Kitchen gives food at one time of the day, while kaffara needs 2 meals, and of the kind we normally eat at home.
+- Food: chicken biryani (non-veg, like normal home food), good quality, better than the Community Kitchen food.
 - One Kaffarah = 10 people × 2 meals = 20 diets. Price ₹112 per diet (non-veg, chicken biryani) → ₹2,240 per kaffara.
 - Delivery: once a week, normally Sunday lunch. Cooked food is delivered to the homes of poor and needy people. Each person gets 2 full diets. The 20 diets are never split among 20 people.
 - Cut-off (to be confirmed by the owner): orders received up to Friday (Juma) night are fulfilled on the coming Sunday. Orders from Saturday (Hafta) wait for the Sunday after. Shortest wait 2 days, longest 8 days.

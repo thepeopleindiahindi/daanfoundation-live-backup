@@ -1602,3 +1602,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - SSH check: still '/sbin/nologin: No such file or directory'. Hostinger ticket #32583099 still open. Follow-up reply text was given to the owner.
 - Research (local, backend only): qasam ka kaffara across the schools and institutions -> docs/fiqh/research/kaffara-qasam-world-2026-12-25.md. Site unchanged; for the site only Deoband (= D-001).
 - D-093 drafted (Kaffarah segment: 20 diets × ₹112, every Sunday, 2 diets per person, separate from the kitchen). Recorded in decisions.md and in the research file. Open: Mufti sahab on 2 diets at one time vs D-039a; owner to confirm the cut-off.
+- D-093 changed per owner: no names of the madrasa or Mufti; no mention of the earlier mistake; reason = kitchen gives food at one time, kaffara needs 2 meals of home-style food; chicken biryani, better quality than the kitchen.
