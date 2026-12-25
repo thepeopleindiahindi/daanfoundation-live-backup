@@ -1909,3 +1909,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Rollback: docs/drafts/ROLLBACK-DESIGN-V2.md, step 1 (tested before go-live).
 - Risks / notes: 16 published articles got one new sentence with a link at 23:44:12 IST on 25 Dec. Not from this window and not from the design switch; owner told.
 - Open: second ration photo; "Health (Starting soon)" on /about/ and /appeals/; footer brand line "Amroha, Uttar Pradesh".
+- Thinking 25 Dec: E-1226-Q live (e72e728). Owner: remove 'Health (Starting soon)' from /about/ + /appeals/; footer line under logo -> 'India'. 23:44 changes (16 article links, inc/p8.php schema) = E-1226-S, owner's order; p8.php to be committed.
