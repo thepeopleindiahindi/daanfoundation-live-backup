@@ -1637,3 +1637,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: hPanel → Cron Jobs: add the wp-cron job (every 1–5 min). Then I re-check that daan_ot_hourly, upq_hold_watch_job, daan_hourly_cleanup and Action Scheduler move forward.
 - Open / next: cron re-check, then Part 2 (needs owner "haan").
 - D-093b (thinking): Sunday 9 PM auto "kaffarah ada ho gaya" mail, gated by a staff "bat gaya" button; added as Step N of PROMPT-E-1225-A and in decisions.md.
+- Thinking (E-1225-B Part 1 review): all checks OK except cron (wp-cron not called on the new server, jobs overdue). Owner to add the hPanel cron (every 5 min, wp-cron.php); then Part 2 approved.
