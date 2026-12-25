@@ -1610,3 +1610,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - D-093 draft saved in docs/drafts/d093-kaffarah/ (page, Terms, prompt, README). Live after SSH; the 3 open decisions were added to OWNER-TODO.
 - D-093 URL: no new URL (owner). /kaffarah/ (GSC 183 clicks, top) gets the new content; product 6812 is used for payment; new page only /kaffarah-terms/. Article 6946 stays as it is.
 - D-093: titles/meta unchanged (no indexing effect); 6812 shown as 'Kaffarah (Qasam)'; no Fidya on any Kaffarah page/mail (owner).
+- D-093 Terms: Kaffarah Terms only with the Kaffarah page; /kaffarah-terms/ = 12 clauses + General Terms (live copy, noindex); General Terms page 693 gets nothing about Kaffarah (owner).
