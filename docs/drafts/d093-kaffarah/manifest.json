@@ -1,0 +1,115 @@
+{
+ "page_kaffarah": {
+  "url": "/kaffarah/",
+  "body_file": "kaffarah-page-body.html",
+  "keep_title_meta": true
+ },
+ "page_terms": {
+  "slug": "kaffarah-terms",
+  "title": "Kaffarah Terms",
+  "body_file": "kaffarah-terms-partA.html",
+  "noindex": true
+ },
+ "articles": [
+  {
+   "no": 1,
+   "file": "articles/01-kaffarah-amount-in-india.html",
+   "title": "Kaffarah Amount in India 2027: Broken Oath",
+   "seo_title": "Kaffarah Amount in India 2027: Broken Oath",
+   "slug": "kaffarah-amount-in-india",
+   "focus_keyword": "kaffarah amount in india",
+   "meta_description": "Kaffarah amount in India for a broken oath: feed 10 poor people 2 meals each. See the Deoband rule, the cost and how ₹2,400 covers 20 meals.",
+   "status": "draft"
+  },
+  {
+   "no": 2,
+   "file": "articles/02-pay-kaffarah-online-india.html",
+   "title": "How to Pay Kaffarah Online in India (Steps)",
+   "seo_title": "How to Pay Kaffarah Online in India (Steps)",
+   "slug": "pay-kaffarah-online-india",
+   "focus_keyword": "pay kaffarah online india",
+   "meta_description": "Pay kaffarah online in India in 5 steps: check your oath, count kaffarahs, pay ₹2,400 by UPI and get the date your meals were given.",
+   "status": "draft"
+  },
+  {
+   "no": 3,
+   "file": "articles/03-kasam-todne-ka-kaffara-hindi.html",
+   "title": "कसम तोड़ने का कफ्फारा: आसान भाषा में तरीका",
+   "seo_title": "कसम तोड़ने का कफ्फारा: आसान भाषा में तरीका",
+   "slug": "kasam-todne-ka-kaffara",
+   "focus_keyword": "कसम तोड़ने का कफ्फारा",
+   "meta_description": "कसम तोड़ने का कफ्फारा: 10 ग़रीबों को दो वक़्त का खाना या कपड़े, वरना 3 रोज़े। देवबंद के फ़तवे, ₹2,400 का हिसाब और इतवार का तरीका।",
+   "status": "draft"
+  },
+  {
+   "no": 4,
+   "file": "articles/04-types-of-oath-in-islam.html",
+   "title": "Types of Oath in Islam: Which Need Kaffarah?",
+   "seo_title": "Types of Oath in Islam: Which Need Kaffarah?",
+   "slug": "types-of-oath-in-islam",
+   "focus_keyword": "types of oath in islam",
+   "meta_description": "Types of oath in Islam: laghw, ghamoos and mun'aqidah. Learn which qasam needs kaffarah, which needs tauba, and what to do next.",
+   "status": "draft"
+  },
+  {
+   "no": 5,
+   "file": "articles/05-kaffarah-two-meals-at-once.html",
+   "title": "Can Both Kaffarah Meals Be Given at Once?",
+   "seo_title": "Can Both Kaffarah Meals Be Given at Once?",
+   "slug": "kaffarah-two-meals-at-once",
+   "focus_keyword": "kaffarah two meals at once",
+   "meta_description": "Can kaffarah two meals be given at once? The Hanafi basis (tamlik), why we never split 20 meals among 20 people, and how portions are kept full.",
+   "status": "draft"
+  },
+  {
+   "no": 6,
+   "file": "articles/06-kaffarah-in-cash.html",
+   "title": "Can Kaffarah Be Paid in Cash? Hanafi View",
+   "seo_title": "Can Kaffarah Be Paid in Cash? Hanafi View",
+   "slug": "kaffarah-in-cash",
+   "focus_keyword": "kaffarah in cash",
+   "meta_description": "Kaffarah in cash: the Hanafi school allows the value of 1.633 kg wheat for each of 10 poor people. See the minimum and why cooked meals are preferred.",
+   "status": "draft"
+  },
+  {
+   "no": 7,
+   "file": "articles/07-quran-ki-qasam-todne-ka-kaffara.html",
+   "title": "Quran Ki Qasam Todne Ka Kaffara Kya Hai?",
+   "seo_title": "Quran Ki Qasam Todne Ka Kaffara Kya Hai?",
+   "slug": "quran-ki-qasam-todne-ka-kaffara",
+   "focus_keyword": "quran ki qasam todne ka kaffara",
+   "meta_description": "Quran ki qasam todne ka kaffara: 10 gareebon ko 2 waqt ka khana ya kapde, warna 3 roze. Quran par haath rakh kar qasam aur jhoothi qasam ka hukm.",
+   "status": "draft"
+  },
+  {
+   "no": 8,
+   "file": "articles/08-jhoothi-qasam-ka-kaffara.html",
+   "title": "Jhoothi Qasam Ka Kaffara: Kya Hota Hai?",
+   "seo_title": "Jhoothi Qasam Ka Kaffara: Kya Hota Hai?",
+   "slug": "jhoothi-qasam-ka-kaffara",
+   "focus_keyword": "jhoothi qasam ka kaffara",
+   "meta_description": "Jhoothi qasam ka kaffara nahi, sacchi tauba hai. Yameen ghamoos, laghw aur tooti qasam ka farq, aur Quran ki jhoothi qasam par kya karein.",
+   "status": "draft"
+  },
+  {
+   "no": 9,
+   "file": "articles/09-broken-promise-to-allah.html",
+   "title": "Broke a Promise to Allah? When It Is an Oath",
+   "seo_title": "Broke a Promise to Allah? When It Is an Oath",
+   "slug": "broken-promise-to-allah",
+   "focus_keyword": "broken promise to allah kaffarah",
+   "meta_description": "Broken promise to Allah: when your words count as an oath, what kaffarah is due, and what to do if you broke the same promise many times.",
+   "status": "draft"
+  },
+  {
+   "no": 10,
+   "file": "articles/10-who-can-receive-kaffarah.html",
+   "title": "Who Can Receive Kaffarah Food?",
+   "seo_title": "Who Can Receive Kaffarah Food?",
+   "slug": "who-can-receive-kaffarah",
+   "focus_keyword": "who can receive kaffarah",
+   "meta_description": "Who can receive kaffarah: 10 poor and needy people, not your parents, children or spouse. How Daan Foundation chooses families for kaffarah meals.",
+   "status": "draft"
+  }
+ ]
+}

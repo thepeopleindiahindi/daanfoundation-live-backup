@@ -24,6 +24,7 @@ G. Mails (neutral layout, no shop words): on order: amount, Sunday date, "2 full
 I. Site search: add one plain search box (search icon in the header, opening a small field; on mobile in the menu). On the site's search (?s=), if the normalised text contains any keyword in docs/drafts/d093-kaffarah/search-keywords.md (all scripts and spellings, with the notes there), go straight to /kaffarah/ (302). Other searches work as normal, but Kaffarah items are left out of normal results and suggestions, so the segment stays hidden. Search results pages stay noindex. Keep only a count of searches that matched the rule (no personal data).
 H. Do not touch: article 6946 /kaffara-for-broken-oath-qasam/, 6978, 6768, /fidya/, product 5922, the Community Kitchen, or any title/meta (D-082). If old text there now looks wrong, report it in one line; do not change it.
 
+K. Articles: upload docs/drafts/d093-kaffarah/ to ~/d093-kaffarah, run import-kaffarah.php with KF_MODE=dry, show the owner the list, then KF_MODE=apply (10 articles as DRAFT + /kaffarah-terms/). Publish only after the owner says yes and a Desk check is done. Before that, check each article's focus keyword against KEYWORD-MAP.md and the live Rank Math focus keywords (clash = stop), then add the 10 keywords to KEYWORD-MAP.md. Use kaffarah-page-body.html for the /kaffarah/ body (B).
 J. After go-live, hand over to the Kaffarah SEO segment: docs/drafts/d093-kaffarah/SEO-SEGMENT-KAFFARAH.md (SEO window).
 
 STEP 3: CHECK, LOG

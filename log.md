@@ -1614,3 +1614,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - D-093: final prompt E-1225-A written (existing /kaffarah/ + 6812, new only /kaffarah-terms/ noindex, footer Services link, no new SEO URL). Waiting for SSH.
 - D-093: Terms clause 'Our agreement with you' (13 clauses) + site search rule (kaffarah variants in all scripts → /kaffarah/), added to the draft, artifact and prompt.
 - D-093: Kaffarah SEO segment written (research: GSC, Indian competitor 1Path2Peace ₹1,000/oath, international patterns; standing prompt for the SEO window) → docs/drafts/d093-kaffarah/SEO-SEGMENT-KAFFARAH.md. E-1225-A points to it.
+- D-093: 100 kaffarah titles ranked (score: intent, demand, gap, link, fiqh safety) + articles 1–10 written (drafts), /kaffarah/ body, Terms part A, manifest + one-command importer (dry/apply, drafts) in docs/drafts/d093-kaffarah/. Next: 11–20.
