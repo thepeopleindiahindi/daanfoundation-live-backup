@@ -1,4 +1,4 @@
-# Terms 22, 23, 29, 40D: old | new (D-101c). NOT LIVE: waits for the owner's "haan"
+# Terms 22, 23, 29, 40D: old | new (D-101c). LIVE since 2026-12-25 (owner haan)
 
 Only the sentences below change; the rest of each section stays word for word. Section numbers stay (20.2 and the iftar FAQ point to 29). On go-live: "Last Updated" = that day. /kaffarah-terms/ shows the same text by itself.
 

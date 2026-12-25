@@ -1881,3 +1881,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: typography/colour audit of 12 pages added to design report; proposal E1-E7 in E-1226-Q (owner OK needed).
 - Thinking 25 Dec: E-1226-P+R report reviewed (f85f166): Amroha 714->595 (rest in old SEO articles). Terms 22/23/29/40D text reviewed, recommended haan. Advised keep SEO titles with Amroha.
 - Thinking 25 Dec: national-level survey report (GSC: local queries ~0; 10 titles/35 metas say Amroha).
+
+## 2026-12-25 (window: execution) — Terms 22/23/29/40D LIVE (D-101c, owner haan)
+- Done: 6 exact replacements in page 693 (post_content + _elementor_data); stale _elementor_element_cache of 693 deleted (it kept the old text on /kaffarah-terms/). "Last Updated: December 25, 2026" on both pages.
+- Verified: diff of both live pages shows only the approved lines; section 20.2 exists; guard 1 (draft 7997); LiteSpeed purged. Desk: score 10/10, checklist QUICK-CHECK (owner-approved text).
+- Backup: ~/backups-daan/e1226n-terms, ~/backups-daan/e1226q, PC daan-backups/e1226n-terms-2026-12-25.
+- Risks / notes: after any change to page 693, delete _elementor_element_cache as well.
+- E-1226-Q started: tag pre-design-v2 (ce911c3) pushed, backup e1226q on server and PC (sha256 same).
