@@ -32,3 +32,17 @@ D. Long trust pages (/our-work/impact/ ~12,000 px mobile): add "On this page" ju
 
 ## Rules
 Build behind a preview switch; screenshots 375/1366 before/after; owner "haan" in the execution window before going live. Nothing removed that carries required info (India-only line, Terms notes). Real photos only, no faces of recipients. Backup, cache, log + push.
+
+## OWNER APPROVED (25 Dec): the whole plan (home 10 -> 7 sections + fixes A-D). Build it now.
+Also apply D-103 (India-level voice) and D-100/D-101/D-097 rules to every text on the new home.
+
+## ROLLBACK must be one step (owner requirement)
+1. Build the new home and fixes A-D as NEW code paths behind ONE switch: option `daan_design_v2` (yes = new, missing/no = old). Do NOT delete or overwrite the old home template, old card CSS, old footer or old WhatsApp position; keep them as they are and branch on the switch.
+2. Before switching on: git tag `pre-design-v2` on backup main, and a server backup ~/backups-daan/e1226q (theme folder + the options touched) and PC d:\claude\daan-backups\e1226q-2026-12-25.
+3. Write the rollback in ONE command and put it at the top of docs/drafts/ROLLBACK-DESIGN-V2.md:
+   `cd ~/domains/daanfoundation.in/public_html && wp --skip-plugins --skip-themes option update daan_design_v2 no && curl -s -X PURGE / LiteSpeed purge-all as we already do`
+   (use the exact purge method that works on this server; test it).
+   Second level (only if the switch itself fails): restore the theme folder from ~/backups-daan/e1226q (exact commands in the same file).
+4. TEST the rollback before going live: switch on in preview -> switch off -> confirm the old home is back byte-same (md5 of the HTML minus nonces) -> switch on again.
+5. When the owner says "roll back" / "rollback karo" / "purana design wapas" in the execution window: run step 3's command at once, purge cache, check the plain URL shows the old home at 375 and 1366, report. No questions first.
+6. Preview first (preview cookie/key), screenshots 375/1366 old vs new, then live only after the owner's "haan" in the execution window. Checkout test, guard 1, log + push.

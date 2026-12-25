@@ -568,3 +568,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-103 (owner, 2026-12-25, PERMANENT): India-level voice, not a one-city NGO
 - Daan Foundation is an India-level trust: it takes donations from all over India and works for India. Write "in India" / "families in need in India" / "our Community Kitchen" — not "in Amroha" again and again. Amroha appears only where it is a needed fact: the registered address/contact, the legal/Terms text, and at most once on a page where the place itself matters (e.g. where the kitchen is). Never invent places or state counts (truth rule stays). This explanation is for us; do not write "we are national" claims on the site.
+- D-104 (owner, 2026-12-25): home redesign E-1226-Q approved (whole plan). Built behind option daan_design_v2 with a tested one-command rollback (docs/drafts/ROLLBACK-DESIGN-V2.md, git tag pre-design-v2).
