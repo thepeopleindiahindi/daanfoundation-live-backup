@@ -497,3 +497,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-091b (owner, 2026-12-25): favicon for Google results
 - Google crops the site icon into a circle, and our tall, transparent icon was cut and off-centre. New favicon set: same logo on solid white, mark at 72% height, centred; sizes in multiples of 48 (48/96/144/192/512) plus ico/32/apple. Files in docs/drafts/favicon-google/. Prompt E-1226-D.
+
+### D-093m (owner, 2026-12-25): Hindi section on /kaffarah/
+- Hindi searchers were shown a Google-translated copy of the old English title and meta. /kaffarah/ gets its own Hindi section (key facts + button), same URL, no hreflang. File: docs/drafts/d093-kaffarah/kaffarah-hindi-section.html.

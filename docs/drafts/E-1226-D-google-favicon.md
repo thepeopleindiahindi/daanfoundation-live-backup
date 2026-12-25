@@ -31,3 +31,10 @@ New icon files are ready in `docs/drafts/favicon-google/`. They use the same log
 7. Ask the owner to "Request indexing" for the home page in GSC. Google refreshes the favicon on its own schedule, usually within a few days to a few weeks.
 
 Desk: design QUICK-CHECK. The logo itself is unchanged (D-091); only the background and padding change.
+
+## Also in this prompt, D-093m (owner, 25 Dec): Hindi section on /kaffarah/
+- Insert `docs/drafts/d093-kaffarah/kaffarah-hindi-section.html` just before the Kaffarah Terms box on /kaffarah/. Keep `lang="hi"` on the wrapper. The button jumps to the donate box. If the box has no `#kf-donate` anchor, add one; use the site's orange donate button style (D-093i).
+- Do not change the title, meta or URL. Do not add hreflang (this is one page with two languages).
+- Check: the Devanagari text renders at 375 and 1366 (font fallback works), nothing spills off the side, the button scrolls to the box, and the guard is clean (no foreign words; India-only appears once).
+- Desk QUICK-CHECK, and a Desk line in the report.
+- After going live, the owner requests indexing for /kaffarah/ in GSC. The old title is still cached in Google.
