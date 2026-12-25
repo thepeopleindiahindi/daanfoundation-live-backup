@@ -116,9 +116,8 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 function daan_faq_schema_english( $value ) {
 	static $map = array(
 		'Kya main apna oath ka Kaffara online pay kar sakta hoon Daan Foundation ke through?' => 'Can I pay my oath Kaffara online through Daan Foundation?',
-		'Haan, bilkul -- aap online donate kar sakte hain aur humein bata sakte hain ki yeh oath ka Kaffara hai, taaki hum ise sahi tarah se track karke 10 logon tak pohcha sakein.' => 'Yes. You can donate online and tell us that it is for oath Kaffara, so that we can track it properly and deliver it to 10 people.',
+		'Haan: Daan Foundation ke kaffarah page se ek qasam ke kaffarah ke liye ₹2,400 de sakte hain; Itwar ko 10 zarooratmand logon ko 2-2 pet bhar khane milte hain. Roze ka kaffara hum nahi lete.' => "Yes: through Daan Foundation's kaffarah page you can pay ₹2,400 for one oath kaffarah; 10 people in need receive 2 full meals each on Sunday. We do not take the kaffarah of a broken fast.",
 		'Kya main kaffara ek hi baar mein online de sakta hoon?' => 'Can I pay kaffara online in one go?',
-		'Haan, aap poori kaffara amount ek hi baar mein Daan Foundation ko donate kar sakte hain, aur hum ise 60 logon tak meals ke roop mein pahuncha dete hain -- aapko khud logon dhundhne ki zaroorat nahi.' => 'Kaffara by feeding needs two full meals at two separate times of the day for each person. For your own case, please ask a qualified mufti.',
 		'Kya mera iftar donation sirf Amroha mein use hota hai ya doosre shehron mein bhi?' => 'Is my iftar donation used only in Amroha, or in other cities too?',
 		'Zyadatar Amroha mein hi, jahan roz ka kitchen chalta hai -- lekin Ramadan ke dauran kabhi-kabhi doosre shehron mein bhi pilot Iftar stalls lagte hain, agar us waqt active ho.' => 'Mostly in Amroha, where the daily kitchen runs. During Ramadan, pilot Iftar stalls are sometimes set up in other cities too, if active at that time.',
 	);

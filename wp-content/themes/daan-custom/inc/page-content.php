@@ -481,7 +481,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'What is Kaffarah?',
 					'paragraphs' => array(
 						'Kaffarah (expiation) is due when a Ramadan fast is intentionally broken without a valid reason, or when a sworn oath (Qasam) is broken.',
-						'For a broken oath, the kaffarah is feeding ten needy people two full meals each at two separate times of the day (such as morning and evening) (Qur\'an 5:89). One meal is not enough. For a broken fast, and for any other details, please ask a qualified mufti.'
+						'For a broken oath, the kaffarah is feeding ten needy people two full meals each, feeding them two times until they are full (both meals may be given together) (Qur\'an 5:89). One meal is not enough. For a broken fast, and for any other details, please ask a qualified mufti.'
 					)
 				),
 				array(
@@ -489,7 +489,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Kaffarah for a Broken Oath (Qasam)',
 					'paragraphs' => array(
 						'If a person swears an oath by Allah to do, or not to do, something in the future and then breaks that oath, kaffarah becomes due. The Qur\'an sets it out clearly: feeding ten needy people from the average food you give your own family, or clothing them, or freeing a slave; and whoever cannot do any of these must fast three days (Qur\'an 5:89).',
-						'When the kaffarah is given as food, each of the ten needy people must be fed two full meals at two separate times of the day, such as morning and evening. One meal for each person is not enough, and feeding one person a single meal does not fulfil the kaffarah.',
+						'When the kaffarah is given as food, each of the ten needy people must be given two full meals each, feeding them two times until they are full (both meals may be given together). One meal for each person is not enough, and feeding one person a single meal does not fulfil the kaffarah.',
 						'The oath must be a real oath about the future. For questions about whether a particular sentence counts as an oath, or about the clothing option, please ask a qualified mufti.',
 					),
 				),
@@ -520,9 +520,9 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'faq',
 					'heading' => 'Kaffarah: Aapke Sawaal (FAQ)',
 					'items'   => array(
-						array( 'q' => 'Qasam ka kaffara kya hai?', 'a' => 'Feeding ten needy people two full meals each at two separate times of the day, or clothing ten needy people; whoever cannot do either fasts three days (Qur\'an 5:89).' ),
+						array( 'q' => 'Qasam ka kaffara kya hai?', 'a' => 'Feeding ten needy people two full meals each, feeding them two times until they are full (both meals may be given together), or clothing ten needy people; whoever cannot do either fasts three days (Qur\'an 5:89).' ),
 						array( 'q' => 'Roza todne ka kaffara kya hai?', 'a' => 'Fasting 60 consecutive days. Only if a person is unable to fast continuously: feeding 60 poor and needy people two full meals each at two separate times of the day (Sahih al-Bukhari 1936).' ),
-						array( 'q' => 'Kya ek waqt ka khana kaffara ke liye kaafi hai?', 'a' => 'No. Each person must be fed two full meals at two separate times of the day.' ),
+						array( 'q' => 'Kya ek waqt ka khana kaffara ke liye kaafi hai?', 'a' => 'Nahi. Har insaan ko do baar pet bhar khana chahiye; dono khane ek saath bhi diye ja sakte hain.' ),
 						array( 'q' => 'Kaffara aur fidya me kya farq hai?', 'a' => 'Kaffarah is for deliberately breaking a fast or an oath. Fidya is for a person who cannot fast at all because of old age or a lasting illness.' ),
 					),
 				),

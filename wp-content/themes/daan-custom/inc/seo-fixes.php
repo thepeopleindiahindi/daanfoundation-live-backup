@@ -193,7 +193,7 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 
 add_filter( 'rank_math/frontend/description', function ( $description ) {
 	if ( is_singular( 'post' ) && 'kaffara-for-broken-oath-qasam' === get_post_field( 'post_name', get_queried_object_id() ) ) {
-		return 'Kaffara for a broken oath: the correct rule is to feed 10 poor people two full meals each at two separate times of the day, not 60.';
+		return 'Kaffara for a broken oath: feed 10 poor people two full meals each (both may be given together). The rule explained simply, with Deoband references.';
 	}
 	return $description;
 } );
@@ -220,7 +220,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 				'name'           => 'How many people do I need to feed for Kaffara-e-Qasam?',
 				'acceptedAnswer' => array(
 					'@type' => 'Answer',
-					'text'  => 'Ten people, each given a full meal. This is different from fasting-Kaffara, which requires feeding sixty people or fasting sixty consecutive days.',
+					'text'  => 'Ten needy people, two full meals each, feeding them two times until they are full (both meals may be given together).',
 				),
 			),
 			array(
@@ -228,7 +228,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 				'name'           => 'Kya main apna oath ka Kaffara online pay kar sakta hoon Daan Foundation ke through?',
 				'acceptedAnswer' => array(
 					'@type' => 'Answer',
-					'text'  => 'Haan, bilkul -- aap online donate kar sakte hain aur humein bata sakte hain ki yeh oath ka Kaffara hai, taaki hum ise sahi tarah se track karke 10 logon tak pohcha sakein.',
+					'text'  => 'Haan: Daan Foundation ke kaffarah page se ek qasam ke kaffarah ke liye ₹2,400 de sakte hain; Itwar ko 10 zarooratmand logon ko 2-2 pet bhar khane milte hain. Roze ka kaffara hum nahi lete.',
 				),
 			),
 			array(
@@ -236,7 +236,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 				'name'           => 'How do I pay Kaffara for breaking a promise online?',
 				'acceptedAnswer' => array(
 					'@type' => 'Answer',
-					'text'  => "Donate through Daan Foundation's website, noting that the donation is for oath-Kaffara. Our team directs it to feeding ten people through our Community Kitchen and can confirm once it's fulfilled.",
+					'text'  => "Yes: through Daan Foundation's kaffarah page you can pay ₹2,400 for one oath kaffarah; 10 people in need receive 2 full meals each on Sunday. We do not take the kaffarah of a broken fast.",
 				),
 			),
 			array(
@@ -294,7 +294,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 				'name'           => 'Kya main kaffara ek hi baar mein online de sakta hoon?',
 				'acceptedAnswer' => array(
 					'@type' => 'Answer',
-					'text'  => 'Haan, aap poori kaffara amount ek hi baar mein Daan Foundation ko donate kar sakte hain, aur hum ise 60 logon tak meals ke roop mein pahuncha dete hain -- aapko khud logon dhundhne ki zaroorat nahi.',
+					'text'  => 'Haan: Daan Foundation ke kaffarah page se ek qasam ke kaffarah ke liye ₹2,400 de sakte hain; Itwar ko 10 zarooratmand logon ko 2-2 pet bhar khane milte hain. Roze ka kaffara hum nahi lete.',
 				),
 			),
 			array(
@@ -661,7 +661,6 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 		'post:volunteers-speak-serving-food-changed-my-life' => 'Volunteers share, in their own words, what serving food at our Amroha community kitchen means to them, and how you can volunteer or sponsor meals.',
 		'post:zakat-distribution-drive-2027' => 'Zakat with Daan Foundation in 2027: given only to eligible Muslim recipients as their own, never used for running costs. Calculate and give your Zakat.',
 		'page:about'                         => 'Daan Foundation was founded in 2020 in Amroha, UP, by a team with 12–15 years of community service. Our Community Kitchen feeds 100–120 people every day.',
-		'page:kaffarah'                      => 'What is Kaffarah? The rules for a broken fast and a broken oath (feed 10 poor people two full meals each at two separate times of the day).',
 		'post:what-is-a-community-kitchen-and-how-does-it-work-in-india' => 'Community kitchen meaning: a kitchen that cooks and serves free meals to people in need. See how ours in Amroha feeds 100–120 people every day, ' . daan_seo27_money( 'daan_meal_price', 60 ) . ' a meal.',
 		'post:how-%e2%82%b955-can-feed-a-hungry-person-for-a-day-a-ground-reality-from-the-daan-foundations-community-kitchen' => 'Just ' . daan_seo27_money( 'daan_meal_price', 60 ) . ' feeds one person a full, freshly cooked meal at our Community Kitchen in Amroha, which serves 100–120 people every day.',
 	);
@@ -745,8 +744,8 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 			break;
 		case 'post:kaffara-for-broken-oath-qasam':
 			$data['faqPage'] = daan_seo27_faq( $url, array(
-				array( 'What is Kaffara for breaking an oath (Qasam) in Islam?', "It\u{2019}s the expiation required when a person swears by Allah\u{2019}s name and cannot keep that promise \u{2014} fulfilled by feeding ten needy people two full meals at two separate times of the day, clothing them, or freeing a slave, with fasting three days as a fallback." ),
-				array( 'How many people do I need to feed for Kaffara-e-Qasam?', 'Ten needy people, each given two full meals at two separate times of the day (such as morning and evening).' ),
+				array( 'What is Kaffara for breaking an oath (Qasam) in Islam?', "It\u{2019}s the expiation required when a person swears by Allah\u{2019}s name and cannot keep that promise \u{2014} fulfilled by feeding ten needy people two full meals each, feeding them two times until they are full (both meals may be given together), clothing them, or freeing a slave, with fasting three days as a fallback." ),
+				array( 'How many people do I need to feed for Kaffara-e-Qasam?', 'Ten needy people, two full meals each, feeding them two times until they are full (both meals may be given together).' ),
 				array( 'Is oath-Kaffara the same as Fidyah?', "No. Fidyah applies to someone unable to fast during Ramadan due to illness or old age, while oath-Kaffara applies specifically to a broken promise sworn in Allah\u{2019}s name \u{2014} they are separate obligations with separate rules." ),
 			) );
 			break;
@@ -754,7 +753,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 			$data['faqPage'] = daan_seo27_faq( $url, array(
 				array( 'What is kaffara in Islam for a missed fast?', "It\u{2019}s the compensation required for deliberately breaking a Ramadan fast without a valid excuse \u{2014} fasting 60 consecutive days, or, only if a person cannot fast, feeding 60 poor people two full meals each at two separate times of the day." ),
 				array( 'Is kaffara the same as fidyah?', 'No. Fidyah is for people with a lasting reason for not fasting (like chronic illness), equal to sadaqat-ul-fitr (about 1.75 kg of wheat or its price) per missed fast. Kaffara is for deliberately breaking a fast without excuse.' ),
-				array( 'Kya abhi Daan Foundation ke zariye roze ka kaffara de sakte hain?', 'Nahi. Daan Foundation ab Kaffara aur Fidyah ki donation nahi leta, kyunki hamara kitchen din me ek hi waqt ka khana deta hai.' ),
+				array( 'Kya abhi Daan Foundation ke zariye roze ka kaffara de sakte hain?', 'Nahi. Daan Foundation roze ke kaffare aur fidya ki donation nahi leta. Qasam (oath) ka kaffarah hum alag se dete hain: daanfoundation.in/kaffarah/' ),
 			) );
 			break;
 		case 'post:where-does-your-iftar-donation-go':
