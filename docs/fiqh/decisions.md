@@ -526,6 +526,7 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ### D-097 (owner, 2026-12-25): ration kit ₹1,586, oil 2 L, 20 kg, weight ±2%
 - Kit price ₹1,536 -> ₹1,586; refined oil 2 pouches = 2 L; total about 20 kg; terms: weight may vary by up to 2% (was 10%), "we make every effort to make sure the weight is never less". New orders only; old post text listed for the owner, not changed (D-082). Prompt E-1226-J.
 - D-097a (owner, same day): D-082 lifted for this: all published SEO articles/pages/products with the old kit facts (₹1,536, 18 kg, oil 1 L, 10%) are updated too, including a title/meta only where it holds that number.
+- D-097b (owner, same day, in the execution window): Aaloo 3 kg -> **3.5 kg**, so the 18 items really make about 20 kg (18.15 kg + 2 L oil, about 1.84 kg = 19.99 kg). E-1226-J LIVE: every changed text in docs/handover/E-1226-J-before-after.md. Terms "Last Updated" = December 25, 2026.
 
 ### D-098 (owner, 2026-12-25): product pages get a convincing review
 - The product/donation pages (not SEO articles) are reviewed by the desk on Rules AND a new Convincing score (8 points from donor-psychology/copywriting/library), v2 drafts for those under 8/10, shown old|new to the owner before any change. D-082 lifted for these named pages' visible text. Prompt E-1226-K.

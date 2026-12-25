@@ -20,7 +20,7 @@ India-only form niyam (`inc/d046.php`) kamzor mat karo. Niyam: [RULES.md](../RUL
 - Kya: pehle dikhayi raqam faisle ka "anchor" banti hai; raqam ko cheez se jodo.
 - Saboot: pakka anchoring; donation me theek-thaak.
 - Source: [library/kahneman-thinking-fast-slow.md](../library/kahneman-thinking-fast-slow.md).
-- Daan me: "₹500 / ₹1000" -> jahan ho sake "₹1,536 = 1 ration kit", "₹300 = 1 blanket" (price line hai, achha).
+- Daan me: "₹500 / ₹1000" -> jahan ho sake "₹1,586 = 1 ration kit", "₹300 = 1 blanket" (price line hai, achha).
 - Kahan NAHI: anchor itna bada ki chhota donor sharminda ho; "any amount helps" saath rahe.
 
 ### 4. Raaste me dhyaan na bhatke

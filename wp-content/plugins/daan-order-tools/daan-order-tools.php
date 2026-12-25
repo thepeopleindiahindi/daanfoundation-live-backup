@@ -1045,8 +1045,8 @@ function daan_rate( $item ) {
 }
 
 function daan_kit_price() {
-	$price = (int) get_option( 'daan_kit_price', 1536 );
-	return $price > 0 ? $price : 1536;
+	$price = (int) get_option( 'daan_kit_price', 1586 );
+	return $price > 0 ? $price : 1586;
 }
 
 /** Internal value of the food items in one kit; 0 while the setting is empty. */
@@ -1071,7 +1071,7 @@ function daan_kit_items_text() {
 			'Lal Mirch (Red Chilli) — 100 g',
 			'Dhaniya (Coriander) — 100 g',
 			'Namak (Salt) — 1 kg',
-			'Refined Oil — 3 pouch',
+			'Refined Oil — 2 L (2 pouches of 1 L)',
 			'Surf (Detergent) — 500 g',
 			'Kala Chana (Black Chickpea) — 500 g',
 			'Arhar Dal (Pigeon Pea) — 200 g',
@@ -1079,7 +1079,7 @@ function daan_kit_items_text() {
 			'Masoor Dal (Red Lentil) — 200 g',
 			'Urad Dal (Black Gram) — 200 g',
 			'Chana Dal (Split Chickpea) — 200 g',
-			'Aaloo (Potato) — 3 kg',
+			'Aaloo (Potato) — 3.5 kg',
 			'Garam Masala Mix — 100 g (60 g Jeera/Cumin + 40 g other spices)',
 		)
 	);
@@ -1121,7 +1121,7 @@ add_action( 'admin_init', function () {
 	register_setting( 'daan_ot_automation', 'daan_rate_barley', array( 'type' => 'integer', 'default' => 175, 'sanitize_callback' => $positive( 175 ) ) );
 	register_setting( 'daan_ot_automation', 'daan_rate_dates', array( 'type' => 'integer', 'default' => 525, 'sanitize_callback' => $positive( 525 ) ) );
 	register_setting( 'daan_ot_automation', 'daan_rate_raisins', array( 'type' => 'integer', 'default' => 3500, 'sanitize_callback' => $positive( 3500 ) ) );
-	register_setting( 'daan_ot_automation', 'daan_kit_price', array( 'type' => 'integer', 'default' => 1536, 'sanitize_callback' => $positive( 1536 ) ) );
+	register_setting( 'daan_ot_automation', 'daan_kit_price', array( 'type' => 'integer', 'default' => 1586, 'sanitize_callback' => $positive( 1586 ) ) );
 	register_setting( 'daan_ot_automation', 'daan_iftar_kit_price', array( 'type' => 'integer', 'default' => 91, 'sanitize_callback' => $positive( 91 ) ) );
 	register_setting( 'daan_ot_automation', 'daan_lihaf_price', array( 'type' => 'integer', 'default' => 1000, 'sanitize_callback' => $positive( 1000 ) ) );
 	register_setting( 'daan_ot_automation', 'daan_blanket_price', array( 'type' => 'integer', 'default' => 450, 'sanitize_callback' => $positive( 450 ) ) ); // D-057

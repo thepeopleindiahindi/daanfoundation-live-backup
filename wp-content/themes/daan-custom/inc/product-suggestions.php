@@ -52,7 +52,7 @@ add_filter( 'woocommerce_placeholder_img', function ( $html ) {
 
 /* 2. "Other ways to give". */
 function daan_other_ways_items() {
-	$kit   = function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536;
+	$kit   = function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1586;
 	$iftar = function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91;
 	$meal  = function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60;
 	return array(

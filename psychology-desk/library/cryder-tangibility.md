@@ -9,4 +9,4 @@
 ## Mukhya baatein (apne shabdon me)
 - Jab bataya jaata hai ki paisa kis thos cheez me lagega, log zyada dete hain.
 - Thos ikai (ek net, ek khana) se donor ko asar ka bharosa milta hai.
-- Daan ke liye: '₹1,536 = ek poori ration kit, 18 cheezein'.
+- Daan ke liye: '₹1,586 = ek poori ration kit, 18 cheezein'.

@@ -31,7 +31,7 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     <?php if ( $daan_hs_winter ) : ?><div class="daan-hs-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2"><?php endif; ?>
     <?php
     if ( ! ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) ) :
-        $daan_kit_price_txt = function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_kit_price', 1536 ) : '₹1,536';
+        $daan_kit_price_txt = function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_kit_price', 1586 ) : '₹1,586';
         $daan_rp            = function_exists( 'daan_ration_photo' ) ? daan_ration_photo() : array( 'alt' => 'Ration kits packed and ready for distribution' );
         ?>
     <picture class="hero-iftar-media">
@@ -190,7 +190,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             );
             // D-048: Ration Kit first; Iftar card only in Ramadan (D-043 dates). Prices from the settings.
             $qa_items = array(
-                array( 'Donate Ration Kit', 'A complete ration kit for a family in need — ' . daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit', '/product/ration-kit-donation/', 'linear-gradient(135deg, #06B6D4, #0D9488)', 3 ),
+                array( 'Donate Ration Kit', 'A complete ration kit for a family in need — ' . daan_menu_price( 'daan_kit_price', 1586 ) . ' per kit', '/product/ration-kit-donation/', 'linear-gradient(135deg, #06B6D4, #0D9488)', 3 ),
                 array( 'Community Kitchen', 'A hot meal for anyone in need — ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/community-kitchen/', 'linear-gradient(135deg, #F59E0B, #EA580C)', 0 ),
                 array( 'Where Most Needed', 'Let us use your gift where the need is greatest', '/where-most-needed/', 'linear-gradient(135deg, #F97316, #EA580C)', 5 ),
             );
@@ -249,7 +249,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             $fk_paused = function_exists( 'daan_fk_hold_on' ) && daan_fk_hold_on();
             // D-048: Zakat and Fidyah cards removed; Ration Kit first, Winter Relief up.
             $campaigns = array(
-                array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1536 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse-crop.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Donate' ),
+                array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1586 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse-crop.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Donate' ),
                 array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/hero-p-ck-serving.webp', '/community-kitchen/', '/product/community-kitchen/', 'Donate' ),
                 array( 'Ramadan Iftar', '200–300 people every day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
             );

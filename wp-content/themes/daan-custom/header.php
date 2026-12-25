@@ -46,7 +46,7 @@
                             'columns' => array(
                                 'Current Appeals' => array(
                                     array( 'Community Kitchen', '/community-kitchen/' ),
-                                    array( 'Ration Kits for Families', '/product/ration-kit-donation/', daan_menu_price( 'daan_kit_price', 1536 ) ),
+                                    array( 'Ration Kits for Families', '/product/ration-kit-donation/', daan_menu_price( 'daan_kit_price', 1586 ) ),
                                 ),
                                 'Seasonal Giving' => array(
                                     array( 'Ramadan Iftar', '/ramadan/' ),
@@ -58,13 +58,13 @@
                             'href' => home_url( '/donate/' ),
                             'featured' => array(
                                 'title' => 'Donate a Ration Kit',
-                                'desc'  => 'One kit, one family\'s month · ' . daan_menu_price( 'daan_kit_price', 1536 ),
+                                'desc'  => 'One kit, one family\'s month · ' . daan_menu_price( 'daan_kit_price', 1586 ),
                                 'href'  => home_url( '/product/ration-kit-donation/' ),
                                 'style' => 'background: linear-gradient(135deg, #F97316, #EA580C);',
                             ),
                             'columns' => array(
                                 'Give by Kit or Meal' => array(
-                                    array( 'Donate Ration Kit', '/product/ration-kit-donation/', daan_menu_price( 'daan_kit_price', 1536 ) ),
+                                    array( 'Donate Ration Kit', '/product/ration-kit-donation/', daan_menu_price( 'daan_kit_price', 1586 ) ),
                                     array( 'Community Kitchen', '/donate/?cause=community-kitchen', daan_menu_price( 'daan_meal_price', 60 ) . '/meal' ),
                                     array( 'Iftar Kit', '/product/ramadan-iftar/', daan_menu_price( 'daan_iftar_kit_price', 91 ) ),
                                 ),

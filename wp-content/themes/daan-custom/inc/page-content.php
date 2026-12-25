@@ -24,7 +24,7 @@ function daan_get_page_data( $slug ) {
 	$rate_barley      = '₹' . number_format( function_exists( 'daan_rate' ) ? daan_rate( 'barley' ) : 175 );
 	$rate_dates       = '₹' . number_format( function_exists( 'daan_rate' ) ? daan_rate( 'dates' ) : 525 );
 	$rate_raisins     = '₹' . number_format( function_exists( 'daan_rate' ) ? daan_rate( 'raisins' ) : 3500 );
-	$kit_price        = '₹' . number_format( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 );
+	$kit_price        = '₹' . number_format( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1586 );
 	$kit_fitrana_url  = function_exists( 'daan_kit_url' ) ? daan_kit_url( 'fitrana' ) : '/donate/';
 
 	// Core texts, the same wording on every page (docs/fiqh/decisions.md D-007 to D-010).
@@ -584,7 +584,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'How to Give Your Interest Money',
 					'paragraphs' => array(
 						'1. Check the interest credited to your account in your passbook or bank statement.',
-						'2. Choose the number of ration kits on the Ration Kit (Interest Money) page. One kit is ' . '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 ) . '.',
+						'2. Choose the number of ration kits on the Ration Kit (Interest Money) page. One kit is ' . '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1586 ) . '.',
 						'3. Pay by UPI. We accept donations only from within India.',
 						'4. Your receipt shows the cause "Ration Kit (Interest Money)", so you know exactly where it went.',
 					),

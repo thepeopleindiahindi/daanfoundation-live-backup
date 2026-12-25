@@ -568,7 +568,7 @@ function daan_seo27_key() {
 
 add_filter( 'rank_math/frontend/title', function ( $title ) {
 	$fitra = daan_seo27_money( 'daan_fitrana_rate', 90 );
-	$kit   = daan_seo27_money( 'daan_kit_price', 1536 );
+	$kit   = daan_seo27_money( 'daan_kit_price', 1586 );
 	$map   = array(
 		'page:ramadan'                       => 'Iftar Donation India: Sponsor Ramadan 2027 Iftar Kits | Daan Foundation',
 		'page:zakat-al-fitr'                 => 'Fitrana 2027 India: Amount ' . $fitra . ', Pay Online | Daan Foundation',
@@ -589,7 +589,7 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 
 add_filter( 'rank_math/frontend/description', function ( $description ) {
 	$fitra = daan_seo27_money( 'daan_fitrana_rate', 90 );
-	$kit   = daan_seo27_money( 'daan_kit_price', 1536 );
+	$kit   = daan_seo27_money( 'daan_kit_price', 1586 );
 	$iftar = daan_seo27_money( 'daan_iftar_kit_price', 91 );
 	$map   = array(
 		'page:ramadan'                       => 'Donate Iftar online for fasting people in Amroha, UP. One Iftar kit ' . $iftar . ': veg biryani, dates, fruit, egg and a soft drink. Give through Daan Foundation.',
@@ -650,14 +650,14 @@ function daan_seo27_bank_interest_pairs() {
 
 /** Visible FAQ added to the ration kit post (its content holds the same strings). */
 function daan_seo27_ration_pairs() {
-	$kit = daan_seo27_money( 'daan_kit_price', 1536 );
+	$kit = daan_seo27_money( 'daan_kit_price', 1586 );
 	return array_merge( array(
 		array( 'What is the ration kit price?', 'One ration kit is ' . $kit . '.' ),
 	), daan_ration_hinglish_pairs() );
 }
 /** Hinglish FAQ on the ration hub (D-038); also shown on the page (inc/seo-2027.php). */
 function daan_ration_hinglish_pairs() {
-	$kit = daan_seo27_money( 'daan_kit_price', 1536 );
+	$kit = daan_seo27_money( 'daan_kit_price', 1586 );
 	return array(
 		array( 'Rashan kit kitne ka hai?', 'One complete ration kit is ' . $kit . ', including transport.' ),
 		array( 'Rashan kit me kya kya milta hai?', '18 essential items: aata, chawal, five dals, kala chana, aaloo, refined oil, cheeni, namak, haldi, lal mirch, dhaniya, garam masala, chai patti and surf. The full list with quantities is on this page.' ),

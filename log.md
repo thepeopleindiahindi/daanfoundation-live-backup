@@ -1794,3 +1794,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner to answer: which item adds ~350 g (or "about 20 kg"); articles: list only (owner's order in this window) or update (D-097a).
 - Thinking 25 Dec: owner not convinced by product pages; 22 Dec audit only scored rules (9/10), never persuasion. D-098, prompt E-1226-K (review + v2 drafts, stop before live).
 - Thinking 25 Dec: D-098a PERMANENT: /kaffarah/ always in product pages; CLAUDE.md + E-1226-K updated.
+
+## 2026-12-25 (window: execution) — E-1226-J (D-097, D-097a, D-097b): LIVE
+- Done: owner chose Aaloo 3.5 kg. daan_kit_price and Woo 7357 = 1586 (closed 7349/7350 stored price too, still not buyable); kit list oil "2 L (2 pouches of 1 L)", Aaloo 3.5 kg; weight sum counts oil litres at 0.92 kg and shows "about 20 kg"; d046, d074 and Terms 693 (28.2, 28.4, content + Elementor, Last Updated 25 Dec) say 2% + owner line; code defaults 1586 (17 files). 18 posts/pages changed, 52 replacements; table: docs/handover/E-1226-J-before-after.md (also 7845, 7846, 7855, 7956, 7962, missed in the first list). Desk RULES/principles/social checklist numbers updated.
+- Backup: ~/backups-daan/e1226j/ and d:\claude\daan-backups\e1226j-2026-12-25\ (code.tgz, posts-meta-options.json.gz; sha256 same).
+- Verified: lint 8.2/8.3, live md5 = repo (17); rendered scan of 176 URLs and DB scan of published content: 0 old kit facts; public cart + checkout 1 kit = ₹1,586.00 (cart emptied), TEST order 8039 1586.00 (trashed, mail blocked); guard 1 (old draft 7997). Desk: quick-check 10/10.
+- Open: draft 7523 still says ₹1,536 (not published; order was for published content): fix before publishing.
+- Notes: old orders and MIS history not changed. New Terms version on orders from now: December 25, 2026.

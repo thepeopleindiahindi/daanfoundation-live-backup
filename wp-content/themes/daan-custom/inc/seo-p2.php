@@ -47,12 +47,12 @@ function daan_p2_key() {
 
 /** All texts for one page. */
 function daan_p2_data( $k ) {
-	$kit     = daan_p2_money( 'daan_kit_price', 1536 );
+	$kit     = daan_p2_money( 'daan_kit_price', 1586 );
 	$meal    = daan_p2_money( 'daan_meal_price', 60 );
 	$blanket = daan_p2_money( 'daan_blanket_price', 450 );
 	$lihaf   = daan_p2_money( 'daan_lihaf_price', 1000 );
 	$season  = function_exists( 'daan_winter_season_text' ) ? daan_winter_season_text() : '1 November to 15 February';
-	$groups  = function_exists( 'daan_kit_groups' ) ? daan_kit_groups() : array( 'count' => 18, 'weight' => '18+ kg' );
+	$groups  = function_exists( 'daan_kit_groups' ) ? daan_kit_groups() : array( 'count' => 18, 'weight' => 'about 20 kg' );
 	$n       = (int) $groups['count'];
 	$items   = 'aata, chawal, five dals, kala chana, aaloo, refined oil, cheeni, namak, haldi, lal mirch, dhaniya, garam masala, chai patti and surf';
 	$receipt = array( 'Receipt by email', 'Once your payment is confirmed, you receive a receipt by email showing our PAN.' );

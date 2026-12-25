@@ -13,7 +13,7 @@ Niyam pehle: [RULES.md](../RULES.md) (1, 2, 7).
 - Kya: pehla vakya batata hai kya, kitne ka, kiske liye. Baaki baad me.
 - Saboot: pakka (NN/g: log pehli 2 line aur pehle shabd padhte hain).
 - Source: [library/nngroup-articles.md](../library/nngroup-articles.md).
-- Daan me: product lead "Your gift of ₹1,536 provides one complete ration kit..." achha namuna.
+- Daan me: product lead "Your gift of ₹1,586 provides one complete ration kit..." achha namuna.
 - Kahan NAHI: pehle para me itihaas ya bhashan.
 
 ### 3. Thos, chhoo sakne wali baat (concrete)

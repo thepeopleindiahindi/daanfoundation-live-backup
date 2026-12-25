@@ -13,7 +13,7 @@ Har principle: Kya · Saboot · Source · Daan me (pehle -> baad) · Kahan NAHI.
 - Kya: jab donor dekh paata hai ki uska paisa kaunsi thos cheez banega, wo zyada aur khushi se deta hai.
 - Saboot: theek-thaak (Cryder, Loewenstein & Scheines 2013, kai lab study).
 - Source: [library/cryder-tangibility.md](../library/cryder-tangibility.md).
-- Daan me: "Support our work" -> "₹60 gives one person a hot meal". Hamari price line "₹300 = 1 blanket · ₹1,536 = 1 ration kit" isi ka achha namuna hai.
+- Daan me: "Support our work" -> "₹60 gives one person a hot meal". Hamari price line "₹300 = 1 blanket · ₹1,586 = 1 ration kit" isi ka achha namuna hai.
 - Kahan NAHI: "₹60 = ek parivar ka pet bhar" jaisa bada dawa; sirf wahi jo Terms me hai (about two plates).
 
 ### 3. Warm glow: dene ki apni khushi

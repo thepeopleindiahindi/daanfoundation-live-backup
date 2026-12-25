@@ -7,7 +7,7 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 2. [ ] Ek post, ek baat, ek nyota (daanfoundation.in)?
 3. [ ] Photo me lene wale/bachche ka chehra nahi (zoom karke dekha)?
 4. [ ] Phone number kahin nahi (caption, card, photo banner)?
-5. [ ] Daam aur number record/setting se (meal 60, iftar 91, blanket 300, lihaf 450, kit 1,536)?
+5. [ ] Daam aur number record/setting se (meal 60, iftar 91, blanket 300, lihaf 450, kit 1,586)?
 6. [ ] Caption me wahi jo photo me hai?
 7. [ ] Tyohar post nahi; dharm/jaati ki line nahi?
 8. [ ] Koi jhoothi urgency, gadha number, follower/engagement ki chaal nahi?

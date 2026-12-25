@@ -54,7 +54,7 @@ get_header();
 				$daan_o     = function_exists( 'daan_org_ids' ) ? daan_org_ids() : array( 'reg' => '149/11-20/302 (Tehsil Amroha)', 'darpan' => 'UP/2024/0462835', 'pan' => 'AAETD5465E' );
 				$daan_meal  = '₹' . number_format( function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60 );
 				$daan_iftar = '₹' . number_format( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
-				$daan_kit   = '₹' . number_format( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 );
+				$daan_kit   = '₹' . number_format( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1586 );
 				$daan_p     = 'font-size:1rem;color:#475569;line-height:1.625;margin:0 0 14px;';
 				$daan_h     = 'font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;';
 				$daan_a     = 'color:#C2410C;font-weight:600;text-decoration:underline;';

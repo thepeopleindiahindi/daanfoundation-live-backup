@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 function daan_d074_notes() {
 	return array(
 		'wmn'     => array( 'With Where Most Needed, you let our team decide where your donation helps most, for example food, ration kits, medical needs or help for a family in need.', '20.3', 'where-most-needed' ),
-		'ration'  => array( 'Our team weighs and checks every kit. The weight may vary by up to 10%, and an item that is not available may be replaced with one of equivalent value or weight.', '28', '28-ration-kit-distribution-policy' ),
+		'ration'  => array( 'Our team weighs and checks every kit. The weight may vary by up to 2%. We make every effort to make sure the weight is never less. An item that is not available may be replaced with one of equivalent value or weight.', '28', '28-ration-kit-distribution-policy' ),
 		'kitchen' => array( 'One meal is approximately equal to two plates of food for one person. The quantity may vary slightly from day to day.', '26', '26-serving-variation-policy' ),
 		'iftar'   => array( 'We make every reasonable effort to give Iftar kits to people who are fasting. We cannot confirm this for every person, and we do not turn anyone away.', '23', '23-priority-to-fasting-individuals' ),
 	);

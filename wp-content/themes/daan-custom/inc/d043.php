@@ -161,7 +161,7 @@ add_action( 'wp_head', function () {
 /* ---- Shorter SEO titles (owner, 2026-11-28): only where key words were cut (> 65 chars). H1/slug unchanged. ---- */
 function daan_d043_titles() {
 	$m  = function_exists( 'daan_meal_price' ) ? '₹' . number_format_i18n( daan_meal_price() ) : '₹60';
-	$k  = function_exists( 'daan_kit_price' ) ? '₹' . number_format_i18n( daan_kit_price() ) : '₹1,536';
+	$k  = function_exists( 'daan_kit_price' ) ? '₹' . number_format_i18n( daan_kit_price() ) : '₹1,586';
 	$i  = function_exists( 'daan_iftar_kit_price' ) ? '₹' . number_format_i18n( daan_iftar_kit_price() ) : '₹91';
 	$f  = function_exists( 'daan_fitrana_rate' ) ? '₹' . number_format_i18n( daan_fitrana_rate() ) : '₹90';
 	return array(

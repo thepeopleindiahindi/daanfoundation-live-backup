@@ -170,7 +170,7 @@ add_shortcode( 'daan_meal_price', function () {
    Iftar kit or a Ration Kit is Fidyah or Kaffarah; both are given as Sadaqah. Prices from the settings. */
 add_shortcode( 'daan_more_box', function () {
 	$iftar = '₹' . number_format_i18n( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
-	$kit   = '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 );
+	$kit   = '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1586 );
 	return '<div class="daan-more-box" style="border:2px solid #FDBA74;background:#FFF7ED;border-radius:16px;padding:20px;margin:24px 0;">'
 		. '<p style="margin:0 0 6px;font-weight:700;font-size:1.125rem;color:#111827;">Want to do more?</p>'
 		. '<p style="margin:0 0 14px;color:#334155;">Sponsor an Iftar kit (' . esc_html( $iftar ) . ') or a Ration Kit (' . esc_html( $kit ) . ') as Sadaqah. These are general charity, separate from Fidyah and Kaffarah.</p>'
@@ -237,17 +237,17 @@ function daan_kit_groups() {
 		$name  = trim( $parts[0] ); $qty = isset( $parts[1] ) ? trim( $parts[1] ) : '';
 		if ( 'patti' === strtolower( $name ) ) { $name = 'Chai Patti'; }
 		$count++;
-		if ( preg_match( '/([\d.]+)\s*(kg|g)\b/i', $qty, $m ) ) { $kg += ( 'kg' === strtolower( $m[2] ) ) ? (float) $m[1] : (float) $m[1] / 1000; } else { $unknown = true; }
+		if ( preg_match( '/([\d.]+)\s*(kg|g)\b/i', $qty, $m ) ) { $kg += ( 'kg' === strtolower( $m[2] ) ) ? (float) $m[1] : (float) $m[1] / 1000; } elseif ( preg_match( '/([\d.]+)\s*L\b/i', $qty, $m ) ) { $kg += (float) $m[1] * 0.92; /* oil: 1 L is about 0.92 kg */ } else { $unknown = true; }
 		$key = 'daily';
 		foreach ( $groups as $k => $g ) { foreach ( $g[2] as $w ) { if ( false !== stripos( $name, $w ) ) { $key = $k; break 2; } } }
 		$out[ $key ]['items'][] = array( $name, $qty );
 	}
-	$weight = $unknown ? ( (int) ceil( $kg ) ) . '+ kg' : rtrim( rtrim( number_format( $kg, 1 ), '0' ), '.' ) . ' kg';
+	$weight = $unknown ? ( (int) ceil( $kg ) ) . '+ kg' : 'about ' . (int) round( $kg ) . ' kg'; // D-097
 	return array( 'groups' => array_filter( $out, function ( $g ) { return ! empty( $g['items'] ); } ), 'count' => $count, 'weight' => $weight );
 }
 function daan_kit_list_html() {
 	$d     = daan_kit_groups();
-	$price = '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 );
+	$price = '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1586 );
 	$h  = '<div class="daan-kit-list">';
 	$h .= '<p class="daan-kit-hl"><span>' . (int) $d['count'] . ' essential items</span><span aria-hidden="true">·</span><span>' . esc_html( $d['weight'] ) . '</span><span aria-hidden="true">·</span><span>' . esc_html( $price ) . '</span></p>';
 	$h .= '<div class="daan-kit-grid">';
@@ -274,7 +274,7 @@ add_shortcode( 'daan_ration_about', function () {
 	return '<section id="ration-kit-note" class="daan-ration-about" style="border:2px solid #F97316;border-left-width:6px;background:#FFF7ED;border-radius:14px;padding:16px 18px;margin:0 0 20px;scroll-margin-top:110px;">'
 		. '<h2 style="margin:0 0 8px;font-size:1.25rem;color:#9A3412;">About this Ration Kit</h2>'
 		. '<p style="margin:0 0 10px;color:#334155;line-height:1.7;">Simple, honest giving.</p>'
-		. '<p style="margin:0;color:#334155;line-height:1.7;">Every ' . esc_html( function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_kit_price', 1536 ) : '₹1,536' ) . ' you give becomes one ration kit, delivered to a family in need.</p>'
+		. '<p style="margin:0;color:#334155;line-height:1.7;">Every ' . esc_html( function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_kit_price', 1586 ) : '₹1,586' ) . ' you give becomes one ration kit, delivered to a family in need.</p>'
 		. '</section>';
 } );
 add_action( 'woocommerce_single_product_summary', function () {
@@ -291,8 +291,8 @@ add_filter( 'the_content', function ( $content ) {
 
 /* Ration Kit appeal text (owner, 2026-11-23; verbatim, numbers from settings). */
 function daan_ration_appeal() {
-	$d     = function_exists( 'daan_kit_groups' ) ? daan_kit_groups() : array( 'count' => 18, 'weight' => '18+ kg' );
-	$price = '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 );
+	$d     = function_exists( 'daan_kit_groups' ) ? daan_kit_groups() : array( 'count' => 18, 'weight' => 'about 20 kg' );
+	$price = '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1586 );
 	return array(
 		'title' => 'Ration Kits for Families in Need',
 		'text'  => 'For many families, putting food on the table every day is a struggle. Your ration kit brings them ' . (int) $d['count'] . ' essential items (' . $d['weight'] . '): grains, pulses, oil, spices and daily essentials, handed over by our team with respect.',
@@ -320,7 +320,7 @@ function daan_ration_photo() {
 /* Product page hero: subtitle (prices from settings) + a real site photo (owner, 2026-11-23). */
 function daan_product_hero( $id ) {
 	$slug  = get_post_field( 'post_name', $id );
-	$kit   = '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 );
+	$kit   = '₹' . number_format_i18n( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1586 );
 	$iftar = '₹' . number_format_i18n( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
 	$meal  = '₹' . number_format_i18n( function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60 );
 	$items = function_exists( 'daan_kit_groups' ) ? (int) daan_kit_groups()['count'] : 18;

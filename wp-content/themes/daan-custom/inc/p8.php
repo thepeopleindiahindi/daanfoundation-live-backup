@@ -19,7 +19,7 @@ function daan_p8_impact_html( $extra_style = '' ) {
 		$parts[] = $m( 'daan_blanket_price', 450 ) . ' = 1 blanket';
 		$parts[] = $m( 'daan_lihaf_price', 1000 ) . ' = 1 lihaf';
 	}
-	$parts[] = $m( 'daan_kit_price', 1536 ) . ' = 1 ration kit';
+	$parts[] = $m( 'daan_kit_price', 1586 ) . ' = 1 ration kit';
 	$parts[] = $m( 'daan_meal_price', 60 ) . ' = 1 meal';
 	return '<p class="daan-impact" style="margin:0 0 14px;font-size:.8125rem;line-height:1.5;color:#475569;text-align:center;' . esc_attr( $extra_style ) . '">' . esc_html( implode( ' · ', $parts ) ) . '</p>';
 }
@@ -36,8 +36,8 @@ function daan_p8_sticky_amount() {
 	}
 	$winter = ! function_exists( 'daan_winter_now' ) || daan_winter_now();
 	$map    = array(
-		'hub'     => array( 'daan_kit_price', 1536, true ),
-		'ration'  => array( 'daan_kit_price', 1536, true ),
+		'hub'     => array( 'daan_kit_price', 1586, true ),
+		'ration'  => array( 'daan_kit_price', 1586, true ),
 		'kitchen' => array( 'daan_meal_price', 60, ! ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) ),
 		'winter'  => array( 'daan_blanket_price', 450, $winter ),
 		'blanket' => array( 'daan_blanket_price', 450, $winter ),

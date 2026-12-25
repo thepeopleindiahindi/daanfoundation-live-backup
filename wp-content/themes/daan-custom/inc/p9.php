@@ -22,7 +22,7 @@ function daan_p9_answer_rows( $k ) {
 		case 'ration':
 			$rows = array(
 				array( 'What', 'One complete ration kit for one family' ),
-				array( 'Cost', $r( 'daan_kit_price', 1536 ) . ' per kit' ),
+				array( 'Cost', $r( 'daan_kit_price', 1586 ) . ' per kit' ),
 				array( 'Where', $where ),
 				array( 'How', 'hub' === $k ? 'Choose the number of kits on the ration kit page and pay by Indian UPI' : 'Choose the number of kits on this page and pay by Indian UPI' ),
 			);

@@ -10,12 +10,12 @@ Koi principle, kitab ya research in niyamon ke khilaf kahe, to niyam jeetega. Ek
 - Jhoothi urgency, ulti ginti, "sirf 2 bache", "aaj raat tak", fake number, gadhi hui kahani, gadha hua naam: **kabhi nahi**.
 - Guilt ya dar se dabaav nahi ("agar aapne nahi diya to..."). Nyota do: "you can".
 - Har number record se: 100–120 log roz (Ramadan ke alawa), Ramadan me 200–300 iftar roz, since 2020. Naya number = pehle owner.
-- Daam sirf setting/shortcode se: kit ₹1,536, meal ₹60, iftar kit ₹91, blanket ₹300, lihaf ₹450. Aaj ka daam hi likho.
+- Daam sirf setting/shortcode se: kit ₹1,586, meal ₹60, iftar kit ₹91, blanket ₹300, lihaf ₹450. Aaj ka daam hi likho.
 - Jo saabit nahi kar sakte uska vaada nahi: "every rupee reaches", "no one goes hungry", "across India", "48 ghante me".
 
 ## 3. Terms ke saath mel (D-074, D-076, D-078)
-- Named cause ka paisa usi cause aur uske seedhe kharch par. Ration kit: tay daam me poori kit (18 cheezein, ~18 kg), packing, transport aur website jaisa kharch shaamil; "website costs" daam ke paas mat likho; "including transport" theek.
-- Kit me cheez badal sakti hai "equivalent value or weight" se, wazan 10% tak.
+- Named cause ka paisa usi cause aur uske seedhe kharch par. Ration kit: tay daam me poori kit (18 cheezein, ~20 kg), packing, transport aur website jaisa kharch shaamil; "website costs" daam ke paas mat likho; "including transport" theek.
+- Kit me cheez badal sakti hai "equivalent value or weight" se, wazan 2% tak (D-097).
 - Meal: "a full meal, about two plates of food". "each person gets a full plate" nahi.
 - Iftar kit "meant for a fasting person"; roza confirm nahi kar sakte.
 - Kitchen "every day" ke saath hamesha "outside Ramadan".

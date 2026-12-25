@@ -4,7 +4,7 @@
 - Kya: "Donate a Ration Kit" batata hai click ke baad kya hoga; "Submit", "Click here" nahi.
 - Saboot: pakka (NN/g link/button labels).
 - Source: [library/nngroup-articles.md](../library/nngroup-articles.md).
-- Daan me: "Donate" -> "Donate a Ration Kit (₹1,536)" (home slide par aisa hi hai).
+- Daan me: "Donate" -> "Donate a Ration Kit (₹1,586)" (home slide par aisa hi hai).
 - Kahan NAHI: lamba label jo mobile par 2 line me toote.
 
 ### 2. Ek screen, ek main kaam

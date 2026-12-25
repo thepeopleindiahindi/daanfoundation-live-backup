@@ -72,7 +72,7 @@ add_filter( 'the_content', function ( $content ) {
 	$slug = get_post_field( 'post_name', get_the_ID() );
 	if ( 'ration-kit-distribution-india' === $slug && function_exists( 'daan_ration_hinglish_pairs' ) ) {
 		// Round 4 (owner, 2026-11-28): hub depth for "ration kit donation". Facts: D-029, D-040, D-042, footer.
-		$kp = function_exists( 'daan_kit_price' ) ? daan_hub_money( daan_kit_price() ) : '₹1,536';
+		$kp = function_exists( 'daan_kit_price' ) ? daan_hub_money( daan_kit_price() ) : '₹1,586';
 		$f  = '<h2>Ration Kit Donation: What, Where, When and How Much</h2>'
 			. '<p><strong>What:</strong> one ration kit is a complete set of 18 essential food and household items (aata, chawal, dal, oil, spices and more; full list above) that a family in need receives as their own.</p>'
 			. '<p><strong>Where:</strong> kits are given to families in need, according to need.</p>'
@@ -152,7 +152,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 /* Titles/meta with prices: built from the rate settings, so they never go stale. */
 function daan_seo_b2_title( $slug ) {
 	if ( 'cooked-meal-or-ration-kit-how-to-help' === $slug && function_exists( 'daan_seo27_money' ) ) {
-		return 'Cooked Meal (' . daan_seo27_money( 'daan_meal_price', 60 ) . ') ya Ration Kit (' . daan_seo27_money( 'daan_kit_price', 1536 ) . '): Kaise Madad Karein';
+		return 'Cooked Meal (' . daan_seo27_money( 'daan_meal_price', 60 ) . ') ya Ration Kit (' . daan_seo27_money( 'daan_kit_price', 1586 ) . '): Kaise Madad Karein';
 	}
 	return '';
 }
@@ -175,7 +175,7 @@ add_filter( 'rank_math/frontend/description', function ( $d ) {
 	}
 	$slug = get_post_field( 'post_name', get_queried_object_id() );
 	$meal = daan_seo27_money( 'daan_meal_price', 60 );
-	$kit  = daan_seo27_money( 'daan_kit_price', 1536 );
+	$kit  = daan_seo27_money( 'daan_kit_price', 1586 );
 	$ift  = daan_seo27_money( 'daan_iftar_kit_price', 91 );
 	$map  = array(
 		'cooked-meal-or-ration-kit-how-to-help'   => 'Cooked meal or ration kit? ' . $meal . ' feeds one person a hot meal today; ' . $kit . ' gives a family 18 essential ration items. How to choose, and how to give by UPI.',
@@ -212,7 +212,7 @@ function daan_hub_money( $n ) {
 add_shortcode( 'daan_hub_prices', function ( $atts ) {
 	$a     = shortcode_atts( array( 'type' => 'iftar' ), $atts );
 	$iftar = 'iftar' === $a['type'];
-	$p     = $iftar ? ( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 ) : ( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1536 );
+	$p     = $iftar ? ( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 ) : ( function_exists( 'daan_kit_price' ) ? daan_kit_price() : 1586 );
 	$rows  = $iftar ? array( 1 => 'One fasting person', 10 => '10 people', 30 => 'One person every day of Ramadan (30 days)', 100 => '100 people' ) : array( 1 => 'One family', 2 => 'Two families', 5 => 'Five families', 10 => 'Ten families' );
 	$url   = function_exists( 'daan_kit_url' ) ? daan_kit_url( $iftar ? 'iftar' : 'ration' ) : ( $iftar ? '/product/ramadan-iftar/' : '/product/ration-kit-donation/' );
 	$h  = '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.95rem;"><thead><tr style="background:#FFF7ED;"><th style="text-align:left;padding:10px;border:1px solid #FED7AA;">' . ( $iftar ? 'Iftar kits' : 'Ration kits' ) . '</th><th style="text-align:left;padding:10px;border:1px solid #FED7AA;">Who it helps</th><th style="text-align:right;padding:10px;border:1px solid #FED7AA;">Amount</th></tr></thead><tbody>';

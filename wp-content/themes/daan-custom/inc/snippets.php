@@ -258,7 +258,7 @@ function daan_donate_form_causes() {
 }
 
 /** <option>s for the homepage widget and the sidebars: same causes as the /donate/ form, fixed ones with their price. */
-/** "₹1,536" style price for menus, from the plugin setting function (fallback when the plugin is off). */
+/** "₹1,586" style price for menus, from the plugin setting function (fallback when the plugin is off). */
 function daan_menu_price( $fn, $fallback ) {
     $n = function_exists( $fn ) ? (int) call_user_func( $fn ) : (int) $fallback;
     return '₹' . number_format_i18n( $n > 0 ? $n : $fallback );
