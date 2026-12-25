@@ -38,3 +38,12 @@ The live /kaffarah/ page does not look like part of Daan Foundation. Its theme, 
 - Send the owner screenshots of /kaffarah/ at 375 and 1366.
 
 Backup first. This is a design change to a live page: show the owner a preview link (preview cookie) before switching, then take the owner's "haan" and go live. Desk: design checklist. Log + push.
+
+## Addition D-093g (owner, 25 Dec): more content + Terms on the same page
+- Insert the new sections from `docs/drafts/d093-kaffarah/kaffarah-page-more-sections.html` into /kaffarah/:
+  - Before "When your kaffarah is given": "What is the kaffarah of an oath?", "Why 20 meals", "Why chicken biryani / ₹120", "Why it is kept apart from our Community Kitchen" and "Who receives the meals".
+  - After "Guidance we follow": "Common questions".
+- At the end of /kaffarah/, add a "Kaffarah Terms" section. Give it one line ("These are the terms for kaffarah meals…") and a tap-to-open box with all 13 Part A clauses. The link to /kaffarah-terms/ (Part A + General Terms, noindex) stays for checkout.
+- Existing text stays word for word. Title, meta and URL are unchanged.
+- Preview for the owner: kaffarah-full-preview.html (owner-approved content).
+- Desk: full review (big content change). Mufti list: the "both meals together, tamlik" and "staff may receive" lines.

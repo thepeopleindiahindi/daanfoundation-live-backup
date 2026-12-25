@@ -464,3 +464,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093f (owner, 2026-12-25): kaffarah pages use the normal Daan look
 - The separate kaffarah header, footer and design is replaced by the site's normal header, footer, hero and section style, so donors see one Daan Foundation. Hiding stays as before: no kaffarah link in the menu, home page, /donate/ or footer. No text changes. Prompt: docs/drafts/E-1225-D-kaffarah-same-look.md.
+
+### D-093g (owner, 2026-12-25): fuller /kaffarah/ content + Terms on the page
+- /kaffarah/ gets the full explanation that was discussed: Qur'an 5:89 options, why 20 meals, why biryani/₹120, why separate from the Community Kitchen, who receives, and FAQ. The 13 Kaffarah Terms clauses are shown on the page in a tap-to-open box. /kaffarah-terms/ stays.

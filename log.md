@@ -1674,3 +1674,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking: guard exception reviewed (13 -> 1, exec 5ce4c0b). Remaining: 7997 'one person ten days' (correct fiqh); same hit mails at most once in 7 days.
 - D-093e was already in decisions.md (line 462, thinking window); nothing added there. Re-check: guard md5 22e8cf66… live = repo; 7979/7992 draft, India-only words 0; guard 1 hit (7997, left by owner).
 - D-093f (owner feedback): /kaffarah/ looked like a different site (plain header, no hero). Prompt E-1225-D: normal header, footer and hero, same as /community-kitchen/; text unchanged; hidden from the menu as before.
+- D-093g (thinking): extra /kaffarah/ sections + Terms box on the page; preview artifact https://claude.ai/artifact/6spFNieFPWNzSbKPC5oiDM; added to E-1225-D.
