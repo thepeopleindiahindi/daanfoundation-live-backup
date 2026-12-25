@@ -1600,3 +1600,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ## 2026-12-25 (window: thinking)
 - SSH check: still '/sbin/nologin: No such file or directory'. Hostinger ticket #32583099 still open. Follow-up reply text was given to the owner.
+- Research (local, backend only): qasam ka kaffara across the schools and institutions -> docs/fiqh/research/kaffara-qasam-world-2026-12-25.md. Site unchanged; for the site only Deoband (= D-001).
