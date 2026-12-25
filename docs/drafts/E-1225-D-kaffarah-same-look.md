@@ -1,0 +1,40 @@
+# E-1225-D: Kaffarah pages in the normal Daan Foundation look (D-093f), URGENT
+
+## Owner feedback, 25 Dec
+The live /kaffarah/ page does not look like part of Daan Foundation. Its theme, design and colours are different, and that confuses donors. Make it match the main site fully.
+
+## What is wrong (screenshots by the thinking window, 1280px)
+- The kaffarah header is a small plain white bar with the text links "How it works / About / Contact / Terms".
+  - The main site has the full header: logo plus "Daan — insaan se insaan tak", the menus, the search icon and the orange "Donate Now" button.
+- There is no hero. The main pages (for example /community-kitchen/) have an orange banner with a big white title, a subtitle, a button and a photo.
+- The text block and its fonts look like a plain document page, not like the site's sections.
+
+## What to do
+1. Use the normal theme `header.php` and `footer.php` on all of these:
+   - /kaffarah/ (6790)
+   - /kaffarah-terms/ (7978)
+   - product 6812 and its cart/checkout
+   - kaffarah-articles posts
+
+   Remove the separate kaffarah header and footer template. The normal header's "Donate Now" button and menus stay as they are. Kaffarah still must NOT be added to the menu, the home page, /donate/ or the footer links (D-093 rule unchanged).
+2. Build /kaffarah/ with the same blocks as /community-kitchen/:
+   - The hero is the same orange banner. Title "Kaffarah (Qasam)", one-line subtitle, the button "Give Kaffarah" (jumps to the donate box), and a real food photo that follows the photo rule: no faces, from the photo store.
+   - Then the sections in the site's normal alternating style:
+     1. How it works
+     2. When your kaffarah is given (the week strip)
+     3. Whose kaffarah is it?
+     4. Guidance we follow
+     5. Terms link
+   - Use the site's donate-box style (as on /community-kitchen/) for the ₹2,400 box, with the colours and buttons from `.github/copilot-instructions.md`.
+3. Give /kaffarah-terms/ and product 6812 the normal page/product look of the site.
+4. Change NO text. Keep every word, number, link and the Saturday line. Do not touch title, meta, canonical or URL (check that 6790 is byte-identical).
+5. Keep the kaffarah-only logic as it is: separate cart, ₹2,400 check, Sunday date, search redirect and the guard exception.
+
+## Tests
+- Compare /kaffarah/ with /community-kitchen/ side by side at 375, 768 and 1366. They must use the same header, footer, hero style, fonts and button colours.
+- Overflow 0, JS errors 0, guard alerts unchanged (1).
+- Test cart 1 → ₹2,400 and checkout open.
+- Purge the cache and check the plain URL.
+- Send the owner screenshots of /kaffarah/ at 375 and 1366.
+
+Backup first. This is a design change to a live page: show the owner a preview link (preview cookie) before switching, then take the owner's "haan" and go live. Desk: design checklist. Log + push.

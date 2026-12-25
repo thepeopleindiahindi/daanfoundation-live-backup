@@ -461,3 +461,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093e (owner, 2026-12-25): guard exception for the kaffarah segment
 - The D-047 guard does not alert on kaffarah words inside the segment (/kaffarah/, /kaffarah-terms/, product 6812, kaffarah-articles posts, the Step N mail line). Home, /donate/, header, footer and checkout stay guarded as before.
+
+### D-093f (owner, 2026-12-25): kaffarah pages use the normal Daan look
+- The separate kaffarah header, footer and design is replaced by the site's normal header, footer, hero and section style, so donors see one Daan Foundation. Hiding stays as before: no kaffarah link in the menu, home page, /donate/ or footer. No text changes. Prompt: docs/drafts/E-1225-D-kaffarah-same-look.md.
