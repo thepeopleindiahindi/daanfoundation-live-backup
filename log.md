@@ -1888,3 +1888,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1226n-terms, ~/backups-daan/e1226q, PC daan-backups/e1226n-terms-2026-12-25.
 - Risks / notes: after any change to page 693, delete _elementor_element_cache as well.
 - E-1226-Q started: tag pre-design-v2 (ce911c3) pushed, backup e1226q on server and PC (sha256 same).
+- Thinking 25 Dec: national SEO plan (money keywords pos 35-55; near-me is distance-based; phased plan).
