@@ -1757,3 +1757,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: lint 8.2/8.3, live md5 = repo, purge; rendered scan of 195 URLs + DB scan: "two separate times"/"morning and evening" = 0. Guard 1.
 - Held: #18 7996 (805 words) and #19 7997 (891 words) under D-094 (>=900); 7996 meta still says "what to write" (needs article window). E-1226-G not started live: darulifta-deoband.com shows a Cloudflare "Verify you are human" check in Chrome; Claude may not complete it, so fatwas 2598/18726 are not yet verified.
 - Thinking 25 Dec: E-1226-G stopped by execution (fatwa wording mismatch, my research summary was wrong). D-093s: option 1 (18726 wording) for the Iftar note and all part-1 roza lines.
+- Thinking 25 Dec: owner chose to keep the E-1226-H last paragraph in full.
