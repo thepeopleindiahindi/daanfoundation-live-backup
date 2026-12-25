@@ -490,3 +490,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-096 (owner, 2026-12-25): order-source tracking script back on content pages
 - The owner approved restoring WooCommerce's order-attribution script (~10 KB) on content pages, which was removed on 16 Dec for speed. This lets a donor who first lands on an article be recorded with the true first source (Google, etc.), not "direct".
+
+### D-093l (owner, 2026-12-25): old fidya-and-kaffara URLs → /kaffarah/
+- /fidya-and-kaffara/ (was → /fidya/) and /product/fidya-and-kaffara/ (was → home) now 301 straight to /kaffarah/. The other closed-cause products keep their 301 to home (owner: leave them). Prompt E-1226-C.
