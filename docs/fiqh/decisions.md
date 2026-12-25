@@ -544,3 +544,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-100 (owner, 2026-12-25, PERMANENT): secular site
 - The website is secular, not communal. Islamic words (sadaqah, zakat, kaffarah, fidya, fitrana, Allah, Qur'an/hadith references) only on the Ramadan/iftar pages and the kaffarah segment. The kitchen line "Kitchen meals are sadaqah, not kaffarah" (D-093r part 3) is removed.
+
+### D-101 (owner, 2026-12-25, PERMANENT): no Ramadan mention with the Community Kitchen
+- Never write that the kitchen closes in Ramadan or runs "outside Ramadan"; just "every day". In Ramadan the owner marks the kitchen "not accepted" by hand. Replaces desk RULES 3 ("every day outside Ramadan"). D-082 lifted for this. Terms clauses listed for the owner.

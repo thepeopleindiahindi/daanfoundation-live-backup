@@ -34,3 +34,11 @@ Owner: Daan Foundation's site is secular, not communal. Words like sadaqah/sadqa
 3. SEO articles are not changed by this fix; just give a count of articles outside the Ramadan/kaffarah topics that use these words.
 4. Add the rule to psychology-desk/RULES.md and the guard (D-047): an alert if these words appear on a page outside the allowed set.
 Backup, cache, plain URL check, log + push.
+
+## D-101 fix (owner 25 Dec, PERMANENT): no Ramadan mention with the Community Kitchen
+Owner: never write that the kitchen closes/opens in Ramadan or runs "outside Ramadan". That was only an explanation for us, not for donors. In the 30 days of Ramadan the owner will manually mark the kitchen "not accepted"; nothing else is shown.
+1. Everywhere the Community Kitchen is described (/community-kitchen/, kitchen product 5925, home cards/box, /appeals/ kitchen card, /donate/ cause text, where-most-needed + general donation text, /about/, /kaffarah/ "Why ₹2,400" + "kept apart from our Community Kitchen" sections, ration pages that mention the kitchen, mails, E-1226-K new text, entity/llms text, FAQ schema, SEO articles too — D-082 lifted for this): remove "outside Ramadan", "every day outside Ramadan", "the kitchen is closed in Ramadan", "in Ramadan we serve iftar instead" and any similar Ramadan link. Write simply: "every day" / "100–120 people every day". Remove the kitchen FAQ "What happens in Ramadan?".
+2. The iftar/Ramadan pages keep their own Ramadan text (iftar 200–300 people a day) but must not say the kitchen closes.
+3. Terms: if a Terms clause says the kitchen pauses in Ramadan, LIST it for the owner (legal text), do not change it.
+4. Change psychology-desk RULES 3 ("kitchen 'every day' must say 'outside Ramadan'") to the new rule: "Never link the Community Kitchen to Ramadan." Update the guard if it checks this.
+5. Scan: 0 "outside Ramadan" and 0 kitchen+Ramadan sentences outside the Ramadan/iftar pages. Before/after list. Backup, cache, log + push.

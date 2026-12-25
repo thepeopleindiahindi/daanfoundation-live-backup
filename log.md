@@ -1832,3 +1832,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: lint 8.2/8.3, md5 live = repo (3 files), 176 URLs after purge: 21 pages with ±5%, no lihaf weight left with ±2%, "jeera / 60 g" 0, kit still 18 items / about 20 kg, JSON-LD valid; guard 1 (draft 7997). Desk: quick-check 10/10.
 - Next: E-1226-K go-live (owner haan with conditions).
 - Thinking 25 Dec: D-100 PERMANENT secular site; remove kitchen sadaqah line; scan + guard rule prompt in PENDING-PROMPTS; CLAUDE.md updated.
+- Thinking 25 Dec: D-101 PERMANENT no Ramadan mention with kitchen (replaces RULES 3); fix prompt in PENDING-PROMPTS; CLAUDE.md.

@@ -18,6 +18,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 > **Secular site (owner, 2026-12-25, PERMANENT, D-100):** the site is secular. Islamic words (sadaqah, zakat, kaffarah, fidya, fitrana, Allah, Qur'an/hadith) appear only on the Ramadan/iftar pages and the kaffarah segment, nowhere else.
 
+> **Kitchen and Ramadan (owner, 2026-12-25, PERMANENT, D-101):** never link the Community Kitchen to Ramadan ("outside Ramadan", "closed in Ramadan"). Write "every day". In Ramadan the owner marks it "not accepted" by hand.
+
 ## What this repo is
 
 The website for Daan Foundation (daanfoundation.in), an India-based nonprofit. It is currently **three overlapping things in one tree**, at different stages of a migration:
