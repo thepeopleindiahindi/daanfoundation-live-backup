@@ -1857,3 +1857,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: D-098c donor-path pages review, prompt E-1226-P (stop at preview).
 - Thinking 25 Dec: D-102 PERMANENT fresh Last-updated dates on pages checked/changed; CLAUDE.md + E-1226-P.
 - Thinking 25 Dec: D-102 changed to monthly date update on the 1st (MONTHLY-DATE-UPDATE.md); CLAUDE.md, OWNER-TODO.
+
+## 2026-12-25 (window: execution) — E-1226-P donor-path review: PREVIEW ONLY, nothing live
+- Done: full desk review of 9 home sections, menu, footer, side donate box, 19 trust/cause/help pages, 3 legal pages, first screen of 6 menu articles (41 entries). 37 scored for Convincing, all below 8 (1.3-7.5); old | new text in 273 pairs. Files: docs/drafts/e1226p/ (data.py, build.py, index.html), psychology-desk/reviews/2026-12-26-donor-path-pages.md. Private preview: https://claude.ai/artifact/6f6UMVh2EiiVXYD5seDneX
+- Verified: every old text matched by script with the live pages of 25 Dec (0 mismatches); new texts scanned for D-100/D-101/big claims (0 hits); 14 E-1226-K pages rechecked.
+- Found: home "Real stories" shows FAQ posts; /where-we-work/ lists 5 South India states and 3 UP towns without a record; /our-work/impact/ heading "Islamic Social Finance"; hadith on /orphan-sponsorship/; refund page and Terms differ (2 business days / 2 days); footer QR against Terms 40G.
+- RULES.md: blanket price corrected ₹300 -> ₹385 (live setting since E-1223-A).
+- Open: owner answers + haan before anything goes live; Terms 22/23/29/40D also wait.

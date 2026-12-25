@@ -10,7 +10,7 @@ Koi principle, kitab ya research in niyamon ke khilaf kahe, to niyam jeetega. Ek
 - Jhoothi urgency, ulti ginti, "sirf 2 bache", "aaj raat tak", fake number, gadhi hui kahani, gadha hua naam: **kabhi nahi**.
 - Guilt ya dar se dabaav nahi ("agar aapne nahi diya to..."). Nyota do: "you can".
 - Har number record se: 100–120 log roz (Community Kitchen); iftar Ramadan me "around 300 people a day" (D-101b), since 2020. Naya number = pehle owner.
-- Daam sirf setting/shortcode se: kit ₹1,586, meal ₹60, iftar kit ₹91, blanket ₹300, lihaf ₹450. Aaj ka daam hi likho.
+- Daam sirf setting/shortcode se: kit ₹1,586, meal ₹60, iftar kit ₹91, blanket ₹385, lihaf ₹450. Aaj ka daam hi likho.
 - Jo saabit nahi kar sakte uska vaada nahi: "every rupee reaches", "no one goes hungry", "across India", "48 ghante me".
 
 ## 3. Terms ke saath mel (D-074, D-076, D-078)
