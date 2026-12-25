@@ -60,3 +60,8 @@ Day 1: only Phase 0 (fixes, links, schema): no risk. Titles/metas: in batches of
 | Wed 1 Apr 2027 | Target check: money keywords in top 20 | thinking |
 | Thu 1 Jul 2027 | Target check: top 10 | thinking |
 Rollback rule: if a batch's pages fall >5 positions for 3 weeks, restore the saved titles/metas.
+
+## GSC lists checked (25 Dec, owner export of 21 Dec data)
+- 404 (11): 4 are wildcard patterns (wp-content/*, wp-admin/*, wp-*.php, /*) = bots, normal, no action. test-product = 404 + noindex, correct. 5 (community-kitchen-...-2, shop, photogallery, zakat-2, author) already 301 (D-036). Action: none.
+- Crawled not indexed (24, not 14): 15 are feeds / wp-json / wc-ajax / search template = normal, no action. product/sadqah 301 to home; product-category/community-kitchen noindex = fine. Real ones: 6 new articles crawled 22 Dec (food-drive-india, iftar-gift-ideas, ration-kit-for-disabled, iftar-for-disabled, food-waste-india, village-iftar), all 200 + index, ~3,000 words page; Google often waits on new pages -> recheck 12 Jan, then improve/link. zakat-distribution-drive-2027: 200 + index, Zakat word outside Ramadan pages (D-100) = owner decision.
+- Result: Kadam 0b (28 Dec) needs no redirect. Only: internal links to the 6 new articles (add to E-1226-S) + owner choice on zakat-distribution-drive-2027.
