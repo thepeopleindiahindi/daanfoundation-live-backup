@@ -37,6 +37,7 @@ Read first: d:\claude\daan\CLAUDE.md; docs/fiqh/decisions.md D-093, D-046, D-048
 Start only after E-1225-A is live (the new /kaffarah/ body is live).
 
 Hard rules:
+- Article length (D-094, permanent): blogs ≥ 900 words, as deep as the top Google India pages for the keyword; no filler.
 - India only (D-046): no NRI, abroad or foreign-currency text; links only to Indian institutions (Darul Uloom Deoband); international sites are for study only.
 - Do not change /kaffarah/ title/meta/URL or any old SEO article, title, meta or slug (D-082, owner rule). No redirects, deletes or slug changes. Old wrong text: report in one line.
 - The segment stays hidden: no kaffarah on home, menus, /donate/ or widgets; no internal links to kaffarah from secular pages. Links only between kaffarah items (articles ↔ /kaffarah/ ↔ 6812).
