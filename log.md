@@ -1605,3 +1605,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - D-093 changed per owner: no names of the madrasa or Mufti; no mention of the earlier mistake; reason = kitchen gives food at one time, kaffara needs 2 meals of home-style food; chicken biryani, better quality than the kitchen.
 - D-093: Mufti answer (2 diets together OK, owner) + cut-off confirmed + Deoband links recorded; prompt E-1225-A written (reports/d093-20261225/PROMPT-E-1225-A.md).
 - D-093: Kaffarah product page + Terms section (12 clauses, 20.X) drafted locally (reports/d093-20261225/page/index.html), artifact for owner review https://claude.ai/artifact/Ww6jBJdeC16v2nGh4rongL. Nothing live.
+- D-093: price changed to ₹120 per diet → ₹2,400 per kaffara (owner). Updated in decisions.md, the page draft, the artifact and prompt E-1225-A.
