@@ -80,3 +80,4 @@ Claude सोमवार को गुरुवार की video का व�
 ## D-090 (2026-12-23)
 - 30 Dec 2026: agar sab theek, teeno plugin delete (D-090) — upi-qr-code-payment-for-woocommerce, variation-swatches-woo, white-label-cms (abhi sirf deactivate; backup ~/backups/e1223c).
 - 2FA (owner khud): Users → Profile → Two-Factor Options → QR scan (Google Authenticator) → code daal kar Save → Backup codes generate karke kaagaz par likh lo. Scan ke baad hi 2FA chalu hoga.
+- [x] D-093 Kaffarah: live 25 Dec 2026 (decisions D-093 to D-093j). Open items: reports/REMAINING-2026-12-25.md.
