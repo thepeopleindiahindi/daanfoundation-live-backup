@@ -1847,3 +1847,4 @@ add_filter( 'elementor/frontend/the_content', function ( $content ) {
 // D-042 donor update emails (2026-11-27).
 require_once __DIR__ . '/donor-updates.php';
 require_once __DIR__ . '/kaffarah.php'; // D-093 / D-093b
+require_once __DIR__ . '/mis.php'; // D-095 monthly closing
