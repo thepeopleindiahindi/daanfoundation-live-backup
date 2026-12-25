@@ -61,7 +61,7 @@ function daan_k_data( $slug ) {
 			'hear'  => $mail,
 			'faq'   => array(
 				array( 'Who decides, and how?', 'Our team, according to the needs at that time: food, ration kits, winter help or help for a family. Terms, section 20.3 explains this in full.' ),
-				array( 'Can I choose the cause myself?', 'Yes. Pick Ration Kit, Community Kitchen, Winter Relief or Iftar, and your gift is used only for that.' ),
+				array( 'Can I choose the cause myself?', 'Yes. Pick a cause on the donation form, and your gift is used only for that.' ),
 			),
 		),
 		'donation-general-2' => array(

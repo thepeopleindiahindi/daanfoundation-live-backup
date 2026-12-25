@@ -14,10 +14,10 @@ $fk_link_held  = 'Fidyah & Kaffarah' === $preset_cause && daan_fk_hold_on();
 if ( $fk_link_held ) {
     $preset_cause = '';
 }
-// D-043: Community Kitchen closed in Ramadan: a link for it shows the notice and selects Ramadan Iftar.
+// D-043/D-101: kitchen donations not accepted right now: a link for it shows the notice and the donor chooses a cause.
 $ck_link_closed = 'Community Kitchen' === $preset_cause && function_exists( 'daan_ramadan_now' ) && daan_ramadan_now();
 if ( $ck_link_closed ) {
-    $preset_cause = in_array( 'Ramadan Iftar', $causes, true ) ? 'Ramadan Iftar' : '';
+    $preset_cause = '';
 }
 // Fixed-price causes (meals, kits): chosen as a number; amount = number × price from the settings (server checks it).
 $fixed_causes  = function_exists( 'daan_fixed_causes' ) ? daan_fixed_causes() : array();

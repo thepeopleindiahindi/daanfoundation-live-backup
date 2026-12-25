@@ -84,10 +84,10 @@ function daan_kf_hub_html() {
  */
 function daan_ctr_seo() {
 	return array(
-		'home' => array( 'Daan Foundation: Daan Karein – Ration Kit, Community Kitchen', 'Daan karein Amroha ke Daan Foundation ke saath: gareeb parivaron ko ration kit, Community Kitchen se roz 100–120 logon ko khana (Ramadan ke alawa). Indian UPI.' ),
+		'home' => array( 'Daan Foundation: Daan Karein – Ration Kit, Community Kitchen', 'Daan karein Amroha ke Daan Foundation ke saath: gareeb parivaron ko ration kit, Community Kitchen se roz 100–120 logon ko khana. Indian UPI.' ),
 		7445   => array( 'Iftar Ki Dua Hindi Mein: Roza Kholne Ki Dua (Arabic, Matlab)', 'Roza kholne ki dua Arabic, Hindi aur English mein, hasan hadith (Abu Dawud 2357) ke saath. Kab aur kaise padhein, aasaan tareeqe se.' ),
 		6790   => array( 'Pay Kaffarah in India Online: ₹2,400 Feeds 10 People', 'Pay your kaffarah for a broken oath (qasam) online in India. ₹2,400 gives 2 full meals to each of 10 people in need, cooked and delivered on Sunday. Indian UPI.' ), // D-093k (E-1226-B)
-		6530   => array( 'Community Kitchen Meaning (Hindi & English): How It Works', 'Community kitchen ka matlab: zaroorat-mand logon ko muft khana dene wali rasoi. Hamari Amroha kitchen roz 100–120 logon ko khilati hai (Ramadan ke alawa).' ),
+		6530   => array( 'Community Kitchen Meaning (Hindi & English): How It Works', 'Community kitchen ka matlab: zaroorat-mand logon ko muft khana dene wali rasoi. Hamari Amroha kitchen roz 100–120 logon ko khilati hai.' ),
 	);
 }
 foreach ( array( 'rank_math/frontend/title' => 0, 'rank_math/opengraph/facebook/og_title' => 0, 'rank_math/opengraph/twitter/twitter_title' => 0, 'rank_math/frontend/description' => 1, 'rank_math/opengraph/facebook/og_description' => 1, 'rank_math/opengraph/twitter/twitter_description' => 1 ) as $daan_h => $daan_i ) {

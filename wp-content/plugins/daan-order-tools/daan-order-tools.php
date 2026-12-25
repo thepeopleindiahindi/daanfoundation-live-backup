@@ -866,7 +866,7 @@ add_action( 'admin_menu', function () {
 					<tr><th>Ration kit price (₹ per kit)</th><td><input type="number" min="1" step="1" style="width:110px" name="daan_kit_price" value="<?php echo esc_attr( daan_kit_price() ); ?>"> <span class="description">All three ration kit products: Ration Kit (Zakat/Sadaqah), Ration Kit (Interest Money) and Fitrana Ration Kit.</span></td></tr>
 					<tr><th>Community Kitchen meal price (₹ per meal)</th><td><input type="number" min="1" step="1" style="width:110px" name="daan_meal_price" value="<?php echo esc_attr( daan_meal_price() ); ?>"> <span class="description">Donation forms: Community Kitchen is chosen as a number of meals.</span></td></tr>
 					<tr><th>[daan_numbers]: Community Kitchen running since (year)</th><td><input type="number" min="2000" max="2100" step="1" style="width:110px" name="daan_ck_since" value="<?php echo esc_attr( (string) get_option( 'daan_ck_since', 2020 ) ); ?>"></td></tr>
-					<tr><th>[daan_numbers]: People fed per day at Community Kitchen</th><td><input type="text" style="width:110px" name="daan_ck_per_day" value="<?php echo esc_attr( (string) get_option( 'daan_ck_per_day', '100–120' ) ); ?>"> <span class="description">e.g. 100–120 (outside Ramadan)</span></td></tr>
+					<tr><th>[daan_numbers]: People fed per day at Community Kitchen</th><td><input type="text" style="width:110px" name="daan_ck_per_day" value="<?php echo esc_attr( (string) get_option( 'daan_ck_per_day', '100–120' ) ); ?>"> <span class="description">e.g. 100–120</span></td></tr>
 					<tr><th>[daan_numbers]: Ration kits delivered (total)</th><td><input type="number" min="0" step="1" style="width:110px" name="daan_kits_delivered" value="<?php echo esc_attr( (string) get_option( 'daan_kits_delivered', '' ) ); ?>"> <span class="description">Only from your records. Leave empty to hide this line.</span></td></tr>
 					<tr><th>Kit food value for Fitrana (internal, not shown)</th><td><input type="number" min="0" step="1" style="width:110px" name="daan_kit_food_value" value="<?php echo esc_attr( (string) get_option( 'daan_kit_food_value', '' ) ); ?>"> <span class="description">₹ value of the food items in one kit. Leave EMPTY until confirmed: while empty, the Fitrana calculator stays hidden.</span></td></tr>
 					<tr><th>Ration kit items (one per line)</th><td><textarea name="daan_kit_items" rows="18" cols="60"><?php echo esc_textarea( daan_kit_items_text() ); ?></textarea><p class="description">Name and weight only, no prices. The same list shows on both kit products, the Bank Interest page and the Zakat al-Fitr page.</p></td></tr>
@@ -1245,7 +1245,7 @@ add_shortcode( 'daan_numbers', function () {
 		$items[] = array( 'Since ' . $since, 'our Community Kitchen in Amroha has been running' );
 	}
 	if ( '' !== $day ) {
-		$items[] = array( $day, 'people fed a hot meal every day outside Ramadan' );
+		$items[] = array( $day, 'people fed a hot meal every day' );
 	}
 	if ( '' !== $kits && (int) $kits > 0 ) {
 		$items[] = array( number_format_i18n( (int) $kits ), 'ration kits delivered to families' );
@@ -1718,7 +1718,7 @@ function daan_old_product_html( $kind ) {
 	}
 	if ( 'iftar' === $kind ) {
 		return '<p>Our Iftar programme now gives Iftar kits. Each kit is ' . daan_rupees( daan_iftar_kit_price() ) . ': ' . esc_html( daan_iftar_kit_items_text() ) . '</p>'
-			. '<p>Iftar kits are handed out at our Community Kitchen in Amroha after Asr, and people may take them home.</p>'
+			. '<p>Iftar kits are handed out in Amroha after Asr, and people may take them home.</p>'
 			. $btn( daan_kit_url( 'iftar' ), 'Donate Iftar Kits (' . html_entity_decode( daan_rupees( daan_iftar_kit_price() ) ) . ' each)' );
 	}
 	if ( 'sadqah' === $kind ) {

@@ -51,13 +51,13 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     </div>
     <?php else : ?>
     <picture class="hero-iftar-media">
-        <img class="hero-iftar-img" src="/images/hero-r27-1536.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w, /images/hero-r27-1536.webp 1536w" sizes="(min-width: 1024px) 62vw, 100vw" width="1536" height="1024" fetchpriority="high" alt="Ramadan 2027: Bringing Smiles Through Free Iftar. A boy holding an iftar kit and a food container from Daan Foundation's Community Kitchen">
+        <img class="hero-iftar-img" src="/images/hero-r27-1536.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w, /images/hero-r27-1536.webp 1536w" sizes="(min-width: 1024px) 62vw, 100vw" width="1536" height="1024" fetchpriority="high" alt="Ramadan 2027: Bringing Smiles Through Free Iftar. A boy holding an iftar kit and a food container from Daan Foundation">
     </picture>
     <div class="hero-iftar-shade" aria-hidden="true"></div>
     <div class="hero-iftar-text">
         <div class="hero-iftar-inner">
             <h1 id="hero-iftar-title">Feed a fasting person this Ramadan</h1>
-            <p class="hero-iftar-sub">200–300 people get iftar every day in Ramadan · Since 2020</p>
+            <p class="hero-iftar-sub">Around 300 people get iftar every day in Ramadan · Since 2020</p>
             <div class="hero-iftar-btns">
                 <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/ramadan-iftar/' ) ); ?>">Donate Iftar Kit (<?php echo esc_html( $daan_iftar_price ); ?>)</a>
                 <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Other ways to give</a>
@@ -244,7 +244,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             $campaigns = array(
                 array( 'Ration Kit', daan_menu_price( 'daan_kit_price', 1586 ) . ' per kit · 18 essential items for a family', '/images/hero-p-ration-warehouse-crop.webp', '/ration-kit-distribution-india/', '/product/ration-kit-donation/', 'Donate' ),
                 array( 'Community Kitchen', '100–120 people every day · ' . daan_menu_price( 'daan_meal_price', 60 ) . ' a meal', '/images/hero-p-ck-serving.webp', '/community-kitchen/', '/product/community-kitchen/', 'Donate' ),
-                array( 'Ramadan Iftar', '200–300 people every day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
+                array( 'Ramadan Iftar', 'Around 300 people a day in Ramadan · ' . daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' a kit', '/images/iftaar-distribution.jpg', '/ramadan/', '/product/ramadan-iftar/', 'Donate' ),
             );
             // D-059: Winter first in season (blanket + lihaf), otherwise before Iftar; Iftar always last.
             $c_winter = array( 'Winter Relief', 'A blanket (' . daan_menu_price( 'daan_blanket_price', 450 ) . ') or a lihaf (' . daan_menu_price( 'daan_lihaf_price', 1000 ) . ') for people in the cold', '/images/hero-p-lihaf-man.webp', '/winter-appeal/', '/winter-appeal/', 'Donate' );
@@ -299,7 +299,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             );
             $stats = array(
                 array( '100–120', 'People Fed Every Day', 'Community Kitchen in Amroha · Since 2020', '/images/hero-p-ck-handover-640.webp', 0, 'A food packet being handed over at Daan Foundation\'s Community Kitchen in Amroha, December 2026' ),
-                array( '200–300', 'Iftar Every Day in Ramadan', 'People served iftar daily during Ramadan', '/images/iftaar-distribution.jpg', 1 ),
+                array( 'Around 300', 'Iftar Every Day in Ramadan', 'People served iftar daily during Ramadan', '/images/iftaar-distribution.jpg', 1 ),
                 array( '6+', 'Years of Experience', 'Serving communities with compassion since 2020', '/images/hero-p-ration-warehouse-crop-640.webp', 2 ),
                 array( '12–15', 'Years of Team Experience', 'Founded in 2020 by a team experienced in community service', '/images/aid-distribution-elderly.jpg', 3 ),
             );
@@ -389,7 +389,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                 Daan Foundation is an India-based charitable organisation committed to helping
                 poor, needy and vulnerable people through food support, community welfare and
                 social assistance programmes. Our Community Kitchen in Amroha feeds 100–120 people
-                every day, and during Ramadan we serve iftar to 200–300 people every day.
+                every day.
             </p>
             <div class="mission-stats">
                 <div>
@@ -397,7 +397,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
                     <div class="mission-stat-label">People Fed Every Day · Since 2020</div>
                 </div>
                 <div>
-                    <div class="mission-stat-num">200–300</div>
+                    <div class="mission-stat-num">Around 300</div>
                     <div class="mission-stat-label">Iftar Every Day in Ramadan</div>
                 </div>
             </div>

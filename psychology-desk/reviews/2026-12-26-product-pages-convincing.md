@@ -130,3 +130,6 @@ Koi "buy/order", 80G, NRI, jhoothi urgency, gadha naam ya nayi ginti nahi. Kitch
 
 ## Faisla
 Desk sujhav deti hai; aakhri faisla owner ka. Owner ki "haan" ke bina kuch live nahi.
+
+## Go-live (2026-12-25, E-1226-K + E-1226-M)
+Owner ki haan ke baad 14 pages par naya text live. Desk FULL: Rules 9/10, Convincing (andaza) 8.1-10, sab 8 se upar. Bina saboot ke daave hataye; D-100/D-101 ke hisaab se kitchen aur iftar alag kiye. Baaki kami: blanket aur kaffarah ki asli photo, aur pakki ginti.

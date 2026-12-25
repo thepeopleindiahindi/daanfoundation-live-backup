@@ -67,7 +67,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 	$current = get_post_field( 'post_name', get_queried_object_id() );
 	echo '<section class="daan-other-ways" aria-labelledby="daan-other-ways-h"><h2 id="daan-other-ways-h">Other ways to give</h2><div class="quick-actions-grid">';
 	foreach ( daan_other_ways_items() as $it ) {
-		if ( $it[0] === $current ) {
+		if ( $it[0] === $current || ( in_array( $current, array( 'community-kitchen', 'ramadan-iftar' ), true ) && in_array( $it[0], array( 'community-kitchen', 'ramadan-iftar' ), true ) ) ) { // D-101a: kitchen and iftar never point at each other
 			continue;
 		}
 		printf(

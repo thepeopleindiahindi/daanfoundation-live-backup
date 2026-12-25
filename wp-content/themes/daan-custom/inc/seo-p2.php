@@ -112,7 +112,7 @@ function daan_p2_data( $k ) {
 		),
 		'kitchen' => array(
 			'name'  => 'Community Kitchen',
-			'lead'  => 'Our community kitchen in Amroha, Uttar Pradesh, India, welcomes 100–120 people in need to a hot, freshly cooked meal every day outside Ramadan, and has done so since 2020. With ' . $meal . ', you can give one person a full meal, served with respect. Choose how many meals you would like to give, by Indian UPI.',
+			'lead'  => 'Our community kitchen in Amroha, Uttar Pradesh, India, welcomes 100–120 people in need to a hot, freshly cooked meal every day, and has done so since 2020. With ' . $meal . ', you can give one person a full meal, served with respect. Choose how many meals you would like to give, by Indian UPI.',
 			'box_t' => 'What your ' . $meal . ' does',
 			'box'   => array( 'One hot, freshly cooked meal for one person in need.', 'Cooked every day in our kitchen in Amroha.', 'Part of the 100–120 meals we serve every day.' ),
 			'steps' => array(
@@ -122,11 +122,10 @@ function daan_p2_data( $k ) {
 				array( 'Served, with an update', 'A hot meal is served to people in need. For most donations, we email you a short update once your donation has been used in the kitchen.' ),
 			),
 			'faq'   => array(
-				array( 'What is a community kitchen?', 'A kitchen that cooks and serves free meals to people in need. Ours in Amroha, Uttar Pradesh, serves a hot, freshly cooked meal to 100–120 people every day outside Ramadan.' ),
+				array( 'What is a community kitchen?', 'A kitchen that cooks and serves free meals to people in need. Ours in Amroha, Uttar Pradesh, serves a hot, freshly cooked meal to 100–120 people every day.' ),
 				array( 'How much is one meal?', $meal . ' feeds one person a full meal.' ),
-				array( 'How many people do you feed?', '100–120 people in need every day outside Ramadan, and on special days and occasions, many more.' ),
+				array( 'How many people do you feed?', '100–120 people in need every day, and on special days and occasions, many more.' ),
 				array( 'Since when has the kitchen been running?', 'Since 2020. We have kept it running, day after day.' ),
-				array( 'Is the kitchen open during Ramadan?', 'No. During Ramadan our Community Kitchen is closed. In its place, we serve iftar to fasting people every day.' ),
 				array( 'How can I donate food to poor people in India?', 'You can sponsor meals here: choose the number of meals and pay by Indian UPI. We cook and serve them in Amroha. You can also give a ration kit to a family.' ),
 				$where,
 				array( 'Will I hear back?', 'You get a receipt by email. For most donations, a short mail also tells you when your gift has been used in the kitchen.' ),
@@ -322,7 +321,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 function daan_p2_meta() {
 	return array(
 		'ration'  => array( 'Donate Ration Kit Online for a Family in Need | Daan', 'Donate ration kit online: one complete kit of 18 essential items, given with care to a family in need. Pay by Indian UPI, get a receipt by email.' ),
-		'kitchen' => array( 'Community Kitchen: Free Hot Meals for People in Need', 'Our community kitchen in Amroha, India, serves a hot meal to 100–120 people in need every day outside Ramadan, since 2020. Sponsor meals by Indian UPI.' ),
+		'kitchen' => array( 'Community Kitchen: Free Hot Meals for People in Need', 'Our community kitchen in Amroha, India, serves a hot meal to 100–120 people in need every day, since 2020. Sponsor meals by Indian UPI.' ),
 		'blanket' => array( 'Donate Blanket Online for the Poor This Winter | Daan', 'Donate blanket online: a warm blanket for a person in need this winter, given with care by our team. Pay by Indian UPI and get a receipt by email.' ),
 		'hub'     => array( 'Ration Kit Donation for Poor Families in India | Daan', 'Ration kit donation for poor families in India: a complete kit of 18 essential items, given with care and respect. Pay by Indian UPI, get a receipt.' ),
 		'winter'  => array( 'Blanket Donation for the Poor | Winter Relief | Daan', 'Blanket donation for poor people this winter: a warm blanket or a thick cotton lihaf, given with care. Pay by Indian UPI, get a receipt by email.' ),

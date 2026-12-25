@@ -31,7 +31,7 @@ function daan_p9_answer_rows( $k ) {
 			$rows = array(
 				array( 'What', 'A hot, freshly cooked meal for one person' ),
 				array( 'Cost', $r( 'daan_meal_price', 60 ) . ' per meal' ),
-				array( 'Where', 'Our Community Kitchen in Amroha, Uttar Pradesh (every day outside Ramadan)' ),
+				array( 'Where', 'Our Community Kitchen in Amroha, Uttar Pradesh (every day)' ),
 				array( 'How', 'Choose the number of meals and pay by Indian UPI' ),
 			);
 			break;

@@ -1835,3 +1835,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: D-101 PERMANENT no Ramadan mention with kitchen (replaces RULES 3); fix prompt in PENDING-PROMPTS; CLAUDE.md.
 - Thinking 25 Dec: D-101a/b separate kitchen/iftar segments; iftar 'around 300 a day'. Added to D-101 fix.
 - Thinking 25 Dec: final combined prompt E-1226-M (all content repairs A-E) written.
+
+## 2026-12-25 (window: execution) — E-1226-K go-live + E-1226-M final content repair: LIVE
+- Done (K, 0738d90): new texts on 14 product/donation pages, named buttons, trust line, home box off products, kaffarah wording "your kaffarah" (pages, form, thank-you, customer mails), Hindi section off /kaffarah/, lihaf photo off the blanket page, inc/e1226k.php.
+- Done (M): kitchen never linked to Ramadan (filter in d043 removed, notes/FAQ/rules removed, 138 posts/pages/products in the DB), iftar "around 300", kitchen sadaqah line removed, "every single"/"hunger-free" removed, draft 7523 ₹1,586. Guard rules d100 (Islamic words on live kept pages; 1 known older sentence in option daan_guard_d100_known) and d101. Desk RULES 2, 3, 5 + checklists. Table and owner lists: docs/handover/E-1226-M-before-after.md.
+- Verified: lint 8.2/8.3, md5 live = repo; 176 URLs 200; titles/canonical/robots unchanged, one H1 lost "(outside Ramadan)"; JSON-LD valid; scans 0 except Terms clauses and one testimonial; no overflow at 375/1366; 1 kit = ₹1,586.00, 1 kaffarah = ₹2,400, cart emptied; kaffarah tests 48/48 + 52/52; guard tests 24/24; guard 1 (draft 7997). Desk: Rules 9/10, donation-page + website-text.
+- Backup: ~/backups-daan/e1226k, e1226m and d:\claude\daan-backups\e1226k-2026-12-25, e1226m-2026-12-25 (sha256 same).
+- Owner to decide: /appeals/ meta; 6812 SEO title; Terms 22/23/29/40D; older Islamic-word pages; photos (kaffarah, real blanket); counts; home H1 "one family's month".
+- Note: the date switch (Ramadan start/end settings) still pauses kitchen donations by itself; donors now read only "not accepted right now". By hand = leave the dates empty and pause otherwise.

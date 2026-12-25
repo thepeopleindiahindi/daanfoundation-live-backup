@@ -34,7 +34,7 @@ Har principle: Kya · Saboot · Source · Daan me (pehle -> baad) · Kahan NAHI.
 - Kya: log wahi karte hain jo unke jaise log karte dikhte hain.
 - Saboot: theek-thaak (towel aur charity experiment; asar chhota-medium).
 - Source: Cialdini ([library](../library/cialdini-influence.md)); Shang & Croson 2009 ([library](../library/shang-croson-social-information.md)).
-- Daan me: sirf sach ho to: "Since 2020, our kitchen has served 100–120 people every day outside Ramadan."
+- Daan me: sirf sach ho to: "Since 2020, our kitchen has served 100–120 people every day."
 - Kahan NAHI: gadha hua ginti ("10,000 donors"), "log abhi de rahe hain" popup, fake reviews. Hamare paas donor ginti ka public record nahi: is liye abhi mat likho.
 
 ### 6. Matching ka asar (jab sach me match ho)

@@ -6,7 +6,7 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 1. [ ] Har dawa aur number sach hai, record ya setting se? (RULES 2)
 2. [ ] Daam shortcode/setting se hai, haath se nahi likha?
 3. [ ] 'give / provide' hai, 'buy / customer' nahi?
-4. [ ] Terms se mel: kitchen 'outside Ramadan', meal 'about two plates', iftar 'meant for a fasting person', kit me 'including transport' (website costs nahi)?
+4. [ ] Terms se mel: kitchen sirf 'every day' (Ramadan se kabhi na jodo, D-101), meal 'about two plates', iftar 'meant for a fasting person', kit me 'including transport' (website costs nahi)?
 5. [ ] India-only; NRI/videsh ka koi shabd nahi; STANDARD_LINE page par max 1?
 6. [ ] 80G, tax, CSR ka koi dawa nahi? Dharmik heads par chuppi (D-060)?
 7. [ ] Lene wale ke liye izzat wale shabd ('a family in need'), 'bechara' jaise nahi?
@@ -19,5 +19,6 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 
 ## Aam galtiyan
 - 'Every rupee reaches' / '100% goes to' likh dena.
-- Kitchen 'every day' bina 'outside Ramadan'.
+- Kitchen aur Ramadan/iftar ek vakya ya block me (D-101).
+- Islamic shabd Ramadan/kaffarah pages ke bahar (D-100).
 - Purane page ki wahi line 'saath me' theek kar dena (D-082 ke khilaf).

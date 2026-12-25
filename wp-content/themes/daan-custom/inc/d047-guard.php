@@ -2,7 +2,7 @@
 /**
  * D-047 Daily guard (READ-ONLY). Scans user-facing text for:
  * foreign-donation / SENSITIVE words, country names, not-running programmes shown as running (D-045),
- * known false figures, 80G/12A claims, donor-facing shop words (PREFERRED_WORDS).
+ * known false figures, 80G/12A claims, Islamic words outside the Ramadan/kaffarah pages (D-100), kitchen linked to Ramadan (D-101), donor-facing shop words (PREFERRED_WORDS).
  * Clean -> silent. New hits -> mail to DAAN_OT_ALERT_TO (same address as cron heartbeat); unchanged hits -> at most one mail in 7 days. Log line on every run.
  * Never writes to posts/options except its own options (daan_guard_last, daan_guard_mailed). Runs daily via WP-Cron (server cron hits wp-cron).
  * Manual run: wp eval 'print_r( daan_guard_run( false ) );'
@@ -31,7 +31,16 @@ function daan_guard_rules() {
 		'd060'      => array( '/\b(no longer accept\w*|do(es)? not accept|not accept\w*|we accept|accepts?|no longer tak\w*|we receive|receives your)\b[^.]{0,50}\b(zakat|sadaqah|sadqah|sadaqa|fitrana|fitra|fidy\w*|fidya|kaffar\w*|bank interest|interest money|sood)\b|\b(zakat|sadaqah|sadqah|sadaqa|fitrana|fitra|fidy\w*|fidya|kaffar\w*|bank interest|interest money|sood)\b[^.]{0,30}\b(is|are) (no longer )?(not )?(accepted|received)\b/iu', '/(?!)/' ),
 		// D-051 (owner 2026-12-10): Water / Education / Livelihood shown as running work.
 		'd051'      => array( '/(\bwe (provide|offer|run|build|install|dig|support|give|fund)\b[^.]{0,40}\b(clean water|wells?|hand ?pumps?|education|schools?|scholarships?|livelihoods?|sewing machines?)\b|\bwells? (are|were|have been) (built|dug|installed)\b|\b(build|donate|sponsor) a (well|hand ?pump)\b|\byour donation (can|will) build a well\b)/i', '/(planned|future|starting soon|not active|not yet|no longer|closed|will be|when this project)/i' ),
+		// D-101 (owner 2026-12-25): the Community Kitchen is never linked to Ramadan; iftar is "around 300 people a day".
+		'd101'      => array( '/(\boutside (of )?ramadan\b|\bramadan ke alawa\b|\b200\s?[–-]\s?300\b|\bcommunity kitchen\b[^.]{0,25}\b(is closed|closes|pauses|band rehti)\b)/iu', '/(?!)/' ),
+		// D-100 (owner 2026-12-25): secular site. Checked only on live pages outside the Ramadan and kaffarah pages (see daan_guard_run).
+		'd100'      => array( '/\b(sadaqah|sadqah?|sadaqa|zakaa?t|kaffar\w*|kaffara|fidy\w*|fitrana|allah|qur[\'’]?an\w*|hadiths?)\b/iu', '/(?!)/' ),
 	);
+}
+
+/** D-100: sentences that were already on the site when the rule came (owner's list, reports/E-1226-M). Not alerts; anything new is. */
+function daan_guard_d100_known() {
+	return (array) get_option( 'daan_guard_d100_known', array() );
 }
 
 /** Phrases that are always fine (history/hadith context, ALLOWED list). */
@@ -86,10 +95,10 @@ function daan_guard_scan_text( $text, $only = null, $skip = array() ) {
 	$out   = array();
 	foreach ( preg_split( '/(?<=[.!?।])\s+/u', $plain ) as $s ) {
 		foreach ( daan_guard_rules() as $rule => $r ) {
-			if ( ( null !== $only && ! in_array( $rule, $only, true ) ) || in_array( $rule, $skip, true ) ) {
+			if ( ( null === $only ? 'd100' === $rule : ! in_array( $rule, $only, true ) ) || in_array( $rule, $skip, true ) ) {
 				continue;
 			}
-			if ( preg_match( $r[0], 'figure' === $rule ? daan_guard_figure_text( $s ) : $s, $m ) && ! preg_match( $r[1], $s ) && ! daan_guard_allowed( $s ) ) {
+			if ( preg_match( $r[0], 'figure' === $rule ? daan_guard_figure_text( $s ) : $s, $m ) && ! preg_match( $r[1], $s ) && ( 'd100' === $rule || ! daan_guard_allowed( $s ) ) ) {
 				$out[] = array( $rule, $m[0], mb_substr( $s, 0, 160 ) );
 			}
 		}
@@ -147,11 +156,12 @@ function daan_guard_run( $send = true ) {
 	// product 6812, posts in category kaffarah-articles) the closed-cause rules (d048/d060) are skipped. Live home, /donate/,
 	// header, footer and checkout are still scanned below and still alert on any kaffarah word.
 	$kf_ids = array_map( 'intval', array_merge( array( 6790, 6812 ), (array) $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_name='kaffarah-terms' AND post_type='page'" ), (array) $wpdb->get_col( "SELECT r.object_id FROM {$wpdb->term_relationships} r JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id=r.term_taxonomy_id JOIN {$wpdb->terms} t ON t.term_id=x.term_id WHERE x.taxonomy='category' AND t.slug='kaffarah-articles'" ) ) );
-	$posts = $wpdb->get_results( "SELECT ID, post_type, post_status, post_title, post_excerpt, post_content FROM {$wpdb->posts} WHERE post_type IN ('post','page','product','wp_block','nav_menu_item') AND post_status IN ('publish','draft','pending','private','future')" );
+	$posts = $wpdb->get_results( "SELECT ID, post_name, post_type, post_status, post_title, post_excerpt, post_content FROM {$wpdb->posts} WHERE post_type IN ('post','page','product','wp_block','nav_menu_item') AND post_status IN ('publish','draft','pending','private','future')" );
 	foreach ( $posts as $p ) {
 		$w  = $p->post_type . ':' . $p->ID . ( 'publish' === $p->post_status ? '' : '(' . $p->post_status . ')' );
 		$sk = in_array( (int) $p->ID, $band, true ) ? array( 'd048', 'd051', 'd058' ) : array();
 		$sk = in_array( (int) $p->ID, $kf_ids, true ) ? array_merge( $sk, array( 'd048', 'd060' ) ) : $sk;
+		$sk = 'terms-conditions' === $p->post_name ? array_merge( $sk, array( 'd101' ) ) : $sk; // Terms: the owner's legal text (D-101 item 16)
 		$add( $w . ' title', $p->post_title, $sk );
 		$add( $w . ' excerpt', $p->post_excerpt, $sk );
 		$add( $w . ' content', $p->post_content, $sk );
@@ -201,12 +211,22 @@ function daan_guard_run( $send = true ) {
 		}
 	}
 	// D-048/D-051 on the live kept pages (theme-rendered text).
-	foreach ( array( '/', '/about/', '/donate/', '/faq/', '/community-kitchen/', '/ration-kit-distribution-india/', '/our-work/', '/appeals/', '/winter-appeal/', '/where-most-needed/', '/terms-conditions/', '/privacy-policy/' ) as $path ) {
+	foreach ( array( '/', '/about/', '/donate/', '/faq/', '/community-kitchen/', '/ration-kit-distribution-india/', '/our-work/', '/appeals/', '/winter-appeal/', '/where-most-needed/', '/terms-conditions/', '/privacy-policy/', '/where-we-work/', '/product/ration-kit-donation/', '/product/community-kitchen/', '/product/blanket-daan/', '/product/lihaf-daan/', '/product/where-most-needed/', '/product/donation-general-2/' ) as $path ) {
 		$res = wp_remote_get( home_url( $path ) . '?guardp=' . time(), array( 'timeout' => 30 ) );
 		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
 			continue;
 		}
-		$add( 'livepage:' . $path, preg_replace( '#<p class="daan-roza-note".*?</p>#s', ' ', preg_replace( '/<(header|footer|script|style|noscript)[^>]*>.*?<\/\1>/is', ' ', wp_remote_retrieve_body( $res ) ) ), array(), array( 'd048', 'd051', 'd058' ) );
+		$body = preg_replace( '/<(script|style|noscript)[^>]*>.*?<\/\1>/is', ' ', wp_remote_retrieve_body( $res ) );
+		$add( 'livepage:' . $path, preg_replace( '/<(header|footer)[^>]*>.*?<\/\1>/is', ' ', $body ), array(), '/terms-conditions/' === $path ? array( 'd048', 'd051', 'd058' ) : array( 'd048', 'd051', 'd058', 'd101' ) );
+		// D-100: whole page with header and footer. Terms and privacy (own clauses) and sentences on the owner's list are left out.
+		if ( ! in_array( $path, array( '/terms-conditions/', '/privacy-policy/' ), true ) ) {
+			$known = daan_guard_d100_known();
+			foreach ( daan_guard_scan_text( $body, array( 'd100' ) ) as $h ) {
+				if ( ! in_array( md5( $h[2] ), $known, true ) ) {
+					$hits[] = array_merge( array( 'livepage:' . $path ), $h );
+				}
+			}
+		}
 	}
 	// D-048: header, footer, home, /donate/ and checkout must have no closed-cause word or link (live HTML).
 	foreach ( array( '/', '/donate/', '/checkout/' ) as $path ) {

@@ -61,7 +61,7 @@ function daan_related_groups() {
 			'slugs' => array( 'iftar-ki-dua-roza-kholne-ki-dua', 'ramadan-2027-iftar-donation-guide-india', 'whats-inside-iftar-kit', 'roza-iftar-karane-ka-sawab', 'where-does-your-iftar-donation-go', 'donate-iftar-safely-upi', 'reliable-ramadan-iftar-donation-websites', 'ramadan-2026-iftar-donation-guide-how-to-support-families-in-need', 'the-timeless-virtue-of-feeding-a-fasting-person-a-tradition-over-a-millennium-old', 'ramadan-last-10-nights-iftar' ) ),
 		'ration'  => array( 'hub' => array( '/ration-kit-distribution-india/', 'Ration kit donation for poor families in India' ), 'links' => array( '/ration-kit-list-price/' => 'Ration kit list & price', '/cooked-meal-or-ration-kit-how-to-help/' => 'Cooked meal or ration kit?', '/winter-ration-kits-amroha/' => 'Winter ration kits for families', '/product/ration-kit-donation/' => 'Donate a ration kit' ),
 			'slugs' => array( 'winter-ration-kits-amroha', 'how-to-give-zakat-online-india-upi', 'lillah-sadaqah-zakat-me-farq', 'cooked-meal-or-ration-kit-how-to-help', 'ration-kit-list-price', 'can-zakat-be-given-as-ration-kit', 'sood-ka-paisa-kahan-de-bank-interest-ration-kit', 'fitrana-2027-india-amount', 'ration-kit-distribution-volunteers', 'zakat-distribution-drive-2027' ) ),
-		'kitchen' => array( 'hub' => array( '/community-kitchen/', 'Our Community Kitchen' ), 'links' => array( '/inside-amroha-community-kitchen/' => 'Inside our Amroha Community Kitchen', '/what-is-a-community-kitchen-and-how-does-it-work-in-india/' => 'What is a community kitchen?', '/ramadan/' => 'Iftar donation (Ramadan 2027)', '/ration-kit-distribution-india/' => 'Ration kit donation', '/product/community-kitchen/' => 'Feed a person' ),
+		'kitchen' => array( 'hub' => array( '/community-kitchen/', 'Our Community Kitchen' ), 'links' => array( '/inside-amroha-community-kitchen/' => 'Inside our Amroha Community Kitchen', '/what-is-a-community-kitchen-and-how-does-it-work-in-india/' => 'What is a community kitchen?', '/ration-kit-distribution-india/' => 'Ration kit donation', '/product/community-kitchen/' => 'Feed a person' ),
 			'slugs' => array( 'inside-amroha-community-kitchen', 'what-is-a-community-kitchen-and-how-does-it-work-in-india', 'behind-the-scenes-how-we-cook-1000-meals-a-day', 'volunteers-speak-serving-food-changed-my-life', 'feeding-the-poor-daily-life-inside-a-community-kitchen', 'meals-with-dignity-how-we-maintain-hygiene-and-respect-at-daan-foundation', 'how-%e2%82%b955-can-feed-a-hungry-person-for-a-day-a-ground-reality-from-the-daan-foundations-community-kitchen', 'why-no-one-should-sleep-hungry-daan-foundations-food-mission' ) ),
 	);
 }
@@ -179,7 +179,7 @@ add_filter( 'rank_math/frontend/description', function ( $d ) {
 	$ift  = daan_seo27_money( 'daan_iftar_kit_price', 91 );
 	$map  = array(
 		'cooked-meal-or-ration-kit-how-to-help'   => 'Cooked meal or ration kit? ' . $meal . ' feeds one person a hot meal today; ' . $kit . ' gives a family 18 essential ration items. How to choose, and how to give by UPI.',
-		'ramadan-2027-iftar-donation-guide-india' => 'Ramadan 2027 (around February 2027, by moon sighting): sponsor iftar in India. Iftar kit ' . $ift . '; we serve iftar to 200–300 people every day in Amroha.',
+		'ramadan-2027-iftar-donation-guide-india' => 'Ramadan 2027 (around February 2027, by moon sighting): sponsor iftar in India. Iftar kit ' . $ift . '; we serve iftar to around 300 people a day in Amroha.',
 		'winter-ration-kits-amroha'               => 'Winter ration kits for families in need: 18 essential items, ' . $kit . ' per kit. What is in the kit and how to give one this winter, from Daan Foundation, Amroha.',
 	);
 	return isset( $map[ $slug ] ) ? $map[ $slug ] : $d;
@@ -229,10 +229,10 @@ add_shortcode( 'daan_hub_steps', function ( $atts ) {
 			array( 'Choose and pay', 'Pick the number of Iftar kits and pay by UPI. We accept donations only from within India (UPI).' ),
 			array( 'Confirmation and receipt', 'Once your payment is confirmed, you receive a receipt by email showing our PAN.' ),
 			array( 'Reserved for Ramadan', 'If you give before Ramadan, your kits are reserved for Ramadan 2027 (expected around February 2027, by moon sighting).' ),
-			array( 'Cooked in Amroha', 'During Ramadan, the iftar is prepared fresh at our Community Kitchen in Amroha, Uttar Pradesh.' ),
-			array( 'Handed out after Asr', 'Each kit is meant for a fasting person and is given to the recipient as their own, after Asr. People may take it home. During Ramadan we serve iftar to 200–300 people every day.' ),
+			array( 'Cooked in Amroha', 'During Ramadan, the iftar is prepared fresh in Amroha, Uttar Pradesh.' ),
+			array( 'Handed out after Asr', 'Each kit is meant for a fasting person and is given to the recipient as their own, after Asr. People may take it home. During Ramadan we serve iftar to around 300 people a day.' ),
 		);
-		$img = '<figure style="margin:18px 0 0;"><img src="/images/hero-r27-768.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w" sizes="(max-width: 768px) 100vw, 720px" width="768" height="432" loading="lazy" decoding="async" alt="A boy holding an iftar kit and a food container from Daan Foundation\'s Community Kitchen" style="width:100%;height:auto;border-radius:14px;"><figcaption style="font-size:0.85rem;color:#64748B;margin-top:6px;">Iftar from our Community Kitchen in Amroha.</figcaption></figure>';
+		$img = '<figure style="margin:18px 0 0;"><img src="/images/hero-r27-768.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w" sizes="(max-width: 768px) 100vw, 720px" width="768" height="432" loading="lazy" decoding="async" alt="A boy holding an iftar kit and a food container from Daan Foundation" style="width:100%;height:auto;border-radius:14px;"><figcaption style="font-size:0.85rem;color:#64748B;margin-top:6px;">Iftar from Daan Foundation in Amroha.</figcaption></figure>';
 	} else {
 		$s = array(
 			array( 'Choose and pay', 'Pick the number of ration kits and pay by UPI. We accept donations only from within India (UPI).' ),
@@ -252,13 +252,13 @@ add_shortcode( 'daan_hub_steps', function ( $atts ) {
 } );
 add_shortcode( 'daan_trust', function () {
 	$meal  = function_exists( 'daan_meal_price' ) ? daan_hub_money( daan_meal_price() ) : '₹60';
+	$ram   = is_page( 'ramadan' ); // D-101a: iftar only on the Ramadan page, the kitchen only elsewhere
 	$items = array(
 		array( 'Registered Trust', 'Reg. No. 149/11-20/302 (Tehsil Amroha)' ),
 		array( 'NGO Darpan ID', ( function_exists( 'daan_org_ids' ) ? daan_org_ids()['darpan'] : 'UP/2024/0462835' ) . ' (NITI Aayog NGO Darpan)' ),
 		array( 'PAN', 'AAETD5465E (shown on every receipt)' ),
-		array( 'Since 2020', 'Founded in Ramadan 2020 in Amroha, Uttar Pradesh' ),
-		array( '100–120 people every day', 'Community Kitchen meals, ' . $meal . ' per meal' ),
-		array( '200–300 people a day in Ramadan', 'Iftar served at our Community Kitchen' ),
+		array( 'Since 2020', $ram ? 'Founded in Ramadan 2020 in Amroha, Uttar Pradesh' : 'Founded in 2020 in Amroha, Uttar Pradesh' ),
+		$ram ? array( 'Around 300 people a day in Ramadan', 'Iftar served after Asr in Amroha' ) : array( '100–120 people every day', 'Community Kitchen meals, ' . $meal . ' per meal' ),
 		array( 'Only from within India', 'Donations by UPI from India only' ),
 	);
 	$h = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">';
@@ -279,12 +279,12 @@ function daan_r4_seo_map() {
 	$ift  = function_exists( 'daan_iftar_kit_price' ) ? daan_hub_money( daan_iftar_kit_price() ) : '₹91';
 	$meal = function_exists( 'daan_meal_price' ) ? daan_hub_money( daan_meal_price() ) : '₹60';
 	return array(
-		'page:ramadan' => array( 'Iftar Donation India: Sponsor Ramadan 2027 Iftar Kits | Daan Foundation', 'Donate iftar in India this Ramadan: one Iftar kit ' . $ift . ' (veg biryani, dates, fruit, egg, drink) for a fasting person at our Amroha kitchen. 200–300 people served daily.' ),
+		'page:ramadan' => array( 'Iftar Donation India: Sponsor Ramadan 2027 Iftar Kits | Daan Foundation', 'Donate iftar in India this Ramadan: one Iftar kit ' . $ift . ' (veg biryani, dates, fruit, egg, drink) for a fasting person in Amroha. Around 300 people served a day.' ),
 		'post:ramadan-2027-iftar-donation-guide-india' => array( 'Ramadan 2027 in India: When It Starts & How to Plan Your Giving', 'Ramadan 2027 in India is expected around February 2027, by moon sighting. A simple plan for your Zakat, Fitrana and iftar giving before the month begins.' ),
 		'post:ramadan-2026-iftar-donation-guide-how-to-support-families-in-need' => array( 'Ramadan 2026 Guide: Zakat, Sadaqah & Supporting Families (Archive)', 'Our Ramadan 2026 guide to giving Zakat and Sadaqah and supporting families in need. For Ramadan 2027, see our updated guide.' ),
 		'post:reliable-ramadan-iftar-donation-websites' => array( 'How to Check if a Ramadan Donation Website Is Genuine: A Checklist', 'Before you give online this Ramadan, check registration, PAN, receipts, UPI payee name and a real address. A simple checklist for donors in India.' ),
 		'post:donate-iftar-safely-upi' => array( 'UPI Donation Safety in Ramadan: How to Avoid QR Code Scams', 'Giving by UPI this Ramadan? Check the payee name, avoid QR code and fake-page scams, and keep your receipt. Simple safety steps for donors in India.' ),
-		'post:where-does-your-iftar-donation-go' => array( 'From Payment to Plate: How Your Iftar Kit Reaches a Fasting Person', 'Follow one ' . $ift . ' Iftar kit from your UPI payment to a fasting person after Asr at our Community Kitchen in Amroha, step by step.' ),
+		'post:where-does-your-iftar-donation-go' => array( 'From Payment to Plate: How Your Iftar Kit Reaches a Fasting Person', 'Follow one ' . $ift . ' Iftar kit from your UPI payment to a fasting person after Asr in Amroha, step by step.' ),
 		'product:ramadan-iftar' => array( 'Sponsor an Iftar Kit (' . $ift . ') | Ramadan Iftar – Daan Foundation', '' ),
 		// Quick win: "community kitchen" (1,207 impressions, pos 7.9, CTR 0.08%).
 		'post:what-is-a-community-kitchen-and-how-does-it-work-in-india' => array( 'Community Kitchen Meaning: What It Is & How It Works', 'Community kitchen meaning: a kitchen that cooks free meals for anyone in need. See how ours in Amroha feeds 100–120 people every day.' ),

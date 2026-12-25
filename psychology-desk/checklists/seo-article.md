@@ -11,7 +11,7 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 6. [ ] Zakat/Sadaqah/Fidya/Kaffarah/Fitrana, hadith/sawab: kuch nahi; 80G/CSR/NRI nahi?
 7. [ ] Lene wale ki izzat; gadhi kahani/naam nahi?
 8. [ ] Chhote vakya, H2/H3, ek table/list; padhne me aasaan?
-9. [ ] Proof block sirf record wale facts (Darpan, receipt, since 2020, 100–120 roz outside Ramadan)?
+9. [ ] Proof block sirf record wale facts (Darpan, receipt, since 2020, 100–120 roz; kitchen ko Ramadan se kabhi na jodo)?
 10. [ ] Photo asli, alt = scene, bachchon ke chehre nahi?
 11. [ ] Tyohar-vishesh nahi (Ramadan Iftar theek)?
 12. [ ] Desk line report me: 'Desk: score X/10, checklist seo-article'?

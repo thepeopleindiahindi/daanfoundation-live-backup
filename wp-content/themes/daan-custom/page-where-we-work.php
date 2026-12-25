@@ -44,8 +44,8 @@ get_header();
 					<div style="font-size:0.9375rem;color:#fff;">Uttar Pradesh</div>
 				</div>
 				<div>
-					<div style="font-size:2.5rem;font-weight:800;color:#fff;margin:0 0 4px;">200–300</div>
-					<div style="font-size:0.9375rem;color:#fff;">Iftar Every Day in Ramadan</div>
+					<div style="font-size:2.5rem;font-weight:800;color:#fff;margin:0 0 4px;">~300</div>
+					<div style="font-size:0.9375rem;color:#fff;">Around 300 People Served Iftar a Day in Ramadan</div>
 				</div>
 				<div>
 					<div style="font-size:2.5rem;font-weight:800;color:#fff;margin:0 0 4px;">6+</div>
@@ -106,8 +106,8 @@ get_header();
 				</div>
 				<div>
 					<span style="display:inline-block;background:#FFF7ED;color:#9A3412;border-radius:9999px;padding:4px 12px;font-size:0.8125rem;font-weight:600;margin-bottom:12px;">Uttar Pradesh</span>
-					<h3 style="font-size:1.5rem;font-weight:700;color:#111827;margin:0 0 12px;">Ramadan Iftar Distribution — Our Community Kitchen's Roots</h3>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">What began as a 15-day Ramadan Iftar pilot in Amroha in 2020 has grown into Daan Foundation's flagship Community Kitchen, providing daily Iftar meals and ration support to families across Uttar Pradesh — powered by generous donors.</p>
+					<h3 style="font-size:1.5rem;font-weight:700;color:#111827;margin:0 0 12px;">Ramadan Iftar Distribution</h3>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">What began as a 15-day iftar effort in Amroha in 2020 now serves iftar to around 300 people a day in Ramadan, powered by generous donors.</p>
 					<a href="/ramadan/" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#C2410C;text-decoration:none;transition:gap 0.2s;" onmouseover="this.style.gap='12px'" onmouseout="this.style.gap='8px'">Learn More →</a>
 				</div>
 			</div>

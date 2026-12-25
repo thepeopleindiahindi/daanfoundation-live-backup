@@ -36,7 +36,7 @@ function daan_get_page_data( $slug ) {
 	$iftar_price = '₹' . number_format( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
 	$iftar_items = function_exists( 'daan_iftar_kit_items_text' ) ? daan_iftar_kit_items_text() : 'Veg Biryani (full plate) · 2 Dates · 1 Banana or seasonal fruit · 1 Egg · 1 Soft drink (when a soft drink is not available, an extra egg is given instead — 2 eggs in total)';
 	$kit_iftar_url = function_exists( 'daan_kit_url' ) ? daan_kit_url( 'iftar' ) : '/product/ramadan-iftar/';
-	$iftar_kit   = 'Each Iftar kit is ' . $iftar_price . '. ' . rtrim( $iftar_items, '.' ) . '. Iftar kits are handed out at our Community Kitchen after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.';
+	$iftar_kit   = 'Each Iftar kit is ' . $iftar_price . '. ' . rtrim( $iftar_items, '.' ) . '. Iftar kits are handed out in Amroha after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.';
 	// D-048 A-3 (owner text, verbatim; price from the setting).
 	$honest_giving = 'Every ' . $iftar_price . ' you give becomes one Iftar kit, meant for a fasting person in need.'; // D-054
 	$iftar_zakat = 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s property. However, we request that you give for Iftar as Sadaqah rather than Zakat. Our Iftar programme is generally funded by Sadaqah, so that it can reach as many fasting people as possible.';
@@ -63,10 +63,10 @@ function daan_get_page_data( $slug ) {
 			'button_url'        => '#donate',
 			'default_cause'     => 'community-kitchen',
 			'sections'      => array(
-				array( // D-043 (owner, 2026-11-28): kitchen closed in Ramadan.
+				array( // Notice only while kitchen donations are not accepted (D-043, D-101); empty otherwise.
 					'type'    => 'shortcode',
 					'heading' => '',
-					'code'    => function_exists( 'daan_ramadan_now' ) ? ( daan_ramadan_now() ? daan_ck_closed_notice_html() : daan_ck_note_html() ) : '',
+					'code'    => function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ? daan_ck_closed_notice_html() : '',
 				),
 				array(
 					'type'    => 'text',
@@ -83,7 +83,7 @@ function daan_get_page_data( $slug ) {
 					'items'   => array(
 						array( 'icon' => 'rice', 'title' => '100–120 Daily', 'desc' => '100–120 people fed every day · Since 2020' ),
 						array( 'icon' => 'rupee', 'title' => $meal . '/Meal', 'desc' => 'Cost to provide one nutritious meal' ),
-						array( 'icon' => 'calendar', 'title' => 'Daily', 'desc' => 'Evening meal service, every day outside Ramadan' ),
+						array( 'icon' => 'calendar', 'title' => 'Daily', 'desc' => 'Evening meal service, every day' ),
 						array( 'icon' => 'users', 'title' => 'All Communities', 'desc' => 'Served without any discrimination' ),
 					)
 				),
@@ -172,7 +172,7 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'    => 'notice',
 					'heading' => 'Serving Humanity Since 2020',
-					'content' => 'Daan Foundation\'s Community Kitchen in Amroha has been serving free meals with dignity and compassion since our founding in Ramadan 2020: 100–120 people fed every day, and many more on special days and occasions.',
+					'content' => 'Daan Foundation\'s Community Kitchen in Amroha has been serving free meals with dignity and compassion since 2020: 100–120 people fed every day, and many more on special days and occasions.',
 				),
 				array( // D-046: our process and rules, live price.
 					'type'    => 'shortcode',
@@ -317,7 +317,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'grid',
 					'heading' => 'How Daan Foundation Uses Sadaqah',
 					'items'   => array(
-						array( 'icon' => 'utensils', 'title' => 'Community Kitchen', 'desc' => 'Daily meals for people in need, outside Ramadan' ),
+						array( 'icon' => 'utensils', 'title' => 'Community Kitchen', 'desc' => 'Daily meals for people in need' ),
 						array( 'icon' => 'moon', 'title' => 'Ramadan Iftar', 'desc' => 'Iftar meals during the blessed month of Ramadan' ),
 						array( 'icon' => 'package', 'title' => 'Ration Kits', 'desc' => 'Essential food supplies for families facing food insecurity' ),
 						array( 'icon' => 'shirt', 'title' => 'Winter Appeal', 'desc' => 'Warm clothes and blankets for families in the cold' ),
@@ -371,7 +371,7 @@ function daan_get_page_data( $slug ) {
 						array( 'q' => 'Can Sadaqah be given to non-Muslims?', 'a' => 'Yes. Voluntary Sadaqah can help anyone in need. Zakat and Fitrana, however, can be given only to eligible Muslims.' ),
 						array( 'q' => 'Sadaqah kab de sakte hain?', 'a' => 'At any time and in any amount. Many people give more in Ramadan, but Sadaqah is not limited to any month.' ),
 						array( 'q' => 'Kya chhupa kar sadaqah dena behtar hai?', 'a' => 'Giving openly is good, and giving in secret to the poor is better for you (Qur\'an 2:271).' ),
-						array( 'q' => 'Daan Foundation me sadaqah kahan lagta hai?', 'a' => 'In our Community Kitchen (outside Ramadan), Ramadan iftar, ration kits for families, the Winter Appeal and Eid gifts.' ),
+						array( 'q' => 'Daan Foundation me sadaqah kahan lagta hai?', 'a' => 'In our Community Kitchen, ration kits for families, the Winter Appeal and Eid gifts.' ),
 					),
 				),
 				array(
@@ -639,7 +639,7 @@ function daan_get_page_data( $slug ) {
 
 		'ramadan' => array(
 			'title'         => 'Donate Iftar in India This Ramadan',
-			'subtitle'      => 'In Ramadan, you can share iftar with a fasting person in need. Each Iftar kit is given with respect, as the person\'s own, after Asr at our Community Kitchen in Amroha, Uttar Pradesh.',
+			'subtitle'      => 'In Ramadan, you can share iftar with a fasting person in need. Each Iftar kit is given with respect, as the person\'s own, after Asr in Amroha, Uttar Pradesh.',
 			'gradient'      => 'from-violet-600 to-purple-700',
 			'image'         => '/images/hero-p-ramadan-iftar.webp',
 			'default_cause' => 'ramadan-iftar',
@@ -655,7 +655,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Iftar Donation in India: What, Where, When and How Much',
 					'paragraphs' => array(
 						'What: your Iftar donation provides one Iftar kit, meant for a fasting person in need: ' . rtrim( $iftar_items, '.' ) . '.',
-						'Where: at our Community Kitchen in Amroha, Uttar Pradesh. The same kitchen serves 100–120 people every day of the year.',
+						'Where: in Amroha, Uttar Pradesh. We serve iftar to around 300 people a day in Ramadan.',
 						'When: every day of Ramadan, after Asr. Ramadan 2027 is expected to begin around February 2027, depending on the moon sighting. If you give before Ramadan, your kits are kept for Ramadan 2027.',
 						'How much: one Iftar kit is ' . $iftar_price . '. You can give one kit or as many as you wish; the total is worked out for you.',
 						'How: choose the number of kits above and pay by UPI. We accept donations only from within India.',
@@ -688,7 +688,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'A Journey Built on Compassion & Trust',
 					'paragraphs' => array(
 						'Daan Foundation was born during the blessed month of Ramadan in 2020, emerging from a simple yet powerful humanitarian vision: to provide Iftar meals to those in need. What began as a modest 15-day plan to distribute meals during the holy month has grown into a year-round mission serving families across Amroha. The founders, driven by the spirit of Ramadan, started with a small group of volunteers and limited resources, but their unwavering commitment and the community\'s overwhelming response turned this temporary initiative into a permanent institution of service.',
-						'From that first Ramadan, when we served a handful of people each evening, our work has slowly grown. Today it includes iftar in Ramadan, a daily Community Kitchen outside Ramadan, ration kits and winter help. We are grateful to every person who has made this possible.'
+						'From that first Ramadan, when we served a handful of people each evening, our work has slowly grown. Today we serve iftar to around 300 people a day in Ramadan. We are grateful to every person who has made this possible.'
 					)
 				),
 				array(
@@ -711,7 +711,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Iftar Distribution Since 2020',
 					'paragraphs' => array(
-						'Since 2020, Daan Foundation has distributed iftar every evening during Ramadan. During Ramadan, we serve iftar to 200–300 people every day. Those who come include daily wage labourers, rickshaw pullers, construction workers, students, elderly people and families with little income.',
+						'Since 2020, Daan Foundation has distributed iftar every evening during Ramadan. We serve iftar to around 300 people a day. Those who come include daily wage labourers, rickshaw pullers, construction workers, students, elderly people and families with little income.',
 						'Our volunteers hand over each kit with a smile and a "Ramadan Mubarak".'
 					)
 				),
@@ -719,7 +719,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'What Is in an Iftar Kit',
 					'paragraphs' => array(
-						'Each Iftar kit is ' . $iftar_price . '. Iftar kits are handed out at our Community Kitchen after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.',
+						'Each Iftar kit is ' . $iftar_price . '. Iftar kits are handed out in Amroha after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.',
 					)
 				),
 				array( // D-043: iftar kit component (items from the setting).
@@ -736,17 +736,9 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'text',
-					'heading' => 'Community Kitchen',
-					'paragraphs' => array(
-						'The same care continues after Ramadan. Our Community Kitchen serves a free, freshly cooked meal to 100–120 people in need every day outside Ramadan, and many more on special days and occasions. During Ramadan the kitchen is closed, and we serve iftar in its place.',
-						'With ' . $meal . ', you can give one person a full meal, served with respect.'
-					)
-				),
-				array(
-					'type'    => 'text',
 					'heading' => 'Food Without Discrimination',
 					'paragraphs' => array(
-						'At Daan Foundation, we serve all community members without any discrimination of caste, creed, religion, gender, or background. Our iftar distributions and Community Kitchen are open to everyone who is in need. Hunger has no religion, and everyone in need is welcome.',
+						'At Daan Foundation, we serve all community members without any discrimination of caste, creed, religion, gender, or background. Our iftar is open to everyone who is in need. Hunger has no religion, and everyone in need is welcome.',
 						'Our volunteers come from different backgrounds and faiths, and serve together.'
 					)
 				),
@@ -764,13 +756,13 @@ function daan_get_page_data( $slug ) {
 					'items'   => array(
 						array( 'q' => 'How much is one Iftar kit?', 'a' => 'One Iftar kit is ' . $iftar_price . '. You can give as many kits as you like.' ),
 						array( 'q' => 'What is in the Iftar kit?', 'a' => $iftar_items ),
-						array( 'q' => 'Where and when are Iftar kits given?', 'a' => 'At our Community Kitchen in Amroha, Uttar Pradesh, after Asr during Ramadan. Each kit is given to the person as their own, and people may take it home. We do not provide Sehri.' ),
+						array( 'q' => 'Where and when are Iftar kits given?', 'a' => 'In Amroha, Uttar Pradesh, after Asr during Ramadan. Each kit is given to the person as their own, and people may take it home. We do not provide Sehri.' ),
 						array( 'q' => 'Is an Iftar kit Fidyah or Fitrana?', 'a' => 'No. An Iftar kit is not Fidyah or Fitrana.' ),
 						// Hinglish questions (D-038).
 						array( 'q' => 'Roza iftar karane ka sawab kya hai?', 'a' => 'The Prophet Muhammad (peace be upon him) said: "Whoever gives food to a fasting person to break his fast will have the same reward as him, without the fasting person\'s reward being reduced in the slightest." (Jami\' at-Tirmidhi 807, graded Sahih)' ),
 						array( 'q' => 'Iftar kit kitne ka hai?', 'a' => 'One Iftar kit is ' . $iftar_price . '. Choose any number of kits; the total is worked out for you.' ),
 						array( 'q' => 'Iftar kit me kya milta hai?', 'a' => $iftar_items ),
-						array( 'q' => 'Iftar kahan aur kab diya jata hai?', 'a' => 'At our Community Kitchen in Amroha, Uttar Pradesh, after Asr during Ramadan. During Ramadan, we serve iftar to 200–300 people every day.' ),
+						array( 'q' => 'Iftar kahan aur kab diya jata hai?', 'a' => 'In Amroha, Uttar Pradesh, after Asr during Ramadan. We serve iftar to around 300 people a day.' ),
 						array( 'q' => 'Kya aap sehri bhi dete hain?', 'a' => 'No. We provide iftar only.' ),
 						// Round 4 (2026-11-28).
 						array( 'q' => 'Iftar donation online kaise karein?', 'a' => 'Choose the number of Iftar kits on this page and pay by UPI. One kit is ' . $iftar_price . '.' ),
@@ -782,12 +774,12 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'    => 'shortcode',
 					'heading' => 'Read more',
-					'code'    => '<ul><li><a href="/ramadan-2027-iftar-donation-guide-india/">Ramadan 2027 iftar donation guide</a></li><li><a href="/iftar-ki-dua-roza-kholne-ki-dua/">Iftar ki dua (roza kholne ki dua)</a></li><li><a href="/whats-inside-iftar-kit/">What\'s inside an Iftar kit</a></li><li><a href="/roza-iftar-karane-ka-sawab/">Roza iftar karane ka sawab (Tirmidhi 807)</a></li><li><a href="/where-does-your-iftar-donation-go/">Where does your iftar donation go?</a></li><li><a href="/donate-iftar-safely-upi/">How to donate iftar safely by UPI</a></li><li><a href="/inside-amroha-community-kitchen/">Inside our Amroha Community Kitchen</a></li><li><a href="/ration-kit-distribution-india/">Ration kits for families (all year)</a></li></ul>',
+					'code'    => '<ul><li><a href="/ramadan-2027-iftar-donation-guide-india/">Ramadan 2027 iftar donation guide</a></li><li><a href="/iftar-ki-dua-roza-kholne-ki-dua/">Iftar ki dua (roza kholne ki dua)</a></li><li><a href="/whats-inside-iftar-kit/">What\'s inside an Iftar kit</a></li><li><a href="/roza-iftar-karane-ka-sawab/">Roza iftar karane ka sawab (Tirmidhi 807)</a></li><li><a href="/where-does-your-iftar-donation-go/">Where does your iftar donation go?</a></li><li><a href="/donate-iftar-safely-upi/">How to donate iftar safely by UPI</a></li><li><a href="/ration-kit-distribution-india/">Ration kits for families (all year)</a></li></ul>',
 				),
 				array(
 					'type'    => 'notice',
 					'heading' => 'Serving Since 2020',
-					'content' => 'Daan Foundation was born in Ramadan 2020 with a simple iftar distribution. Today, our Community Kitchen in Amroha feeds 100–120 people every day, and during Ramadan we serve iftar to 200–300 people every day.',
+					'content' => 'Daan Foundation was born in Ramadan 2020 with a simple iftar distribution. Today we serve iftar to around 300 people a day in Ramadan.',
 				),
 				array( // D-046: our own rules (not fiqh), live price.
 					'type'    => 'shortcode',
@@ -818,7 +810,7 @@ function daan_get_page_data( $slug ) {
 					'type'       => 'text',
 					'heading'    => 'About Daan Foundation',
 					'paragraphs' => array(
-						'Our Community Kitchen in Amroha serves free, freshly cooked meals to 100–120 people in need every day outside Ramadan. We also give ration kits with essential food items to poor families, and in winter we distribute warm blankets and thick cotton lihaf (quilts).',
+						'Our Community Kitchen in Amroha serves free, freshly cooked meals to 100–120 people in need every day. We also give ration kits with essential food items to poor families, and in winter we distribute warm blankets and thick cotton lihaf (quilts).',
 						'Donations are made online by Indian UPI through daanfoundation.in. Every donor receives a receipt by email, and for most donations we also send updates on how the donation was used. Anyone in need is welcome.',
 					),
 				),
@@ -1236,7 +1228,7 @@ function daan_get_page_data( $slug ) {
 		'impact' => array(
 			'title'             => 'Our Impact',
 			'subtitle'          => 'A 6-Year Journey of Compassion, Growth & Service',
-			'hero_description'  => 'From a small Ramadan Iftar initiative in Amroha to a daily Community Kitchen, Ramadan iftar and ration kits.',
+			'hero_description'  => 'From a small effort in Amroha in 2020 to a daily Community Kitchen and ration kits for families.',
 			'gradient'          => 'from-orange-600 to-orange-700',
 			'image'             => '/images/impact-1.jpg',
 			'button_text'       => 'Donate Now',
@@ -1248,7 +1240,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Our Impact in Numbers',
 					'items'   => array(
 						array( 'title' => '100–120', 'desc' => 'People Fed Every Day · Since 2020' ),
-						array( 'title' => '200–300', 'desc' => 'People Served Iftar Every Day in Ramadan' ),
+						array( 'title' => 'Around 300', 'desc' => 'People Served Iftar a Day in Ramadan' ),
 						array( 'title' => '6+', 'desc' => 'Years of Service' ),
 						array( 'title' => '12–15', 'desc' => 'Years of Team Experience in Community Service' ),
 					)
@@ -1352,8 +1344,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => '2025 — Iftar Every Day in Ramadan',
 					'paragraphs' => array(
-						'During Ramadan, we serve iftar to 200–300 people every day. In Ramadan 2025, this support reached fasting people through cooked meals, food distribution and ration assistance.',
-						'Outside Ramadan, the Community Kitchen continued to feed 100–120 people every day through the support of charity donations and community contributions.'
+						'During Ramadan, we serve iftar to around 300 people a day. In Ramadan 2025, this support reached fasting people through cooked meals, food distribution and ration assistance.'
 					)
 				),
 				array(
@@ -1386,7 +1377,7 @@ function daan_get_page_data( $slug ) {
 					'items'   => array(
 						array( 'title' => 'Community Kitchen', 'desc' => 'Daily free meal distribution serving freshly cooked food every evening.' ),
 						array( 'title' => 'Ration Kit Distribution', 'desc' => 'Essential food supplies for struggling families year-round.' ),
-						array( 'title' => 'Ramadan Iftar', 'desc' => 'Iftar for 200–300 fasting people every day in Ramadan.' ),
+						array( 'title' => 'Ramadan Iftar', 'desc' => 'Iftar for around 300 fasting people a day in Ramadan.' ),
 					)
 				),
 				array(
@@ -1493,7 +1484,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'paragraphs' => array(
 						'Daan Foundation, Amroha, Uttar Pradesh, India believes that the true strength of humanitarian work is reflected in the trust, prayers, and feedback of the people it serves.',
-						'Since 2020, the foundation has worked closely with communities through food distribution, Community Kitchen services, Ramadan Iftar arrangements, ration support, and clothing distribution. Because the organization works directly among people and communities, many individuals, volunteers, and local residents have shared positive feedback about the support they received during difficult times.',
+						'Since 2020, the foundation has worked closely with communities through food distribution, Community Kitchen services, ration support, and clothing distribution. Because the organization works directly among people and communities, many individuals, volunteers, and local residents have shared positive feedback about the support they received during difficult times.',
 						'For Daan Foundation, this feedback is more than appreciation — it is a responsibility that motivates the organization to continue serving humanity with honesty, compassion, and dignity.'
 					)
 				),
@@ -1631,7 +1622,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'A Mission Built on Service',
 					'paragraphs' => array(
 						'Daan Foundation\'s journey is unique because it did not begin as a large planned organization. It grew naturally through direct community service and the sincere efforts of volunteers who simply wanted to help people in need.',
-						'Today, the foundation continues its mission with the same spirit with which it began in 2020 — serving humanity through the Community Kitchen, Ramadan iftar and ration kits. Healthcare support is starting soon, and education, women support, livelihood and marriage support are planned future projects.'
+						'Today, the foundation continues its mission with the same spirit with which it began in 2020 — serving humanity through the Community Kitchen and ration kits. Healthcare support is starting soon, and education, women support, livelihood and marriage support are planned future projects.'
 					)
 				),
 				array(
@@ -1647,7 +1638,7 @@ function daan_get_page_data( $slug ) {
 		'annual-report' => array(
 			'title'             => 'Annual Impact Report (2023–2026)',
 			'subtitle'          => 'A Transparent Look at Our Journey and Impact',
-			'hero_description'  => 'Founded in 2020 and officially registered in 2023 — from a small iftar initiative to a daily Community Kitchen in Amroha.',
+			'hero_description'  => 'Founded in 2020 and officially registered in 2023 — from a small volunteer effort to a daily Community Kitchen in Amroha.',
 			'gradient'          => 'from-orange-600 to-amber-600',
 			'image'             => '/images/impact-2.jpg',
 			'button_text'       => 'Donate Now',
@@ -1658,14 +1649,14 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Foundation Overview',
 					'paragraphs' => array(
-						'Daan Foundation was founded in 2020 and officially registered in 2023. From humble beginnings as a small iftar initiative, we have grown into an organisation that feeds 100–120 people every day at our Community Kitchen in Amroha and, during Ramadan, serves iftar to 200–300 people every day.'
+						'Daan Foundation was founded in 2020 and officially registered in 2023. From humble beginnings, we have grown into an organisation that feeds 100–120 people every day at our Community Kitchen in Amroha.'
 					)
 				),
 				array(
 					'type'    => 'grid',
 					'items'   => array(
 						array( 'title' => '100–120', 'desc' => 'People Fed Every Day · Since 2020' ),
-						array( 'title' => '200–300', 'desc' => 'Iftar Every Day in Ramadan' ),
+						array( 'title' => 'Around 300', 'desc' => 'People Served Iftar a Day in Ramadan' ),
 						array( 'title' => '2020', 'desc' => 'Serving Since' ),
 					)
 				),
@@ -1673,7 +1664,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'checklist',
 					'heading' => 'Core Mission',
 					'items'   => array(
-						'Daily meals through the Community Kitchen outside Ramadan — no individual remains hungry',
+						'Daily meals through the Community Kitchen — no individual remains hungry',
 						'Serve all without discrimination, regardless of background',
 						'Expand food access during Ramadan with large-scale iftar programmes',
 						'Support vulnerable families with ration kits throughout the year',
@@ -1684,14 +1675,14 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Community Kitchen',
 					'paragraphs' => array(
 						'The Community Kitchen is at the heart of everything we do. Every evening, freshly cooked meals are prepared and distributed to labourers, families, elderly individuals, and anyone in need.',
-						'Approximate cost per meal: ' . $meal . '. Running since 2020, the Community Kitchen feeds 100–120 people every day outside Ramadan — one plate at a time. During Ramadan the kitchen is closed and we serve iftar instead.'
+						'Approximate cost per meal: ' . $meal . '. Running since 2020, the Community Kitchen feeds 100–120 people every day — one plate at a time.'
 					)
 				),
 				array(
 					'type'    => 'text',
 					'heading' => 'Ramadan Programme',
 					'paragraphs' => array(
-						'What began as a small iftar for a few families has grown into a large-scale Ramadan programme. During Ramadan, we serve iftar to 200–300 people every day and distribute ration kits to struggling families throughout the holy month. Daan Foundation is run by a dedicated team of staff and volunteers who work to ensure every family is served.'
+						'What began as a small iftar for a few families has grown into a large-scale Ramadan programme. During Ramadan, we serve iftar to around 300 people a day and distribute ration kits to struggling families throughout the holy month. Daan Foundation is run by a dedicated team of staff and volunteers who work to ensure every family is served.'
 					)
 				),
 				array(
@@ -1707,7 +1698,7 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Help Us Grow Our Impact',
-					'description' => 'Your donation fuels our mission to serve more meals, reach more families, and build a hunger-free future.',
+					'description' => 'Your donation fuels our mission to serve more meals, reach more families, and keep doing this work every day.',
 					'button_text' => 'Donate Now',
 					'button_url'  => '/donate/',
 				),
@@ -1728,7 +1719,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'paragraphs' => array(
 						'Daan Foundation believes that every person deserves dignity, compassion, and respectful humanitarian support, regardless of financial condition, age, health, or personal circumstances.',
-						'Since 2020, the foundation has worked among local communities in India through food distribution, Community Kitchen services, Ramadan Iftar arrangements, ration support, and clothing assistance for vulnerable families.'
+						'Since 2020, the foundation has worked among local communities in India through food distribution, Community Kitchen services, ration support, and clothing assistance for vulnerable families.'
 					)
 				),
 				array(
@@ -1763,7 +1754,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Supporting People With Respect',
 					'paragraphs' => array(
-						'The foundation believes charity should always protect the dignity of the people receiving support. During food distribution, Ramadan Iftar programs, Community Kitchen services, and welfare activities, volunteers try their best to maintain kindness, respectful behavior, and compassion toward every individual.',
+						'The foundation believes charity should always protect the dignity of the people receiving support. During food distribution, Community Kitchen services, and welfare activities, volunteers try their best to maintain kindness, respectful behavior, and compassion toward every individual.',
 						'Special attention is often given to elderly people, widows, patients, poor families, and individuals facing serious financial hardship.'
 					)
 				),
@@ -1823,7 +1814,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Our Commitment to Women & Families',
 					'paragraphs' => array(
-						'Since 2020, Daan Foundation has worked continuously through food distribution, Community Kitchen services, Ramadan Iftar arrangements, ration kit distribution, and welfare support for vulnerable families in India. The organization remains committed to supporting women facing hardship by ensuring that, wherever possible, families receive food support, struggling mothers receive assistance, and vulnerable women are treated with dignity and respect.',
+						'Since 2020, Daan Foundation has worked continuously through food distribution, Community Kitchen services, ration kit distribution, and welfare support for vulnerable families in India. The organization remains committed to supporting women facing hardship by ensuring that, wherever possible, families receive food support, struggling mothers receive assistance, and vulnerable women are treated with dignity and respect.',
 						'The foundation especially understands the importance of helping housewives from financially struggling households, widows, elderly women, pregnant women, and mothers caring for children during difficult situations.'
 					)
 				),
@@ -1841,7 +1832,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Planned: Women Support Project',
 					'paragraphs' => array(
 						'A separate women support project is a planned future project of Daan Foundation. It is not active yet, and we are not accepting donations for it.',
-						'Today, women and their families are helped through our current work: the Community Kitchen (outside Ramadan), Ramadan iftar and ration kits.'
+						'Today, women and their families are helped through our current work: the Community Kitchen and ration kits.'
 					)
 				),
 				array(
@@ -1869,7 +1860,7 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Support Our Current Work',
-					'description' => 'Donations go to our current work: Community Kitchen, Ramadan Iftar and Ration Kits.',
+					'description' => 'Donations go to our current work: Community Kitchen and Ration Kits.',
 					'button_text' => 'Donate Now',
 					'button_url'  => '/donate/',
 				),
@@ -1890,7 +1881,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'paragraphs' => array(
 						'Daan Foundation believes that every donation given by supporters is a trust — an amanah — that must be used responsibly, honestly, and carefully to help people in need.',
-						'Since 2020, the foundation has continued serving vulnerable communities within India through food distribution, Community Kitchen services, Ramadan Iftar arrangements, ration support, and clothing assistance.',
+						'Since 2020, the foundation has continued serving vulnerable communities within India through food distribution, Community Kitchen services, ration support, and clothing assistance.',
 						'The foundation operates only within India and focuses entirely on helping local communities and families facing hardship.'
 					)
 				),
@@ -1997,7 +1988,7 @@ function daan_get_page_data( $slug ) {
 				array(
 					'type'        => 'cta',
 					'heading'     => 'Support Our Current Work',
-					'description' => 'Donations go to our current work: Community Kitchen, Ramadan Iftar and Ration Kits.',
+					'description' => 'Donations go to our current work: Community Kitchen and Ration Kits.',
 					'button_text' => 'Donate Now',
 					'button_url'  => '/donate/',
 				),
@@ -2121,7 +2112,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Committed to Transparency and Real Impact',
 					'paragraphs' => array(
-						'Since 2020, Daan Foundation has grown from a small Ramadan Iftar effort in Amroha, Uttar Pradesh into a continuous humanitarian mission: a Community Kitchen in Amroha (outside Ramadan), Ramadan iftar and ration kits, funded by donations from people across India.',
+						'Since 2020, Daan Foundation has grown from a small effort in Amroha, Uttar Pradesh into a continuous humanitarian mission: a Community Kitchen in Amroha and ration kits, funded by donations from people across India.',
 						'This page brings together our impact, our history, how we handle every donation, and the people whose lives your generosity supports directly.',
 					)
 				),

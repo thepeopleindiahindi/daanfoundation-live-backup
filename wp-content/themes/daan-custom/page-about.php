@@ -45,8 +45,8 @@ get_header();
 				<!-- 2. Our Story -->
 				<div>
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Story</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">Daan Foundation was founded in 2020 with a simple yet powerful belief: <strong>No person should sleep hungry.</strong> What began as a humble 15-day Ramadan Iftar effort quickly revealed the overwhelming need in our community. Seeing many daily wage earners and their families struggling without food, a small group of dedicated individuals came together to do more.</p>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">That short-term Iftar program evolved into a daily Community Kitchen that has never stopped serving. Today, Daan Foundation runs a Community Kitchen (outside Ramadan), Ramadan iftar and ration kits for families in need — all driven by the principle that every human life matters and deserves dignity.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">Daan Foundation was founded in 2020 with a simple yet powerful belief: <strong>No person should sleep hungry.</strong> What began as a humble 15-day food effort quickly revealed the overwhelming need in our community. Seeing many daily wage earners and their families struggling without food, a small group of dedicated individuals came together to do more.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0;">That short-term effort grew into a daily Community Kitchen. Today, Daan Foundation runs a Community Kitchen and gives ration kits to families in need — all driven by the principle that every human life matters and deserves dignity.</p>
 				</div>
 
 				<?php
@@ -66,8 +66,8 @@ get_header();
 
 				<div>
 					<h2 style="<?php echo esc_attr( $daan_h ); ?>">What We Do Today</h2>
-					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Community Kitchen (outside Ramadan).</strong> Every day outside Ramadan, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need, and many more on special days. <?php echo esc_html( $daan_meal ); ?> gives one person a meal. <a href="/community-kitchen/" style="<?php echo esc_attr( $daan_a ); ?>">About the Community Kitchen</a></p>
-					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ramadan iftar.</strong> During Ramadan, our Community Kitchen is closed. In its place, we serve iftar to fasting people every day, 200–300 people a day, after Asr at the kitchen. One Iftar kit is <?php echo esc_html( $daan_iftar ); ?>. <a href="/ramadan/" style="<?php echo esc_attr( $daan_a ); ?>">Iftar donation</a></p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Community Kitchen.</strong> Every day, our Community Kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people in need, and many more on special days. <?php echo esc_html( $daan_meal ); ?> gives one person a meal. <a href="/community-kitchen/" style="<?php echo esc_attr( $daan_a ); ?>">About the Community Kitchen</a></p>
+					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ramadan iftar.</strong> During Ramadan, we serve iftar to around 300 people a day, after Asr in Amroha. One Iftar kit is <?php echo esc_html( $daan_iftar ); ?>. <a href="/ramadan/" style="<?php echo esc_attr( $daan_a ); ?>">Iftar donation</a></p>
 					<p style="<?php echo esc_attr( $daan_p ); ?>"><strong>Ration kits.</strong> All year, our team packs complete ration kits of 18 essential items and gives them to families in need, as their own. One kit is <?php echo esc_html( $daan_kit ); ?>. <a href="/ration-kit-distribution-india/" style="<?php echo esc_attr( $daan_a ); ?>">Ration kit donation</a></p>
 				</div>
 
@@ -130,7 +130,7 @@ get_header();
 				<!-- 5. Community Kitchen - Our Core Mission -->
 				<div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Community Kitchen — Our Core Mission</h2>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 20px;">The Community Kitchen is the heart of Daan Foundation. Every evening outside Ramadan, we serve free, nutritious meals to anyone in need — no questions asked. Labourers, elderly, widows, orphans, homeless individuals, poor families, travellers, and anyone who is hungry is welcome.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 20px;">The Community Kitchen is the heart of Daan Foundation. Every evening, we serve free, nutritious meals to anyone in need — no questions asked. Labourers, elderly, widows, orphans, homeless individuals, poor families, travellers, and anyone who is hungry is welcome.</p>
 					<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
 						<?php
 						$beneficiaries = array( 'Labourers', 'Elderly', 'Widows', 'Orphans', 'Homeless', 'Poor families', 'Travellers', 'Anyone in need' );
@@ -138,7 +138,7 @@ get_header();
 							<span style="background:#FED7AA;color:#9A3412;border-radius:9999px;padding:6px 14px;font-size:0.8125rem;font-weight:600;"><?php echo esc_html( $b ); ?></span>
 						<?php endforeach; ?>
 					</div>
-					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 8px;">Meals include dal-roti, rice, vegetables, and seasonal items. During Ramadan, the Community Kitchen is closed and we serve iftar to fasting people every day instead.</p>
+					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 8px;">Meals include dal-roti, rice, vegetables, and seasonal items.</p>
 					<p style="font-size:1.125rem;font-weight:700;color:#C2410C;margin:0;"><strong>100–120 people fed every day · Since 2020 — <?php echo esc_html( '₹' . number_format( function_exists( 'daan_meal_price' ) ? daan_meal_price() : 60 ) ); ?> per meal</strong></p>
 				</div>
 
@@ -151,7 +151,7 @@ get_header();
 						<?php
 						$current = array(
 							array( '🍽️ Community Kitchen', '100–120 people every day', '/community-kitchen/' ),
-							array( 'Ramadan Iftar', '200–300 people every day in Ramadan', '/ramadan/' ),
+							array( 'Ramadan Iftar', 'Around 300 people a day in Ramadan', '/ramadan/' ),
 							array( '📦 Ration Kits', 'Monthly ration for families in need', '/ration-kit-distribution-india/' ),
 						);
 						foreach ( $current as $c ) : ?>
@@ -212,7 +212,7 @@ get_header();
 						<?php
 						$achievements = array(
 							'✅ 100–120 people fed every day · Since 2020',
-							'✅ Ramadan iftar for 200–300 people every day',
+							'✅ Ramadan iftar for around 300 people a day',
 							'✅ Regular food and ration distribution drives',
 							'✅ Ongoing support for widows and the elderly',
 							'✅ Helping families in need',

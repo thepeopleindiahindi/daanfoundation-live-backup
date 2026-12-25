@@ -548,3 +548,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ### D-101 (owner, 2026-12-25, PERMANENT): no Ramadan mention with the Community Kitchen
 - Never write that the kitchen closes in Ramadan or runs "outside Ramadan"; just "every day". In Ramadan the owner marks the kitchen "not accepted" by hand. Replaces desk RULES 3 ("every day outside Ramadan"). D-082 lifted for this. Terms clauses listed for the owner.
 - D-101a/b (owner, same day): kitchen and iftar are separate segments, never linked or compared in one sentence/block. Iftar count "200–300" -> "around 300 people a day" (owner: 300 ±10%).
+  - LIVE 2026-12-25 (execution, E-1226-K + E-1226-M): D-093u, D-098b, D-100 (guard rule d100, kitchen line removed) and D-101/a/b (guard rule d101, the "outside Ramadan" filter removed). Terms 22, 23, 29, 40D not changed. Lists: docs/handover/E-1226-M-before-after.md.

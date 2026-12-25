@@ -1,7 +1,7 @@
 <?php
 /**
  * D-045 (owner, 2026-12-01): programmes that are not running yet are shown as
- * "Future Projects / Planned". Current work: Community Kitchen (outside Ramadan),
+ * "Future Projects / Planned". Current work: Community Kitchen,
  * Ramadan Iftar, Ration Kits. Also: official social profile links (footer + schema sameAs).
  */
 
@@ -67,9 +67,9 @@ function daan_planned_note_html() {
 /** Meta descriptions for the planned pages (title/slug unchanged). */
 function daan_d045_descs() {
 	return array(
-		'orphan-sponsorship'     => 'Orphan sponsorship is a planned future project of Daan Foundation, not active yet; no donations are taken for it. Our current work: Community Kitchen, Iftar, Ration Kits.',
-		'empowering-livelihoods' => 'Livelihood support (such as sewing machines) is a planned future project of Daan Foundation, not active yet. Our current work: Community Kitchen, Ramadan Iftar, Ration Kits.',
-		'supporting-women'       => 'Women support is a planned future project of Daan Foundation, not active yet; no donations are taken for it. Our current work: Community Kitchen, Ramadan Iftar, Ration Kits.',
+		'orphan-sponsorship'     => 'Orphan sponsorship is a planned future project of Daan Foundation, not active yet; no donations are taken for it. Our current work: Community Kitchen, Ration Kits.',
+		'empowering-livelihoods' => 'Livelihood support (such as sewing machines) is a planned future project of Daan Foundation, not active yet. Our current work: Community Kitchen, Ration Kits.',
+		'supporting-women'       => 'Women support is a planned future project of Daan Foundation, not active yet; no donations are taken for it. Our current work: Community Kitchen, Ration Kits.',
 	);
 }
 function daan_d045_desc_now() {

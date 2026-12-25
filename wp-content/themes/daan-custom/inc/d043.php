@@ -1,8 +1,8 @@
 <?php
 /**
- * D-043 (owner, 2026-11-28): Community Kitchen closed in Ramadan; iftar kit component; /ramadan/ hero preload.
+ * D-043 (owner, 2026-11-28): switch that pauses Community Kitchen donations (dates in the settings); iftar kit component; /ramadan/ hero preload.
  * Ramadan dates: settings "Ramadan start / end" (options daan_ramadan_start / daan_ramadan_end, YYYY-MM-DD, IST).
- * Empty dates = never Ramadan = nothing is closed.
+ * Empty dates = nothing is closed. D-101 (owner, 2026-12-25): donors only read "not accepted right now"; the kitchen is never linked to Ramadan.
  */
 
 /** True when today (IST) is between the Ramadan start and end settings (both inclusive). */
@@ -17,23 +17,14 @@ function daan_ramadan_now() {
 }
 
 function daan_ck_closed_line() {
-	return 'During Ramadan, our Community Kitchen is closed. In its place, we serve iftar to fasting people every day.';
+	return 'Community Kitchen donations are not accepted right now.';
 }
-function daan_iftar_button_html() {
-	$url   = function_exists( 'daan_kit_url' ) ? daan_kit_url( 'iftar' ) : '/product/ramadan-iftar/';
-	$price = '₹' . number_format_i18n( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
-	return '<a href="' . esc_url( $url ) . '" style="display:inline-block;margin-top:10px;background:#C2410C;color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none;">Sponsor an Iftar kit (' . esc_html( $price ) . ')</a>';
-}
-/** Small info line (always shown on kitchen pages). */
-function daan_ck_note_html() {
-	return '<p class="daan-ck-ramadan" style="border-left:4px solid #7C3AED;background:#F5F3FF;color:#3B0764;padding:10px 14px;border-radius:8px;margin:0 0 18px;">' . esc_html( daan_ck_closed_line() ) . ' <a href="' . esc_url( home_url( '/ramadan/' ) ) . '" style="color:#5B21B6;font-weight:700;text-decoration:underline;">Iftar donation</a></p>';
-}
-/** Notice while Ramadan is on: Community Kitchen donations are closed; button to Iftar. */
+/** Notice while kitchen donations are paused. */
 function daan_ck_closed_notice_html() {
-	return '<div class="daan-ck-closed" role="status" style="border:2px solid #C4B5FD;background:#F5F3FF;border-radius:14px;padding:16px 18px;margin:0 0 20px;"><p style="margin:0;font-weight:700;color:#3B0764;">' . esc_html( daan_ck_closed_line() ) . '</p><p style="margin:6px 0 0;color:#4C1D95;">Community Kitchen donations are paused until Ramadan ends.</p>' . daan_iftar_button_html() . '</div>';
+	return '<div class="daan-ck-closed" role="status" style="border:2px solid #C4B5FD;background:#F5F3FF;border-radius:14px;padding:16px 18px;margin:0 0 20px;"><p style="margin:0;font-weight:700;color:#3B0764;">' . esc_html( daan_ck_closed_line() ) . '</p><p style="margin:6px 0 0;color:#4C1D95;">Please choose another cause.</p></div>';
 }
 
-/* ---- Switch: Community Kitchen donations closed during Ramadan ---- */
+/* ---- Switch: Community Kitchen donations paused between the two dates ---- */
 function daan_is_ck_product( $product ) {
 	return $product && 'community-kitchen' === $product->get_slug();
 }
@@ -47,52 +38,13 @@ add_filter( 'woocommerce_add_to_cart_validation', function ( $ok, $product_id ) 
 	}
 	return $ok;
 }, 20, 2 );
-// Product page: line always; notice + Iftar button while Ramadan is on.
+// Product page: notice only while donations are paused.
 add_action( 'woocommerce_single_product_summary', function () {
 	if ( ! daan_is_ck_product( wc_get_product( get_queried_object_id() ) ) ) {
 		return;
 	}
-	echo daan_ramadan_now() ? daan_ck_closed_notice_html() : daan_ck_note_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo daan_ramadan_now() ? daan_ck_closed_notice_html() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }, 4 );
-
-/* ---- "Outside Ramadan" on the kitchen figure (one rule for theme + DB text, meta and schema) ---- */
-function daan_outside_ramadan_text( $html ) {
-	$rules = array(
-		'/(100[–-]120 (?:people|persons)(?: in need)?(?: fed)?) every day of the year/iu' => '$1 every day outside Ramadan',
-		'/(100[–-]120 (?:people|persons)(?: in need)?(?: fed)? (?:every day|daily|a day))(?! outside Ramadan| \(outside Ramadan\))/u' => '$1 outside Ramadan',
-		'/(100[–-]120 People(?: Fed)? Every Day)(?! \(outside)/u' => '$1 (outside Ramadan)',
-		'/(?<=>)(People Fed Every Day)(?! \(outside)/u' => '$1 (outside Ramadan)',
-		"/(100[–-]120 Daily)(?! \(outside)/u" => '$1 (outside Ramadan)',
-		'/\bEvery day, our Community Kitchen\b/u' => 'Every day outside Ramadan, our Community Kitchen',
-		'/(People Fed Every Day) · Since 2020/u' => '$1 (outside Ramadan) · Since 2020',
-		'/\bEvery day, (100[–-]120 people)/u' => 'Every day outside Ramadan, $1',
-		'#(100[–-]120 people(?: in need)?</strong>) every day(?! outside Ramadan)#u' => '$1 every day outside Ramadan',
-		'/(for 100[–-]120 people),(?= distributed)/u' => '$1 (outside Ramadan),',
-	);
-	return preg_replace( array_keys( $rules ), array_values( $rules ), $html );
-}
-add_action( 'template_redirect', function () {
-	if ( is_admin() || wp_doing_ajax() || is_feed() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
-		return;
-	}
-	ob_start( function ( $html ) {
-		return ( false === strpos( $html, '120' ) && false === strpos( $html, 'Every day, our Community Kitchen' ) ) ? $html : daan_outside_ramadan_text( $html );
-	} );
-}, 1 );
-
-/* ---- "Closed in Ramadan" line on kitchen and ration posts ---- */
-add_filter( 'the_content', function ( $content ) {
-	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || ! function_exists( 'daan_related_groups' ) ) {
-		return $content;
-	}
-	$slug = get_post_field( 'post_name', get_the_ID() );
-	$g    = daan_related_groups();
-	$all  = array_merge( $g['kitchen']['slugs'], $g['ration']['slugs'], array( 'ration-kit-distribution-india' ) );
-	if ( in_array( $slug, $all, true ) && false !== stripos( wp_strip_all_tags( $content ), 'community kitchen' ) ) {
-		$content .= daan_ck_note_html();
-	}
-	return $content;
-}, 29 );
 
 /* ---- Iftar kit component [daan_iftar_kit_list] (D-012 items setting; prices from settings) ---- */
 function daan_iftar_items_list() {
@@ -115,7 +67,7 @@ add_shortcode( 'daan_iftar_kit_list', function () {
 	}
 	$price = '₹' . number_format_i18n( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
 	$h  = '<style id="daan-iftar-kit-css">.daan-ik{margin:12px 0 20px}.daan-ik-hl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:#FFF7ED;border:2px solid #FDBA74;color:#9A3412;font-weight:800;font-size:1.0625rem}.daan-ik-grid{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.daan-ik-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.daan-ik-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.daan-ik-card{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 14px}.daan-ik-icon{flex:0 0 40px;height:40px;border-radius:10px;background:#FFF7ED;display:flex;align-items:center;justify-content:center;font-size:1.375rem}.daan-ik-name{font-weight:700;color:#111827}.daan-ik-sub{display:block;font-size:.875rem;color:#64748B;margin-top:2px}.daan-ik-when{margin:12px 0 0;color:#334155}@media(max-width:767px){.daan-ik-hl,.daan-ik-when{padding-right:48px}.daan-ik-card{padding-right:44px}}</style>';
-	$h .= '<div class="daan-ik"><div class="daan-ik-hl"><span>' . esc_html( $price ) . ' per kit</span><span aria-hidden="true">·</span><span>200–300 fasting people every day in Ramadan</span></div><div class="daan-ik-grid">';
+	$h .= '<div class="daan-ik"><div class="daan-ik-hl"><span>' . esc_html( $price ) . ' per kit</span><span aria-hidden="true">·</span><span>around 300 fasting people a day in Ramadan</span></div><div class="daan-ik-grid">';
 	foreach ( $items as $it ) {
 		$main = $it;
 		$sub  = '';
@@ -125,7 +77,7 @@ add_shortcode( 'daan_iftar_kit_list', function () {
 		}
 		$h .= '<div class="daan-ik-card"><span class="daan-ik-icon" aria-hidden="true">' . daan_iftar_item_icon( $main ) . '</span><span><span class="daan-ik-name">' . esc_html( $main ) . '</span>' . ( '' !== $sub ? '<span class="daan-ik-sub">' . esc_html( ucfirst( $sub ) ) . '</span>' : '' ) . '</span></div>';
 	}
-	return $h . '</div><p class="daan-ik-when"><strong>When and where:</strong> served after Asr at our Community Kitchen in Amroha; people may take the kit home. We do not provide Sehri.</p></div>';
+	return $h . '</div><p class="daan-ik-when"><strong>When and where:</strong> served after Asr in Amroha; people may take the kit home. We do not provide Sehri.</p></div>';
 } );
 
 // Iftar product: component, steps, FAQ under the price/stepper.
@@ -137,7 +89,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 	$faq   = array(
 		array( 'Iftar kit kitne ka hai?', 'One Iftar kit is ' . $price . '. Choose any number of kits; the total is worked out for you.' ),
 		array( 'Iftar kit me kya milta hai?', function_exists( 'daan_iftar_kit_items_text' ) ? daan_iftar_kit_items_text() : '' ),
-		array( 'Iftar kab aur kahan diya jata hai?', 'After Asr during Ramadan, at our Community Kitchen in Amroha, Uttar Pradesh. People may take the kit home. We do not provide Sehri.' ),
+		array( 'Iftar kab aur kahan diya jata hai?', 'After Asr during Ramadan, in Amroha, Uttar Pradesh. People may take the kit home. We do not provide Sehri.' ),
 		array( 'Kya ye iftar kit fidya ya fitrana hai?', 'No. An Iftar kit is not Fidyah or Fitrana.' ),
 		array( 'Ramadan se pehle donate karein to?', 'Your kits are kept for Ramadan 2027 (expected around February 2027, by moon sighting).' ),
 		daan_k_where_faq( ' What happens to any iftar money left after Ramadan is explained in section 29.' ), // E-1226-K

@@ -27,14 +27,14 @@ Niyam pehle: [RULES.md](../RULES.md) (2, 3).
 - Kya: page, email aur social par alag daam ya alag vaada bharosa todta hai.
 - Saboot: pakka (basic credibility research).
 - Source: Fogg, web credibility ([library](../library/fogg-behaviour-model.md)).
-- Daan me: daam sirf setting/shortcode se. Kitchen "every day outside Ramadan" har jagah.
+- Daan me: daam sirf setting/shortcode se. Kitchen "every day" har jagah, Ramadan se kabhi na jodo (D-101).
 - Kahan NAHI: social card par purana daam (pehle ₹1,500).
 
 ### 5. Numbers gol aur saaf, record se
 - Kya: "100–120 roz" jaisa range sach ke kareeb aur jaanch-yogya lagta hai; gadha hua bada number shak paida karta hai.
 - Saboot: kamzor-theek (precise number research mixed hai).
 - Source: Heath, "Made to Stick", credible hissa ([library](../library/heath-made-to-stick.md)).
-- Daan me: "touches countless lives" -> "100–120 people every day outside Ramadan, since 2020".
+- Daan me: "touches countless lives" -> "100–120 people every day, since 2020".
 - Kahan NAHI: total "lakhon meals" jab tak record na ho.
 
 ### 6. Sampark aur pata asli

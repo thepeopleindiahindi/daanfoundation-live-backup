@@ -232,10 +232,10 @@ function daan_d046_seo() {
 	return array(
 		'post:ration-kit-distribution-india' => array( 'Ration Kit Donation for Poor Families in India | Daan', 'Donate a monthly ration kit for a poor family in India: atta, rice, dal, oil and more, 18 essentials, given with care. Registered trust, UPI receipt.' ),
 		'product:ration-kit-donation'        => array( 'Donate a Ration Kit for a Poor Family | Daan Foundation', 'Give a dry ration kit to a poor family in India: 18 essential items such as atta, rice, dal and oil. Pay by UPI from India and get a receipt by email.' ),
-		'page:ramadan'                       => array( 'Iftar Donation India: Sponsor Ramadan 2027 Iftar Kits', 'Donate iftar in India this Ramadan: sponsor iftar kits (veg biryani, dates, fruit, egg) for fasting people at our Amroha kitchen, 200–300 served daily.' ),
-		'product:ramadan-iftar'              => array( 'Sponsor an Iftar Kit for a Fasting Person | Daan', 'Sponsor iftar for a fasting person in India: each iftar kit has veg biryani, dates, fruit and an egg, handed out at our Amroha kitchen after Asr.' ),
-		'page:community-kitchen'             => array( 'Community Kitchen in Amroha: Free Meals for the Poor', 'Our community kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people every day outside Ramadan, since 2020, for people of every faith.' ),
-		'product:community-kitchen'          => array( 'Sponsor a Meal at Our Community Kitchen | Daan', 'Sponsor a hot, freshly cooked meal at our community kitchen in Amroha: 100–120 people fed every day outside Ramadan. Pay by UPI and get a receipt.' ),
+		'page:ramadan'                       => array( 'Iftar Donation India: Sponsor Ramadan 2027 Iftar Kits', 'Donate iftar in India this Ramadan: sponsor iftar kits (veg biryani, dates, fruit, egg) for fasting people in Amroha, around 300 served a day.' ),
+		'product:ramadan-iftar'              => array( 'Sponsor an Iftar Kit for a Fasting Person | Daan', 'Sponsor iftar for a fasting person in India: each iftar kit has veg biryani, dates, fruit and an egg, handed out in Amroha after Asr.' ),
+		'page:community-kitchen'             => array( 'Community Kitchen in Amroha: Free Meals for the Poor', 'Our community kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people every day, since 2020, for people of every faith.' ),
+		'product:community-kitchen'          => array( 'Sponsor a Meal at Our Community Kitchen | Daan', 'Sponsor a hot, freshly cooked meal at our community kitchen in Amroha: 100–120 people fed every day. Pay by UPI and get a receipt.' ),
 	);
 }
 function daan_d046_seo_now( $i ) {
@@ -276,7 +276,7 @@ add_shortcode( 'daan_kitchen_steps', function () {
 		array( 'Choose and pay', 'Choose the number of meals (' . daan_d046_money( 'daan_meal_price', 60 ) . ' each) and pay by UPI from India.' ),
 		array( 'Confirmation and receipt', 'Once your payment is confirmed, you receive a receipt by email showing our PAN.' ),
 		array( 'Cooked fresh in Amroha', 'Meals are cooked every day at our Community Kitchen in Amroha, Uttar Pradesh.' ),
-		array( 'Served with dignity', 'A hot meal is served to 100–120 people in need every day outside Ramadan.' ),
+		array( 'Served with dignity', 'A hot meal is served to 100–120 people in need every day.' ),
 	), true );
 } );
 add_shortcode( 'daan_rules', function ( $atts ) {
@@ -285,9 +285,9 @@ add_shortcode( 'daan_rules', function ( $atts ) {
 	if ( 'ration' === $a['type'] ) {
 		$r = array( 'For ' . daan_d046_money( 'daan_kit_price', 1586 ) . ', we commit to deliver one complete ration kit of 18 items, about 20 kg in total, to one family in need.', 'Every kit follows the same list of 18 essential items. If an item is not available, it may be replaced with one of equivalent value or weight, and the weight may be up to 2% more or less (±2%). We make every effort to make sure the weight is never less.', 'You can give any number of kits; the total is worked out for you.', 'Kits are packed with care and given to families in need as their own.' );
 	} elseif ( 'kitchen' === $a['type'] ) {
-		$r = array( 'One meal costs ' . daan_d046_money( 'daan_meal_price', 60 ) . '.', 'During Ramadan the Community Kitchen is closed; we serve iftar to fasting people instead.', 'Meals are cooked and served in Amroha, Uttar Pradesh.' );
+		$r = array( 'One meal costs ' . daan_d046_money( 'daan_meal_price', 60 ) . '.', 'Meals are cooked and served in Amroha, Uttar Pradesh.' );
 	} else {
-		$r = array( 'One Iftar kit is ' . daan_d046_money( 'daan_iftar_kit_price', 91 ) . '. You can give any number of kits.', 'Iftar is handed out after Asr during Ramadan at our Community Kitchen in Amroha; people may take it home.', 'We do not provide Sehri.', 'Kits given before Ramadan are kept for the coming Ramadan.' );
+		$r = array( 'One Iftar kit is ' . daan_d046_money( 'daan_iftar_kit_price', 91 ) . '. You can give any number of kits.', 'Iftar is handed out after Asr during Ramadan in Amroha; people may take it home.', 'We do not provide Sehri.', 'Kits given before Ramadan are kept for the coming Ramadan.' );
 	}
 	return daan_d046_list( array_merge( $r, $common ), false );
 } );

@@ -34,7 +34,7 @@ Niyam pehle: [RULES.md](../RULES.md) (5, 7).
 - Kya: chhota kaam sach bata kar bhi izzat paata hai; bade dawe ke bina.
 - Saboot: values; Grant "Give and Take" ka "powerless communication" hissa (kamzor-theek).
 - Source: [library/grant-give-and-take.md](../library/grant-give-and-take.md).
-- Daan me: "a full-scale programme that touches countless lives" -> "a kitchen that has served 100–120 people every day outside Ramadan since 2020".
+- Daan me: "a full-scale programme that touches countless lives" -> "a kitchen that has served 100–120 people every day since 2020".
 - Kahan NAHI: namrata ke naam par sach chhupana (registration, daam saaf rahen).
 
 ### 6. Bhartiya dene ki parampara

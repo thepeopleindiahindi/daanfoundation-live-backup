@@ -84,7 +84,7 @@ get_header();
 			array(
 				'active' => true,
 				'title'  => 'Ramadan Iftar',
-				'desc'   => '200–300 people every day in Ramadan, after Asr at our kitchen in Amroha.',
+				'desc'   => 'Around 300 people a day in Ramadan, after Asr in Amroha.',
 				'price'  => daan_menu_price( 'daan_iftar_kit_price', 91 ) . ' per kit',
 				'href'   => '/ramadan/',
 				'image'  => '/images/iftaar-distribution.jpg',
@@ -164,7 +164,7 @@ get_header();
 						</svg>
 					</div>
 					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Community Kitchen</h3>
-					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">Free hot meals for 100–120 people in need every day outside Ramadan.</p>
+					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">Free hot meals for 100–120 people in need every day.</p>
 					<a href="/community-kitchen/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;">Learn More →</a>
 				</div>
 			</div>
