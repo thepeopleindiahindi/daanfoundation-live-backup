@@ -1890,3 +1890,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - E-1226-Q started: tag pre-design-v2 (ce911c3) pushed, backup e1226q on server and PC (sha256 same).
 - Thinking 25 Dec: national SEO plan (money keywords pos 35-55; near-me is distance-based; phased plan).
 - Thinking 25 Dec: dated national SEO schedule + prompt E-1226-S (Kadam 0a); memory seo_plan_dates.
+- Thinking 25 Dec: owner will give GSC lists (11 x 404, 14 crawled-not-indexed) before Kadam 0b prompt; E-1226-S on hold till then.
