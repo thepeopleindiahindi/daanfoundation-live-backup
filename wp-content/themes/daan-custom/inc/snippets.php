@@ -502,6 +502,17 @@ function daan_place_order() {
     $order->save();
     daan_idem_finish( $idem_key, $order );
 
+    // E-1226-A step 6: save WooCommerce order attribution (source, device) sent by the /donate/ form.
+    $att = array();
+    foreach ( $_POST as $k => $v ) { // phpcs:ignore WordPress.Security.NonceVerification
+        if ( 0 === strpos( (string) $k, 'wc_order_attribution_' ) && is_string( $v ) ) {
+            $att[ substr( $k, 21 ) ] = $v;
+        }
+    }
+    if ( $att ) {
+        do_action( 'woocommerce_order_save_attribution_data', $order, $att );
+    }
+
     $redirect_url = $order->get_checkout_order_received_url();
 
     wp_send_json_success(

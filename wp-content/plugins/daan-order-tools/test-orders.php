@@ -58,6 +58,10 @@ add_action( 'woocommerce_checkout_order_processed', function ( $id ) {
 	daan_test_mark( wc_get_order( $id ) );
 }, 20 );
 add_action( 'woocommerce_store_api_checkout_order_processed', 'daan_test_mark', 20 );
+// /donate/ creates orders with wc_create_order (no checkout hooks): mark them when their status is set.
+add_action( 'woocommerce_order_status_changed', function ( $id ) {
+	daan_test_mark( wc_get_order( $id ) );
+}, 20 );
 
 /** Daily auto-clean. Returns [ trashed ids, held ids ]. */
 function daan_test_clean( $dry = false ) {

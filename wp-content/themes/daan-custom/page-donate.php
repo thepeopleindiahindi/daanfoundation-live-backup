@@ -498,6 +498,13 @@ get_header();
 		formData.append('daan_token', '<?php echo esc_js( wp_generate_uuid4() ); ?>');
 		formData.append('payment_method', paymentMethod.value);
 		formData.append('terms_agreed', terms && terms.checked ? 'yes' : '');
+		// E-1226-A step 6: WooCommerce order attribution (source, device), as the normal checkout sends it.
+		try {
+			if (window.wc_order_attribution && typeof window.wc_order_attribution.getAttributionData === 'function') {
+				var att = window.wc_order_attribution.getAttributionData();
+				Object.keys(att).forEach(function(k) { formData.append('wc_order_attribution_' + k, (att[k] === null || att[k] === undefined) ? '' : att[k]); });
+			}
+		} catch (e) {}
 
 		var aborter = new AbortController();
 		setTimeout(function() { aborter.abort(); }, 60000);
