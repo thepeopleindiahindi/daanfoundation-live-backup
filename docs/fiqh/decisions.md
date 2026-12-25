@@ -510,3 +510,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093p (thinking, 2026-12-25, under D-093n): roza kaffarah wording
 - The roza kaffarah (60 people) line "two separate times of the day" becomes "two full meals each, feeding them two times, each time until they are full" (fatwa wording). The line "both meals may be given together" is NOT added there: our link (28891) covers only the oath kaffarah. 60 people, 60 fasts, and Qur'an/fatwa words stay. Then publish drafts 5, 18 and 19.
+
+### D-093q (owner, 2026-12-25): roza-kaffarah note on the Iftar product
+- /product/ramadan-iftar/ gets a 3-line note: Iftar is not kaffarah; we do not take the roza kaffarah or fidya; the roza kaffarah is 60 fasts (feeding only if one cannot fast, Deoband link); oath -> /kaffarah/. Prompt E-1226-G.
