@@ -44,6 +44,14 @@ function daan_kf_preview() {
 }
 
 /** True when the Kaffarah segment is open for this request. */
+/** D-093h: food name. "non-veg biryani" once daan_kf_body=v3 (or in preview); before that the old words. */
+function daan_kf_v3() {
+	return 'v3' === get_option( 'daan_kf_body', '' ) || daan_kf_preview();
+}
+function daan_kf_food() {
+	return daan_kf_v3() ? 'non-veg biryani' : 'chicken biryani';
+}
+
 function daan_kf_on() {
 	return daan_kf_live() || daan_kf_preview();
 }
@@ -259,7 +267,7 @@ add_action( 'woocommerce_email_before_order_table', function ( $order, $sent_to_
 	$p      = '<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F2937;margin:0 0 10px;">';
 	echo '<div style="border:1px solid #FED7AA;background:#FFF7ED;border-radius:8px;padding:14px 16px;margin:0 0 18px;">'; // phpcs:ignore WordPress.Security.EscapeOutput
 	echo $p . '<b>Your kaffarah:</b> ' . esc_html( $n . ' × ₹2,400 = ₹' . number_format_i18n( $n * daan_kf_unit() ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
-	echo $p . esc_html( '2 full meals to each of ' . ( $n * DAAN_KF_PEOPLE ) . ' people in need (' . ( $n * DAAN_KF_MEALS ) . ' meals, chicken biryani).' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo $p . esc_html( '2 full meals to each of ' . ( $n * DAAN_KF_PEOPLE ) . ' people in need (' . ( $n * DAAN_KF_MEALS ) . ' meals, ' . daan_kf_food() . ').' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	echo $p . esc_html( ( $order->has_status( 'completed' ) ? 'Planned day: ' : 'Planned day, once your payment is confirmed by Saturday night: ' ) . daan_kf_date_text( $sunday ) . '. We will e-mail you again when your kaffarah has been given.' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	echo $p . 'Please see our <a href="' . esc_url( daan_kf_terms_url() ) . '" style="color:#047857;">Kaffarah Terms</a>.</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }, 5, 2 );
@@ -277,9 +285,9 @@ function daan_kf_done_message( $order, $given ) {
 	$date  = $d ? $d->format( 'j F Y' ) : $given;
 	$today = $given === daan_kf_today();
 	$hi    = 'Assalamu alaikum. Aapka kaffarah (order #' . $order->get_order_number() . ') ' . ( $today ? 'aaj ' : '' ) . daan_kf_weekday_hi( $given ) . ' ' . $date . ' ko ada kar diya gaya: '
-		. ( $n * DAAN_KF_PEOPLE ) . ' zaroorat-mand logon ko 2-2 waqt ka khana (' . ( $n * DAAN_KF_MEALS ) . ' diet, chicken biryani) diya gaya. Allah qubool farmaye.';
+		. ( $n * DAAN_KF_PEOPLE ) . ' zaroorat-mand logon ko 2-2 waqt ka khana (' . ( $n * DAAN_KF_MEALS ) . ' diet, ' . daan_kf_food() . ') diya gaya. Allah qubool farmaye.';
 	$en    = 'Your kaffarah (donation #' . $order->get_order_number() . ') was given on ' . ( $d ? $d->format( 'l' ) : '' ) . ', ' . $date . ': '
-		. ( $n * DAAN_KF_PEOPLE ) . ' people in need each received 2 full meals (' . ( $n * DAAN_KF_MEALS ) . ' meals, chicken biryani). May Allah accept it.';
+		. ( $n * DAAN_KF_PEOPLE ) . ' people in need each received 2 full meals (' . ( $n * DAAN_KF_MEALS ) . ' meals, ' . daan_kf_food() . '). May Allah accept it.';
 	return array( 'Aapka kaffarah ada ho gaya / Your kaffarah has been given (#' . $order->get_order_number() . ')', array( $hi, $en ) );
 }
 
@@ -474,7 +482,7 @@ function daan_kf_sat_text( $sunday, $c, $final = false ) {
 		return ( $final ? 'Final ginti: ' : '' ) . 'Kal kaffarah: 0 order';
 	}
 	$n    = (int) $c['n'];
-	$text = ( $final ? 'Final ginti: ' : '' ) . 'Kal Itwar ' . $date . ' kaffarah: ' . $k . ' order paid (' . $n . ' kaffarah) = ' . ( $n * DAAN_KF_PEOPLE ) . ' log, ' . ( $n * DAAN_KF_MEALS ) . ' diet (chicken biryani). Payment baaki: ' . $p . ' order.';
+	$text = ( $final ? 'Final ginti: ' : '' ) . 'Kal Itwar ' . $date . ' kaffarah: ' . $k . ' order paid (' . $n . ' kaffarah) = ' . ( $n * DAAN_KF_PEOPLE ) . ' log, ' . ( $n * DAAN_KF_MEALS ) . ' diet (' . daan_kf_food() . '). Payment baaki: ' . $p . ' order.';
 	if ( $k ) {
 		$text .= "\nPaid: " . daan_kf_nums( $c['paid'] );
 	}

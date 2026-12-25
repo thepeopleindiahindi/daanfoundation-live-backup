@@ -92,6 +92,36 @@ add_filter( 'template_include', function ( $template ) {
  * The /kaffarah/ body split into blocks for the normal look; every word comes from inc/d093/kaffarah-body.html.
  * @return array{h1:string, lead:string, intro:string, box:string, sections:string[]}
  */
+/** D-093h: once v3 (or in preview), kaffarah text says "non-veg biryani" and Terms clause 1 speaks of our role as representative. */
+function daan_kf_v3_text( $html ) {
+	if ( ! function_exists( 'daan_kf_v3' ) || ! daan_kf_v3() ) {
+		return $html;
+	}
+	return str_replace(
+		array( 'chicken biryani', '<b>Our agreement with you.</b>', 'This is the agreement between you and Daan Foundation.' ),
+		array( 'non-veg biryani', '<b>Our role as your representative.</b>', 'This is how Daan Foundation acts on your behalf.' ),
+		$html
+	);
+}
+add_filter( 'the_content', function ( $c ) {
+	return daan_kf_view() ? daan_kf_v3_text( $c ) : $c;
+}, 99 );
+
+/** D-093h: the v3 body (owner order, this page only): lead + facts, then the v3 sections; old donate box kept. */
+function daan_kf_v3_parts( $out ) {
+	$html = (string) file_get_contents( __DIR__ . '/d093/kaffarah-v3.html' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$pos  = strpos( $html, '<h2' );
+	$out['intro']    = trim( substr( $html, 0, $pos ) );
+	$out['sections'] = array();
+	foreach ( preg_split( '#(?=<h2)#', substr( $html, $pos ) ) as $chunk ) {
+		if ( '' !== trim( $chunk ) ) {
+			$out['sections'][] = trim( $chunk );
+		}
+	}
+	$out['sections'][] = daan_kf_v3_text( trim( (string) file_get_contents( __DIR__ . '/d093/kaffarah-terms-box.html' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	return $out;
+}
+
 function daan_kf_v2_parts() {
 	$html = (string) file_get_contents( __DIR__ . '/d093/kaffarah-body.html' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	$out  = array( 'h1' => '', 'lead' => '', 'intro' => '', 'box' => '', 'sections' => array() );
@@ -132,6 +162,9 @@ function daan_kf_v2_parts() {
 		}
 	}
 	$out['sections'][] = trim( (string) file_get_contents( __DIR__ . '/d093/kaffarah-terms-box.html' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	if ( function_exists( 'daan_kf_v3' ) && daan_kf_v3() ) {
+		$out = daan_kf_v3_parts( $out );
+	}
 	$posts = daan_kf_articles();
 	if ( $posts ) {
 		$list = '<h2 id="articles">Articles about kaffarah</h2><ul class="kf-articles">';
@@ -173,7 +206,7 @@ function daan_kf_page_body() {
 function daan_kf_product_parts() {
 	return array(
 		'lead'  => 'Two full meals for each of 10 people in need, cooked fresh and delivered to their homes.',
-		'list'  => '<ul><li>One kaffarah = <b>10 needy people, 2 full meals each</b>: 20 meals of good-quality chicken biryani.</li>'
+		'list'  => '<ul><li>One kaffarah = <b>10 needy people, 2 full meals each</b>: 20 meals of good-quality ' . ( function_exists( 'daan_kf_food' ) ? daan_kf_food() : 'chicken biryani' ) . '.</li>'
 			. '<li>Each person gets both meals. We never give 1 meal each to 20 people.</li>'
 			. '<li>Our set day is Sunday. Orders received up to Friday night go to the coming Sunday. Saturday orders go to the Sunday after. The payment must also be confirmed by Saturday night; otherwise the kaffarah goes to the Sunday after.</li></ul>',
 		'box'   => '<div class="small">1 kaffarah = 20 meals × ₹120</div><div class="price">₹2,400</div>' . do_shortcode( '[daan_kaffarah_donate_box]' )

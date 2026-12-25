@@ -20,6 +20,9 @@ if ( daan_kf_look_v2() ) :
 	@media(min-width:768px){.kf2 h2{font-size:1.875rem}}
 	.kf2 p{color:#374151;line-height:1.7;margin:0 0 .75rem}
 	.kf2 ul{margin:0 0 1rem 1.25rem;list-style:disc;color:#374151;line-height:1.7}.kf2 li{margin:0 0 .4rem}
+	.kf2 .kf-lead{font-size:1.125rem;color:#1F2937}
+	.kf2 .kf-facts{background:#FFF7ED;border:1px solid #FED7AA;border-radius:.75rem;padding:1rem 1.25rem;margin:1rem 0 0}
+	.kf2 .kf-facts p:last-child{margin:0}
 	.kf2 ol{margin:0 0 1rem 1.25rem;list-style:decimal;color:#374151;line-height:1.7}
 	.kf2 details{border:1px solid #FED7AA;border-radius:.75rem;padding:.75rem 1rem;background:#fff}
 	.kf2 summary{cursor:pointer;color:#C2410C;padding:.25rem 0}
