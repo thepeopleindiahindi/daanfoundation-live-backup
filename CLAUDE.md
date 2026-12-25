@@ -16,6 +16,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 > **Product pages include /kaffarah/ (owner, 2026-12-25, PERMANENT, D-098a):** whenever the owner orders work on "product pages", the /kaffarah/ page and product 6812 are always included.
 
+> **Secular site (owner, 2026-12-25, PERMANENT, D-100):** the site is secular. Islamic words (sadaqah, zakat, kaffarah, fidya, fitrana, Allah, Qur'an/hadith) appear only on the Ramadan/iftar pages and the kaffarah segment, nowhere else.
+
 ## What this repo is
 
 The website for Daan Foundation (daanfoundation.in), an India-based nonprofit. It is currently **three overlapping things in one tree**, at different stages of a migration:

@@ -541,3 +541,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Header switch "English | हिंदी"; Google translate loaded only on click; Qur'an/hadith/fatwa, brand, prices, forms, payment never translated; no SEO change; privacy line. Prompt E-1226-L. (Thinking window told the owner: SEO value 0.)
 - D-097d (owner, 2026-12-25): lihaf only (hand-filled): "about 3 kg; weight may be up to 5% more or less (±5%)"; the old 40E "not a defect" paragraph stays. Everything else keeps ±2%.
 - D-097e (owner 25 Dec): kit list garam masala only '100 g', no jeera/other breakdown.
+
+### D-100 (owner, 2026-12-25, PERMANENT): secular site
+- The website is secular, not communal. Islamic words (sadaqah, zakat, kaffarah, fidya, fitrana, Allah, Qur'an/hadith references) only on the Ramadan/iftar pages and the kaffarah segment. The kitchen line "Kitchen meals are sadaqah, not kaffarah" (D-093r part 3) is removed.

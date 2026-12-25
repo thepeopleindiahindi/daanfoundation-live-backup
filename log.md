@@ -1831,3 +1831,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/d097d/ and d:\claude\daan-backups\d097d-2026-12-25\ (posts + theme, sha256 same; the old kit setting is on the server copy only).
 - Verified: lint 8.2/8.3, md5 live = repo (3 files), 176 URLs after purge: 21 pages with ±5%, no lihaf weight left with ±2%, "jeera / 60 g" 0, kit still 18 items / about 20 kg, JSON-LD valid; guard 1 (draft 7997). Desk: quick-check 10/10.
 - Next: E-1226-K go-live (owner haan with conditions).
+- Thinking 25 Dec: D-100 PERMANENT secular site; remove kitchen sadaqah line; scan + guard rule prompt in PENDING-PROMPTS; CLAUDE.md updated.

@@ -26,3 +26,11 @@ On every place the lihaf weight is stated (Terms 40E, lihaf product, /winter-app
 
 ## Kit list fix (owner 25 Dec, D-097e): garam masala line
 In the ration kit list (setting behind daan_kit_items_text, and wherever the list is written out: product, /ration-kit-distribution-india/, articles, FAQ schema): the garam masala line that says "100 g (jeera 60 g, baaki 40 g)" or similar -> just "Garam Masala — 100 g". No breakdown. The total weight stays the same (check it still shows about 20 kg). Scan: 0 "jeera 60". Backup, cache, log + push.
+
+## D-100 fix (owner 25 Dec, PERMANENT): the site is secular; Islamic words only on Ramadan and kaffarah pages
+Owner: Daan Foundation's site is secular, not communal. Words like sadaqah/sadqa, zakat, kaffarah, fidya, fitrana, Allah, Islamic/Qur'an/hadith references may appear ONLY on (a) the Ramadan/iftar pages (/ramadan/, /product/ramadan-iftar/, iftar appeal) and (b) the kaffarah segment (/kaffarah/, /kaffarah-terms/, product 6812, kaffarah articles). Nowhere else.
+1. REMOVE the line "Kitchen meals are sadaqah, not kaffarah. For an oath kaffarah, see Pay kaffarah in India." from /community-kitchen/ and the kitchen product (E-1226-H, D-093r part 3), and its guard exception. Nothing replaces it.
+2. Scan every other published PAGE, PRODUCT, the home page, header/footer/menu, /donate/ form (non-kaffarah causes), /appeals/, Terms (non-kaffarah sections), mails, and the E-1226-K new text, for those words. List each hit (URL, sentence). Fix the ones the E-1226-K / E-1226-H work added today; list the older ones for the owner (do not change them yet).
+3. SEO articles are not changed by this fix; just give a count of articles outside the Ramadan/kaffarah topics that use these words.
+4. Add the rule to psychology-desk/RULES.md and the guard (D-047): an alert if these words appear on a page outside the allowed set.
+Backup, cache, plain URL check, log + push.
