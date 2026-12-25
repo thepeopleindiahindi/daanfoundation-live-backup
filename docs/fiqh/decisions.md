@@ -481,3 +481,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Such orders are not counted, not listed and not mentioned. Nov 2026 example: #7518 and #7505 are out, so November = 41 donations, ₹44,547 (to be re-checked by the execution window).
 - D-095a update (owner, 2026-12-25, PERMANENT): an in-house TEST order is one where the billing name/company is "Daan Foundation", OR the order email is one of the owner's 4 in-house addresses (kept in code as DAAN_TEST_EMAILS; see docs/drafts/E-1225-G-test-orders.md), OR the name/email contains "test". These orders are never real donations (no payment): they are left out of MIS, the Saturday count and Step N, and moved to the WooCommerce trash 3 days after they were created (trash, not permanent delete, so they can be restored).
 - D-095b (owner, 2026-12-25): every MIS mail sent is announced on Telegram ("📊 MIS sent …" with the totals), and a failed mail sends a ⚠️ notice; the owner watches Telegram first.
+
+### D-093j (owner, 2026-12-25): no kaffarah on behalf of a deceased person
+- Daan Foundation does not take a kaffarah on behalf of a person who has died. Article 18 was changed accordingly. Also: a fiqh point that has a reference link (or the owner's Mufti answer) needs no further Mufti check; points without a link go to the owner.
