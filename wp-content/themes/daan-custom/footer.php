@@ -54,6 +54,7 @@
                     </div>
                 </div>
 
+<?php if ( function_exists( 'daan_design_v2_on' ) && daan_design_v2_on() ) { get_template_part( 'template-parts/footer-cols-v2' ); } else { // E-1226-Q ?>
                 <!-- Appeals -->
                 <div class="footer-col">
                     <h4>Appeals</h4>
@@ -106,6 +107,7 @@
                         <li><a href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Donate by UPI</a></li>
                     </ul>
                 </div>
+<?php } // end of the old footer columns ?>
             </div>
         </div>
 

@@ -1893,3 +1893,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: owner will give GSC lists (11 x 404, 14 crawled-not-indexed) before Kadam 0b prompt; E-1226-S on hold till then.
 - Thinking 25 Dec: GSC 404 + not-indexed lists checked; no redirects needed (see national-seo-plan).
 - Thinking 25 Dec: owner holiday 29 Dec-5 Jan; schedule v2 (batch 1 on 27 Dec, monthly tasks 6 Jan).
+
+## 2026-12-25 (window: execution) — E-1226-Q new design BUILT, switch OFF (waits for owner haan)
+- Done: inc/design-v2.php (switch daan_design_v2, preview cookie, colour/size layer, jump links), template-parts/home-v2.php + footer-cols-v2.php, assets/css/design-v2.css + content-type-v2.css (made by scripts/make-content-type-v2.py), 2 photos dv2-kitchen-*. One branch in front-page.php and one in footer.php; old code kept.
+- Safety: tag pre-design-v2 (ce911c3) on backup; ~/backups-daan/e1226q + PC daan-backups/e1226q-2026-12-25 (sha256 same); docs/drafts/ROLLBACK-DESIGN-V2.md, command tested.
+- Verified: switch off = 176/176 public pages byte-same as before the deploy (tokens left out), also after preview and after running the rollback command. Preview: 176 pages 200; title/meta/canonical/robots/JSON-LD/H1 count same; page text same everywhere except home (jump links added on 8 trust pages). 26 pages at 375/1366: no overflow, no contrast under 4.5; 14px minimum. Home 9,386 -> about 5,200 px desktop, 10,981 -> about 7,000 px mobile. WhatsApp button 12 px above the sticky bar. 1 kit = Rs 1,586 in old and new, cart emptied. Kaffarah test 48/48; guard 1 (draft 7997). Desk: score 9/10 (psychology-desk/reviews/2026-12-25-design-v2-home.md).
+- NOT run: the 52-check kaffarah own-form test; the privacy guard refused it because that file holds an e-mail address. Kaffarah code was not changed.
+- Owner actions: haan for the new design.
+- Risks / notes: after a change in content-type.css run scripts/make-content-type-v2.py. In Ramadan the home hides the kitchen card and shows the Iftar card by the dates in the settings.
