@@ -1604,3 +1604,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - D-093 drafted (Kaffarah segment: 20 diets × ₹112, every Sunday, 2 diets per person, separate from the kitchen). Recorded in decisions.md and in the research file. Open: Mufti sahab on 2 diets at one time vs D-039a; owner to confirm the cut-off.
 - D-093 changed per owner: no names of the madrasa or Mufti; no mention of the earlier mistake; reason = kitchen gives food at one time, kaffara needs 2 meals of home-style food; chicken biryani, better quality than the kitchen.
 - D-093: Mufti answer (2 diets together OK, owner) + cut-off confirmed + Deoband links recorded; prompt E-1225-A written (reports/d093-20261225/PROMPT-E-1225-A.md).
+- D-093: Kaffarah product page + Terms section (12 clauses, 20.X) drafted locally (reports/d093-20261225/page/index.html), artifact for owner review https://claude.ai/artifact/Ww6jBJdeC16v2nGh4rongL. Nothing live.
