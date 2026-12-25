@@ -48,3 +48,12 @@ Backup first. This is a design change to a live page: show the owner a preview l
 - Existing text stays word for word. Title, meta and URL are unchanged.
 - Preview for the owner: kaffarah-full-preview.html (owner-approved content).
 - Desk: full review (big content change). Mufti list: the "both meals together, tamlik" and "staff may receive" lines.
+
+## E-1225-E (owner, 25 Dec, D-093h): rewrite the /kaffarah/ body with v3
+- The owner named this page. Replace the whole /kaffarah/ body text with `docs/drafts/d093-kaffarah/kaffarah-page-v3.html`. Keep the design, hero, donate box and the Kaffarah Terms box at the end. Title, meta, canonical and URL stay byte-identical.
+- "chicken biryani" → "non-veg biryani" on every kaffarah item: /kaffarah/, /kaffarah-terms/ (Part A), product 6812 text, cart/checkout notes, the order mail, the Step N mail, the Step O Telegram line, and the 20 drafts.
+  - Exception: the Rank Math meta of 6812, unless it contains "chicken" (it does not).
+- Terms Part A, clause 1: change the heading "Our agreement with you" to "Our role as your representative". In the text, "This is the agreement between you and Daan Foundation." becomes "This is how Daan Foundation acts on your behalf." Make no other Terms changes.
+- Before going live, open Deoband fatwas 28891 and 45668 in a normal browser (the site shows a bot check, which you must not bypass). Check which fatwa states "one person for ten days" and "two meals, morning and evening". If a link points to the wrong one, move it to the right fatwa, and tell the owner. Fatwa words are never quoted or changed.
+- Desk review: psychology-desk/reviews/2026-12-25-kaffarah-page-v3.md (9/10).
+- Preview cookie first, with screenshots at 375 and 1366 to the owner, then go live after the owner's "haan". Purge the cache. The guard should still show 1 alert.

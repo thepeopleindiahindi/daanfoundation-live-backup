@@ -467,3 +467,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093g (owner, 2026-12-25): fuller /kaffarah/ content + Terms on the page
 - /kaffarah/ gets the full explanation that was discussed: Qur'an 5:89 options, why 20 meals, why biryani/₹120, why separate from the Community Kitchen, who receives, and FAQ. The 13 Kaffarah Terms clauses are shown on the page in a tap-to-open box. /kaffarah-terms/ stays.
+
+### D-093h (owner, 2026-12-25): /kaffarah/ v3 wording
+- The owner was not satisfied with the v2 tone, so the body is fully rewritten (owner named the page): Deoband links at each claim, explicit "not 20 people once / not 10 today + 10 others tomorrow", "agreement" replaced by "wakil + amanat" (Terms clause 1: "Our role as your representative"), and "chicken biryani" changed to "non-veg biryani" across the kaffarah segment. Title, meta and URL unchanged.
