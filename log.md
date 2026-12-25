@@ -1638,3 +1638,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: cron re-check, then Part 2 (needs owner "haan").
 - D-093b (thinking): Sunday 9 PM auto "kaffarah ada ho gaya" mail, gated by a staff "bat gaya" button; added as Step N of PROMPT-E-1225-A and in decisions.md.
 - Thinking (E-1225-B Part 1 review): all checks OK except cron (wp-cron not called on the new server, jobs overdue). Owner to add the hPanel cron (every 5 min, wp-cron.php); then Part 2 approved.
+- Cron re-check (after owner set the hPanel job): one run around 07:03 UTC (daan_ot_hourly moved to 07:53, Action Scheduler queue moved). At 07:12 UTC no further run: upq_hold_watch_job (07:06), daan_hourly_cleanup (07:10:55), action_scheduler_run_queue (07:04) still due. Owner to check the job's interval in hPanel (should be every 1–5 min, not hourly) and its output/email.
