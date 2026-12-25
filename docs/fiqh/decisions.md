@@ -437,3 +437,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
   - Backlinks must not break: no URL changes, no redirects; old kaffarah URLs stay as they are.
   - Article 6946 (strongest kaffarah page): add ONE line linking to /kaffarah/ ("Want to give your kaffarah? → /kaffarah/"). The owner approved this under "do what is needed" on 2026-12-25 (D-082 exception, this article and this one line only); nothing else in 6946 changes.
   - Articles: published 2–3 a week after the Desk check and the Mufti check of the 3 flagged points; review at 6 months (subdomain only if data supports it).
+
+### D-093b (owner, 2026-12-25): Sunday-night "kaffarah ada ho gaya" message
+- Every Sunday 9:00 PM IST an automatic email goes to that Sunday's batch (orders confirmed by Friday night): "ada kar diya gaya, {n×10} logon ko 2-2 waqt, {n×20} diet".
+- It is sent only after staff press "Is Itwar ka kaffarah bat gaya" (by 8:30 PM). If not pressed: no message and an owner alert. Truth before automation.
+- 9 PM chosen over 2-3 AM: the server load is tiny (a few orders), and the donor reads it the same night, on the day it was paid out.

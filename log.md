@@ -1636,3 +1636,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: backups present: ~/backups 22 items 813M, ~/backups-daan 72 items 252M (1 empty file d055a-20261214/6986-robots.json, old), PC daan-backups 68 folders. SSL Let's Encrypt valid until 2027-03-12.
 - Owner actions: hPanel → Cron Jobs: add the wp-cron job (every 1–5 min). Then I re-check that daan_ot_hourly, upq_hold_watch_job, daan_hourly_cleanup and Action Scheduler move forward.
 - Open / next: cron re-check, then Part 2 (needs owner "haan").
+- D-093b (thinking): Sunday 9 PM auto "kaffarah ada ho gaya" mail, gated by a staff "bat gaya" button; added as Step N of PROMPT-E-1225-A and in decisions.md.

@@ -33,3 +33,16 @@ STEP 3: CHECK, LOG
 Mail-block tests: a Friday-night order → the coming Sunday; a Saturday order → the Sunday after; quantity 2 = ₹4,800; tampered amount rejected; cart mixing blocked. Kaffarah absent from home/menu/donate/widgets (count 0). /kaffarah/ title/meta/canonical are byte-identical to before. /kaffarah-terms/ is noindex. 375/768/1366: overflow 0, JS error 0, guard 0. Lint clean, md5 live = repo, cache purged, no real order, test orders deleted (say whether a TEST row reached the sheet).
 decisions.md (under D-093 "Live"), log.md, commit + push backup main.
 Report: what was done, live links, checks, "Desk: score X/10, checklist Y".
+
+## Step N (owner, 2026-12-25, D-093b): "Kaffarah ada ho gaya" message every Sunday night
+- Who gets it: every kaffarah order (product 6812) whose payment is confirmed by Friday night (the D-093 cut-off) and that falls in this Sunday's batch.
+- When: every Sunday at 9:00 PM IST, sent automatically from the order tools. Use a scheduled job, not a person sending it. Each order gets its message only once; mark the order with meta `_kf_delivered_on`.
+- Gate (truth rule): it goes out only after a staff member presses one admin button, "Is Itwar ka kaffarah bat gaya", by 8:30 PM.
+  - If the button has not been pressed by then, NO message goes out. The owner gets a Telegram alert, and the batch goes out at the next 9 PM run after the button is pressed.
+  - The site never says "ada ho gaya" before the food has really been given out.
+- Text (Hindi + English, email; no amount in $, India-only). Draft:
+  "Assalamu alaikum. Aapka kaffarah (order #{id}) aaj Itwar {date} ko ada kar diya gaya: {n×10} zaroorat-mand logon ko 2-2 waqt ka khana ({n×20} diet, chicken biryani) diya gaya. Allah qubool farmaye."
+  For n kaffarahs in one order, multiply.
+- The order status becomes Completed, with an order note giving the date.
+- Desk check of the text before going live (QUICK-CHECK).
+- Test: mail-block on. Use 2 test orders: one placed before the cut-off (gets the message on Sunday) and one placed on Saturday (gets it the Sunday after). Also test that nothing goes out when the button is not pressed.
