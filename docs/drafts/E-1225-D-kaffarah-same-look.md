@@ -57,3 +57,8 @@ Backup first. This is a design change to a live page: show the owner a preview l
 - Before going live, open Deoband fatwas 28891 and 45668 in a normal browser (the site shows a bot check, which you must not bypass). Check which fatwa states "one person for ten days" and "two meals, morning and evening". If a link points to the wrong one, move it to the right fatwa, and tell the owner. Fatwa words are never quoted or changed.
 - Desk review: psychology-desk/reviews/2026-12-25-kaffarah-page-v3.md (9/10).
 - Preview cookie first, with screenshots at 375 and 1366 to the owner, then go live after the owner's "haan". Purge the cache. The guard should still show 1 alert.
+
+## Addition (owner, 25 Dec, D-093i): one donate button style
+- On the live /kaffarah/ page, the donate-box "Give Kaffarah" button is green (rgb 4,120,87). Everywhere else on the site the donate buttons are orange: header "Donate Now" and /donate/ "Continue" are rgb(194,65,12), Tailwind orange-700.
+- Make every kaffarah donate/action button use exactly the site's donate button style: the same classes, colour, hover, radius and font as the /donate/ "Continue" button. This covers /kaffarah/, product 6812, the kaffarah cart and checkout notes.
+- Check the computed colour by script on /kaffarah/, 6812, /community-kitchen/ and /donate/. All must be rgb(194,65,12) or the site's own hover colour. Check at 375 and 1366, and confirm contrast stays 4.5:1 or better.

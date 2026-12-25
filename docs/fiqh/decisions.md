@@ -470,3 +470,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093h (owner, 2026-12-25): /kaffarah/ v3 wording
 - The owner was not satisfied with the v2 tone, so the body is fully rewritten (owner named the page): Deoband links at each claim, explicit "not 20 people once / not 10 today + 10 others tomorrow", "agreement" replaced by "wakil + amanat" (Terms clause 1: "Our role as your representative"), and "chicken biryani" changed to "non-veg biryani" across the kaffarah segment. Title, meta and URL unchanged.
+
+### D-093i (owner, 2026-12-25): donate buttons look the same everywhere
+- A donate button always uses the site's own orange donate style (orange-700, as on /donate/ and the header). A section may use its own accent colour elsewhere, but never on the donate button.
