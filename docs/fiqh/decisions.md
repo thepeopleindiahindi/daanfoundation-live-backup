@@ -426,6 +426,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 - Owner answers 2026-12-25 (E-1225-B Part 3): one "done" mail only (Step N, Sunday 9 PM); cut-off = order placed by Friday 23:59 IST AND payment confirmed by Saturday night → that Sunday, else the next Sunday; 20 articles as drafts in a new "Kaffarah" category, kept out of blog lists; /kaffarah-terms/ noindex,follow; article 10 (Zakat comparison) on the Mufti list.
 
+- Owner 2026-12-25 (later): Step N mail text approved. Saturday wording on /kaffarah/ and Terms clause 5 (+ product 6812): "The payment must also be confirmed by Saturday night; otherwise the kaffarah goes to the Sunday after." D-093c Saturday Telegram count (9 AM block + 10 PM final line if changed; counts and order numbers only) and D-093d "Whose kaffarah is it?" section built (no "on behalf" box at checkout). Code hidden behind daan_kf_live until the owner's go-live "haan".
+
 ### D-094 (owner, 2026-12-25, PERMANENT): article length = what ranking needs
 - Every article is written with as many words as Google needs to read the topic easily and rank it: no shorter, no filler.
 - Working rule: a blog article is at least 900 words (article-master-prompt says 900–1,400). If the top-ranking Indian pages for that query are longer, match their depth (cover every question they cover, plus our own facts). News updates: 400–700. Never add filler to reach a number; add real questions, examples, tables and FAQs.

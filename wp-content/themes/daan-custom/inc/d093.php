@@ -107,7 +107,7 @@ function daan_kf_product_body() {
 	return '<p class="lead">Two full meals for each of 10 people in need, cooked fresh and delivered to their homes.</p>'
 		. '<ul><li>One kaffarah = <b>10 needy people, 2 full meals each</b>: 20 meals of good-quality chicken biryani.</li>'
 		. '<li>Each person gets both meals. We never give 1 meal each to 20 people.</li>'
-		. '<li>Our set day is Sunday. Orders received up to Friday night go to the coming Sunday. Saturday orders go to the Sunday after.</li></ul>'
+		. '<li>Our set day is Sunday. Orders received up to Friday night go to the coming Sunday. Saturday orders go to the Sunday after. The payment must also be confirmed by Saturday night; otherwise the kaffarah goes to the Sunday after.</li></ul>'
 		. '<div class="box"><div class="small">1 kaffarah = 20 meals × ₹120</div><div class="price">₹2,400</div>' . do_shortcode( '[daan_kaffarah_donate_box]' )
 		. '<p class="small">Indian UPI only. You get a mail with the Sunday date, and another when your kaffarah has been given.</p></div>'
 		. '<p><a href="' . esc_url( home_url( '/kaffarah/' ) ) . '">How it works</a> · <a href="' . esc_url( home_url( '/' . DAAN_KF_TERMS_SLUG . '/' ) ) . '">Kaffarah Terms</a></p>';
@@ -266,3 +266,11 @@ add_action( 'wp_footer', function () {
 	var m=document.querySelector('.mobile-nav-inner');if(m){var x=document.createElement('div');x.className='daan-msearch';x.innerHTML=f.replace(/IDX/g,'daan-ms');m.parentNode.insertBefore(x,m);}})();</script>
 	<?php
 }, 30 );
+
+// The kaffarah cart holds nothing else: no "Add another donation" link in its added-to-cart message.
+add_filter( 'wc_add_to_cart_message_html', function ( $message, $products ) {
+	if ( daan_kf_theme_on() && isset( $products[ DAAN_KF_PRODUCT ] ) ) {
+		$message = preg_replace( '#<a\b[^>]*class="[^"]*wc-forward[^"]*"[^>]*>.*?</a>#is', '', $message );
+	}
+	return $message;
+}, 20, 2 );

@@ -744,7 +744,12 @@ function daan_al_command( $cmd, $arg ) {
 
 // Same moment as the 9 AM digest e-mail; that e-mail and its auto-cancel counting are not touched.
 add_action( 'daan_pending_digest', daan_al_safe( function () {
-	daan_al_say( ...daan_al_pending_message( '☀️ <b>Daily summary</b>' ) );
+	$m     = daan_al_pending_message( '☀️ <b>Daily summary</b>' );
+	$extra = (string) apply_filters( 'daan_al_morning_extra', '' ); // D-093c: Saturday kaffarah count (daan-order-tools/kaffarah.php)
+	if ( '' !== $extra ) {
+		$m[0] .= "\n\n" . $extra;
+	}
+	daan_al_say( ...$m );
 } ), 20, 0 );
 
 /* ---- WooCommerce > Donation Alerts ---- */

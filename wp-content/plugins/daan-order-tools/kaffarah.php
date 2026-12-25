@@ -429,6 +429,112 @@ add_action( 'init', function () {
 add_action( 'daan_kf_9pm', 'daan_kf_run_9pm' );
 add_action( 'daan_kf_830pm', 'daan_kf_run_830pm' );
 
+/* ---- D-093c (owner, 2026-12-25): Saturday kaffarah count on Telegram. Counts and order numbers only. ---- */
+
+/** Tomorrow's batch when $today is Saturday: paid (Completed, due that Sunday) and unpaid (on-hold/pending, planned for it). */
+function daan_kf_sat_count( $sunday ) {
+	$paid   = array();
+	$unpaid = array();
+	$ids    = wc_get_orders( array(
+		'limit'        => -1,
+		'return'       => 'ids',
+		'status'       => array( 'completed', 'on-hold', 'pending', 'processing' ),
+		'date_created' => '>' . ( time() - 60 * DAY_IN_SECONDS ),
+		'meta_key'     => '_daan_kit_type', // phpcs:ignore WordPress.DB.SlowDBQuery
+		'meta_value'   => 'kaffarah', // phpcs:ignore WordPress.DB.SlowDBQuery
+	) );
+	foreach ( array_filter( array_map( 'wc_get_order', $ids ) ) as $o ) {
+		if ( $o->get_total_refunded() > 0 ) {
+			continue;
+		}
+		if ( $o->has_status( 'completed' ) ) {
+			if ( daan_kf_order_sunday( $o ) === $sunday ) {
+				$paid[] = $o;
+			}
+		} elseif ( daan_kf_base_sunday( $o->get_date_created()->getTimestamp() )->format( 'Y-m-d' ) === $sunday ) {
+			$unpaid[] = $o;
+		}
+	}
+	return array( 'paid' => $paid, 'unpaid' => $unpaid, 'n' => daan_kf_batch_count( $paid ) );
+}
+
+function daan_kf_nums( $orders ) {
+	return implode( ', ', array_map( function ( $o ) {
+		return '#' . $o->get_order_number();
+	}, $orders ) );
+}
+
+/** The Telegram text (plain; escaped by the caller). $final = Saturday-night line. */
+function daan_kf_sat_text( $sunday, $c, $final = false ) {
+	$d    = DateTimeImmutable::createFromFormat( 'Y-m-d', $sunday, daan_kf_tz() );
+	$date = $d ? $d->format( 'j F' ) : $sunday;
+	$k    = count( $c['paid'] );
+	$p    = count( $c['unpaid'] );
+	if ( ! $k && ! $p ) {
+		return ( $final ? 'Final ginti: ' : '' ) . 'Kal kaffarah: 0 order';
+	}
+	$n    = (int) $c['n'];
+	$text = ( $final ? 'Final ginti: ' : '' ) . 'Kal Itwar ' . $date . ' kaffarah: ' . $k . ' order paid (' . $n . ' kaffarah) = ' . ( $n * DAAN_KF_PEOPLE ) . ' log, ' . ( $n * DAAN_KF_MEALS ) . ' diet (chicken biryani). Payment baaki: ' . $p . ' order.';
+	if ( $k ) {
+		$text .= "\nPaid: " . daan_kf_nums( $c['paid'] );
+	}
+	if ( $p ) {
+		$text .= "\nBaaki: " . daan_kf_nums( $c['unpaid'] );
+	}
+	return $text;
+}
+
+function daan_kf_sat_sig( $c ) {
+	return count( $c['paid'] ) . '|' . (int) $c['n'] . '|' . count( $c['unpaid'] );
+}
+
+/** Tomorrow's Sunday if today (IST) is Saturday, else ''. */
+function daan_kf_sat_sunday() {
+	$d = daan_kf_day( time() );
+	return 6 === (int) $d->format( 'w' ) ? $d->modify( '+1 day' )->format( 'Y-m-d' ) : '';
+}
+
+/** Block for the 9 AM summary (Saturdays, segment live). */
+function daan_kf_morning_block() {
+	$sunday = daan_kf_sat_sunday();
+	if ( '' === $sunday || ! daan_kf_live() ) {
+		return '';
+	}
+	$c = daan_kf_sat_count( $sunday );
+	update_option( 'daan_kf_sat_sig_' . $sunday, daan_kf_sat_sig( $c ), false );
+	return '🍛 ' . esc_html( daan_kf_sat_text( $sunday, $c ) );
+}
+add_filter( 'daan_al_morning_extra', function ( $extra ) {
+	$b = daan_kf_morning_block();
+	return '' === $b ? $extra : trim( $extra . "\n\n" . $b );
+} );
+
+/** Saturday ~10 PM IST: final line, only if the count changed since the morning. Returns the text sent or ''. */
+function daan_kf_run_10pm( $force_sunday = '' ) {
+	$sunday = '' !== $force_sunday ? $force_sunday : daan_kf_sat_sunday();
+	if ( '' === $sunday || ( '' === $force_sunday && ! daan_kf_live() ) ) {
+		return '';
+	}
+	$c = daan_kf_sat_count( $sunday );
+	if ( daan_kf_sat_sig( $c ) === (string) get_option( 'daan_kf_sat_sig_' . $sunday, '' ) ) {
+		return '';
+	}
+	update_option( 'daan_kf_sat_sig_' . $sunday, daan_kf_sat_sig( $c ), false );
+	$text = daan_kf_sat_text( $sunday, $c, true );
+	if ( function_exists( 'daan_al_say' ) ) {
+		daan_al_say( '🍛 ' . esc_html( $text ) );
+	}
+	return $text;
+}
+add_action( 'init', function () {
+	if ( ! wp_next_scheduled( 'daan_kf_10pm' ) ) {
+		wp_schedule_event( daan_kf_next_at( 22, 0 ), 'daily', 'daan_kf_10pm' );
+	}
+} );
+add_action( 'daan_kf_10pm', function () {
+	daan_kf_run_10pm();
+} );
+
 /* ---- Admin: WooCommerce > Kaffarah ---- */
 
 add_action( 'admin_menu', function () {
