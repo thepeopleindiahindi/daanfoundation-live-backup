@@ -180,7 +180,7 @@ function daan_guard_run( $send = true ) {
 			}
 		}
 		// Theme strings also hold the closed pages' own data, so D-048/D-051 are checked on live pages below.
-		$add( 'theme:' . str_replace( get_template_directory() . '/', '', $f ), implode( '. ', $strs ), 'fk-page.php' === basename( $f ) ? array( 'd048', 'd051', 'd058', 'd060' ) : array( 'd048', 'd051', 'd058' ) ); // D-073
+		$add( 'theme:' . str_replace( get_template_directory() . '/', '', $f ), implode( '. ', $strs ), in_array( basename( $f ), array( 'fk-page.php', 'e1226g.php' ), true ) ? array( 'd048', 'd051', 'd058', 'd060' ) : array( 'd048', 'd051', 'd058' ) ); // D-073
 	}
 	// D-048-M: donor mail code (plugin, mu-plugin, theme mail templates/snippets).
 	$mail_files = array_merge(

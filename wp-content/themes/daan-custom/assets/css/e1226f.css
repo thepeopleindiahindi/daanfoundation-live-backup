@@ -5,10 +5,11 @@
   .about-box { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
   .daan-terms-note { background: none !important; border-left: 0 !important; padding: 0 !important; border-radius: 0 !important; }
   .footer-bank .upi-card { background: none; border: 0; padding: 0; }
+  .daan-roza-note { background: none !important; border-left: 0 !important; padding: 0 !important; border-radius: 0 !important; }
   #content { --daan-p-align: left; }
 }
 @media (min-width: 768px) {
   /* content-type.css (D-067) reads this variable for body p/li inside #content. */
   #content { --daan-p-align: justify; }
-  #content :is(.bg-white.rounded-xl, .bg-white.rounded-2xl, .bg-orange-50.rounded-xl, .qa-card, .campaign-card, .faq-answer, .story-card, .kf-facts, .kf-card, table, .daan-terms-note, .daan-related, footer, .text-center, [style*="text-align:center"]) { --daan-p-align: left; }
+  #content :is(.bg-white.rounded-xl, .bg-white.rounded-2xl, .bg-orange-50.rounded-xl, .qa-card, .campaign-card, .faq-answer, .story-card, .kf-facts, .kf-card, table, .daan-terms-note, .daan-roza-note, .daan-related, footer, .text-center, [style*="text-align:center"]) { --daan-p-align: left; }
 }
