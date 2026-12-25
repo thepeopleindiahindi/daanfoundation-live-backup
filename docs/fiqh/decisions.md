@@ -507,3 +507,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ### D-093o (owner, 2026-12-25): mobile layout and text alignment
 - On mobile the donate card sits at the top of /kaffarah/ (like other donation pages). No card inside a card on mobile: the outer section box goes flat.
 - Text alignment site-wide: justify on desktop/tablet (>=768px) for body text; left on mobile (screenshot test at 295-343px showed big gaps). Prompt E-1226-F.
+
+### D-093p (thinking, 2026-12-25, under D-093n): roza kaffarah wording
+- The roza kaffarah (60 people) line "two separate times of the day" becomes "two full meals each, feeding them two times, each time until they are full" (fatwa wording). The line "both meals may be given together" is NOT added there: our link (28891) covers only the oath kaffarah. 60 people, 60 fasts, and Qur'an/fatwa words stay. Then publish drafts 5, 18 and 19.

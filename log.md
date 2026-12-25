@@ -1740,3 +1740,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: lint 8.2/8.3 ok; live md5 = repo; purge (temp file); 5 URLs 200; guard 1 (7997). Final scan 195 published + rendered HTML: left only roza-kaffara 60-people "two separate times" lines (6978, 6767, 6768) + the owner's own new texts (7998 "on behalf of a person who has died", 6978 "nahi leta" new line); 5849 DB text (301, C).
 - Open / next: owner to decide on roza (60-people) "two separate times" lines in 6978/6767/6768; publish #5/#18/#19 tomorrow.
 - Thinking 25 Dec: owner mobile feedback on /kaffarah/ (card at bottom, cards in cards, justify test). Checked at 375px; D-093o; prompt docs/drafts/E-1226-F-mobile-cards-justify.md.
+- Thinking 25 Dec: E-1226-E report reviewed (A/B done, C untouched, guard 1). D-093p: roza line -> 'two times until full', no 'together'; part 2 prompt given + publish 5/18/19.
