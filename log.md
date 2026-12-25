@@ -1813,3 +1813,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Found (not changed): blanket page shows a lihaf photo; /community-kitchen/ says "every single day/evening" without "outside Ramadan" and "hunger-free India"; home "Serving Humanity" paragraph lacks "outside Ramadan"; /appeals/ meta says "emergency ... across India"; ration hub "Three Ways ... these three" is left over (one way remains).
 - Owner to decide: which pages go live; photos (kaffarah hero, real blanket); is "one family's month" true for a 20 kg kit; real distribution counts; /appeals/ meta.
 - Note: decisions.md has two entries numbered D-097b (Aaloo 3.5 kg, and the ±2% wording). The ±2% change (D-097b/c) is still pending on the live site.
+- Thinking 25 Dec: owner wants site-wide translator -> D-099, prompt E-1226-L (lazy Google, notranslate for religious text/forms).
