@@ -1865,3 +1865,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - RULES.md: blanket price corrected ₹300 -> ₹385 (live setting since E-1223-A).
 - Open: owner answers + haan before anything goes live; Terms 22/23/29/40D also wait.
 - Thinking 25 Dec: read-only design review (reports/design-review-2026-12-25.md); nothing changed.
+- Thinking 25 Dec: E-1226-P owner answers recorded; go-live message given.
