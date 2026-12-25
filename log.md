@@ -1793,3 +1793,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Found: "policy page 28" is section 28 inside Terms (page 693): 28.2 has "up to 10% above or below", 28.4 "about 18 kg" (content + _elementor_data). Old kit facts in posts: ₹1,536 in 7432 (title, body, RM title/desc), 7433 (RM desc), 7449 (title), 7525, 7527 (title, excerpt), draft 7523; 18 kg in 7948, 7966; 10% in 7966; "Refined Oil 3 pouch" in 7850, 7867, 7897, 7898, 7902, 7948.
 - Owner to answer: which item adds ~350 g (or "about 20 kg"); articles: list only (owner's order in this window) or update (D-097a).
 - Thinking 25 Dec: owner not convinced by product pages; 22 Dec audit only scored rules (9/10), never persuasion. D-098, prompt E-1226-K (review + v2 drafts, stop before live).
+- Thinking 25 Dec: D-098a PERMANENT: /kaffarah/ always in product pages; CLAUDE.md + E-1226-K updated.

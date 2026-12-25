@@ -14,6 +14,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 > **Photo rule (owner, 2026-12-21, PERMANENT):** before any photo is uploaded, on the website or on social media: (1) zoom in and make sure, as far as possible, that no face shows; (2) improve light, noise and sharpness as much as possible, without adding or changing anything in the scene; (3) no phone number on social media images. Exception (owner, 2026-12-21): faces of our own team members and of the owner may show. If it is not known that a person is from the team, ask the owner; never guess. Recipients and children: no face, as before. Photo store and index: `d:\claude\daan-social\photo-store\INDEX.md`. The caption/alt says only what the photo really shows.
 
+> **Product pages include /kaffarah/ (owner, 2026-12-25, PERMANENT, D-098a):** whenever the owner orders work on "product pages", the /kaffarah/ page and product 6812 are always included.
+
 ## What this repo is
 
 The website for Daan Foundation (daanfoundation.in), an India-based nonprofit. It is currently **three overlapping things in one tree**, at different stages of a migration:
