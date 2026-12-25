@@ -86,6 +86,7 @@ function daan_ctr_seo() {
 	return array(
 		'home' => array( 'Daan Foundation: Daan Karein – Ration Kit, Community Kitchen', 'Daan karein Amroha ke Daan Foundation ke saath: gareeb parivaron ko ration kit, Community Kitchen se roz 100–120 logon ko khana (Ramadan ke alawa). Indian UPI.' ),
 		7445   => array( 'Iftar Ki Dua Hindi Mein: Roza Kholne Ki Dua (Arabic, Matlab)', 'Roza kholne ki dua Arabic, Hindi aur English mein, hasan hadith (Abu Dawud 2357) ke saath. Kab aur kaise padhein, aasaan tareeqe se.' ),
+		6790   => array( 'Pay Kaffarah in India Online: ₹2,400 Feeds 10 People', 'Pay your kaffarah for a broken oath (qasam) online in India. ₹2,400 gives 2 full meals to each of 10 people in need, cooked and delivered on Sunday. Indian UPI.' ), // D-093k (E-1226-B)
 		6530   => array( 'Community Kitchen Meaning (Hindi & English): How It Works', 'Community kitchen ka matlab: zaroorat-mand logon ko muft khana dene wali rasoi. Hamari Amroha kitchen roz 100–120 logon ko khilati hai (Ramadan ke alawa).' ),
 	);
 }
@@ -124,3 +125,52 @@ add_action( 'daan_sidebar_main_end', function () {
 		echo daan_orphan_block_html( (int) get_queried_object_id() ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above
 	}
 } );
+
+/**
+ * E-1226-B (D-093k): schema on /kaffarah/: a Service with its price, and FAQPage from the page's "Common questions".
+ */
+function daan_kf_faq_items() {
+	$html = (string) @file_get_contents( __DIR__ . '/d093/kaffarah-v3.html' ); // phpcs:ignore
+	$p    = strpos( $html, '<h2>Common questions</h2>' );
+	if ( false === $p ) {
+		return array();
+	}
+	$sec = substr( $html, $p );
+	$end = strpos( $sec, '<h2', 5 );
+	$sec = false === $end ? $sec : substr( $sec, 0, $end );
+	$out = array();
+	if ( preg_match_all( '#<p><strong>(.*?)</strong>(.*?)</p>#s', $sec, $m, PREG_SET_ORDER ) ) {
+		foreach ( $m as $x ) {
+			$q = trim( wp_strip_all_tags( $x[1] ) );
+			$a = trim( wp_strip_all_tags( $x[2] ) );
+			if ( $q && $a ) {
+				$out[] = array( '@type' => 'Question', 'name' => $q, 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $a ) );
+			}
+		}
+	}
+	return $out;
+}
+add_action( 'wp_head', function () {
+	if ( ! function_exists( 'daan_kf_view' ) || 'page' !== daan_kf_view() || ! function_exists( 'daan_kf_on' ) || ! daan_kf_on() ) {
+		return;
+	}
+	$url   = home_url( '/kaffarah/' );
+	$graph = array(
+		array(
+			'@type'       => 'Service',
+			'@id'         => $url . '#service',
+			'name'        => 'Kaffarah (Qasam) meals',
+			'serviceType' => 'Kaffarah for a broken oath: 2 full meals for each of 10 people in need',
+			'description' => 'One kaffarah = 10 people in need × 2 full meals each = 20 meals of non-veg biryani, cooked and delivered on Sunday in Amroha, Uttar Pradesh.',
+			'url'         => $url,
+			'provider'    => array( '@type' => 'NGO', 'name' => 'Daan Foundation', 'url' => home_url( '/' ) ),
+			'areaServed'  => array( '@type' => 'Country', 'name' => 'India' ),
+			'offers'      => array( '@type' => 'Offer', 'price' => '2400', 'priceCurrency' => 'INR', 'url' => $url, 'availability' => 'https://schema.org/InStock' ),
+		),
+	);
+	$faq = daan_kf_faq_items();
+	if ( $faq ) {
+		$graph[] = array( '@type' => 'FAQPage', '@id' => $url . '#faq', 'mainEntity' => $faq );
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n"; // phpcs:ignore
+}, 30 );

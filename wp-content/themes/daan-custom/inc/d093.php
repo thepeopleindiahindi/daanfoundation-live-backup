@@ -215,7 +215,7 @@ function daan_kf_product_parts() {
 			. '<li>Our set day is Sunday. Orders received up to Friday night go to the coming Sunday. Saturday orders go to the Sunday after. The payment must also be confirmed by Saturday night; otherwise the kaffarah goes to the Sunday after.</li></ul>',
 		'box'   => '<div class="small">1 kaffarah = 20 meals × ₹120</div><div class="price">₹2,400</div>' . do_shortcode( '[daan_kaffarah_donate_box]' )
 			. '<p class="small">Indian UPI only. You get a mail with the Sunday date, and another when your kaffarah has been given.</p>',
-		'links' => '<p><a href="' . esc_url( home_url( '/kaffarah/' ) ) . '">How it works</a> · <a href="' . esc_url( home_url( '/' . DAAN_KF_TERMS_SLUG . '/' ) ) . '">Kaffarah Terms</a></p>',
+		'links' => '<p><a href="' . esc_url( home_url( '/kaffarah/' ) ) . '">How kaffarah works</a> · <a href="' . esc_url( home_url( '/' . DAAN_KF_TERMS_SLUG . '/' ) ) . '">Kaffarah Terms</a></p>',
 	);
 }
 
