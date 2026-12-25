@@ -5,7 +5,7 @@
  * On the 1st of each month ~09:00 IST: the previous month's paid donations (Completed, date paid/completed inside the
  * month, IST) by e-mail to DAAN_OT_ALERT_TO with a CSV (built in memory, never stored), and a short Telegram summary
  * (counts and amounts only). Kaffarah orders are included. The Saturday kaffarah count (D-093c) is separate.
- * Not counted: TEST orders, on-hold/unpaid, cancelled, refunded (shown as counts only), trash.
+ * Not counted (D-095a): orders with "test" in name/company/e-mail or named "Daan Foundation", on-hold/unpaid, cancelled, refunded (shown as counts only), trash.
  * Once per month (option daan_mis_last). Mail failure: Telegram alert + hourly retry that day.
  * Manual: wp eval 'daan_mis_run( "2026-11", true );' (mail only, no Telegram, does not mark the month as done).
  *
@@ -31,7 +31,19 @@ function daan_mis_month_label( $ym ) {
 }
 
 function daan_mis_is_test( $o ) {
-	return 'TEST' === strtoupper( trim( $o->get_billing_first_name() ) ) || 'TEST' === strtoupper( trim( $o->get_billing_last_name() ) );
+	// D-095a (owner, PERMANENT): never count "test" or own "Daan Foundation" orders (MIS, Saturday kaffarah count, Step N).
+	$first = (string) $o->get_billing_first_name();
+	$last  = (string) $o->get_billing_last_name();
+	$comp  = (string) $o->get_billing_company();
+	foreach ( array( $first, $last, $comp, (string) $o->get_billing_email() ) as $f ) {
+		if ( false !== stripos( $f, 'test' ) ) {
+			return true;
+		}
+	}
+	$norm = function ( $x ) {
+		return strtolower( trim( preg_replace( '/\s+/u', ' ', $x ) ) );
+	};
+	return 'daan foundation' === $norm( $first . ' ' . $last ) || 'daan foundation' === $norm( $comp );
 }
 
 function daan_mis_paid_ts( $o ) {
@@ -141,11 +153,18 @@ function daan_mis_stats( $ym ) {
 		list( $em, $ph ) = daan_mis_donor_key( $o );
 		$before = ( $em && isset( $seen_e[ $em ] ) ) || ( $ph && isset( $seen_p[ $ph ] ) );
 		if ( ! $before ) {
-			$prev = wc_get_orders( array( 'limit' => 1, 'return' => 'ids', 'status' => array( 'completed' ), 'date_created' => '<' . $s, 'billing_email' => $em ? $em : '-none-' ) );
-			if ( ! $prev && $ph ) {
-				$prev = wc_get_orders( array( 'limit' => 1, 'return' => 'ids', 'status' => array( 'completed' ), 'date_created' => '<' . $s, 'billing_phone' => $ph ) );
+			$real = function ( $orders ) {
+				foreach ( $orders as $po ) {
+					if ( ! daan_mis_is_test( $po ) ) {
+						return true;
+					}
+				}
+				return false;
+			};
+			$before = $real( wc_get_orders( array( 'limit' => -1, 'status' => array( 'completed' ), 'date_created' => '<' . $s, 'billing_email' => $em ? $em : '-none-' ) ) );
+			if ( ! $before && $ph ) {
+				$before = $real( wc_get_orders( array( 'limit' => -1, 'status' => array( 'completed' ), 'date_created' => '<' . $s, 'billing_phone' => $ph ) ) );
 			}
-			$before = (bool) $prev;
 		}
 		$before ? $st['repeat']++ : $st['new']++;
 		if ( $em ) {

@@ -323,6 +323,14 @@ function daan_kf_send_done( $order, $given ) {
 
 /* ---- Batches ---- */
 
+/** D-095a: "test" / "Daan Foundation" orders are never counted or mailed. A test process may switch this off with DAAN_KF_TEST_COUNT. */
+function daan_kf_excluded( $o ) {
+	if ( defined( 'DAAN_KF_TEST_COUNT' ) && DAAN_KF_TEST_COUNT ) {
+		return false;
+	}
+	return function_exists( 'daan_mis_is_test' ) && daan_mis_is_test( $o );
+}
+
 /** Completed kaffarah orders, newest first (last 120 days). */
 function daan_kf_orders( $days = 120 ) {
 	$ids = wc_get_orders( array(
@@ -340,7 +348,7 @@ function daan_kf_orders( $days = 120 ) {
 function daan_kf_batches() {
 	$out = array();
 	foreach ( daan_kf_orders() as $o ) {
-		if ( $o->get_total_refunded() > 0 ) {
+		if ( $o->get_total_refunded() > 0 || daan_kf_excluded( $o ) ) {
 			continue;
 		}
 		$out[ daan_kf_order_sunday( $o ) ][] = $o;
@@ -452,7 +460,7 @@ function daan_kf_sat_count( $sunday ) {
 		'meta_value'   => 'kaffarah', // phpcs:ignore WordPress.DB.SlowDBQuery
 	) );
 	foreach ( array_filter( array_map( 'wc_get_order', $ids ) ) as $o ) {
-		if ( $o->get_total_refunded() > 0 ) {
+		if ( $o->get_total_refunded() > 0 || daan_kf_excluded( $o ) ) {
 			continue;
 		}
 		if ( $o->has_status( 'completed' ) ) {
