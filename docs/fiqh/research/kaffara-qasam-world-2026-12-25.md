@@ -50,3 +50,9 @@ Only the Deoband line is usable, and it already matches D-001: 10 miskeen × 2 w
 - https://www.sistani.org/english/qa/01236/
 - https://www.iium.edu.my/deed/lawbase/risalah_maliki/book31.html (Risala of Ibn Abi Zayd, Maliki)
 Open points: Saudi alifta.gov.sa original page not opened (only a mirror); Indian Barelvi (Bareilly / Jamia Ashrafia) and Jamia Nizamia fatwas not found online. Ask Mufti sahab if needed.
+
+## 6. Daan Foundation's own position (owner, 2026-12-25), see decisions.md D-093
+- Asked: Mufti sahab, Madrasa Chilla, Amroha, plus other Mufti sahab.
+- Earlier one-time kitchen food was wrongly presented as kaffara (lack of knowledge; may Allah forgive us). Correct: 10 people × 2 waqt.
+- New segment: 20 diets × ₹112 (chicken biryani) = ₹2,240; every Sunday lunch, delivered to homes; 2 diets for each person.
+- Open: are 2 diets given at one time valid, or are two separate times needed (Deoband / D-039a)? Mufti sahab to decide.
