@@ -1627,3 +1627,12 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 ## 2026-12-25 (window: thinking) — E-1225-B consolidated prompt
 - Done: SSH works on the new server (srv1493.main-hosting.eu). All work blocked since 24 Dec put into one execution prompt: docs/drafts/E-1225-B-after-ssh.md (Part 1 post-move checks: md5, hPanel cron, mail, backups, SSL, alerts; Part 2 E-1224-A D-092 deploy; Part 3 E-1225-A D-093 with 20 articles imported as drafts only; Part 4 reminders: plugin delete 30 Dec).
 - Open / next: owner pastes E-1225-B into the execution window.
+
+## 2026-12-25 (window: execution) — E-1225-B Part 1 (read-only checks)
+- Done: SSH to srv1493.main-hosting.eu OK (WP 7.2). Nothing changed on the live site.
+- Verified: md5 live vs repo (theme daan-custom, daan-order-tools, upi-qr-payment, daan-alerts; 97 files): all same except upi-qr-payment.php (live = git HEAD; the PC copy has the uncommitted Part 2 work), assets/fonts/README.txt only in repo, assets/images/upi-qr-code.jpg only live. Nothing overwritten.
+- Verified: CRON NOT RUNNING. DISABLE_WP_CRON true; last Action Scheduler run 2026-12-25 06:45 UTC; at 06:58 action_scheduler_run_queue (due 06:45) and daan_ot_hourly (due 06:53) still not run; 17 pending actions. hPanel cron job for wp-cron needs to be set on the new server.
+- Verified: wp_mail via SMTP (smtp.gmail.com) OK: 1 test mail to the admin address only, all other mail blocked. Telegram (daan-alerts): 1 test message sent ok (mail blocked), webhook pending 0, no error.
+- Verified: backups present: ~/backups 22 items 813M, ~/backups-daan 72 items 252M (1 empty file d055a-20261214/6986-robots.json, old), PC daan-backups 68 folders. SSL Let's Encrypt valid until 2027-03-12.
+- Owner actions: hPanel → Cron Jobs: add the wp-cron job (every 1–5 min). Then I re-check that daan_ot_hourly, upq_hold_watch_job, daan_hourly_cleanup and Action Scheduler move forward.
+- Open / next: cron re-check, then Part 2 (needs owner "haan").
