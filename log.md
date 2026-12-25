@@ -1805,3 +1805,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: E-1226-J live verified (52ebc22). Owner: show ±2% -> D-097b fix prompt. Draft 7523 still has ₹1,536 (fix before publish).
 - Thinking 25 Dec: D-097c PERMANENT ±2% note wherever any weight is stated; fix prompt extended.
 - Thinking 25 Dec: D-093u /kaffarah/ all English, no widget (owner chose); added to E-1226-K.
+
+## 2026-12-25 (window: execution) — E-1226-K (D-098, D-098a, D-098b): review + v2 drafts, STOPPED after step 2
+- Done: 14 live pages reviewed on Rules and Convincing (psychology-desk/reviews/2026-12-26-product-pages-convincing.md). Convincing today 3.1 to 7.5, all below 8. Drafts old | new for all pages, plus 21 kaffarah wording changes ("order"/"donation" -> "your kaffarah"): docs/drafts/e1226k/ (data.py = source, build.py makes index.html and the review). Private preview: https://claude.ai/artifact/F4TudpgEP91doY4uYWM4Lt
+- Skipped: 6 products that redirect (301): fitrana kit, interest-money kit, sadaqah, sadaqah-jariyah, bank-interest, education-aid.
+- Verified: every quoted old text found on the live pages; the live site was only read, nothing changed.
+- Found (not changed): blanket page shows a lihaf photo; /community-kitchen/ says "every single day/evening" without "outside Ramadan" and "hunger-free India"; home "Serving Humanity" paragraph lacks "outside Ramadan"; /appeals/ meta says "emergency ... across India"; ration hub "Three Ways ... these three" is left over (one way remains).
+- Owner to decide: which pages go live; photos (kaffarah hero, real blanket); is "one family's month" true for a 20 kg kit; real distribution counts; /appeals/ meta.
+- Note: decisions.md has two entries numbered D-097b (Aaloo 3.5 kg, and the ±2% wording). The ±2% change (D-097b/c) is still pending on the live site.
