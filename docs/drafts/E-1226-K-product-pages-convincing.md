@@ -23,3 +23,9 @@ Backup before any later live step. Photo rule for any image. Log + commit + push
 
 ## Extra (owner, 25 Dec, D-098b): no "order" language for kaffarah
 "Order" sounds like selling. On /kaffarah/, /kaffarah-terms/, product 6812, the kaffarah card, the /donate/ kaffarah form, its thank-you page and the kaffarah mails the donor sees (Sunday date mail, "ada ho gaya" mail): replace donor-facing "order / orders / placed / your order" with **"your kaffarah"** (e.g. "Orders placed by Friday 11:59 PM" -> "If you give your kaffarah by Friday 11:59 PM"; "your order" -> "your kaffarah"; "order number" -> "kaffarah number" / "reference number"). Not "donation" (kaffarah is a duty, not a gift) and not "booking". Staff/admin screens, Telegram, MIS and WooCommerce internals stay as they are. Same facts, Qur'an/fatwa words untouched. Put these changes in the same old|new preview; give a list (place, old -> new). Live only after the owner's "haan".
+
+## Extra (owner, 25 Dec, D-093u, reverses D-093m): /kaffarah/ all in English
+- Remove the Hindi (Devanagari) section from /kaffarah/ (and its #kf-donate Hindi button). Rewrite every Roman-Hinglish FAQ/answer on /kaffarah/, /kaffarah-terms/, product 6812 and in the 6790 FAQ schema in plain English (same meaning; Qur'an/fatwa words untouched). No translator widget (no SEO value, external script, risk of wrong religious terms); browsers/Google translate on their own.
+- Title/meta/URL unchanged. Hinglish SEO articles are NOT touched.
+- For the other product pages in this review: list where Roman Hinglish text shows on the page (not in SEO articles) so the owner can decide; do not change them now.
+- Same old|new preview; live only after the owner's "haan".

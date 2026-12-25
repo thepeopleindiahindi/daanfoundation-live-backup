@@ -534,3 +534,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-098b (owner, 2026-12-25): donor-facing kaffarah text never says "order"; use "your kaffarah" (not "donation", not "booking"). Staff/internal text unchanged. In E-1226-K.
 - D-097b (owner, 2026-12-25): kit weight wording "up to 2% more or less (±2%)", not just "up to 2%".
 - D-097c (owner, 2026-12-25, PERMANENT): wherever the site states any weight (kit, lihaf, blanket, food, anything), the ±2% note goes with it. D-082 lifted for this. New content too.
+- D-093u (owner, 2026-12-25, reverses D-093m): /kaffarah/ (+ terms, 6812, FAQ schema) all English: Hindi section removed, Roman Hinglish FAQ rewritten in English, no translator widget. SEO articles unchanged. In E-1226-K.
