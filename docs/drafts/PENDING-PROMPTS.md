@@ -1,5 +1,7 @@
 # Pending prompts (owner, 25 Dec): send only after the current task is done, ONE at a time
 
+3. E-1226-H: why ₹2,400 vs ₹60 kitchen (D-093r): docs/drafts/E-1226-H-why-2400-faq.md
+
 1. E-1226-E part 2: roza kaffarah line + publish drafts 5, 18, 19 (D-093p)
 ```
 E-1226-E part 2: roze ke kaffare (60 log) ki line 6978 (body, list, schema), 6767, 6768 aur teen theme files (seo-fixes 6978 schema, page-content "Roza todne" FAQ + upar wala paragraph, content-fixes 6768 FAQ) me "two full meals at two separate times of the day" ko badlo: "two full meals each, feeding them two times, each time until they are full". Roze wali line me "both meals may be given together" MAT jodo (uska link sirf qasam ke liye hai). 60 log, 60 roze, Qur'an/fatwa ke shabd waise hi. Backup pehle, before/after table, final scan me "two separate times" 0. Uske baad drafts 5, 18, 19 publish karo (Desk QUICK-CHECK + meta check), aur unke URL do taaki owner indexing request kare.

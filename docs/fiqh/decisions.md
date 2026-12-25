@@ -513,3 +513,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093q (owner, 2026-12-25): roza-kaffarah note on the Iftar product
 - /product/ramadan-iftar/ gets a 3-line note: Iftar is not kaffarah; we do not take the roza kaffarah or fidya; the roza kaffarah is 60 fasts (feeding only if one cannot fast, Deoband link); oath -> /kaffarah/. Prompt E-1226-G.
+
+### D-093r (owner, 2026-12-25): "why ₹2,400" answer
+- /kaffarah/ explains: the ₹60 kitchen meal is still open (as sadaqah), but kaffarah is not given through it and we take no responsibility for that; this page is the correct way after scholars and research; earlier kitchen-kaffarah was not correct and has stopped. FAQ plus a one-line note on the kitchen pages. Prompt E-1226-H.

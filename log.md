@@ -1750,3 +1750,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Notes: Chrome window max 1280 px, so the desktop screenshots are 1280 wide; the 1366 checks were run in a 1366 px frame.
 - Thinking 25 Dec: owner put E-1226-E part 2 and E-1226-G on hold until the current task is done; listed in docs/drafts/PENDING-PROMPTS.md.
 - Thinking 25 Dec: E-1226-F verified live at 375px (Give Kaffarah button y=676 of 11,957; .kf-sec border 0; mobile text left). Sidebar-note exception accepted. Remaining pending: E-1226-E part 2, E-1226-G.
+- Thinking 25 Dec: D-093r why-2400 FAQ, prompt E-1226-H (pending).
