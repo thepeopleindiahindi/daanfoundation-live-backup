@@ -1892,3 +1892,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: dated national SEO schedule + prompt E-1226-S (Kadam 0a); memory seo_plan_dates.
 - Thinking 25 Dec: owner will give GSC lists (11 x 404, 14 crawled-not-indexed) before Kadam 0b prompt; E-1226-S on hold till then.
 - Thinking 25 Dec: GSC 404 + not-indexed lists checked; no redirects needed (see national-seo-plan).
+- Thinking 25 Dec: owner holiday 29 Dec-5 Jan; schedule v2 (batch 1 on 27 Dec, monthly tasks 6 Jan).

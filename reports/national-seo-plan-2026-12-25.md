@@ -65,3 +65,18 @@ Rollback rule: if a batch's pages fall >5 positions for 3 weeks, restore the sav
 - 404 (11): 4 are wildcard patterns (wp-content/*, wp-admin/*, wp-*.php, /*) = bots, normal, no action. test-product = 404 + noindex, correct. 5 (community-kitchen-...-2, shop, photogallery, zakat-2, author) already 301 (D-036). Action: none.
 - Crawled not indexed (24, not 14): 15 are feeds / wp-json / wc-ajax / search template = normal, no action. product/sadqah 301 to home; product-category/community-kitchen noindex = fine. Real ones: 6 new articles crawled 22 Dec (food-drive-india, iftar-gift-ideas, ration-kit-for-disabled, iftar-for-disabled, food-waste-india, village-iftar), all 200 + index, ~3,000 words page; Google often waits on new pages -> recheck 12 Jan, then improve/link. zakat-distribution-drive-2027: 200 + index, Zakat word outside Ramadan pages (D-100) = owner decision.
 - Result: Kadam 0b (28 Dec) needs no redirect. Only: internal links to the 6 new articles (add to E-1226-S) + owner choice on zakat-distribution-drive-2027.
+
+## SCHEDULE v2 (owner 25 Dec: holiday 29 Dec - 5 Jan; work days 26, 27, 28 Dec; restart 6 Jan). Replaces the dates above until 26 Jan.
+| Date | Task |
+|---|---|
+| 25-26 Dec | E-1226-S running (links + schema + 6 new articles linked); thinking window checks report |
+| Sun 27 Dec | Titles batch 1: 5 money pages (ration kit, kitchen, /donate/, blanket, lihaf); old values saved |
+| Mon 28 Dec | Social: schedule posts for 28 Dec - 5 Jan (9 days, holiday cover). Monday article check. Delete 3 inactive plugins (moved from 30 Dec) |
+| 29 Dec - 5 Jan | HOLIDAY: no work. Do not touch batch-1 pages |
+| Wed 6 Jan | Monthly (moved from 1 Jan): MIS + date update + PHP error log read, WP_DEBUG off. Guide 1 (article window). Favicon/kaffarah title check in Google |
+| Sun 10 Jan | GSC check batch 1 (14 days). OK -> batch 2: 10 "Amroha" titles. Recheck the 6 new articles' indexing |
+| Mon 11 Jan | Guide 2 + trust pages (owner documents due by 10 Jan) |
+| Mon 18 Jan | Guide 3 |
+| Sat 24 Jan | GSC check batch 2. OK -> batch 3: 35 metas |
+| Mon 25 Jan | Guide 4 + iftar titles for Ramadan |
+| From 1 Feb | as in the first table |
