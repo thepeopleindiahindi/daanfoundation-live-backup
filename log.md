@@ -1846,3 +1846,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: E-1226-M verified live (kitchen/kaffarah pages 0 old phrases, iftar 'around 300'). Owner: remove month claim; Terms separate; appeals meta NO; 6812 title kept (SEO). Prompt E-1226-N.
 - Thinking 25 Dec: owner haan 6812 canonical -> /kaffarah/ (D-093v), added to E-1226-N.
 - Thinking 25 Dec: checked Terms at 375: /kaffarah-terms/ text has 0 side padding (touches edge). D-093w justify Terms everywhere; prompt E-1226-O.
+- Thinking 25 Dec: desk coverage list of non-article pages (reports/desk-coverage-2026-12-25.md).

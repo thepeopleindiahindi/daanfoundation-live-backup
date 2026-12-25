@@ -1,0 +1,5 @@
+# Desk coverage of non-article pages (thinking window, 2026-12-25)
+Live (200) non-article pages: 40 pages + 8 open products + ration hub = 49.
+A. Full review, Rules + Convincing (E-1226-K, 26 Dec file): 14 -> products ration-kit, community-kitchen, ramadan-iftar, blanket, lihaf, where-most-needed, donation-general, 6812; /kaffarah/, /donate/, /community-kitchen/, /ration-kit-distribution-india/, /appeals/, home (donate box only).
+B. Rules only (22 Dec audit, no Convincing): 8 -> home (rest), /about/, /where-most-needed/, /ramadan/, /winter-appeal/, /our-work/why-transparency/, /faq/, /contact/ (+ /kaffarah-terms/ in the kaffarah segment review).
+C. Never reviewed: 26 -> /our-work/ + 9 sub pages (impact, history, annual-report, community-trust, charity-in-action, serving-with-dignity, donation-is-trust, supporting-women, empowering-livelihoods), /where-we-work/, /orphan-sponsorship/, /press/, /news/, /inclusion-policy/, /terms-conditions/, /privacy-policy/, /refund-policy/; closed-cause pages still 200: /zakat/, /zakat-calculator/, /zakat-al-fitr/, /fidya/, /sadaqah/, /sadaqah-jariyah/, /eid-gifts/, /water/, /bank-interest/.
