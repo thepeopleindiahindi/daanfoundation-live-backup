@@ -1720,3 +1720,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking: D-096 verified live (test #8013 recorded organic/google from an article); PSI mobile 98, desktop 99; TBT +40-80 ms, accepted.
 - Thinking: deep audit 2 (whole site) in reports/deep-audit-2-2026-12-25.md: site healthy; 14 index-but-not-in-sitemap pages (transaction + closed causes + fidya-and-kaffara competing with /kaffarah/); 1 plugin update; owner decisions A-D.
 - Thinking: audit 2 corrected (14 pages already 301; my checker followed redirects). D-093l: fidya-and-kaffara page + product → /kaffarah/. Prompt E-1226-C (redirects, plugin update with test, 7-day private PHP error log).
+- D-091b (owner screenshot): Google SERP favicon cropped; new padded white favicon set built (docs/drafts/favicon-google/), prompt E-1226-D. Also: the SERP still shows the old /kaffarah/ title, so the owner should request indexing for /kaffarah/.
