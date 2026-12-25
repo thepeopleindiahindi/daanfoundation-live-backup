@@ -418,3 +418,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
   - Payment: the existing product /product/fidyah-kaffarah/ (6812) becomes the Kaffarah product (₹120 × 20), with no new product URL. Its D-073 hold is lifted only at go-live.
   - New page only where SEO/legal needs one: /kaffarah-terms/ (the separate Kaffarah Terms).
   - Article 6946 stays as it is (D-082; SEO article). It already links into the kaffarah pages; whether its text changes is the owner's call.
+- Owner, 2026-12-25 (indexing must not be affected): /kaffarah/ keeps its title, meta description and URL; only the page body changes. Product 6812 keeps its URL and Rank Math title/meta; only the name shown on the page becomes "Kaffarah (Qasam)". No mention of Fidya anywhere on the Kaffarah page, product 6812, the Kaffarah Terms or the Kaffarah mails (Daan does not take Fidya; per D-058 the site also does not say "we don't take it", it simply leaves it out).
