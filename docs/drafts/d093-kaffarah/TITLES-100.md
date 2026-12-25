@@ -114,4 +114,4 @@ Ties: the one closer to a GSC query wins. Not in the list on purpose: missed-fas
 | 100 | Glossary: Qasam, Yameen, Kaffarah, Laghw, Ghamoos | kaffarah glossary | 1 1 4 1 4 | 11 | Reference page; supports internal linking after the others exist, so it comes last. |
 
 *Starred items scored high but sit lower because they would compete with a stronger title above them or need a build/ruling first.
-Rows 1–10: written now (articles/). Rows 11–20: next task.
+Rows 1–20: written (articles/, all ≥900 words). Rows 21–30: next task.
