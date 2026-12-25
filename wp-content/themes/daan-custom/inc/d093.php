@@ -118,6 +118,10 @@ function daan_kf_v3_parts( $out ) {
 			$out['sections'][] = trim( $chunk );
 		}
 	}
+	$hub = function_exists( 'daan_kf_hub_html' ) ? daan_kf_hub_html() : ''; // E-1226-A step 2
+	if ( '' !== $hub ) {
+		$out['sections'][] = $hub;
+	}
 	$out['sections'][] = daan_kf_v3_text( trim( (string) file_get_contents( __DIR__ . '/d093/kaffarah-terms-box.html' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	return $out;
 }
@@ -163,7 +167,7 @@ function daan_kf_v2_parts() {
 	}
 	$out['sections'][] = trim( (string) file_get_contents( __DIR__ . '/d093/kaffarah-terms-box.html' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	if ( function_exists( 'daan_kf_v3' ) && daan_kf_v3() ) {
-		$out = daan_kf_v3_parts( $out );
+		return daan_kf_v3_parts( $out ); // the v3 page lists articles in its own hub block
 	}
 	$posts = daan_kf_articles();
 	if ( $posts ) {

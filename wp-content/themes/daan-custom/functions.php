@@ -256,6 +256,7 @@ require_once get_template_directory() . '/inc/p8.php';
 require_once get_template_directory() . '/inc/csp-report.php'; // CSP report-only collection (D-063)
 require_once get_template_directory() . '/inc/newsletter.php';
 require_once get_template_directory() . '/inc/content-type.php'; // D-067: content typography, switch = option daan_content_type
+require_once get_template_directory() . '/inc/e1226.php'; // E-1226-A: draft-link filter + kaffarah hub
 require_once get_template_directory() . '/inc/d093.php'; // D-093 Kaffarah (Qasam) segment; switch = option daan_kf_live (daan-order-tools/kaffarah.php)
 require_once get_template_directory() . '/inc/p9.php'; // SEO Phase 9 (D-065): answer boxes, last updated // Newsletter: unsubscribe link + admin list (owner 2026-12-16) // SEO Phase 8 (D-063): technical strength
 
