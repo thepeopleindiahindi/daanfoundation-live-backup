@@ -20,3 +20,6 @@ STOP after step 2 and send the owner the review table + preview link. Nothing go
 
 ## Rules
 Backup before any later live step. Photo rule for any image. Log + commit + push.
+
+## Extra (owner, 25 Dec, D-098b): no "order" language for kaffarah
+"Order" sounds like selling. On /kaffarah/, /kaffarah-terms/, product 6812, the kaffarah card, the /donate/ kaffarah form, its thank-you page and the kaffarah mails the donor sees (Sunday date mail, "ada ho gaya" mail): replace donor-facing "order / orders / placed / your order" with **"your kaffarah"** (e.g. "Orders placed by Friday 11:59 PM" -> "If you give your kaffarah by Friday 11:59 PM"; "your order" -> "your kaffarah"; "order number" -> "kaffarah number" / "reference number"). Not "donation" (kaffarah is a duty, not a gift) and not "booking". Staff/admin screens, Telegram, MIS and WooCommerce internals stay as they are. Same facts, Qur'an/fatwa words untouched. Put these changes in the same old|new preview; give a list (place, old -> new). Live only after the owner's "haan".

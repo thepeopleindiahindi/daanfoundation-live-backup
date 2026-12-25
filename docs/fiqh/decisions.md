@@ -531,3 +531,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ### D-098 (owner, 2026-12-25): product pages get a convincing review
 - The product/donation pages (not SEO articles) are reviewed by the desk on Rules AND a new Convincing score (8 points from donor-psychology/copywriting/library), v2 drafts for those under 8/10, shown old|new to the owner before any change. D-082 lifted for these named pages' visible text. Prompt E-1226-K.
 - D-098a (owner, 2026-12-25, PERMANENT): /kaffarah/ (and product 6812) is ALWAYS part of "product pages". Any future work ordered for product pages includes it.
+- D-098b (owner, 2026-12-25): donor-facing kaffarah text never says "order"; use "your kaffarah" (not "donation", not "booking"). Staff/internal text unchanged. In E-1226-K.

@@ -1801,3 +1801,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: lint 8.2/8.3, live md5 = repo (17); rendered scan of 176 URLs and DB scan of published content: 0 old kit facts; public cart + checkout 1 kit = ₹1,586.00 (cart emptied), TEST order 8039 1586.00 (trashed, mail blocked); guard 1 (old draft 7997). Desk: quick-check 10/10.
 - Open: draft 7523 still says ₹1,536 (not published; order was for published content): fix before publishing.
 - Notes: old orders and MIS history not changed. New Terms version on orders from now: December 25, 2026.
+- Thinking 25 Dec: D-098b no 'order' wording for kaffarah donor text -> 'your kaffarah'; added to E-1226-K.
