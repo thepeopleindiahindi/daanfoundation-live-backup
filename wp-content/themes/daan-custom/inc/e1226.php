@@ -77,3 +77,22 @@ function daan_kf_hub_html() {
 	}
 	return $h . '</ul></aside>';
 }
+
+/**
+ * 5. CTR titles (owner named these pages, D-082 exception, 2026-12-25). Title + meta only; slug, focus keyword
+ *    and body unchanged. Old values: log.md 2026-12-25 / ~/backups-daan/e1226a/ctr-before.txt. Recheck CTR after 28 days.
+ */
+function daan_ctr_seo() {
+	return array(
+		'home' => array( 'Daan Foundation: Daan Karein – Ration Kit, Community Kitchen', 'Daan karein Amroha ke Daan Foundation ke saath: gareeb parivaron ko ration kit, Community Kitchen se roz 100–120 logon ko khana (Ramadan ke alawa). Indian UPI.' ),
+		7445   => array( 'Iftar Ki Dua Hindi Mein: Roza Kholne Ki Dua (Arabic, Matlab)', 'Roza kholne ki dua Arabic, Hindi aur English mein, hasan hadith (Abu Dawud 2357) ke saath. Kab aur kaise padhein, aasaan tareeqe se.' ),
+		6530   => array( 'Community Kitchen Meaning (Hindi & English): How It Works', 'Community kitchen ka matlab: zaroorat-mand logon ko muft khana dene wali rasoi. Hamari Amroha kitchen roz 100–120 logon ko khilati hai (Ramadan ke alawa).' ),
+	);
+}
+foreach ( array( 'rank_math/frontend/title' => 0, 'rank_math/opengraph/facebook/og_title' => 0, 'rank_math/opengraph/twitter/twitter_title' => 0, 'rank_math/frontend/description' => 1, 'rank_math/opengraph/facebook/og_description' => 1, 'rank_math/opengraph/twitter/twitter_description' => 1 ) as $daan_h => $daan_i ) {
+	add_filter( $daan_h, function ( $v ) use ( $daan_i ) {
+		$m = daan_ctr_seo();
+		$k = is_front_page() ? 'home' : ( is_singular() ? (int) get_queried_object_id() : 0 );
+		return ( $k && isset( $m[ $k ][ $daan_i ] ) ) ? $m[ $k ][ $daan_i ] : $v;
+	}, 300 );
+}
