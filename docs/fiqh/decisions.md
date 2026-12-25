@@ -402,12 +402,13 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - 3) A "Save QR to gallery" button, on mobile only, with a hint for scanning the saved QR from the gallery in the UPI app.
 - Not in mails (no button there). Can be switched off with one setting.
 
-### D-093 (owner, 2026-12-25): new Kaffarah (qasam) segment, separate from the Community Kitchen. STATUS: DRAFT, nothing goes live yet
+### D-093 (owner, 2026-12-25): new Kaffarah (qasam) segment, separate from the Community Kitchen. STATUS: decided, prompt E-1225-A written; not live yet
 - Source wording (owner, 2026-12-25): no names of any madrasa or Mufti anywhere. Write only: "After more enquiry, more study and full research, Daan Foundation has decided on the following."
 - Do NOT mention any earlier mistake. Write only: this food has nothing to do with the Community Kitchen, because the Community Kitchen gives food at one time of the day, while kaffara needs 2 meals, and of the kind we normally eat at home.
 - Food: chicken biryani (non-veg, like normal home food), good quality, better than the Community Kitchen food.
 - One Kaffarah = 10 people × 2 meals = 20 diets. Price ₹112 per diet (non-veg, chicken biryani) → ₹2,240 per kaffara.
 - Delivery: once a week, normally Sunday lunch. Cooked food is delivered to the homes of poor and needy people. Each person gets 2 full diets. The 20 diets are never split among 20 people.
-- Cut-off (to be confirmed by the owner): orders received up to Friday (Juma) night are fulfilled on the coming Sunday. Orders from Saturday (Hafta) wait for the Sunday after. Shortest wait 2 days, longest 8 days.
-- OPEN, ask Mufti sahab before going live: D-039a says "two full meals at two separate times of the day (morning and evening)". The new plan gives both diets to one person at one time (Sunday lunch). Does that fulfil the kaffara: is handing over 2 meals at once (tamlik) valid, or must the second meal be at a second time?
+- Cut-off (owner confirmed 2026-12-25): orders up to Friday (Juma) night → the coming Sunday; Saturday (Hafta) orders → the Sunday after. Wait: at least 2 days, at most 8.
+- 2 diets at one time (owner, 2026-12-25, after asking the Mufti sahab): giving one person both meals together at one time fulfils the kaffara. Fiqh basis (Hanafi, tamlik): each poor person is given, as owner, food worth at least half a sa' of wheat (Deoband 45668: about 1,633 g of wheat or its value). 2 diets = ₹224 a person, which is above that. No Deoband page was found that says "2 cooked meals at once" in these exact words; the site cites only the general Deoband fatwas below.
+- Links for the site (Indian only): https://darulifta-deoband.com/home/en/oaths-vows/28891 and https://darulifta-deoband.com/home/en/oaths-vows/45668
 - Also open: the product, page and mail text (desk check, D-083); India-only (D-046); whether the old text is to be named for change (D-082, owner only).
