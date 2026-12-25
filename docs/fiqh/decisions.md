@@ -552,3 +552,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-097f (owner, 2026-12-25): no "a family's month" / "a full month of meals" claim anywhere (no proof).
 - D-101c (owner, 2026-12-25): Terms 22, 23, 29, 40D rewritten so the kitchen and iftar are separate, with no "kitchen closes in Ramadan"; shown to the owner first.
 - Owner 2026-12-25: /appeals/ meta stays as it is. 6812 SEO title stays (thinking: avoids competing with /kaffarah/ for "pay kaffarah").
+- D-093v (owner, 2026-12-25): product 6812 canonical -> /kaffarah/, out of the sitemap; URL stays, no redirect.

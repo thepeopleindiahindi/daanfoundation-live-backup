@@ -5,3 +5,5 @@
 3. /appeals/ meta: owner said NO. Leave it.
 4. Product 6812 SEO title: owner asked for what is best for SEO. Thinking window decision: KEEP the current title. Reason: "Pay Kaffarah" is the focus of /kaffarah/ (D-093k); giving 6812 the same words would make the two pages compete for one search. No change.
 Backup, Desk check, cache, log + push.
+
+5. UPDATE (owner haan, 25 Dec, D-093v): product 6812 canonical -> https://daanfoundation.in/kaffarah/ (Rank Math canonical for 6812), and remove 6812 from the product sitemap. URL stays open (no redirect, no delete, no noindex). Title unchanged. Check: the 6812 head shows the /kaffarah/ canonical; product-sitemap.xml has 0 fidyah-kaffarah; /kaffarah/ head unchanged (byte-same title/meta/canonical); the "Give Kaffarah" button on 6812 still works.
