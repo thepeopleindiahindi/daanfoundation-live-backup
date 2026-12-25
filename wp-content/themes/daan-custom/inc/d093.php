@@ -1,0 +1,268 @@
+<?php
+/**
+ * D-093 (owner, 2026-12-25): Kaffarah (Qasam) as its own section of the site.
+ * Everything here runs only while daan_kf_on() (daan-order-tools/kaffarah.php: option daan_kf_live, or preview).
+ * With the switch off the public site is exactly as before.
+ *
+ * - Own header/footer (header-kaffarah.php, footer-kaffarah.php) on /kaffarah/ (6790), product 6812, /kaffarah-terms/,
+ *   posts in the "Kaffarah" category, and cart/checkout/thank-you of a kaffarah.
+ * - /kaffarah/ body: inc/d093/kaffarah-body.html. URL, Rank Math title/meta/canonical untouched (wp_head as before).
+ * - Kaffarah posts and pages are left out of blog lists, feeds, previous/next and normal search; sitemap unchanged.
+ * - Site search: kaffarah-like words go to /kaffarah/ (302); a count only is kept.
+ *
+ * @package daan-custom
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const DAAN_KF_PAGE    = 6790;
+const DAAN_KF_CAT     = 'kaffarah-articles';
+const DAAN_KF_TERMS_SLUG = 'kaffarah-terms';
+
+function daan_kf_theme_on() {
+	return function_exists( 'daan_kf_on' ) && daan_kf_on();
+}
+
+function daan_kf_cat_id() {
+	$t = get_term_by( 'slug', DAAN_KF_CAT, 'category' );
+	return $t ? (int) $t->term_id : 0;
+}
+
+function daan_kf_terms_id() {
+	$p = get_page_by_path( DAAN_KF_TERMS_SLUG );
+	return $p ? (int) $p->ID : 0;
+}
+
+function daan_kf_cart_has() {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return false;
+	}
+	foreach ( WC()->cart->get_cart() as $item ) {
+		if ( daan_kf_is_product_id( $item['product_id'] ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/** Which Kaffarah view this request is ('' = not one). */
+function daan_kf_view() {
+	static $v = null;
+	if ( null !== $v ) {
+		return $v;
+	}
+	$v = '';
+	if ( ! daan_kf_theme_on() ) {
+		return $v;
+	}
+	if ( is_page( DAAN_KF_PAGE ) ) {
+		$v = 'page';
+	} elseif ( is_page( DAAN_KF_TERMS_SLUG ) ) {
+		$v = 'terms';
+	} elseif ( is_singular( 'product' ) && daan_kf_is_product_id( get_queried_object_id() ) ) {
+		$v = 'product';
+	} elseif ( is_singular( 'post' ) && daan_kf_cat_id() && has_category( daan_kf_cat_id(), get_queried_object_id() ) ) {
+		$v = 'post';
+	} elseif ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
+		$id = absint( get_query_var( 'order-received' ) );
+		$v  = ( $id && daan_kf_is_order( $id ) ) ? 'shop' : '';
+	} elseif ( ( function_exists( 'is_cart' ) && is_cart() ) || ( function_exists( 'is_checkout' ) && is_checkout() ) ) {
+		$v = daan_kf_cart_has() ? 'shop' : '';
+	}
+	return $v;
+}
+
+add_filter( 'template_include', function ( $template ) {
+	return daan_kf_view() ? get_template_directory() . '/tpl-kaffarah.php' : $template;
+}, 99 );
+
+add_filter( 'body_class', function ( $c ) {
+	if ( daan_kf_view() ) {
+		$c[] = 'daan-kf';
+	}
+	return $c;
+} );
+
+/** Published Kaffarah articles, newest first. */
+function daan_kf_articles( $n = 30 ) {
+	$cat = daan_kf_cat_id();
+	return $cat ? get_posts( array( 'category' => $cat, 'numberposts' => $n, 'post_status' => 'publish', 'suppress_filters' => true ) ) : array();
+}
+
+function daan_kf_page_body() {
+	$html  = (string) file_get_contents( __DIR__ . '/d093/kaffarah-body.html' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$posts = daan_kf_articles();
+	if ( $posts ) {
+		$html .= '<h2 id="articles">Articles about kaffarah</h2><ul class="kf-articles">';
+		foreach ( $posts as $p ) {
+			$html .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a></li>';
+		}
+		$html .= '</ul>';
+	}
+	return do_shortcode( $html );
+}
+
+/** Short body on product 6812 (same facts as /kaffarah/, no other causes). */
+function daan_kf_product_body() {
+	return '<p class="lead">Two full meals for each of 10 people in need, cooked fresh and delivered to their homes.</p>'
+		. '<ul><li>One kaffarah = <b>10 needy people, 2 full meals each</b>: 20 meals of good-quality chicken biryani.</li>'
+		. '<li>Each person gets both meals. We never give 1 meal each to 20 people.</li>'
+		. '<li>Our set day is Sunday. Orders received up to Friday night go to the coming Sunday. Saturday orders go to the Sunday after.</li></ul>'
+		. '<div class="box"><div class="small">1 kaffarah = 20 meals × ₹120</div><div class="price">₹2,400</div>' . do_shortcode( '[daan_kaffarah_donate_box]' )
+		. '<p class="small">Indian UPI only. You get a mail with the Sunday date, and another when your kaffarah has been given.</p></div>'
+		. '<p><a href="' . esc_url( home_url( '/kaffarah/' ) ) . '">How it works</a> · <a href="' . esc_url( home_url( '/' . DAAN_KF_TERMS_SLUG . '/' ) ) . '">Kaffarah Terms</a></p>';
+}
+
+/** [daan_kaffarah_donate_box]: number of kaffarahs + button straight to the cart. */
+add_shortcode( 'daan_kaffarah_donate_box', function () {
+	if ( ! daan_kf_theme_on() ) {
+		return '';
+	}
+	$unit = daan_kf_unit();
+	$max  = function_exists( 'daan_kit_max_qty' ) ? daan_kit_max_qty( 'kaffarah' ) : 100;
+	ob_start();
+	?>
+	<form class="kf-form" method="post" action="<?php echo esc_url( get_permalink( DAAN_KF_PRODUCT ) ); ?>">
+		<label class="kf-calc"><span>Number of kaffarahs</span>
+			<input type="number" name="quantity" value="1" min="1" max="<?php echo (int) $max; ?>" step="1" inputmode="numeric"
+				oninput="var n=Math.max(1,Math.min(<?php echo (int) $max; ?>,parseInt(this.value,10)||1));this.form.querySelector('.kf-total').textContent='₹'+(n*<?php echo (int) $unit; ?>).toLocaleString('en-IN');this.form.querySelector('.kf-meals').textContent=n*20;">
+		</label>
+		<p class="small">Total <b class="kf-total">₹<?php echo esc_html( number_format_i18n( $unit ) ); ?></b> · <span class="kf-meals">20</span> meals</p>
+		<button type="submit" name="add-to-cart" value="<?php echo (int) DAAN_KF_PRODUCT; ?>" class="btn">Give Kaffarah</button>
+	</form>
+	<?php
+	return ob_get_clean();
+} );
+
+/** [daan_general_terms_live]: the General Terms, rendered live from page 693 (never copied). */
+add_shortcode( 'daan_general_terms_live', function () {
+	static $busy = false;
+	if ( $busy ) {
+		return '';
+	}
+	$busy = true;
+	$html = '';
+	if ( class_exists( '\Elementor\Plugin' ) && get_post_meta( 693, '_elementor_edit_mode', true ) ) {
+		$html = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( 693, true );
+	}
+	if ( '' === trim( wp_strip_all_tags( (string) $html ) ) ) {
+		$html = apply_filters( 'the_content', get_post_field( 'post_content', 693 ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+	}
+	$busy = false;
+	return '<div class="kf-general-terms">' . $html . '</div>';
+} );
+
+/* ---- Kept out of the main site ---- */
+
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( is_admin() || ! daan_kf_theme_on() || ! $q->is_main_query() && ! ( $q->get( 'post__not_in' ) && 5 === (int) $q->get( 'posts_per_page' ) ) ) {
+		return;
+	}
+	$cat = daan_kf_cat_id();
+	if ( $q->is_category( DAAN_KF_CAT ) ) {
+		return;
+	}
+	if ( $q->is_home() || $q->is_feed() || $q->is_search() || $q->is_archive() || ! $q->is_main_query() ) {
+		if ( $cat ) {
+			$q->set( 'category__not_in', array_merge( (array) $q->get( 'category__not_in' ), array( $cat ) ) );
+		}
+		if ( $q->is_search() ) {
+			$q->set( 'post__not_in', array_merge( (array) $q->get( 'post__not_in' ), array_filter( array( DAAN_KF_PAGE, DAAN_KF_PRODUCT, daan_kf_terms_id() ) ) ) );
+		}
+	}
+}, 20 );
+
+foreach ( array( 'get_previous_post_excluded_terms', 'get_next_post_excluded_terms' ) as $daan_kf_hook ) {
+	add_filter( $daan_kf_hook, function ( $ex ) {
+		$cat = daan_kf_theme_on() ? daan_kf_cat_id() : 0;
+		if ( ! $cat || ( is_singular( 'post' ) && has_category( $cat, get_queried_object_id() ) ) ) {
+			return $ex;
+		}
+		$ex = is_array( $ex ) ? $ex : array_filter( array_map( 'intval', explode( ',', (string) $ex ) ) );
+		$ex[] = $cat;
+		return $ex;
+	} );
+}
+
+// The Kaffarah category archive and search results are not for Google.
+add_filter( 'wp_robots', function ( $r ) {
+	if ( daan_kf_theme_on() && ( is_search() || is_category( DAAN_KF_CAT ) ) ) {
+		$r['noindex'] = true;
+		$r['follow']  = true;
+		unset( $r['index'] );
+	}
+	return $r;
+}, 99 );
+add_filter( 'rank_math/frontend/robots', function ( $r ) {
+	if ( daan_kf_theme_on() && ( is_search() || is_category( DAAN_KF_CAT ) ) ) {
+		$r['index']  = 'noindex';
+		$r['follow'] = 'follow';
+	}
+	return $r;
+}, 99 );
+
+/* ---- Site search ---- */
+
+function daan_kf_norm( $s ) {
+	$s = mb_strtolower( wp_strip_all_tags( (string) $s ), 'UTF-8' );
+	if ( class_exists( 'Normalizer' ) ) {
+		$s = (string) Normalizer::normalize( $s, Normalizer::FORM_D );
+	}
+	$s = preg_replace( '/[\x{0300}-\x{036F}\x{064B}-\x{065F}\x{0670}\x{093C}\x{0951}-\x{0954}\x{0640}]/u', '', $s ); // accents, harakat, nukta, tatweel
+	$s = preg_replace( '/[\s\-_]+/u', ' ', $s );
+	return trim( (string) $s );
+}
+
+/** docs/drafts/d093-kaffarah/search-keywords.md (fidya not included; bare Arabic قسم only with توڑ/کفارہ/یمین). */
+function daan_kf_search_words() {
+	return array(
+		'kaffara', 'kaffarah', 'kafara', 'kafarah', 'kaffaara', 'kaffaarah', 'kafaara', 'kafaarah', 'kaffra', 'kafra', 'kafarra', 'kaffaraa', 'kufara', 'kuffara', 'kuffarah', 'kafarat', 'kaffarat', 'kaffaraat', 'kaffaratul', 'kaffarat-ul-yameen', 'kaffaratul yamin', 'kaffara e qasam', 'kaffara-e-qasam', 'kafara qasam', 'kaffaro', 'kaffare', 'kafare',
+		'qasam', 'kasam', 'qassam', 'kassam', 'qasm', 'kasm', 'qusam', 'kasme', 'kasmen', 'qasmein', 'kasam todna', 'kasam todne', 'kasam tod di', 'qasam torna', 'qasam torne', 'qasam tod', 'qasam toot', 'jhoothi kasam', 'jhooti qasam', 'quran ki kasam', 'quran ki qasam',
+		'yamin', 'yameen', 'yemin', 'kaffarat al yamin',
+		'oath expiation', 'expiation', 'expiate', 'broken oath', 'breaking oath', 'break an oath', 'break oath', 'broke my oath', 'oath kaffara', 'swear and break', 'broken promise to allah',
+		'कफ़्फ़ारा', 'कफ्फारा', 'कफारा', 'कफ़ारा', 'कफ़्फ़ारह', 'कफारह', 'कफ़्फ़ारे', 'कफारे', 'कसम', 'क़सम', 'कसम तोड़', 'क़सम तोड़', 'कसम का कफारा', 'झूठी कसम',
+		'کفارہ', 'کفارا', 'کفارے', 'کفارة', 'كفارة', 'كفارة اليمين', 'قسم توڑ', 'قسم کا کفارہ', 'یمین', 'اليمين',
+		'কাফফারা', 'কাফারা', 'কসম', 'કફ્ફારા', 'કફારા', 'કસમ', 'കഫാറത്ത്', 'കഫാറ', 'kaffarath', 'kafarath', 'கஃப்பாரா', 'ಕಫಾರಾ', 'కఫ్ఫారా',
+	);
+}
+
+function daan_kf_search_match( $q ) {
+	$h = daan_kf_norm( $q );
+	if ( '' === $h ) {
+		return false;
+	}
+	$hs = str_replace( ' ', '', $h );
+	foreach ( daan_kf_search_words() as $w ) {
+		$w = daan_kf_norm( $w );
+		if ( '' !== $w && ( false !== mb_strpos( $h, $w ) || false !== mb_strpos( $hs, str_replace( ' ', '', $w ) ) ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+add_action( 'template_redirect', function () {
+	if ( ! is_search() || is_admin() || ! daan_kf_theme_on() ) {
+		return;
+	}
+	if ( daan_kf_search_match( get_search_query( false ) ) ) {
+		update_option( 'daan_kf_search_hits', (int) get_option( 'daan_kf_search_hits', 0 ) + 1, false );
+		wp_safe_redirect( home_url( '/kaffarah/' ), 302 );
+		exit;
+	}
+}, 1 );
+
+// The header's search icon opens a small search field; on mobile the field sits at the top of the menu.
+add_action( 'wp_footer', function () {
+	if ( ! daan_kf_theme_on() || daan_kf_view() ) {
+		return;
+	}
+	$action = esc_url( home_url( '/' ) );
+	?>
+	<style>.daan-search{display:none;background:#fff;border-bottom:1px solid #E2E8F0;padding:10px 16px}.daan-search.open{display:block}.daan-search form,.daan-msearch form{display:flex;gap:8px;max-width:640px;margin:0 auto}.daan-search input,.daan-msearch input{flex:1;min-width:0;border:2px solid #CBD5E1;border-radius:8px;padding:8px 10px;font-size:16px}.daan-search button,.daan-msearch button{border:0;border-radius:8px;background:#C2410C;color:#fff;font-weight:700;padding:8px 14px}.daan-msearch{padding:12px 16px 4px}</style>
+	<script>(function(){var f='<form role="search" method="get" action="<?php echo $action; // phpcs:ignore ?>"><label class="screen-reader-text" for="IDX">Search</label><input id="IDX" type="search" name="s" placeholder="Search" autocomplete="off"><button type="submit">Search</button></form>';
+	var h=document.getElementById('masthead');if(!h){return;}var d=document.createElement('div');d.className='daan-search';d.innerHTML=f.replace(/IDX/g,'daan-s');h.appendChild(d);
+	var b=h.querySelector('.search-btn');if(b){b.setAttribute('aria-expanded','false');b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');if(o){d.querySelector('input').focus();}});}
+	var m=document.querySelector('.mobile-nav-inner');if(m){var x=document.createElement('div');x.className='daan-msearch';x.innerHTML=f.replace(/IDX/g,'daan-ms');m.parentNode.insertBefore(x,m);}})();</script>
+	<?php
+}, 30 );

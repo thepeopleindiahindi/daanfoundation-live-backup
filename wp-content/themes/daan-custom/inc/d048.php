@@ -24,6 +24,9 @@ function daan_d048_is_closed( $product ) {
 	if ( is_numeric( $product ) ) {
 		$product = wc_get_product( $product );
 	}
+	if ( $product && function_exists( 'daan_kf_on' ) && daan_kf_is_product_id( $product->get_id() ) && daan_kf_on() ) {
+		return false; // D-093: 6812 is the open Kaffarah (Qasam) product.
+	}
 	return $product && in_array( $product->get_slug(), daan_d048_closed_slugs(), true );
 }
 
@@ -72,7 +75,8 @@ add_filter( 'the_content', function ( $html ) {
 	if ( false === strpos( $html, '/product/' ) ) {
 		return $html;
 	}
-	return preg_replace( '#(href=["\'])(?:https?://(?:www\.)?daanfoundation\.in)?/product/(?:zakat|sadaqah|sadaqah-jariyah|fitrana-ration-kit|fidyah-kaffarah|fidya-and-kaffara|sadqah|ration-kit-interest-money|bank-interest)/?(["\'])#', '$1' . home_url( '/donate/' ) . '$2', $html );
+	$kf = function_exists( 'daan_kf_on' ) && daan_kf_on() ? '' : 'fidyah-kaffarah|'; // D-093: Kaffarah links stay when open
+	return preg_replace( '#(href=["\'])(?:https?://(?:www\.)?daanfoundation\.in)?/product/(?:zakat|sadaqah|sadaqah-jariyah|fitrana-ration-kit|' . $kf . 'fidya-and-kaffara|sadqah|ration-kit-interest-money|bank-interest)/?(["\'])#', '$1' . home_url( '/donate/' ) . '$2', $html );
 }, 99 );
 
 /** A9: posts kept out of the homepage lists (Zakat/Sadaqah/Fidya/Kaffarah/Fitrana titles). Pages stay live. */

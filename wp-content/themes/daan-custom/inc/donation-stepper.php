@@ -203,7 +203,7 @@ add_filter( 'the_content', function ( $content ) {
 	return in_array( get_post_field( 'post_name', get_the_ID() ), daan_fk_update_slugs(), true ) ? do_shortcode( '[daan_fk_update]' ) . $content : $content;
 }, 20 );
 add_action( 'woocommerce_before_single_product', function () {
-	if ( 'fidyah-kaffarah' === get_post_field( 'post_name', get_queried_object_id() ) ) {
+	if ( 'fidyah-kaffarah' === get_post_field( 'post_name', get_queried_object_id() ) && ! ( function_exists( 'daan_kf_on' ) && daan_kf_on() ) ) { // D-093: not when Kaffarah is open
 		echo function_exists( 'daan_fk_update_original_html' ) ? daan_fk_update_original_html() : do_shortcode( '[daan_fk_update]' ); // D-073. phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 } );

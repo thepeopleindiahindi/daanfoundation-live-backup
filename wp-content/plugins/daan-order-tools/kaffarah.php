@@ -1,0 +1,535 @@
+<?php
+/**
+ * D-093 / D-093b (owner, 2026-12-25): Kaffarah (Qasam), product 6812, as its own hidden segment.
+ *
+ * - One switch: option daan_kf_live ('yes' = open to everyone). While it is off, the segment works only in preview:
+ *   a browser that opened ?kf_preview=<key> (key in option daan_kf_preview_key) or a test process with DAAN_KF_TEST.
+ *   Preview pages are never cached. With the switch off the public site is exactly as before.
+ * - Price: ₹120 × 20 meals = ₹2,400 per kaffarah, server side (kit system in daan-order-tools.php, type 'kaffarah').
+ * - The cart holds a kaffarah alone.
+ * - Sunday: order placed by Friday 23:59 IST → the coming Sunday (Saturday/Sunday orders → the Sunday after), and the
+ *   payment must be confirmed (order Completed) by the Saturday night before it, else the Sunday after the payment.
+ * - D-093b: a staff button "Is Itwar ka kaffarah bat gaya" per Sunday. The 9 PM IST run mails only batches whose button
+ *   was pressed; each order once (meta _kf_delivered_on). Not pressed by 8:30 PM: Telegram + mail alert to the owner.
+ *   The site never says "ada ho gaya" before the food was really given.
+ *
+ * @package daan-order-tools
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const DAAN_KF_PRODUCT   = 6812;
+const DAAN_KF_LIVE      = 'daan_kf_live';
+const DAAN_KF_PV_KEY    = 'daan_kf_preview_key';
+const DAAN_KF_PV_COOKIE = 'daan_kf_pv';
+const DAAN_KF_MEAL      = 120;
+const DAAN_KF_MEALS     = 20;
+const DAAN_KF_PEOPLE    = 10;
+const DAAN_KF_NAME      = 'Kaffarah (Qasam)';
+const DAAN_KF_SUNDAY    = '_kf_sunday';
+const DAAN_KF_DELIVERED = '_kf_delivered_on';
+const DAAN_KF_DONE      = 'daan_kf_done_'; // + Y-m-d of the Sunday: array( given => Y-m-d, by => user id, at => time )
+const DAAN_KF_TERMS     = '/kaffarah-terms/';
+
+function daan_kf_live() {
+	return 'yes' === get_option( DAAN_KF_LIVE, 'no' );
+}
+
+function daan_kf_preview() {
+	if ( defined( 'DAAN_KF_TEST' ) && DAAN_KF_TEST ) {
+		return true;
+	}
+	$key = (string) get_option( DAAN_KF_PV_KEY, '' );
+	return strlen( $key ) >= 20 && isset( $_COOKIE[ DAAN_KF_PV_COOKIE ] ) && hash_equals( $key, (string) $_COOKIE[ DAAN_KF_PV_COOKIE ] );
+}
+
+/** True when the Kaffarah segment is open for this request. */
+function daan_kf_on() {
+	return daan_kf_live() || daan_kf_preview();
+}
+
+// Preview: ?kf_preview=<key> sets the cookie (2 hours), ?kf_preview=off clears it. Preview pages are never cached.
+add_action( 'init', function () {
+	if ( isset( $_GET['kf_preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$v   = sanitize_text_field( wp_unslash( $_GET['kf_preview'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		$key = (string) get_option( DAAN_KF_PV_KEY, '' );
+		if ( 'off' === $v ) {
+			setcookie( DAAN_KF_PV_COOKIE, '', time() - 3600, '/', '', true, true );
+			unset( $_COOKIE[ DAAN_KF_PV_COOKIE ] );
+		} elseif ( strlen( $key ) >= 20 && hash_equals( $key, $v ) ) {
+			setcookie( DAAN_KF_PV_COOKIE, $v, time() + 2 * HOUR_IN_SECONDS, '/', '', true, true );
+			$_COOKIE[ DAAN_KF_PV_COOKIE ] = $v;
+		}
+	}
+	if ( ! daan_kf_live() && daan_kf_preview() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		do_action( 'litespeed_control_set_nocache', 'kaffarah preview' );
+		if ( ! headers_sent() ) {
+			nocache_headers();
+			header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		}
+	}
+}, 1 );
+
+function daan_kf_unit() {
+	return DAAN_KF_MEAL * DAAN_KF_MEALS;
+}
+
+function daan_kf_is_product_id( $id ) {
+	return DAAN_KF_PRODUCT === (int) $id;
+}
+
+/** A Kaffarah (Qasam) order: made through the new segment (kit type saved at checkout). Old Fidyah & Kaffarah orders are not. */
+function daan_kf_is_order( $order ) {
+	$order = is_numeric( $order ) ? wc_get_order( $order ) : $order;
+	return $order instanceof WC_Order && 'kaffarah' === $order->get_meta( '_daan_kit_type' );
+}
+
+/** Number of kaffarahs in an order. */
+function daan_kf_qty( $order ) {
+	$n = 0;
+	foreach ( $order->get_items() as $item ) {
+		if ( daan_kf_is_product_id( $item->get_product_id() ) ) {
+			$n += (int) $item->get_quantity();
+		}
+	}
+	return max( 0, $n );
+}
+
+/* ---- Sunday ---- */
+
+function daan_kf_tz() {
+	return new DateTimeZone( 'Asia/Kolkata' );
+}
+
+function daan_kf_day( $ts ) {
+	return ( new DateTimeImmutable( '@' . (int) $ts ) )->setTimezone( daan_kf_tz() )->setTime( 0, 0 );
+}
+
+/** The Sunday for an order placed at $placed (Mon–Fri → coming Sunday; Sat → 8 days; Sun → next week). */
+function daan_kf_base_sunday( $placed ) {
+	$d = daan_kf_day( $placed );
+	$w = (int) $d->format( 'w' ); // 0 = Sunday … 6 = Saturday
+	return $d->modify( '+' . ( 6 === $w ? 8 : 7 - $w ) . ' days' );
+}
+
+/** Y-m-d of the Sunday the order is due. $paid = time the payment was confirmed (0 = not yet). */
+function daan_kf_due_sunday( $placed, $paid = 0 ) {
+	$s = daan_kf_base_sunday( $placed );
+	if ( $paid ) {
+		$sat_end = $s->modify( '-1 day' )->setTime( 23, 59, 59 );
+		if ( (int) $paid > $sat_end->getTimestamp() ) {
+			$p = daan_kf_day( $paid );
+			$w = (int) $p->format( 'w' );
+			$s = $p->modify( '+' . ( 0 === $w ? 7 : 7 - $w ) . ' days' );
+		}
+	}
+	return $s->format( 'Y-m-d' );
+}
+
+function daan_kf_paid_at( $order ) {
+	if ( ! $order->has_status( 'completed' ) ) {
+		return 0;
+	}
+	$d = $order->get_date_completed() ? $order->get_date_completed() : $order->get_date_paid();
+	return $d ? $d->getTimestamp() : time();
+}
+
+/** Due Sunday of an order (saved once the payment is confirmed; before that, the planned Sunday). */
+function daan_kf_order_sunday( $order ) {
+	$saved = (string) $order->get_meta( DAAN_KF_SUNDAY );
+	if ( $saved && $order->has_status( 'completed' ) ) {
+		return $saved;
+	}
+	$created = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : time();
+	return daan_kf_due_sunday( $created, daan_kf_paid_at( $order ) );
+}
+
+function daan_kf_date_text( $ymd ) {
+	$d = DateTimeImmutable::createFromFormat( 'Y-m-d', $ymd, daan_kf_tz() );
+	return $d ? $d->format( 'l, j F Y' ) : $ymd;
+}
+
+function daan_kf_today() {
+	return ( new DateTimeImmutable( 'now', daan_kf_tz() ) )->format( 'Y-m-d' );
+}
+
+// Save the Sunday on the order: planned at checkout, fixed when the payment is confirmed.
+add_action( 'woocommerce_checkout_order_processed', function ( $order_id ) {
+	$order = wc_get_order( $order_id );
+	if ( $order && daan_kf_is_order( $order ) ) {
+		$order->update_meta_data( DAAN_KF_SUNDAY, daan_kf_order_sunday( $order ) );
+		$order->save_meta_data();
+	}
+}, 20 );
+add_action( 'woocommerce_order_status_completed', function ( $order_id ) {
+	$order = wc_get_order( $order_id );
+	if ( ! $order || ! daan_kf_is_order( $order ) ) {
+		return;
+	}
+	$created = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : time();
+	$sunday  = daan_kf_due_sunday( $created, daan_kf_paid_at( $order ) );
+	if ( $sunday !== $order->get_meta( DAAN_KF_SUNDAY ) ) {
+		$order->update_meta_data( DAAN_KF_SUNDAY, $sunday );
+		$order->save_meta_data();
+	}
+	$order->add_order_note( 'Kaffarah: payment confirmed. Sunday due: ' . daan_kf_date_text( $sunday ) . '.' );
+}, 5 );
+
+/* ---- Product and cart ---- */
+
+// Visible name "Kaffarah (Qasam)" (URL, slug and Rank Math title/meta unchanged).
+add_filter( 'woocommerce_product_get_name', function ( $name, $product ) {
+	return ( daan_kf_on() && daan_kf_is_product_id( $product->get_id() ) ) ? DAAN_KF_NAME : $name;
+}, 20, 2 );
+add_filter( 'the_title', function ( $title, $id = 0 ) {
+	return ( ! is_admin() && daan_kf_on() && daan_kf_is_product_id( $id ) ) ? DAAN_KF_NAME : $title;
+}, 20, 2 );
+
+function daan_kf_mix_message() {
+	return 'A kaffarah is given as a separate donation. Please complete it on its own.';
+}
+
+// The cart holds a kaffarah alone.
+add_filter( 'woocommerce_add_to_cart_validation', function ( $ok, $product_id ) {
+	if ( ! $ok || ! daan_kf_on() || ! WC()->cart ) {
+		return $ok;
+	}
+	$adding_kf = daan_kf_is_product_id( $product_id );
+	foreach ( WC()->cart->get_cart() as $item ) {
+		if ( daan_kf_is_product_id( $item['product_id'] ) !== $adding_kf ) {
+			wc_add_notice( daan_kf_mix_message(), 'error' );
+			return false;
+		}
+	}
+	return $ok;
+}, 25, 2 );
+
+add_action( 'woocommerce_check_cart_items', function () {
+	if ( ! WC()->cart ) {
+		return;
+	}
+	$kf = 0;
+	$other = 0;
+	foreach ( WC()->cart->get_cart() as $item ) {
+		daan_kf_is_product_id( $item['product_id'] ) ? $kf++ : $other++;
+	}
+	if ( $kf && ! daan_kf_on() ) {
+		wc_add_notice( 'Please choose a cause from the list.', 'error' );
+	} elseif ( $kf && $other ) {
+		wc_add_notice( daan_kf_mix_message(), 'error' );
+	}
+	// Fees (for example a typed amount on another form) cannot ride along with a kaffarah.
+	if ( $kf && count( WC()->cart->get_fees() ) ) {
+		wc_add_notice( daan_kf_mix_message(), 'error' );
+	}
+}, 30 );
+
+// Last check at order creation (any checkout): kaffarah lines only, amount = qty × ₹2,400.
+add_action( 'woocommerce_checkout_create_order', function ( $order ) {
+	$kf    = 0;
+	$other = 0;
+	foreach ( $order->get_items( array( 'line_item', 'fee' ) ) as $item ) {
+		if ( 'line_item' === $item->get_type() && daan_kf_is_product_id( $item->get_product_id() ) ) {
+			$kf++;
+			if ( abs( (float) $item->get_subtotal() - (int) $item->get_quantity() * daan_kf_unit() ) > 0.01 ) {
+				throw new Exception( 'The amount is not correct. Each kaffarah is ₹2,400. Please update your donation.' );
+			}
+		} else {
+			$other++;
+		}
+	}
+	if ( $kf && ( $other || ! daan_kf_on() ) ) {
+		throw new Exception( daan_kf_on() ? daan_kf_mix_message() : 'Please choose a cause from the list.' );
+	}
+}, 6 );
+
+/* ---- Mails ---- */
+
+function daan_kf_terms_url() {
+	return home_url( DAAN_KF_TERMS );
+}
+
+/** Block in the donor's order mails (placed, on-hold, completed): amount, Sunday, meals, Terms. */
+add_action( 'woocommerce_email_before_order_table', function ( $order, $sent_to_admin ) {
+	if ( $sent_to_admin || ! $order instanceof WC_Order || ! daan_kf_is_order( $order ) ) {
+		return;
+	}
+	$n      = max( 1, daan_kf_qty( $order ) );
+	$sunday = daan_kf_order_sunday( $order );
+	$p      = '<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F2937;margin:0 0 10px;">';
+	echo '<div style="border:1px solid #FED7AA;background:#FFF7ED;border-radius:8px;padding:14px 16px;margin:0 0 18px;">'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo $p . '<b>Your kaffarah:</b> ' . esc_html( $n . ' × ₹2,400 = ₹' . number_format_i18n( $n * daan_kf_unit() ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo $p . esc_html( '2 full meals to each of ' . ( $n * DAAN_KF_PEOPLE ) . ' people in need (' . ( $n * DAAN_KF_MEALS ) . ' meals, chicken biryani).' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo $p . esc_html( ( $order->has_status( 'completed' ) ? 'Planned day: ' : 'Planned day, once your payment is confirmed by Saturday night: ' ) . daan_kf_date_text( $sunday ) . '. We will e-mail you again when your kaffarah has been given.' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo $p . 'Please see our <a href="' . esc_url( daan_kf_terms_url() ) . '" style="color:#047857;">Kaffarah Terms</a>.</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+}, 5, 2 );
+
+function daan_kf_weekday_hi( $ymd ) {
+	$days = array( 'Itwar', 'Somwar', 'Mangal', 'Budh', 'Jumeraat', 'Juma', 'Hafta' );
+	$d    = DateTimeImmutable::createFromFormat( 'Y-m-d', $ymd, daan_kf_tz() );
+	return $d ? $days[ (int) $d->format( 'w' ) ] : '';
+}
+
+/** D-093b message. $given = Y-m-d the food was really given (from the staff button). */
+function daan_kf_done_message( $order, $given ) {
+	$n     = max( 1, daan_kf_qty( $order ) );
+	$d     = DateTimeImmutable::createFromFormat( 'Y-m-d', $given, daan_kf_tz() );
+	$date  = $d ? $d->format( 'j F Y' ) : $given;
+	$today = $given === daan_kf_today();
+	$hi    = 'Assalamu alaikum. Aapka kaffarah (order #' . $order->get_order_number() . ') ' . ( $today ? 'aaj ' : '' ) . daan_kf_weekday_hi( $given ) . ' ' . $date . ' ko ada kar diya gaya: '
+		. ( $n * DAAN_KF_PEOPLE ) . ' zaroorat-mand logon ko 2-2 waqt ka khana (' . ( $n * DAAN_KF_MEALS ) . ' diet, chicken biryani) diya gaya. Allah qubool farmaye.';
+	$en    = 'Your kaffarah (donation #' . $order->get_order_number() . ') was given on ' . ( $d ? $d->format( 'l' ) : '' ) . ', ' . $date . ': '
+		. ( $n * DAAN_KF_PEOPLE ) . ' people in need each received 2 full meals (' . ( $n * DAAN_KF_MEALS ) . ' meals, chicken biryani). May Allah accept it.';
+	return array( 'Aapka kaffarah ada ho gaya / Your kaffarah has been given (#' . $order->get_order_number() . ')', array( $hi, $en ) );
+}
+
+function daan_kf_done_html( $order, $lines ) {
+	$first = trim( $order->get_billing_first_name() );
+	$p     = '<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F2937;margin:0 0 14px;">';
+	$h     = $p . 'Dear ' . esc_html( '' !== $first ? $first : 'Donor' ) . ',</p>';
+	foreach ( $lines as $l ) {
+		$h .= $p . esc_html( $l ) . '</p>';
+	}
+	return $h . $p . '<a href="' . esc_url( daan_kf_terms_url() ) . '" style="color:#047857;">Kaffarah Terms</a></p>' . $p . 'Team Daan Foundation</p>';
+}
+
+/** Sends the "ada ho gaya" mail once and records it. */
+function daan_kf_send_done( $order, $given ) {
+	if ( $order->get_meta( DAAN_KF_DELIVERED ) || ! $order->has_status( 'completed' ) || $order->get_total_refunded() > 0 || ! is_email( $order->get_billing_email() ) ) {
+		return false;
+	}
+	list( $subject, $lines ) = daan_kf_done_message( $order, $given );
+	$html    = daan_kf_done_html( $order, $lines );
+	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
+	if ( ! wp_mail( $order->get_billing_email(), $subject, $html, $headers ) ) {
+		$order->add_order_note( 'Kaffarah "ada ho gaya" e-mail failed; it will be tried again at the next 9 PM run.' );
+		return false;
+	}
+	$order->update_meta_data( DAAN_KF_DELIVERED, $given );
+	$order->save_meta_data();
+	$order->add_order_note( 'Kaffarah given on ' . daan_kf_date_text( $given ) . '; "ada ho gaya" e-mail sent ' . wp_date( 'j M Y, g:i A' ) . '.' );
+	$copy = wp_mail( DAAN_OT_BCC, '[Copy] #' . $order->get_order_number() . ' ' . $subject, $html, $headers );
+	$order->add_order_note( $copy ? 'Copy sent to the Foundation.' : 'Copy to the Foundation failed (donor mail was sent).' );
+	return true;
+}
+
+/* ---- Batches ---- */
+
+/** Completed kaffarah orders, newest first (last 120 days). */
+function daan_kf_orders( $days = 120 ) {
+	$ids = wc_get_orders( array(
+		'limit'        => -1,
+		'return'       => 'ids',
+		'status'       => array( 'completed' ),
+		'date_created' => '>' . ( time() - $days * DAY_IN_SECONDS ),
+		'meta_key'     => '_daan_kit_type', // phpcs:ignore WordPress.DB.SlowDBQuery
+		'meta_value'   => 'kaffarah', // phpcs:ignore WordPress.DB.SlowDBQuery
+	) );
+	return array_filter( array_map( 'wc_get_order', $ids ) );
+}
+
+/** @return array Sunday Y-m-d => orders (completed, not refunded). */
+function daan_kf_batches() {
+	$out = array();
+	foreach ( daan_kf_orders() as $o ) {
+		if ( $o->get_total_refunded() > 0 ) {
+			continue;
+		}
+		$out[ daan_kf_order_sunday( $o ) ][] = $o;
+	}
+	ksort( $out );
+	return $out;
+}
+
+function daan_kf_batch_count( $orders ) {
+	$n = 0;
+	foreach ( $orders as $o ) {
+		$n += daan_kf_qty( $o );
+	}
+	return $n;
+}
+
+/** Due Sundays up to today with orders still waiting for their mail. */
+function daan_kf_open_batches() {
+	$out   = array();
+	$today = daan_kf_today();
+	foreach ( daan_kf_batches() as $sunday => $orders ) {
+		if ( $sunday > $today ) {
+			continue;
+		}
+		$wait = array_filter( $orders, function ( $o ) {
+			return ! $o->get_meta( DAAN_KF_DELIVERED );
+		} );
+		if ( $wait ) {
+			$out[ $sunday ] = $wait;
+		}
+	}
+	return $out;
+}
+
+function daan_kf_done( $sunday ) {
+	$d = get_option( DAAN_KF_DONE . $sunday );
+	return is_array( $d ) && ! empty( $d['given'] ) ? $d : null;
+}
+
+/** 9 PM IST run: mails every pressed batch; unpressed batches wait. */
+function daan_kf_run_9pm() {
+	$sent = 0;
+	foreach ( daan_kf_open_batches() as $sunday => $orders ) {
+		$done = daan_kf_done( $sunday );
+		if ( ! $done ) {
+			continue;
+		}
+		foreach ( $orders as $o ) {
+			$sent += daan_kf_send_done( $o, $done['given'] ) ? 1 : 0;
+		}
+	}
+	update_option( 'daan_kf_last_9pm', array( 'at' => time(), 'sent' => $sent ), false );
+	return $sent;
+}
+
+/** 8:30 PM IST run: owner alert for every due batch whose button was not pressed. */
+function daan_kf_run_830pm() {
+	$late = array();
+	foreach ( daan_kf_open_batches() as $sunday => $orders ) {
+		if ( ! daan_kf_done( $sunday ) ) {
+			$late[ $sunday ] = daan_kf_batch_count( $orders );
+		}
+	}
+	if ( ! $late ) {
+		return 0;
+	}
+	$lines = array();
+	foreach ( $late as $s => $n ) {
+		$lines[] = daan_kf_date_text( $s ) . ': ' . $n . ' kaffarah = ' . ( $n * DAAN_KF_MEALS ) . ' meals';
+	}
+	$text = "Kaffarah: \"Is Itwar ka kaffarah bat gaya\" button abhi tak nahi dabaya gaya. Koi mail nahi jayega jab tak button na dabe.\n" . implode( "\n", $lines );
+	if ( function_exists( 'daan_al_say' ) ) {
+		daan_al_say( esc_html( $text ) );
+	}
+	wp_mail( DAAN_OT_ALERT_TO, 'Kaffarah: button not pressed', '<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;">' . nl2br( esc_html( $text ) ) . '<br><a href="' . esc_url( admin_url( 'admin.php?page=daan-kaffarah' ) ) . '">Open the Kaffarah page</a></p>', array( 'Content-Type: text/html; charset=UTF-8' ) );
+	return count( $late );
+}
+
+/** Next time today/tomorrow at H:M IST, as a timestamp. */
+function daan_kf_next_at( $h, $m ) {
+	$now = new DateTimeImmutable( 'now', daan_kf_tz() );
+	$t   = $now->setTime( $h, $m );
+	return ( $t <= $now ? $t->modify( '+1 day' ) : $t )->getTimestamp();
+}
+
+add_action( 'init', function () {
+	if ( ! wp_next_scheduled( 'daan_kf_9pm' ) ) {
+		wp_schedule_event( daan_kf_next_at( 21, 0 ), 'daily', 'daan_kf_9pm' );
+	}
+	if ( ! wp_next_scheduled( 'daan_kf_830pm' ) ) {
+		wp_schedule_event( daan_kf_next_at( 20, 30 ), 'daily', 'daan_kf_830pm' );
+	}
+} );
+add_action( 'daan_kf_9pm', 'daan_kf_run_9pm' );
+add_action( 'daan_kf_830pm', 'daan_kf_run_830pm' );
+
+/* ---- Admin: WooCommerce > Kaffarah ---- */
+
+add_action( 'admin_menu', function () {
+	add_submenu_page( 'woocommerce', 'Kaffarah', 'Kaffarah', 'manage_woocommerce', 'daan-kaffarah', 'daan_kf_admin_page' );
+} );
+
+add_action( 'admin_post_daan_kf_done', function () {
+	if ( ! current_user_can( 'manage_woocommerce' ) ) {
+		wp_die( 'Not allowed.' );
+	}
+	$sunday = sanitize_text_field( wp_unslash( $_POST['sunday'] ?? '' ) );
+	check_admin_referer( 'daan_kf_done_' . $sunday );
+	$given = sanitize_text_field( wp_unslash( $_POST['given'] ?? '' ) );
+	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $sunday ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $given ) || $given > daan_kf_today() ) {
+		wp_die( 'Wrong date. The day the food was given cannot be in the future.' );
+	}
+	update_option( DAAN_KF_DONE . $sunday, array( 'given' => $given, 'by' => get_current_user_id(), 'at' => time() ), false );
+	wp_safe_redirect( admin_url( 'admin.php?page=daan-kaffarah&done=1' ) );
+	exit;
+} );
+
+add_action( 'admin_post_daan_kf_settings', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Not allowed.' );
+	}
+	check_admin_referer( 'daan_kf_settings' );
+	update_option( DAAN_KF_LIVE, empty( $_POST['live'] ) ? 'no' : 'yes', true );
+	if ( ! empty( $_POST['new_key'] ) ) {
+		update_option( DAAN_KF_PV_KEY, wp_generate_password( 32, false, false ), false );
+	}
+	wp_safe_redirect( admin_url( 'admin.php?page=daan-kaffarah&saved=1' ) );
+	exit;
+} );
+
+function daan_kf_admin_page() {
+	$batches = daan_kf_batches();
+	$today   = daan_kf_today();
+	$now_d   = daan_kf_day( time() );
+	$coming  = $now_d->modify( '+' . ( ( 7 - (int) $now_d->format( 'w' ) ) % 7 ) . ' days' )->format( 'Y-m-d' ); // today if Sunday
+	echo '<div class="wrap"><h1>Kaffarah (Qasam)</h1>';
+	if ( ! empty( $_GET['done'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		echo '<div class="notice notice-success"><p>Saved. The "ada ho gaya" e-mails go out at the next 9 PM run.</p></div>';
+	}
+	$this_week = $batches[ $coming ] ?? array();
+	$n         = daan_kf_batch_count( $this_week );
+	echo '<h2>This Sunday (' . esc_html( daan_kf_date_text( $coming ) ) . '): ' . (int) $n . ' kaffarahs = ' . (int) ( $n * DAAN_KF_MEALS ) . ' meals = ' . (int) ( $n * DAAN_KF_PEOPLE ) . ' people</h2>';
+	echo '<p>Only donations with payment confirmed (Completed) are counted. Orders placed by Friday 11:59 PM and confirmed by Saturday night belong to the coming Sunday.</p>';
+	echo '<table class="widefat striped" style="max-width:900px"><thead><tr><th>Sunday</th><th>Kaffarahs</th><th>Meals</th><th>Orders</th><th>Status</th><th></th></tr></thead><tbody>';
+	if ( ! $batches ) {
+		echo '<tr><td colspan="6">No kaffarah donations yet.</td></tr>';
+	}
+	foreach ( array_reverse( $batches, true ) as $sunday => $orders ) {
+		$c     = daan_kf_batch_count( $orders );
+		$done  = daan_kf_done( $sunday );
+		$sent  = count( array_filter( $orders, function ( $o ) {
+			return (bool) $o->get_meta( DAAN_KF_DELIVERED );
+		} ) );
+		$links = implode( ', ', array_map( function ( $o ) {
+			return '<a href="' . esc_url( $o->get_edit_order_url() ) . '">#' . esc_html( $o->get_order_number() ) . '</a>';
+		}, $orders ) );
+		echo '<tr><td>' . esc_html( daan_kf_date_text( $sunday ) ) . '</td><td>' . (int) $c . '</td><td>' . (int) ( $c * DAAN_KF_MEALS ) . '</td><td>' . $links . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo $done ? esc_html( 'Given on ' . daan_kf_date_text( $done['given'] ) . '; e-mails sent ' . $sent . '/' . count( $orders ) ) : ( $sunday <= $today ? '<b style="color:#B3261E">Not marked as given</b>' : 'Coming' ); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '</td><td>';
+		if ( ! $done && $sunday <= $today ) {
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" onsubmit="return confirm(\'Kya is Itwar ka kaffarah sach me bat gaya? Iske baad donors ko mail jayegi.\');">';
+			wp_nonce_field( 'daan_kf_done_' . $sunday );
+			echo '<input type="hidden" name="action" value="daan_kf_done"><input type="hidden" name="sunday" value="' . esc_attr( $sunday ) . '">';
+			echo '<label>Given on <input type="date" name="given" value="' . esc_attr( $today ) . '" max="' . esc_attr( $today ) . '"></label> ';
+			echo '<button class="button button-primary">Is Itwar ka kaffarah bat gaya</button></form>';
+		}
+		echo '</td></tr>';
+	}
+	echo '</tbody></table>';
+	$last = get_option( 'daan_kf_last_9pm' );
+	echo '<p>9 PM run: next ' . esc_html( wp_date( 'j M Y, g:i A', (int) wp_next_scheduled( 'daan_kf_9pm' ) ) ) . ( is_array( $last ) ? esc_html( '; last ' . wp_date( 'j M Y, g:i A', $last['at'] ) . ', ' . $last['sent'] . ' sent' ) : '' ) . '. If the button is not pressed by 8:30 PM, the owner gets an alert and no mail goes out.</p>';
+	echo '<p>Searches sent to /kaffarah/: ' . (int) get_option( 'daan_kf_search_hits', 0 ) . '</p>';
+	if ( current_user_can( 'manage_options' ) ) {
+		echo '<h2>Settings</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'daan_kf_settings' );
+		echo '<input type="hidden" name="action" value="daan_kf_settings">';
+		echo '<p><label><input type="checkbox" name="live" value="1" ' . checked( daan_kf_live(), true, false ) . '> Kaffarah segment open (untick to close it again)</label></p>';
+		echo '<p><label><input type="checkbox" name="new_key" value="1"> New preview key</label></p>';
+		submit_button( 'Save' );
+		echo '</form>';
+	}
+	echo '</div>';
+}
+
+// Order page: Sunday due.
+add_action( 'add_meta_boxes', function () {
+	$screen = function_exists( 'wc_get_page_screen_id' ) ? wc_get_page_screen_id( 'shop-order' ) : 'shop_order';
+	add_meta_box( 'daan-kaffarah', 'Kaffarah', function ( $post_or_order ) {
+		$order = $post_or_order instanceof WC_Order ? $post_or_order : wc_get_order( $post_or_order->ID );
+		if ( ! $order || ! daan_kf_is_order( $order ) ) {
+			echo '<p>Not a kaffarah donation.</p>';
+			return;
+		}
+		$n = daan_kf_qty( $order );
+		echo '<p><b>Sunday due:</b> ' . esc_html( daan_kf_date_text( daan_kf_order_sunday( $order ) ) ) . '</p>';
+		echo '<p>' . (int) $n . ' kaffarah = ' . (int) ( $n * DAAN_KF_MEALS ) . ' meals, ' . (int) ( $n * DAAN_KF_PEOPLE ) . ' people</p>';
+		$d = $order->get_meta( DAAN_KF_DELIVERED );
+		echo '<p>' . ( $d ? esc_html( 'Given on ' . daan_kf_date_text( $d ) . ', e-mail sent.' ) : 'Not given yet.' ) . '</p>';
+	}, $screen, 'side', 'high' );
+} );

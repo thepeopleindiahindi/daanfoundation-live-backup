@@ -457,6 +457,9 @@ function daan_ot_exec_cause( $item ) {
 	// Community Kitchen, Fidyah & Kaffarah, Fidya and Kaffara: variations can carry a longer line name.
 	$products = array( 5925 => 'Community Kitchen', 6812 => 'Fidyah & Kaffarah', 5922 => 'Fidya and Kaffara' );
 	$id       = is_callable( array( $item, 'get_product_id' ) ) ? (int) $item->get_product_id() : 0;
+	if ( function_exists( 'daan_kf_is_order' ) && daan_kf_is_order( $item->get_order() ) ) {
+		return ''; // D-093: Kaffarah (Qasam) gets only the Sunday "ada ho gaya" mail (kaffarah.php).
+	}
 	return $products[ $id ] ?? '';
 }
 
@@ -903,6 +906,9 @@ function daan_fk_is_product( $product ) {
 		return false;
 	}
 	$id = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
+	if ( function_exists( 'daan_kf_on' ) && daan_kf_is_product_id( $id ) && daan_kf_on() ) {
+		return false; // D-093: 6812 is the open Kaffarah (Qasam) product; the hold stays for everything else.
+	}
 	return in_array( (int) $id, DAAN_OT_FK_PRODUCTS, true );
 }
 
@@ -938,12 +944,13 @@ add_action( 'woocommerce_checkout_create_order', function ( $order ) {
 	if ( ! daan_fk_paused() ) {
 		return;
 	}
+	$kf_open = function_exists( 'daan_kf_on' ) && daan_kf_on(); // D-093: a Kaffarah (Qasam) line on 6812 is allowed
 	foreach ( $order->get_items() as $item ) {
-		if ( daan_fk_is_product( (int) $item->get_product_id() ) || daan_fk_is_cause( $item->get_name() ) ) {
+		if ( daan_fk_is_product( (int) $item->get_product_id() ) || ( daan_fk_is_cause( $item->get_name() ) && ! ( $kf_open && daan_kf_is_product_id( $item->get_product_id() ) ) ) ) {
 			throw new Exception( DAAN_OT_FK_MESSAGE );
 		}
 	}
-	if ( daan_fk_is_cause( $order->get_meta( '_daan_donation_cause' ) ) ) {
+	if ( daan_fk_is_cause( $order->get_meta( '_daan_donation_cause' ) ) && ! ( $kf_open && DAAN_KF_NAME === $order->get_meta( '_daan_donation_cause' ) ) ) {
 		throw new Exception( DAAN_OT_FK_MESSAGE );
 	}
 }, 5 );
@@ -975,6 +982,9 @@ add_filter( 'the_content', function ( $content ) {
 		return $content;
 	}
 	$pattern = '~<a\b[^>]*href=["\'][^"\']*(?:cause=(?:fid|kaff)[^"\']*|/product/(?:fidyah-kaffarah|fidya-and-kaffara)/?|add-to-cart=(?:6812|5922)[^"\']*)["\'][^>]*>.*?</a>~is';
+	if ( function_exists( 'daan_kf_on' ) && daan_kf_on() ) { // D-093: links to the Kaffarah product stay.
+		$pattern = '~<a\b[^>]*href=["\'][^"\']*(?:cause=(?:fid|kaff)[^"\']*|/product/fidya-and-kaffara/?|add-to-cart=5922[^"\']*)["\'][^>]*>.*?</a>~is';
+	}
 	$content = preg_replace( $pattern, daan_fk_notice_html(), $content );
 	if ( in_array( (int) get_the_ID(), DAAN_OT_FK_POSTS, true ) && in_the_loop() && is_singular() ) {
 		// Plain /donate/ links here would lead to a form without this cause: keep the words, drop the link.
@@ -1283,6 +1293,9 @@ function daan_kit_type( $product_id ) {
 	if ( $product_id === (int) get_option( 'daan_kit_general_product', 0 ) ) {
 		return 'general';
 	}
+	if ( function_exists( 'daan_kf_on' ) && daan_kf_is_product_id( $product_id ) && daan_kf_on() ) {
+		return 'kaffarah'; // D-093: ₹120 × 20 meals per kaffarah.
+	}
 	if ( DAAN_OT_MEAL_PRODUCT === $product_id ) {
 		return 'meal'; // Community Kitchen product: meals x meal price (owner, 2026-11-23).
 	}
@@ -1336,6 +1349,9 @@ function daan_fixed_max_qty( $unit ) {
 
 /** Price of one kit of this type, always from the settings. */
 function daan_kit_unit_price( $type ) {
+	if ( 'kaffarah' === $type ) {
+		return daan_kf_unit();
+	}
 	if ( 'meal' === $type ) {
 		return daan_meal_price();
 	}
@@ -1350,6 +1366,9 @@ function daan_kit_unit_price( $type ) {
 
 /** "kits" / "meals" for messages; "Number of iftar kits" style label for the product page. */
 function daan_kit_unit_words( $type ) {
+	if ( 'kaffarah' === $type ) {
+		return array( 'kaffarah', 'kaffarahs' );
+	}
 	if ( 'lihaf' === $type ) {
 		return array( 'lihaf', 'lihaf' );
 	}
@@ -1359,6 +1378,9 @@ function daan_kit_unit_words( $type ) {
 	return 'meal' === $type ? array( 'meal', 'meals' ) : array( 'kit', 'kits' );
 }
 function daan_kit_qty_label( $type ) {
+	if ( 'kaffarah' === $type ) {
+		return 'Number of kaffarahs';
+	}
 	if ( 'meal' === $type ) {
 		return 'Number of meals';
 	}
@@ -1372,13 +1394,13 @@ function daan_kit_qty_label( $type ) {
 }
 
 function daan_kit_cause( $type ) {
-	$causes = array( 'interest' => 'Ration Kit (Interest Money)', 'fitrana' => 'Zakat al-Fitr', 'iftar' => 'Ramadan Iftar', 'general' => 'Ration Kit', 'meal' => 'Community Kitchen', 'lihaf' => 'Lihaf Daan (Winter)', 'blanket' => 'Blanket Daan (Winter)' );
+	$causes = array( 'interest' => 'Ration Kit (Interest Money)', 'fitrana' => 'Zakat al-Fitr', 'iftar' => 'Ramadan Iftar', 'general' => 'Ration Kit', 'meal' => 'Community Kitchen', 'lihaf' => 'Lihaf Daan (Winter)', 'blanket' => 'Blanket Daan (Winter)', 'kaffarah' => 'Kaffarah (Qasam)' );
 	return $causes[ $type ] ?? '';
 }
 
 function daan_kit_url( $type ) {
 	$options = array( 'interest' => 'daan_kit_interest_product', 'fitrana' => 'daan_kit_fitrana_product', 'iftar' => 'daan_kit_iftar_product', 'general' => 'daan_kit_general_product', 'lihaf' => 'daan_kit_lihaf_product', 'blanket' => 'daan_kit_blanket_product' );
-	$id      = isset( $options[ $type ] ) ? (int) get_option( $options[ $type ], 0 ) : 0;
+	$id      = isset( $options[ $type ] ) ? (int) get_option( $options[ $type ], 0 ) : ( 'kaffarah' === $type ? DAAN_KF_PRODUCT : 0 );
 	return $id ? get_permalink( $id ) : home_url( '/donate/' );
 }
 
@@ -1442,7 +1464,7 @@ function daan_kit_mix_message() {
 
 /** True when the cart (plus an optional new type) holds Interest + Fitrana kits, or a Ration Kit with any other kit. */
 function daan_kit_mixed( $types ) {
-	$types = array_values( array_diff( array_unique( $types ), array( 'meal' ) ) ); // meals mix with anything
+	$types = array_values( array_diff( array_unique( $types ), array( 'meal', 'kaffarah' ) ) ); // meals mix with anything; kaffarah: kaffarah.php
 	if ( in_array( 'general', $types, true ) && count( $types ) > 1 ) {
 		return true;
 	}
@@ -1533,7 +1555,7 @@ add_action( 'woocommerce_check_cart_items', function () {
 		$expected = $qty * $unit;
 		$line     = (float) ( $item['line_subtotal'] ?? ( $item['data']->get_price( 'edit' ) * $qty ) );
 		if ( $qty < 1 || $qty > daan_kit_max_qty( $type ) || abs( $line - $expected ) > 0.01 ) {
-			wc_add_notice( 'meal' === $type ? 'The amount is not correct. Each meal is ' . daan_rupees( $unit ) . '. Please update your donation.' : 'The kit amount is not correct. Each kit is ' . daan_rupees( $unit ) . '. Please update your donation.', 'error' );
+			wc_add_notice( 'kaffarah' === $type ? 'The amount is not correct. Each kaffarah is ' . daan_rupees( $unit ) . '. Please update your donation.' : ( 'meal' === $type ? 'The amount is not correct. Each meal is ' . daan_rupees( $unit ) . '. Please update your donation.' : 'The kit amount is not correct. Each kit is ' . daan_rupees( $unit ) . '. Please update your donation.' ), 'error' );
 		}
 		if ( false && 'general' === $type && empty( $item['daan_kit_fund'] ) ) { // D-040: choice removed
 			wc_add_notice( 'Please remove the Ration Kit and add it again, choosing Zakat or Sadaqah.', 'error' );
@@ -1824,3 +1846,4 @@ add_filter( 'elementor/frontend/the_content', function ( $content ) {
 
 // D-042 donor update emails (2026-11-27).
 require_once __DIR__ . '/donor-updates.php';
+require_once __DIR__ . '/kaffarah.php'; // D-093 / D-093b
