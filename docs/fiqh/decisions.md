@@ -516,3 +516,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093r (owner, 2026-12-25): "why ₹2,400" answer
 - /kaffarah/ explains: the ₹60 kitchen meal is still open (as sadaqah), but kaffarah is not given through it and we take no responsibility for that; this page is the correct way after scholars and research; earlier kitchen-kaffarah was not correct and has stopped. FAQ plus a one-line note on the kitchen pages. Prompt E-1226-H.
+
+### D-093s (thinking, 2026-12-25, corrects D-093p): roza kaffarah wording follows the fatwa
+- 2598 and 18726 do NOT say "two times, each time until full" (checked by the execution window). The roza kaffarah lines (Iftar note, 6978, 6767, 6768, seo-fixes, page-content, content-fixes) say only: "60 fasts in a row; feeding 60 poor people is only for someone who cannot fast", linked to Deoband 18726. No meal count, no "two times". Bukhari 1936 citations stay as they are.
