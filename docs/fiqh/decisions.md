@@ -539,3 +539,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-099 (owner, 2026-12-25): site-wide English | हिंदी translator
 - Header switch "English | हिंदी"; Google translate loaded only on click; Qur'an/hadith/fatwa, brand, prices, forms, payment never translated; no SEO change; privacy line. Prompt E-1226-L. (Thinking window told the owner: SEO value 0.)
+- D-097d (owner, 2026-12-25): lihaf only (hand-filled): "about 3 kg; weight may be up to 5% more or less (±5%)"; the old 40E "not a defect" paragraph stays. Everything else keeps ±2%.
