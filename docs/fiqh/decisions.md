@@ -484,3 +484,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093j (owner, 2026-12-25): no kaffarah on behalf of a deceased person
 - Daan Foundation does not take a kaffarah on behalf of a person who has died. Article 18 was changed accordingly. Also: a fiqh point that has a reference link (or the owner's Mufti answer) needs no further Mufti check; points without a link go to the owner.
+
+### D-093k (owner, 2026-12-25): kaffarah searches land on /kaffarah/
+- The owner named 6790 for a title/meta change (D-082 exception): "Pay Kaffarah in India Online: ₹2,400 Feeds 10 People" and a new meta. The old meta was untrue ("broken fast", "two separate times"). Focus "pay kaffarah in india". Keyword-anchored links from the articles, and service + FAQ schema. Prompt: docs/drafts/E-1226-B-kaffarah-landing.md.
