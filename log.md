@@ -1597,3 +1597,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - SSH new-IP test (owner allowed): password login to 93.127.208.39 fails (Authentication failed). The old IP 91.108.x.x accepts the password but gives nologin. So the account is on 91.108 (the site is served from there too), and the IP theory does not hold. The fix is still the server-side shell; waiting for Violla.
 - SSH: human agent Patrick escalated to the technical team, Hostinger ticket #32583099 (16:12, 24 Dec). The update will come by email. A screenshot with the error '/sbin/nologin: No such file or directory' and the owner's public IP were shared. Next: when the owner says 'check ssh', test it, then run E-1224-A (D-092).
 - SSH: Hostinger gives no ETA and no separate complaint email; complaints go via the chat or the email reply on ticket #32583099. Waiting.
+
+## 2026-12-25 (window: thinking)
+- SSH check: still '/sbin/nologin: No such file or directory'. Hostinger ticket #32583099 still open. Follow-up reply text was given to the owner.
