@@ -38,3 +38,25 @@ PHASE 4 - Every month (measure)
 
 ## Answer to the owner: day 1 or slowly?
 Day 1: only Phase 0 (fixes, links, schema): no risk. Titles/metas: in batches of 5-10 with 14 days between, so any drop is small and reversible. Content and backlinks: steady over 1-3 months (this is what actually moves money keywords).
+
+## DATED SCHEDULE (owner 25 Dec: every window must bring up the task due that day)
+| Date | Task | Who |
+|---|---|---|
+| Fri 25 Dec 2026 (today) | Kadam 0a: internal links (info -> donation pages) + NGO/DonateAction schema: prompt E-1226-S | execution |
+| Sat 26 - Sun 27 Dec | Owner exports GSC lists: 11 "404" + 24 "crawled - not indexed" (Pages > Not indexed > each reason > Export) | owner |
+| Mon 28 Dec | Kadam 0b: fix the 404s (301, owner OK per URL) and the crawled-not-indexed list (improve/merge, list first). Also: Monday social + article check | execution |
+| Tue 29 Dec | Kadam 1 batch 1: money-page titles/metas ("Donate ... Online in India" + price): ration kit product, community kitchen product, /donate/, blanket, lihaf (5 pages). Old values saved | execution |
+| Mon 4 Jan 2027 | Guide 1 (article window): "How to donate food online in India (and check the NGO)" | article window |
+| By Sun 10 Jan | Owner gives: totals since 2020, registration documents, trustee names | owner |
+| Mon 11 Jan | Guide 2: "How to check an NGO before donating in India". Trust pages built (Registration & Documents, Team, How we choose families) | article + execution |
+| Tue 12 Jan | GSC check batch 1 (14 days). If OK -> batch 2: the 10 titles with "Amroha" -> India-level | thinking + execution |
+| Mon 18 Jan | Guide 3: "Donate a ration kit online: what a family gets" | article window |
+| Mon 25 Jan | Guide 4: "Sponsor a meal online: what ₹60 does". Iftar page titles for Ramadan (season starts 8 Feb) | article + execution |
+| Tue 26 Jan | GSC check batch 2. If OK -> batch 3: the 35 metas with "Amroha" | thinking + execution |
+| Mon 1 Feb | Monthly: MIS + date update + money-keyword positions report #1. Guide 5 | all |
+| Mon 8 Feb | Guide 6 (Ramadan: iftar donation online). Ramadan starts (kitchen "not accepted" by hand) | article + owner |
+| Tue 9 Feb | GSC check batch 3 | thinking |
+| Every month on the 1st (Mar, Apr ...) | positions report; 2 new Indian listings/backlinks per month (Darpan profile, CSR/donation platforms, Indian news) | thinking + owner |
+| Wed 1 Apr 2027 | Target check: money keywords in top 20 | thinking |
+| Thu 1 Jul 2027 | Target check: top 10 | thinking |
+Rollback rule: if a batch's pages fall >5 positions for 3 weeks, restore the saved titles/metas.
