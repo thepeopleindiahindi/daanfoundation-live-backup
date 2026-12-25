@@ -1824,3 +1824,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner to decide: Terms 40E "Weight of lihaf" still says "somewhat more or less than 3 kg", next to the new ±2% line.
 - Thinking 25 Dec: ±2% live verified per report (69f684b, 7681b9e). Owner chose lihaf ±5% (D-097d); fix prompt in PENDING-PROMPTS.
 - Thinking 25 Dec: D-097e garam masala line simplify; prompt in PENDING-PROMPTS.
+- Thinking 25 Dec: owner sent all pending prompts together to execution (E-1226-K haan w/ conditions, D-097d lihaf ±5%, D-097e garam masala). Waiting for report; then one combined final prompt for leftovers.
