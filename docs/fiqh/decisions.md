@@ -503,3 +503,7 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093n (owner, 2026-12-25): all old kaffarah content follows today's rules
 - The owner lifted D-082 for kaffarah content only: every published kaffarah sentence, FAQ schema and meta override must match D-093 to D-093m (two times until full, together allowed; ₹2,400 via /kaffarah/; oath kaffarah only; no deceased/will advice; no name field). The roza kaffarah 60-day rule stays (correct). Inventory and prompt: docs/drafts/E-1226-E-kaffarah-old-content.md.
+
+### D-093o (owner, 2026-12-25): mobile layout and text alignment
+- On mobile the donate card sits at the top of /kaffarah/ (like other donation pages). No card inside a card on mobile: the outer section box goes flat.
+- Text alignment site-wide: justify on desktop/tablet (>=768px) for body text; left on mobile (screenshot test at 295-343px showed big gaps). Prompt E-1226-F.
