@@ -1814,3 +1814,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner to decide: which pages go live; photos (kaffarah hero, real blanket); is "one family's month" true for a 20 kg kit; real distribution counts; /appeals/ meta.
 - Note: decisions.md has two entries numbered D-097b (Aaloo 3.5 kg, and the ±2% wording). The ±2% change (D-097b/c) is still pending on the live site.
 - Thinking 25 Dec: owner wants site-wide translator -> D-099, prompt E-1226-L (lazy Google, notranslate for religious text/forms).
+- Thinking 25 Dec: E-1226-K preview reviewed (artifact F4TudpgEP91doY4uYWM4Lt, ad7a459). Recommended haan with conditions: verify new facts (2 plates, iftar contents, lihaf hand-filled, Dec 2026 photos), add D-093u (missing), remove home box on products, appeals meta + 6812 title owner choice.
