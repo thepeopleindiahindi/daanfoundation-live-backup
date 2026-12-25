@@ -1802,3 +1802,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open: draft 7523 still says ₹1,536 (not published; order was for published content): fix before publishing.
 - Notes: old orders and MIS history not changed. New Terms version on orders from now: December 25, 2026.
 - Thinking 25 Dec: D-098b no 'order' wording for kaffarah donor text -> 'your kaffarah'; added to E-1226-K.
+- Thinking 25 Dec: E-1226-J live verified (52ebc22). Owner: show ±2% -> D-097b fix prompt. Draft 7523 still has ₹1,536 (fix before publish).

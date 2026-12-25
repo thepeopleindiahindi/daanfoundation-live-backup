@@ -16,3 +16,6 @@ E-1226-G chalao: docs/drafts/E-1226-G-iftar-roza-kaffarah-note.md padho. /produc
 
 ## For the ARTICLE (programming) window — owner 25 Dec
 Articles 7996 (#18 pay-kaffarah-on-behalf-of-someone, 805 words) and 7997 (#19 kaffarah-one-person-ten-days, 891 words) must reach 900+ words (D-094), deeper, no filler. Keep D-093d/j/n (no "write their name", no deceased) and the fatwa links. Then Desk QUICK-CHECK + publish; give the URLs for indexing.
+
+## E-1226-J fix (owner 25 Dec, D-097b): write ±2% clearly
+Everywhere the kit text says "the weight may vary by up to 2%" (Terms 28.2, product 7357 terms note, d046/d074, policy 28, 7966 body + FAQ schema "Haan, 2% tak", desk rules): change to "the weight may be up to 2% more or less (±2%)". Hinglish: "Haan, ±2% tak (2% kam ya zyada)". Keep the next line "We make every effort to make sure the weight is never less." Scan: 0 "up to 2%" without ±. Backup, cache, log + push.
