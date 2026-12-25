@@ -1733,3 +1733,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: cron runs every 15 min; Nov MIS 40 / ₹44,546; sitemap 171 URLs OK, 0 broken links; favicon on all page types.
 - Owner actions done: GSC request indexing (home, /kaffarah/, 10 articles).
 - Open / next: publish articles 5, 18, 19 (26 Dec) and index them; Mufti answers for 4, 7, 9, 10, 11, 12, 17; GSC 404 + crawled-not-indexed lists; October 51 on-hold; #6570/#7092; kaffarah hero photo (Sunday); 28 Dec Monday social + article check; 30 Dec plugin delete; 1 Jan MIS + PHP log review; 22 Jan CTR recheck. Full list: reports/REMAINING-2026-12-25.md.
+- D-093n (owner): full inventory of old kaffarah content (6946, 6978, 7998 wills, 7980/18 name lines, 6812 Fidyah title, theme FAQ schema '60 logon', /fidya/ page two-separate-times). Prompt E-1226-E.

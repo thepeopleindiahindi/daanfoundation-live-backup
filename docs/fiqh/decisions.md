@@ -500,3 +500,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093m (owner, 2026-12-25): Hindi section on /kaffarah/
 - Hindi searchers were shown a Google-translated copy of the old English title and meta. /kaffarah/ gets its own Hindi section (key facts + button), same URL, no hreflang. File: docs/drafts/d093-kaffarah/kaffarah-hindi-section.html.
+
+### D-093n (owner, 2026-12-25): all old kaffarah content follows today's rules
+- The owner lifted D-082 for kaffarah content only: every published kaffarah sentence, FAQ schema and meta override must match D-093 to D-093m (two times until full, together allowed; ₹2,400 via /kaffarah/; oath kaffarah only; no deceased/will advice; no name field). The roza kaffarah 60-day rule stays (correct). Inventory and prompt: docs/drafts/E-1226-E-kaffarah-old-content.md.
