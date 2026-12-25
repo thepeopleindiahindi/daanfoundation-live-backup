@@ -1901,3 +1901,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - NOT run: the 52-check kaffarah own-form test; the privacy guard refused it because that file holds an e-mail address. Kaffarah code was not changed.
 - Owner actions: haan for the new design.
 - Risks / notes: after a change in content-type.css run scripts/make-content-type-v2.py. In Ramadan the home hides the kitchen card and shows the Iftar card by the dates in the settings.
+- Thinking 25 Dec: reviewed E-1226-Q preview (screens 1366/375) + Terms 22/23/29/40D live (141e558); recommended haan for design ON. Open: 2nd ration photo, 'Health (Starting soon)' on /about/ + /appeals/, footer brand line 'AMROHA, UTTAR PRADESH' (D-103).
