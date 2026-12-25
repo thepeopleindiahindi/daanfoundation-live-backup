@@ -1772,3 +1772,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Desk FULL review: psychology-desk/reviews/2026-12-25-kaffarah-why-2400.md, 9/10; one word change: "every day" -> "every day outside Ramadan" (RULES 3) -> waits for owner OK.
 - Verified: lint 8.2/8.3, md5 live = repo; switch off: 0 new text on /kaffarah/, kitchen pages, home; guard 1. Preview: section in place, FAQ in schema, 375 left + flat, 1280 justified; kitchen line on both kitchen pages; preview cookie cleared.
 - Held: #18 7996 (805 words), #19 7997 (891 words) still under D-094; not published.
+- Thinking 25 Dec: owner OK E-1226-H live with 'every day outside Ramadan'; sent to execution. 7996/7997 -> article window to expand to 900+ (PENDING-PROMPTS).

@@ -13,3 +13,6 @@ E-1226-G chalao: docs/drafts/E-1226-G-iftar-roza-kaffarah-note.md padho. /produc
 ```
 
 (E-1226-F done, 00cfee8.)
+
+## For the ARTICLE (programming) window — owner 25 Dec
+Articles 7996 (#18 pay-kaffarah-on-behalf-of-someone, 805 words) and 7997 (#19 kaffarah-one-person-ten-days, 891 words) must reach 900+ words (D-094), deeper, no filler. Keep D-093d/j/n (no "write their name", no deceased) and the fatwa links. Then Desk QUICK-CHECK + publish; give the URLs for indexing.
