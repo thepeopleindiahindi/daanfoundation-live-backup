@@ -451,3 +451,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ### D-093d (owner, 2026-12-25): "whose kaffarah" line on /kaffarah/
 - No "on behalf of" field at checkout: the donor's own responsibility, and we do not ask.
 - The new /kaffarah/ body gets a short section, "Whose kaffarah is it?": kaffarah is due on the one who broke the oath; another person can give it only with that person's request or permission; without telling them, it is not counted as theirs. (Hanafi; Deoband 28891/45668 basis.)
+
+### D-095 (owner, 2026-12-25): monthly closing MIS
+- On the 1st of every month at ~9 AM IST: the previous month's paid (Completed) donations go by email to the owner, as a summary plus a CSV of every order. A summary without personal data goes to Telegram. Kaffarah is included, and the Saturday kaffarah count stays as it is. CSV columns: order, date paid, cause, qty, ₹, method, ref, name, state (no phone, email or address). Prompt: docs/drafts/E-1225-C-monthly-mis.md.

@@ -1654,3 +1654,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking (discussion, not decided): owner idea 'kaffarah on behalf of'. Recommendation given: field 'Kiski taraf se' (myself / someone else with their permission + name); no 'in memory of'; the deceased option waits for the Mufti answer. Waiting for owner.
 - D-093d (thinking): checkout 'on behalf of' box dropped; 'Whose kaffarah is it?' section added to docs/drafts/d093-kaffarah/kaffarah-page-body.html.
 - Thinking: reviewed E-1225-A 48/48; next prompt sent with Step O (D-093c), D-093d page section, Saturday-payment wording yes, preview + dry run yes; Q1/Q2 still with owner.
+- D-095 (thinking): monthly closing MIS on the 1st (email summary + CSV, Telegram summary); prompt docs/drafts/E-1225-C-monthly-mis.md.
