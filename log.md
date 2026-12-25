@@ -1833,3 +1833,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Next: E-1226-K go-live (owner haan with conditions).
 - Thinking 25 Dec: D-100 PERMANENT secular site; remove kitchen sadaqah line; scan + guard rule prompt in PENDING-PROMPTS; CLAUDE.md updated.
 - Thinking 25 Dec: D-101 PERMANENT no Ramadan mention with kitchen (replaces RULES 3); fix prompt in PENDING-PROMPTS; CLAUDE.md.
+- Thinking 25 Dec: D-101a/b separate kitchen/iftar segments; iftar 'around 300 a day'. Added to D-101 fix.
