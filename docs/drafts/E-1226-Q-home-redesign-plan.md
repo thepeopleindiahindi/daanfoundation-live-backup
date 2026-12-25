@@ -46,3 +46,12 @@ Also apply D-103 (India-level voice) and D-100/D-101/D-097 rules to every text o
 4. TEST the rollback before going live: switch on in preview -> switch off -> confirm the old home is back byte-same (md5 of the HTML minus nonces) -> switch on again.
 5. When the owner says "roll back" / "rollback karo" / "purana design wapas" in the execution window: run step 3's command at once, purge cache, check the plain URL shows the old home at 375 and 1366, report. No questions first.
 6. Preview first (preview cookie/key), screenshots 375/1366 old vs new, then live only after the owner's "haan" in the execution window. Checkout test, guard 1, log + push.
+
+## E. Typography and colour (proposed 25 Dec; build ONLY the items the owner approves, behind the same daan_design_v2 switch)
+E1. Terms pages: body 17–18px, line-height 1.7, dark slate text (not 15px/1.5).
+E2. Text colours: 3 tokens only — dark text #1f2937 (or slate-800), muted text slate-600, brand orange #C2410C; map all greys to these.
+E3. One link/heading orange (#C2410C); the green "Related" links on kaffarah pages -> orange like all links.
+E4. No body text under 14px (footer legal line may stay 13px); fix /about/ and /donate/.
+E5. Bold under ~10% of text per page: remove bold from whole sentences on /donate/, /appeals/, home.
+E6. One H1 size for all main pages (48px desktop / 32px mobile).
+E7. Home impact strip: remove "We are a small trust..." (D-103).

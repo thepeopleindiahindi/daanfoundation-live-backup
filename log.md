@@ -1878,3 +1878,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1226p and d:\\claude\\daan-backups\\e1226p-2026-12-25 (sha256 same).
 - Note: product 6813 had no own meta description; the old text is now stored so that Google sees no change. Test orders 8058/8059 are in the trash.
 - Open: Terms 22/23/29/40D haan; titles/meta that say Amroha; 6 menu articles' body and other SEO articles still say Amroha (D-082); "for weeks" claims in 9 articles; kaffarah note box not named in the privacy policy. Next: E-1226-Q.
+- Thinking 25 Dec: typography/colour audit of 12 pages added to design report; proposal E1-E7 in E-1226-Q (owner OK needed).
