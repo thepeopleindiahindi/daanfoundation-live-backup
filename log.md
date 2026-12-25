@@ -1843,3 +1843,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1226k, e1226m and d:\claude\daan-backups\e1226k-2026-12-25, e1226m-2026-12-25 (sha256 same).
 - Owner to decide: /appeals/ meta; 6812 SEO title; Terms 22/23/29/40D; older Islamic-word pages; photos (kaffarah, real blanket); counts; home H1 "one family's month".
 - Note: the date switch (Ramadan start/end settings) still pauses kitchen donations by itself; donors now read only "not accepted right now". By hand = leave the dates empty and pause otherwise.
+- Thinking 25 Dec: E-1226-M verified live (kitchen/kaffarah pages 0 old phrases, iftar 'around 300'). Owner: remove month claim; Terms separate; appeals meta NO; 6812 title kept (SEO). Prompt E-1226-N.
