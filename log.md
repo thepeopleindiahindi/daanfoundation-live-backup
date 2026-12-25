@@ -1847,3 +1847,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: owner haan 6812 canonical -> /kaffarah/ (D-093v), added to E-1226-N.
 - Thinking 25 Dec: checked Terms at 375: /kaffarah-terms/ text has 0 side padding (touches edge). D-093w justify Terms everywhere; prompt E-1226-O.
 - Thinking 25 Dec: desk coverage list of non-article pages (reports/desk-coverage-2026-12-25.md).
+
+## 2026-12-25 (window: execution) — E-1226-N (month claim, 6812 canonical) + E-1226-O (Terms CSS): LIVE
+- Done (N): "month" claim about a kit removed: home H1, menu card, /about/, kit delivery mail, d046 text, 15 DB fields (12 published articles + draft 7523). 6812 canonical -> /kaffarah/ and out of the product sitemap (seo-fixes.php). /appeals/ meta and 6812 title not touched.
+- Done (O): /kaffarah-terms/ 16px sides on mobile, 760px column on desktop (it was full width), 14px between points, point numbers visible; justify + hyphens on /terms-conditions/, /kaffarah-terms/ and the /kaffarah/ Terms box. CSS only (e1226f.css).
+- Verified: lint 8.2/8.3, md5 live = repo; 176 URLs read; only intended head changes (6812 canonical, 7798 meta); /kaffarah/ title/meta/canonical same; 6812 = 200 with Give Kaffarah link; no overflow at 375/1366; 1 kit = ₹1,586, cart emptied; guard 1 (draft 7997). Desk: score 10/10, checklist QUICK-CHECK.
+- Backup: ~/backups-daan/e1226n and d:\claude\daan-backups\e1226n-2026-12-25 (sha256 same).
+- Open: Terms 22/23/29/40D NOT live, old | new in docs/drafts/E-1226-N-terms-old-new.md, waits for owner haan. "for weeks" claims in 9 articles listed, not changed. Wide gap on mobile in Terms 42.3 heading line and 1. Introduction (long words), reported.

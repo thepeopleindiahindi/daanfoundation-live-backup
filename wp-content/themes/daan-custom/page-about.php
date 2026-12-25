@@ -152,7 +152,7 @@ get_header();
 						$current = array(
 							array( '🍽️ Community Kitchen', '100–120 people every day', '/community-kitchen/' ),
 							array( 'Ramadan Iftar', 'Around 300 people a day in Ramadan', '/ramadan/' ),
-							array( '📦 Ration Kits', 'Monthly ration for families in need', '/ration-kit-distribution-india/' ),
+							array( '📦 Ration Kits', '18 kitchen essentials for families in need', '/ration-kit-distribution-india/' ),
 						);
 						foreach ( $current as $c ) : ?>
 							<a href="<?php echo esc_url( home_url( $c[2] ) ); ?>" style="display:block;background:#fff;border-radius:12px;padding:12px 16px;font-size:0.9375rem;font-weight:600;color:#334155;border:1px solid #E5E7EB;text-align:center;text-decoration:none;"><?php echo esc_html( $c[0] ); ?><span style="display:block;font-size:0.8125rem;font-weight:400;color:#64748B;margin-top:4px;"><?php echo esc_html( $c[1] ); ?></span></a>

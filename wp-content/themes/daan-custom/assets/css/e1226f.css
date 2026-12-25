@@ -13,3 +13,27 @@
   #content { --daan-p-align: justify; }
   #content :is(.bg-white.rounded-xl, .bg-white.rounded-2xl, .bg-orange-50.rounded-xl, .qa-card, .campaign-card, .faq-answer, .story-card, .kf-facts, .kf-card, table, .daan-terms-note, .daan-roza-note, .daan-related, footer, .text-center, [style*="text-align:center"]) { --daan-p-align: left; }
 }
+/* E-1226-O (D-093w, owner 2026-12-25): Terms text justified on mobile and desktop (exception to D-093o). CSS only.
+   693 = /terms-conditions/, 7978 = /kaffarah-terms/, 6790 = /kaffarah/ (Terms box). */
+.page-id-693 #content .legal-content,
+.page-id-7978 #content .page-content,
+.page-id-6790 #content details:has(ol.t) { --daan-p-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.page-id-693 #content .legal-content :is(h2, h3, table),
+.page-id-7978 #content .page-content :is(h1, h2, h3, table),
+.page-id-6790 #content details:has(ol.t) :is(summary, h2, h3, table) { --daan-p-align: left; -webkit-hyphens: manual; hyphens: manual; }
+/* /kaffarah-terms/: same width, side space and spacing as /terms-conditions/. */
+.page-id-7978 #content .page-content { max-width: 792px; margin: 0 auto; padding: 2.5rem 1rem 4rem; box-sizing: border-box; overflow-wrap: anywhere; }
+.page-id-7978 #content .page-title { font-size: 2.25rem; line-height: 1.2; font-weight: 800; color: #111827; margin: 0 0 1.5rem; letter-spacing: -0.01em; }
+.page-id-7978 #content .page-content p { margin: 0 0 1rem; }
+.page-id-7978 #content .page-content h2 { margin: 2.5rem 0 1rem; }
+.page-id-7978 #content .page-title + h2 { margin-top: 0; }
+.page-id-7978 #content .page-content h3 { margin: 2rem 0 0.75rem; }
+.page-id-7978 #content .page-content :is(ul, ol) { margin: 0 0 1rem; padding-left: 1.4rem; list-style: disc; }
+.page-id-7978 #content .page-content ol { list-style: decimal; }
+.page-id-7978 #content .page-content li { margin: 0 0 0.5rem; display: list-item; }
+.page-id-7978 #content .page-content ol.t { padding-left: 1.7rem; }
+.page-id-7978 #content .page-content ol.t > li { margin: 0 0 0.875rem; }
+.page-id-7978 #content .page-content ol.t > li::marker { color: #C2410C; font-weight: 700; }
+.page-id-7978 #content .kf-general-terms :is(.e-con, .e-con-inner) { padding: 0; max-width: 100%; }
+.page-id-7978 #content .kf-general-terms img { display: block; width: 100%; height: auto; aspect-ratio: 2560 / 1696; max-height: 320px; object-fit: cover; border-radius: 12px; margin: 0.5rem 0 1.5rem; }
+@media (min-width: 1024px) { .page-id-7978 #content .page-title { font-size: 3rem; } }

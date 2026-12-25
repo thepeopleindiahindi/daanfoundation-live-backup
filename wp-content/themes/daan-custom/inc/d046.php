@@ -230,7 +230,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 /* ---- Key pages (Phase 6): titles/meta without price, <= 60 chars; one main keyword per page ---- */
 function daan_d046_seo() {
 	return array(
-		'post:ration-kit-distribution-india' => array( 'Ration Kit Donation for Poor Families in India | Daan', 'Donate a monthly ration kit for a poor family in India: atta, rice, dal, oil and more, 18 essentials, given with care. Registered trust, UPI receipt.' ),
+		'post:ration-kit-distribution-india' => array( 'Ration Kit Donation for Poor Families in India | Daan', 'Donate a ration kit for a poor family in India: atta, rice, dal, oil and more, 18 essentials, given with care. Registered trust, UPI receipt.' ),
 		'product:ration-kit-donation'        => array( 'Donate a Ration Kit for a Poor Family | Daan Foundation', 'Give a dry ration kit to a poor family in India: 18 essential items such as atta, rice, dal and oil. Pay by UPI from India and get a receipt by email.' ),
 		'page:ramadan'                       => array( 'Iftar Donation India: Sponsor Ramadan 2027 Iftar Kits', 'Donate iftar in India this Ramadan: sponsor iftar kits (veg biryani, dates, fruit, egg) for fasting people in Amroha, around 300 served a day.' ),
 		'product:ramadan-iftar'              => array( 'Sponsor an Iftar Kit for a Fasting Person | Daan', 'Sponsor iftar for a fasting person in India: each iftar kit has veg biryani, dates, fruit and an egg, handed out in Amroha after Asr.' ),

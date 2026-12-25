@@ -63,6 +63,10 @@ add_filter( 'rank_math/sitemap/entry', function ( $url, $type, $post ) {
 	if ( 'post' === $type && isset( $post->post_name ) && 'home-2' === $post->post_name ) {
 		return false;
 	}
+	// D-093v: product 6812 has its canonical on /kaffarah/, so it stays open but is not listed here.
+	if ( 'post' === $type && isset( $post->ID ) && 6812 === (int) $post->ID ) {
+		return false;
+	}
 	return $url;
 }, 10, 3 );
 

@@ -243,7 +243,7 @@ function daan_upd_message( $order, $key ) {
 		case 'rk2':
 			return array( 'Your ration kit is scheduled for distribution – Donation #' . $no, array( $lead, 'Your ration kit has been scheduled for distribution to a family in need.' ) );
 		case 'rk3':
-			return array( 'Your ration kit has been delivered – Donation #' . $no, array( $lead, 'Thank you for your kindness. Your ration kit has reached a family in need. Your support means a full month of meals for them.' ) );
+			return array( 'Your ration kit has been delivered – Donation #' . $no, array( $lead, 'Thank you for your kindness. Your ration kit has reached a family in need. It holds 18 essentials for their kitchen.' ) );
 	}
 	if ( 'iftar' === daan_upd_kind( $order ) && ! daan_upd_in_ramadan( $order ) ) {
 		return array( 'Your iftar kits are reserved for Ramadan 2027 – Donation #' . $no, array( $lead, "Your iftar kits are reserved for Ramadan 2027. We will serve them to fasting people during Ramadan. Thank you for your kindness." ) );

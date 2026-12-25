@@ -554,3 +554,7 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Owner 2026-12-25: /appeals/ meta stays as it is. 6812 SEO title stays (thinking: avoids competing with /kaffarah/ for "pay kaffarah").
 - D-093v (owner, 2026-12-25): product 6812 canonical -> /kaffarah/, out of the sitemap; URL stays, no redirect.
 - D-093w (owner, 2026-12-25): Terms pages (general, kaffarah, /kaffarah/ Terms box) justified on mobile and desktop (exception to D-093o); /kaffarah-terms/ gets 16px mobile side padding.
+- D-097f LIVE (execution, 2026-12-25, E-1226-N): month claim removed from home, menu, /about/, kit delivery mail and 12 published articles + draft 7523; list docs/handover/E-1226-N-before-after.md. SEO titles kept.
+- D-093v LIVE (execution, 2026-12-25): 6812 canonical = /kaffarah/, out of product-sitemap.xml, URL open and indexable.
+- D-093w LIVE (execution, 2026-12-25, E-1226-O): CSS in e1226f.css (end of file).
+- D-101c NOT LIVE: old | new in docs/drafts/E-1226-N-terms-old-new.md, waits for the owner's haan.

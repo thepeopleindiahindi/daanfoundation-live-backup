@@ -40,8 +40,8 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     <div class="hero-iftar-shade" aria-hidden="true"></div>
     <div class="hero-iftar-text">
         <div class="hero-iftar-inner">
-            <h1 id="hero-iftar-title">One ration kit, one family's month.</h1>
-            <p class="hero-iftar-sub">18 essential items, given with care to a family in need · Since 2020</p>
+            <h1 id="hero-iftar-title">18 essentials for one family's kitchen.</h1>
+            <p class="hero-iftar-sub">One ration kit, given with care to a family in need · Since 2020</p>
             <div class="hero-iftar-btns">
                 <a class="hero-iftar-btn" href="<?php echo esc_url( home_url( '/product/ration-kit-donation/' ) ); ?>">Donate a Ration Kit (<?php echo esc_html( $daan_kit_price_txt ); ?>)</a>
                 <a class="hero-iftar-btn-ghost" href="<?php echo esc_url( home_url( '/community-kitchen/' ) ); ?>">Community Kitchen</a>

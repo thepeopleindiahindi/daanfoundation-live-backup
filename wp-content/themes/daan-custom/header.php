@@ -58,7 +58,7 @@
                             'href' => home_url( '/donate/' ),
                             'featured' => array(
                                 'title' => 'Donate a Ration Kit',
-                                'desc'  => 'One kit, one family\'s month · ' . daan_menu_price( 'daan_kit_price', 1586 ),
+                                'desc'  => '18 essentials for one family\'s kitchen · ' . daan_menu_price( 'daan_kit_price', 1586 ),
                                 'href'  => home_url( '/product/ration-kit-donation/' ),
                                 'style' => 'background: linear-gradient(135deg, #F97316, #EA580C);',
                             ),
