@@ -1,33 +1,29 @@
-E-1225-A (D-093): a new, separate "Kaffarah (Qasam)" donation, 20 meals × ₹120
+E-1225-A (D-093): Kaffarah (Qasam) segment on the EXISTING pages. Final prompt, 2026-12-25
 
-Read first: CLAUDE.md, docs/fiqh/decisions.md (D-093 in full, plus D-001, D-039a, D-046, D-048, D-073, D-082, D-083), psychology-desk/RULES.md.
-NOTE: SSH is down (Hostinger ticket #32583099). If it is still down, do the read-only work and STEP 1 now, and do the live work once SSH is back (or through WP Admin / File Manager only if that is safe). Do not use a workaround that skips the backup.
+Read first: CLAUDE.md; docs/fiqh/decisions.md D-093 (all of it), plus D-001, D-039a, D-046, D-048, D-058, D-073, D-082, D-083; psychology-desk/RULES.md; draft docs/drafts/d093-kaffarah/index.html (page + 12 clauses; artifact https://claude.ai/artifact/Ww6jBJdeC16v2nGh4rongL).
+Run this only when SSH works (Hostinger ticket #32583099). Backup first: server ~/backups-daan/e1225a + PC d:\claude\daan-backups\e1225a-<date>.
 
-STEP 1: PLAN ONLY, SEND TO THE OWNER, WAIT FOR "HAAN"
-Give, in one short report:
-- the new URL (proposal: /product/kaffarah-qasam/), title, H1, meta and the full page text (Hindi-Roman + English, like the other product pages);
-- how the price works: 1 kaffara = 20 diets × ₹120 = ₹2,400. Quantity = number of kaffaras (2 → ₹4,800). The server checks the amount;
-- the mail text (order received, and "your kaffara was given on Sunday <date>");
-- the Desk score (full review: new donation page).
-Nothing goes live before the owner says "haan".
+STEP 1: PLAN, SENT TO THE OWNER. Nothing goes live before "haan".
+Send in one report: the final body text of /kaffarah/, the product 6812 text, the /kaffarah-terms/ page, the mails, the footer link, and the Desk full review (score /10, record in psychology-desk/reviews/).
 
 STEP 2: BUILD (after "haan")
-1. New WooCommerce product, separate from everything else. Do NOT touch product 6812 /product/fidyah-kaffarah/, 5922, /kaffarah/, /fidya/, posts 6946/6978/6768 or the Community Kitchen (D-082, D-073, URL rule).
-2. The page must say, in simple words:
-   - "After more enquiry, more study and full research, Daan Foundation has decided:" (no madrasa or Mufti name anywhere);
-   - kaffara of a broken oath = food for 10 needy people, 2 full meals each, of the kind we normally eat at home → good-quality chicken biryani;
-   - this has nothing to do with our Community Kitchen (the kitchen gives one meal a day; kaffara needs 2 meals);
-   - every Sunday at lunch we cook and deliver the food to the homes of poor and needy people; each person gets both meals (2 diets) together; one kaffara = 10 people, never 20 people with 1 meal each;
-   - when your kaffara is given: orders up to Friday night → the coming Sunday; Saturday orders → the Sunday after (at most 8 days);
-   - links ONLY to Darul Uloom Deoband: https://darulifta-deoband.com/home/en/oaths-vows/28891 and https://darulifta-deoband.com/home/en/oaths-vows/45668 (no other outside link);
-   - no general line about any community's food habits; no Qur'an/hadith words changed (only the meaning of 5:89 if used, from a Bhartiya source, D-027 style); no 80G; India only (D-046 checkout rules stay).
-3. Order tools: a new cause "Kaffarah (Qasam)" in daan-order-tools, separate from the kitchen. Every order shows "Sunday due: <date>", worked out from the cut-off above (IST). In the sheet / Telegram alert the cause name is shown. A plain admin list "Kaffarah due this Sunday: N kaffaras = N×20 diets = N×10 people" so the team knows how much to cook.
-4. Mails: on order: amount, the Sunday date, "2 meals to each of 10 people". After the team marks it done: "Your kaffara was given on Sunday <date>". Use the existing neutral mail layout; no shop words.
-5. One setting switches the product off (hold), like daan_ot_fk_paused.
+A. URLs: NO new kaffarah URL except /kaffarah-terms/. Delete nothing, redirect nothing, change no slug.
+B. /kaffarah/ (top kaffarah page in GSC: 183 clicks): replace ONLY the page body with the D-093 content. Keep the Rank Math title, meta description, canonical, schema type and URL exactly as they are. Content:
+   - "After more enquiry, more study and full research, Daan Foundation has decided:" (no madrasa or Mufti name);
+   - 10 needy people × 2 full meals each = 20 meals; home-style food → good-quality chicken biryani; each person gets both meals (together is fine); never 20 people × 1 meal;
+   - not related to the Community Kitchen (the kitchen gives one meal a day; kaffarah needs two);
+   - ₹120 per meal × 20 = ₹2,400 per kaffarah; quantity = number of kaffarahs;
+   - set day Sunday; orders up to Friday 11:59 pm IST → the coming Sunday; Saturday orders → the Sunday after;
+   - links only to Darul Uloom Deoband 28891 and 45668; NO mention of Fidya anywhere; no other causes, cards, "other ways to give" or cross-sell on this page;
+   - a Donate box on the page (to product 6812) and a link to /kaffarah-terms/.
+C. Product 6812 /product/fidyah-kaffarah/: keep the URL and the Rank Math title/meta. The visible name becomes "Kaffarah (Qasam)"; price ₹120 × 20 = ₹2,400 per unit (server-side check; tampered amount rejected); the same body as /kaffarah/ in short; no Fidya; no other causes. Lift the D-073 hold (daan_ot_fk_paused, and the D-048 purchase lock for 6812 only) at go-live. Keep one setting that closes it again.
+D. New page /kaffarah-terms/: Part A = the 12 clauses from the draft (₹120/₹2,400); Part B = the General Terms, rendered live from page 693 (no copy-paste). noindex, not in the sitemap, not in the menu. Linked only from /kaffarah/, product 6812, the Kaffarah checkout terms line and the Kaffarah mails. The General Terms page 693 gets NOTHING about Kaffarah.
+E. Hidden segment: Kaffarah must NOT appear on home, the main or Donate menu, /donate/ or its cause list, the donation widgets, "other ways to give", other causes' mails or thank-you pages. The cart holds the Kaffarah product alone (it cannot be mixed with other causes). Exactly one quiet footer link "Kaffarah" under a small "Services" label (decided by Claude, owner delegated).
+F. Order tools: the cause name "Kaffarah (Qasam)" in the sheet and the Telegram alert; every order shows "Sunday due: <date>" from the cut-off (IST); an admin list "This Sunday: N kaffarahs = N×20 meals = N×10 people".
+G. Mails (neutral layout, no shop words): on order: amount, Sunday date, "2 full meals to each of 10 people", link to /kaffarah-terms/. After the team marks it done: "Your kaffarah meals were given on <date>." No names or photos of recipients.
+H. Do not touch: article 6946 /kaffara-for-broken-oath-qasam/, 6978, 6768, /fidya/, product 5922, the Community Kitchen, or any title/meta (D-082). If old text there now looks wrong, report it in one line; do not change it.
 
 STEP 3: CHECK, LOG
-- Backup first (server ~/backups-daan/e1225a + PC d:\claude\daan-backups\e1225a-2026-12-25).
-- Test with mail-block: Friday-night order → coming Sunday; Saturday order → the Sunday after; quantity 2 = ₹4,800; tampered amount rejected; 375/768/1366 overflow 0, JS error 0, guard 0; lint clean; md5 live = repo; cache purged.
-- Do not place a real order. Delete test orders, and say if a TEST row reached the sheet.
-- decisions.md (under D-093 "Live"), log.md, commit + push backup main.
-Report: what was done, live link, checks, Desk: score X/10, checklist Y.
+Mail-block tests: a Friday-night order → the coming Sunday; a Saturday order → the Sunday after; quantity 2 = ₹4,800; tampered amount rejected; cart mixing blocked. Kaffarah absent from home/menu/donate/widgets (count 0). /kaffarah/ title/meta/canonical are byte-identical to before. /kaffarah-terms/ is noindex. 375/768/1366: overflow 0, JS error 0, guard 0. Lint clean, md5 live = repo, cache purged, no real order, test orders deleted (say whether a TEST row reached the sheet).
+decisions.md (under D-093 "Live"), log.md, commit + push backup main.
+Report: what was done, live links, checks, "Desk: score X/10, checklist Y".

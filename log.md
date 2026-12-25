@@ -1611,3 +1611,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - D-093 URL: no new URL (owner). /kaffarah/ (GSC 183 clicks, top) gets the new content; product 6812 is used for payment; new page only /kaffarah-terms/. Article 6946 stays as it is.
 - D-093: titles/meta unchanged (no indexing effect); 6812 shown as 'Kaffarah (Qasam)'; no Fidya on any Kaffarah page/mail (owner).
 - D-093 Terms: Kaffarah Terms only with the Kaffarah page; /kaffarah-terms/ = 12 clauses + General Terms (live copy, noindex); General Terms page 693 gets nothing about Kaffarah (owner).
+- D-093: final prompt E-1225-A written (existing /kaffarah/ + 6812, new only /kaffarah-terms/ noindex, footer Services link, no new SEO URL). Waiting for SSH.
