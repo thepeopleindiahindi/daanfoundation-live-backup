@@ -61,7 +61,7 @@ add_action( 'init', function () {
 			$_COOKIE[ DAAN_KF_PV_COOKIE ] = $v;
 		}
 	}
-	if ( ! daan_kf_live() && daan_kf_preview() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+	if ( daan_kf_preview() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) { // preview pages (also D-093f look preview) are never cached
 		do_action( 'litespeed_control_set_nocache', 'kaffarah preview' );
 		if ( ! headers_sent() ) {
 			nocache_headers();

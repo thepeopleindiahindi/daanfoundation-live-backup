@@ -72,9 +72,76 @@ function daan_kf_view() {
 	return $v;
 }
 
+/** D-093f (owner, 2026-12-25): Kaffarah pages in the normal site look. Option daan_kf_look = 'v2', or the preview cookie. */
+function daan_kf_look_v2() {
+	return 'v2' === get_option( 'daan_kf_look', '' ) || ( function_exists( 'daan_kf_preview' ) && daan_kf_preview() );
+}
+
 add_filter( 'template_include', function ( $template ) {
-	return daan_kf_view() ? get_template_directory() . '/tpl-kaffarah.php' : $template;
+	$v = daan_kf_view();
+	if ( ! $v ) {
+		return $template;
+	}
+	if ( daan_kf_look_v2() && in_array( $v, array( 'terms', 'shop' ), true ) ) {
+		return $template; // the site's normal page / cart / checkout templates
+	}
+	return get_template_directory() . '/tpl-kaffarah.php';
 }, 99 );
+
+/**
+ * The /kaffarah/ body split into blocks for the normal look; every word comes from inc/d093/kaffarah-body.html.
+ * @return array{h1:string, lead:string, intro:string, box:string, sections:string[]}
+ */
+function daan_kf_v2_parts() {
+	$html = (string) file_get_contents( __DIR__ . '/d093/kaffarah-body.html' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$out  = array( 'h1' => '', 'lead' => '', 'intro' => '', 'box' => '', 'sections' => array() );
+	if ( preg_match( '#<h1>(.*?)</h1>#s', $html, $m ) ) {
+		$out['h1'] = trim( $m[1] );
+	}
+	if ( preg_match( '#<p class="lead">(.*?)</p>#s', $html, $m ) ) {
+		$out['lead'] = trim( $m[1] );
+	}
+	if ( preg_match( '#<p class="lead">.*?</p>\s*(.*?)</div>\s*<div class="box">#s', $html, $m ) ) {
+		$out['intro'] = trim( $m[1] );
+	}
+	if ( preg_match( '#<div class="box">(.*?)</div>\s*</section>#s', $html, $m ) ) {
+		$out['box'] = do_shortcode( trim( $m[1] ) );
+	}
+	$rest = substr( $html, (int) strpos( $html, '</section>' ) + 10 );
+	$old = array();
+	foreach ( preg_split( '#(?=<h2)#', $rest ) as $chunk ) {
+		if ( '' !== trim( $chunk ) ) {
+			$old[] = trim( $chunk );
+		}
+	}
+	// D-093g: new sections (promise + 5 before "When…", FAQ after "Guidance…", Terms box at the end).
+	$more = array();
+	foreach ( preg_split( '#(?=<h2)#', (string) file_get_contents( __DIR__ . '/d093/kaffarah-more.html' ) ) as $chunk ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( '' !== trim( $chunk ) ) {
+			$more[] = trim( $chunk );
+		}
+	}
+	$faq = array_pop( $more );
+	foreach ( $old as $chunk ) {
+		if ( false !== strpos( $chunk, '<h2>When your kaffarah is given' ) ) {
+			$out['sections'] = array_merge( $out['sections'], $more );
+		}
+		$out['sections'][] = $chunk;
+		if ( false !== strpos( $chunk, '<h2>Guidance we follow' ) ) {
+			$out['sections'][] = $faq;
+		}
+	}
+	$out['sections'][] = trim( (string) file_get_contents( __DIR__ . '/d093/kaffarah-terms-box.html' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$posts = daan_kf_articles();
+	if ( $posts ) {
+		$list = '<h2 id="articles">Articles about kaffarah</h2><ul class="kf-articles">';
+		foreach ( $posts as $p ) {
+			$list .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a></li>';
+		}
+		$out['sections'][] = $list . '</ul>';
+	}
+	return $out;
+}
 
 add_filter( 'body_class', function ( $c ) {
 	if ( daan_kf_view() ) {
@@ -102,15 +169,23 @@ function daan_kf_page_body() {
 	return do_shortcode( $html );
 }
 
-/** Short body on product 6812 (same facts as /kaffarah/, no other causes). */
+/** Parts of the short body on product 6812 (same facts as /kaffarah/, no other causes). */
+function daan_kf_product_parts() {
+	return array(
+		'lead'  => 'Two full meals for each of 10 people in need, cooked fresh and delivered to their homes.',
+		'list'  => '<ul><li>One kaffarah = <b>10 needy people, 2 full meals each</b>: 20 meals of good-quality chicken biryani.</li>'
+			. '<li>Each person gets both meals. We never give 1 meal each to 20 people.</li>'
+			. '<li>Our set day is Sunday. Orders received up to Friday night go to the coming Sunday. Saturday orders go to the Sunday after. The payment must also be confirmed by Saturday night; otherwise the kaffarah goes to the Sunday after.</li></ul>',
+		'box'   => '<div class="small">1 kaffarah = 20 meals × ₹120</div><div class="price">₹2,400</div>' . do_shortcode( '[daan_kaffarah_donate_box]' )
+			. '<p class="small">Indian UPI only. You get a mail with the Sunday date, and another when your kaffarah has been given.</p>',
+		'links' => '<p><a href="' . esc_url( home_url( '/kaffarah/' ) ) . '">How it works</a> · <a href="' . esc_url( home_url( '/' . DAAN_KF_TERMS_SLUG . '/' ) ) . '">Kaffarah Terms</a></p>',
+	);
+}
+
+/** Short body on product 6812 (kaffarah header look). */
 function daan_kf_product_body() {
-	return '<p class="lead">Two full meals for each of 10 people in need, cooked fresh and delivered to their homes.</p>'
-		. '<ul><li>One kaffarah = <b>10 needy people, 2 full meals each</b>: 20 meals of good-quality chicken biryani.</li>'
-		. '<li>Each person gets both meals. We never give 1 meal each to 20 people.</li>'
-		. '<li>Our set day is Sunday. Orders received up to Friday night go to the coming Sunday. Saturday orders go to the Sunday after. The payment must also be confirmed by Saturday night; otherwise the kaffarah goes to the Sunday after.</li></ul>'
-		. '<div class="box"><div class="small">1 kaffarah = 20 meals × ₹120</div><div class="price">₹2,400</div>' . do_shortcode( '[daan_kaffarah_donate_box]' )
-		. '<p class="small">Indian UPI only. You get a mail with the Sunday date, and another when your kaffarah has been given.</p></div>'
-		. '<p><a href="' . esc_url( home_url( '/kaffarah/' ) ) . '">How it works</a> · <a href="' . esc_url( home_url( '/' . DAAN_KF_TERMS_SLUG . '/' ) ) . '">Kaffarah Terms</a></p>';
+	$p = daan_kf_product_parts();
+	return '<p class="lead">' . $p['lead'] . '</p>' . $p['list'] . '<div class="box">' . $p['box'] . '</div>' . $p['links'];
 }
 
 /** [daan_kaffarah_donate_box]: number of kaffarahs + button straight to the cart. */
@@ -254,7 +329,7 @@ add_action( 'template_redirect', function () {
 
 // The header's search icon opens a small search field; on mobile the field sits at the top of the menu.
 add_action( 'wp_footer', function () {
-	if ( ! daan_kf_theme_on() || daan_kf_view() ) {
+	if ( ! daan_kf_theme_on() || ( daan_kf_view() && ! daan_kf_look_v2() ) ) {
 		return;
 	}
 	$action = esc_url( home_url( '/' ) );
