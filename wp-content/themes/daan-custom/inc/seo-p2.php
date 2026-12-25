@@ -132,7 +132,7 @@ function daan_p2_data( $k ) {
 			'name'  => 'Blanket Donation for the Poor',
 			'lead'  => 'Blanket donation for poor people can make a cold night gentler. ' . $blanket . ' gives one warm blanket to a person in need, and ' . $lihaf . ' gives a thick cotton lihaf for the harshest cold. Our team hands them over with care and respect. You can give by Indian UPI, and we will email you a receipt.',
 			'box_t' => 'What your ' . $blanket . ' or ' . $lihaf . ' does',
-			'box'   => array( $blanket . ': one warm blanket for one person in need this winter.', $lihaf . ': one thick cotton lihaf, filled with cotton, about 3 kg including cover, made locally in Amroha. Weight may be up to 2% more or less (±2%).', 'Each family receives at most 2 lihaf.' ),
+			'box'   => array( $blanket . ': one warm blanket for one person in need this winter.', $lihaf . ': one thick cotton lihaf, filled with cotton, about 3 kg including cover, made locally in Amroha. Weight may be up to 5% more or less (±5%).', 'Each family receives at most 2 lihaf.' ),
 			'steps' => array(
 				array( 'You donate', 'Choose a blanket or a lihaf and the number, and pay by Indian UPI.' ),
 				$receipt,
@@ -175,7 +175,7 @@ function daan_p2_data( $k ) {
 			'name'  => 'Lihaf Daan (Winter Quilt)',
 			'lead'  => 'Lihaf daan is a warm gift for a family facing cold winter nights. Your gift of ' . $lihaf . ' provides one thick cotton lihaf (quilt), about 3 kg including cover, made locally in Amroha. Each family receives at most 2 lihaf. It is open from ' . $season . '. You can give by Indian UPI, and we will email you a receipt.',
 			'box_t' => 'What your ' . $lihaf . ' does',
-			'box'   => array( 'One thick cotton lihaf, filled with cotton, about 3 kg including cover. Weight may be up to 2% more or less (±2%).', 'Made locally in Amroha, warmer than a blanket.', 'Given to a family in need (at most 2 lihaf per family).' ),
+			'box'   => array( 'One thick cotton lihaf, filled with cotton, about 3 kg including cover. Weight may be up to 5% more or less (±5%).', 'Made locally in Amroha, warmer than a blanket.', 'Given to a family in need (at most 2 lihaf per family).' ),
 			'steps' => array(
 				array( 'You donate', 'Choose the number of lihaf (' . $lihaf . ' each) and pay by Indian UPI.' ),
 				$receipt,
@@ -183,7 +183,7 @@ function daan_p2_data( $k ) {
 				array( 'Given, with updates', 'It is given to a family in need. ' . $winter_upd ),
 			),
 			'faq'   => array(
-				array( 'What is lihaf daan?', 'Giving a lihaf, a thick cotton quilt, to a family in need for winter. Ours are filled with mixed cotton, about 3 kg including cover, stitched so the filling stays in place, and made locally in Amroha. Weight may be up to 2% more or less (±2%).' ),
+				array( 'What is lihaf daan?', 'Giving a lihaf, a thick cotton quilt, to a family in need for winter. Ours are filled with mixed cotton, about 3 kg including cover, stitched so the filling stays in place, and made locally in Amroha. Weight may be up to 5% more or less (±5%).' ),
 				array( 'How much is one lihaf?', 'One lihaf is ' . $lihaf . '. You can donate 1 to 50 lihaf at a time.' ),
 				array( 'How many lihaf does one family get?', 'Each family receives at most 2 lihaf.' ),
 				array( 'Is a lihaf warmer than a blanket?', 'Yes. A lihaf filled with cotton is warmer, so we give it for the harshest cold.' ),

@@ -1825,3 +1825,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 25 Dec: ±2% live verified per report (69f684b, 7681b9e). Owner chose lihaf ±5% (D-097d); fix prompt in PENDING-PROMPTS.
 - Thinking 25 Dec: D-097e garam masala line simplify; prompt in PENDING-PROMPTS.
 - Thinking 25 Dec: owner sent all pending prompts together to execution (E-1226-K haan w/ conditions, D-097d lihaf ±5%, D-097e garam masala). Waiting for report; then one combined final prompt for leftovers.
+
+## 2026-12-25 (window: execution) — D-097d lihaf ±5% + D-097e garam masala: LIVE
+- Done: lihaf weight note is now "up to 5% more or less (±5%)" in 20 posts/pages/products + seo-p2.php (3 places) and page-content.php (1); Terms 40E paragraph kept. Kit setting daan_kit_items + plugin default: "Garam Masala — 100 g"; "Garam Masala Mix" -> "Garam Masala" in 11 articles. List: docs/handover/LIHAF-5-PERCENT-before-after.md. Desk RULES 3 + 5 checklists updated.
+- Backup: ~/backups-daan/d097d/ and d:\claude\daan-backups\d097d-2026-12-25\ (posts + theme, sha256 same; the old kit setting is on the server copy only).
+- Verified: lint 8.2/8.3, md5 live = repo (3 files), 176 URLs after purge: 21 pages with ±5%, no lihaf weight left with ±2%, "jeera / 60 g" 0, kit still 18 items / about 20 kg, JSON-LD valid; guard 1 (draft 7997). Desk: quick-check 10/10.
+- Next: E-1226-K go-live (owner haan with conditions).

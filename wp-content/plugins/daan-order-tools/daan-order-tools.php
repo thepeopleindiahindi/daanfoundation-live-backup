@@ -1080,7 +1080,7 @@ function daan_kit_items_text() {
 			'Urad Dal (Black Gram) — 200 g',
 			'Chana Dal (Split Chickpea) — 200 g',
 			'Aaloo (Potato) — 3.5 kg',
-			'Garam Masala Mix — 100 g (60 g Jeera/Cumin + 40 g other spices)',
+			'Garam Masala — 100 g',
 		)
 	);
 }

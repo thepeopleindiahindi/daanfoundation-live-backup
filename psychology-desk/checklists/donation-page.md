@@ -15,7 +15,7 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 10. [ ] Payment step par dhyaan bhatkane wali cheez (blog, popup) nahi?
 11. [ ] Shukriya sandesh izzat wala, turant doosri maang nahi?
 12. [ ] 375 aur 1366 par jaancha, JS error 0?
-13. [ ] Hamari cheez ka wazan likha hai to paas me ek baar "Weight may be up to 2% more or less (±2%)." (D-097c, RULES 3)?
+13. [ ] Hamari cheez ka wazan likha hai to paas me ek baar "Weight may be up to 2% more or less (±2%)." (lihaf par ±5%, D-097d) (D-097c, RULES 3)?
 
 ## Aam galtiyan
 - Monthly ko auto-pay jaisa dikhana.
