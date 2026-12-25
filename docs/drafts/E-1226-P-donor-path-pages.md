@@ -19,5 +19,5 @@ NOT in scope: other SEO articles; the 9 closed-cause pages (/zakat/, /zakat-calc
 - v2 drafts for every page below 8/10 Convincing (and every home section), in ONE preview (artifact or preview switch), old | new side by side, grouped: Home, Header/Footer/Menu, Trust pages (/our-work/...), Cause pages, Help pages, Legal, Menu articles (first screen only).
 - STOP after the preview. Send the owner the score table, the preview link, the list of unproven facts and of title/meta suggestions. Nothing live without the owner's "haan" in the execution window.
 
-## Extra (D-102): dates
-When these pages go live (after the owner's haan), set any visible "Last updated" date older than 1 month on them to the go-live date (and dateModified). Also give the owner a list of every page on the site that shows a "Last updated"/"Updated" date and how old it is.
+
+(D-102 dates: handled by the monthly run docs/drafts/MONTHLY-DATE-UPDATE.md; on go-live of this task, also run it once.)
