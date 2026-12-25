@@ -1617,3 +1617,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - D-093: 100 kaffarah titles ranked (score: intent, demand, gap, link, fiqh safety) + articles 1–10 written (drafts), /kaffarah/ body, Terms part A, manifest + one-command importer (dry/apply, drafts) in docs/drafts/d093-kaffarah/. Next: 11–20.
 - D-094 PERMANENT (owner): article length = what ranking needs (blogs ≥900 words, no filler). Kaffarah articles 1–10 expanded to 900–1,040 words. Memory + SEO segment updated.
 - D-093: 'our answer is researched and referenced, still ask a scholar you trust; we do what we write' added to Kaffarah Terms + all 10 articles.
+- D-093 own-section model approved: kaffarah hidden on the main site, found via Google and site search, own header/footer, a way out to the main site allowed, no URL changes; footer Services link dropped; one line in 6946 → /kaffarah/ (owner OK). Prompt steps L and M added.
