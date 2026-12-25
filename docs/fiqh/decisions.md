@@ -447,3 +447,7 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093c (owner, 2026-12-25): Saturday kaffarah count to the owner
 - Every Saturday the ~9 AM Telegram message carries tomorrow's batch: paid orders, number of kaffarah, people (×10), diets (×20), and unpaid count. A final count line goes at ~10 PM on Saturday only if the count changed. Counts only, no personal data.
+
+### D-093d (owner, 2026-12-25): "whose kaffarah" line on /kaffarah/
+- No "on behalf of" field at checkout: the donor's own responsibility, and we do not ask.
+- The new /kaffarah/ body gets a short section, "Whose kaffarah is it?": kaffarah is due on the one who broke the oath; another person can give it only with that person's request or permission; without telling them, it is not counted as theirs. (Hanafi; Deoband 28891/45668 basis.)
