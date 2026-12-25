@@ -40,6 +40,7 @@ The live /kaffarah/ page does not look like part of Daan Foundation. Its theme, 
 Backup first. This is a design change to a live page: show the owner a preview link (preview cookie) before switching, then take the owner's "haan" and go live. Desk: design checklist. Log + push.
 
 ## Addition D-093g (owner, 25 Dec): more content + Terms on the same page
+- First section (top, right after the donate box intro): "Our promise to you, in short" (10 key points from the Terms).
 - Insert the new sections from `docs/drafts/d093-kaffarah/kaffarah-page-more-sections.html` into /kaffarah/:
   - Before "When your kaffarah is given": "What is the kaffarah of an oath?", "Why 20 meals", "Why chicken biryani / ₹120", "Why it is kept apart from our Community Kitchen" and "Who receives the meals".
   - After "Guidance we follow": "Common questions".
