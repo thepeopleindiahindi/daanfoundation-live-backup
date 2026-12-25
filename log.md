@@ -1774,3 +1774,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Held: #18 7996 (805 words), #19 7997 (891 words) still under D-094; not published.
 - Thinking 25 Dec: owner OK E-1226-H live with 'every day outside Ramadan'; sent to execution. 7996/7997 -> article window to expand to 900+ (PENDING-PROMPTS).
 - E-1226-H LIVE (owner haan in chat): option daan_kf_why2400=yes, purge. Plain URL: /kaffarah/ section 1, "every day outside Ramadan" 1, FAQ in schema 1; 6790 title/meta byte-same before/after; kitchen line on /community-kitchen/ and /product/community-kitchen/ (0 on home, /donate/). 375 left + flat, 1366 justified (notes left), no overflow. Guard 1 (7997). Checkout: 1 kaffarah -> ₹2,400.00, cart emptied. 7996/7997 stay drafts (article window, 900+).
+- Thinking 25 Dec: E-1226-H live verified (9aa86e8). All execution prompts done; remaining = owner items + article window 7996/7997.
