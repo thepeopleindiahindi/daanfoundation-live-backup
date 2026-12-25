@@ -260,6 +260,7 @@ require_once get_template_directory() . '/inc/content-type.php'; // D-067: conte
 require_once get_template_directory() . '/inc/e1226.php'; // E-1226-A: draft-link filter + kaffarah hub
 require_once get_template_directory() . '/inc/e1226g.php'; // E-1226-G: roza-kaffarah note on the Iftar product
 require_once get_template_directory() . '/inc/e1226h.php'; // E-1226-H: why ₹2,400 + kitchen line (switch daan_kf_why2400)
+require_once get_template_directory() . '/inc/e1226i.php'; // E-1226-I (D-093t): kaffarah on our own /donate/ form (switch daan_kf_ownform)
 require_once get_template_directory() . '/inc/d093.php'; // D-093 Kaffarah (Qasam) segment; switch = option daan_kf_live (daan-order-tools/kaffarah.php)
 require_once get_template_directory() . '/inc/p9.php'; // SEO Phase 9 (D-065): answer boxes, last updated // Newsletter: unsubscribe link + admin list (owner 2026-12-16) // SEO Phase 8 (D-063): technical strength
 

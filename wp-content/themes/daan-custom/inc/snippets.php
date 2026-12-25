@@ -353,7 +353,9 @@ function daan_place_order() {
     if ( $amount > DAAN_MAX_DONATION ) {
         wp_send_json_error( array( 'message' => daan_max_donation_message() ) );
     }
-    if ( ! in_array( $cause, daan_donation_causes(), true ) ) {
+    // D-093t: a kaffarah order through this form; its price, limit and rules come from daan-order-tools/kaffarah.php.
+    $is_kf = function_exists( 'daan_kf_own_form_on' ) && DAAN_KF_NAME === $cause && daan_kf_own_form_on();
+    if ( ! $is_kf && ! in_array( $cause, daan_donation_causes(), true ) ) {
         wp_send_json_error( array( 'message' => 'Please choose a cause from the list.' ) );
     }
     if ( 'Fidyah & Kaffarah' === $cause && daan_fk_hold_on() ) {
@@ -361,6 +363,10 @@ function daan_place_order() {
     }
     // Fixed-price causes (meals, kits): amount must be count × price from the settings, checked here on the server.
     $fixed = function_exists( 'daan_fixed_causes' ) ? ( daan_fixed_causes()[ $cause ] ?? null ) : null;
+    if ( $is_kf ) {
+        $fixed     = daan_kfd_fixed();
+        $frequency = 'one-time';
+    }
     if ( ! $fixed && in_array( $cause, array( 'Ramadan Iftar', 'Ration Kit', 'Ration Kit (Interest Money)', 'Fitrana Ration Kit', 'Lihaf Daan (Winter)', 'Blanket Daan (Winter)' ), true ) ) {
         wp_send_json_error( array( 'message' => 'Please choose a cause from the list.' ) );
     }
@@ -383,7 +389,7 @@ function daan_place_order() {
         }
     }
     $kit_type    = $fixed ? $fixed['kit'] : '';
-    $kit_product = $kit_type ? wc_get_product( (int) get_option( 'daan_kit_' . $kit_type . '_product', 0 ) ) : null;
+    $kit_product = $kit_type ? wc_get_product( $is_kf ? DAAN_KF_PRODUCT : (int) get_option( 'daan_kit_' . $kit_type . '_product', 0 ) ) : null;
     if ( $kit_type && ! $kit_product ) { // Kit product missing: refuse instead of taking a free amount.
         wp_send_json_error( array( 'message' => 'This kit is not available right now. Please try again later.' ) );
     }
@@ -495,6 +501,9 @@ function daan_place_order() {
     }
     if ( $pan ) {
         $order->update_meta_data( DAAN_OT_PAN_META, $pan );
+    }
+    if ( $is_kf ) { // D-093t: before the status is set, so the first mails already carry the Sunday and the note.
+        daan_kfd_prepare_order( $order, wp_unslash( $_POST['donor_note'] ?? '' ) );
     }
 
     $order->calculate_totals();

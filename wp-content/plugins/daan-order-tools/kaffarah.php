@@ -251,6 +251,87 @@ add_action( 'woocommerce_checkout_create_order', function ( $order ) {
 	}
 }, 6 );
 
+/* ---- D-093t (owner, 2026-12-25): kaffarah through our own /donate/ form, not the WooCommerce cart/checkout ---- */
+
+/** Switch: option daan_kf_ownform = yes (or the kaffarah preview). Off = the cart and checkout as before. */
+function daan_kf_own_form_on() {
+	return daan_kf_on() && ( 'yes' === get_option( 'daan_kf_ownform', '' ) || daan_kf_preview() );
+}
+
+function daan_kf_clamp_qty( $n ) {
+	return max( 1, min( daan_kit_max_qty( 'kaffarah' ), (int) $n ) );
+}
+
+function daan_kf_donate_url( $qty = 1 ) {
+	return add_query_arg( array( 'cause' => 'kaffarah', 'qty' => daan_kf_clamp_qty( $qty ) ), home_url( '/donate/' ) );
+}
+
+/** True for ?cause=kaffarah (and the full cause name); nothing about fidya. */
+function daan_kf_is_link( $raw ) {
+	$key = strtolower( trim( preg_replace( '/[\s+_\-()]+/', ' ', (string) $raw ) ) );
+	return in_array( $key, array( 'kaffarah', 'kaffara', 'kaffarah qasam' ), true );
+}
+
+/** The donor's optional note: plain text, no HTML, no links, 300 characters at most. */
+function daan_kf_clean_note( $raw ) {
+	$t = is_string( $raw ) ? mb_substr( wp_check_invalid_utf8( $raw, true ), 0, 5000, 'UTF-8' ) : '';
+	$t = sanitize_textarea_field( html_entity_decode( $t, ENT_QUOTES, 'UTF-8' ) );
+	$t = preg_replace( '~(?:\b[a-z][a-z0-9+.\-]*://|\bwww\.)\S*~iu', '', $t );
+	$t = preg_replace( '~(?<![@\w.\-])(?:[a-z0-9\-]+\.)+(?:com|in|org|net|info|co|io|ly|me|xyz|site|online|shop|top|link)\b(?:[/?\#]\S*)?~iu', '', $t );
+	$t = preg_replace( array( '/[ \t]+/u', '/\n{3,}/' ), array( ' ', "\n\n" ), str_replace( "\r", '', (string) $t ) );
+	return trim( mb_substr( trim( (string) $t ), 0, 300, 'UTF-8' ) );
+}
+
+/** Number of kaffarahs in the cart; $remove = take them out. */
+function daan_kf_cart_qty( $remove = false ) {
+	$n = 0;
+	if ( function_exists( 'WC' ) && WC()->cart ) {
+		foreach ( WC()->cart->get_cart() as $key => $item ) {
+			if ( daan_kf_is_product_id( $item['product_id'] ) ) {
+				$n += (int) $item['quantity'];
+				if ( $remove ) {
+					WC()->cart->remove_cart_item( $key );
+				}
+			}
+		}
+	}
+	return $n;
+}
+
+function daan_kf_go_own_form( $qty ) {
+	nocache_headers();
+	wp_safe_redirect( daan_kf_donate_url( $qty ), 302 );
+	exit;
+}
+
+// Safety net 1: add-to-cart of 6812 by link or an old open page (before WooCommerce's own handler at 20).
+add_action( 'wp_loaded', function () {
+	// phpcs:disable WordPress.Security.NonceVerification
+	if ( isset( $_REQUEST['add-to-cart'] ) && is_scalar( $_REQUEST['add-to-cart'] ) && daan_kf_is_product_id( $_REQUEST['add-to-cart'] ) && daan_kf_own_form_on() ) {
+		$q = $_REQUEST['quantity'] ?? 1;
+		daan_kf_go_own_form( is_scalar( $q ) ? $q : 1 );
+	}
+	// phpcs:enable
+}, 15 );
+// Safety net 2: any other add-to-cart (AJAX, Store API).
+add_filter( 'woocommerce_add_to_cart_validation', function ( $ok, $product_id ) {
+	return ( daan_kf_is_product_id( $product_id ) && daan_kf_own_form_on() ) ? false : $ok;
+}, 30, 2 );
+add_action( 'woocommerce_store_api_validate_add_to_cart', function ( $product ) {
+	if ( daan_kf_is_product_id( $product->get_id() ) && daan_kf_own_form_on() ) {
+		throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'daan_kf_own_form', 'Please use the kaffarah form.', 400 );
+	}
+} );
+// Safety net 3: a cart that already holds a kaffarah goes to our form with the same number (paying an existing order is not touched).
+add_action( 'template_redirect', function () {
+	if ( ! function_exists( 'is_checkout' ) || ! ( is_cart() || is_checkout() ) || is_wc_endpoint_url( 'order-received' ) || is_wc_endpoint_url( 'order-pay' ) || ! daan_kf_own_form_on() ) {
+		return;
+	}
+	if ( daan_kf_cart_qty() ) {
+		daan_kf_go_own_form( daan_kf_cart_qty( true ) );
+	}
+}, 5 );
+
 /* ---- Mails ---- */
 
 function daan_kf_terms_url() {

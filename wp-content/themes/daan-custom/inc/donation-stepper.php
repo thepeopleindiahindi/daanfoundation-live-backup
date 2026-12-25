@@ -116,7 +116,7 @@ add_action( 'wp_head', function () {
 <script id="daan-stepper-js">
 (function(){
 	function inr(n){return '₹'+(n||0).toLocaleString('en-IN');}
-	/* o: {label, note, unit, max, value, onChange(n), input (reuse an existing <input>)} */
+	/* o: {label, note, unit, meals (per unit, optional: shown after the total), max, value, onChange(n), input (reuse an existing <input>)} */
 	window.daanStepper=function(o){
 		var w=document.createElement('div');w.className='daan-stepper';
 		var lab=document.createElement('p');lab.className='daan-stepper-label';lab.textContent=o.label;
@@ -129,7 +129,7 @@ add_action( 'wp_head', function () {
 		inp.value=o.value||parseInt(inp.value,10)||1;
 		var tot=document.createElement('p');tot.className='daan-stepper-total';tot.setAttribute('aria-live','polite');
 		function val(){var n=parseInt(inp.value,10);return isNaN(n)?0:n;}
-		function upd(){var v=val();if(v>o.max){v=o.max;inp.value=v;}tot.innerHTML='Total: <b>'+inr(v>0?v*o.unit:0)+'</b>';minus.disabled=v<=1;plus.disabled=v>=o.max;if(o.onChange)o.onChange(v);}
+		function upd(){var v=val();if(v>o.max){v=o.max;inp.value=v;}tot.innerHTML='Total: <b>'+inr(v>0?v*o.unit:0)+'</b>'+(o.meals?' · '+(v>0?v*o.meals:0)+' meals':'');minus.disabled=v<=1;plus.disabled=v>=o.max;if(o.onChange)o.onChange(v);}
 		minus.onclick=function(){inp.value=Math.max(1,(val()||1)-1);upd();};
 		plus.onclick=function(){inp.value=Math.min(o.max,(val()||0)+1);upd();};
 		inp.addEventListener('input',upd);

@@ -351,7 +351,7 @@ function daan_ot_export_write( $out, $query, $include_pan ) {
 				$order->get_billing_country(),
 				$order->get_payment_method_title(),
 				$order->get_transaction_id(),
-				$order->get_customer_note(),
+				function_exists( 'daan_kf_is_order' ) && daan_kf_is_order( $order ) ? '' : $order->get_customer_note(), // D-093t: a kaffarah note is never in a report
 			);
 			if ( $include_pan ) {
 				$row[] = $order->get_meta( DAAN_OT_PAN_META );
@@ -984,6 +984,9 @@ add_filter( 'the_content', function ( $content ) {
 	$pattern = '~<a\b[^>]*href=["\'][^"\']*(?:cause=(?:fid|kaff)[^"\']*|/product/(?:fidyah-kaffarah|fidya-and-kaffara)/?|add-to-cart=(?:6812|5922)[^"\']*)["\'][^>]*>.*?</a>~is';
 	if ( function_exists( 'daan_kf_on' ) && daan_kf_on() ) { // D-093: links to the Kaffarah product stay.
 		$pattern = '~<a\b[^>]*href=["\'][^"\']*(?:cause=(?:fid|kaff)[^"\']*|/product/fidya-and-kaffara/?|add-to-cart=5922[^"\']*)["\'][^>]*>.*?</a>~is';
+	}
+	if ( function_exists( 'daan_kf_own_form_on' ) && daan_kf_own_form_on() ) { // D-093t: /donate/?cause=kaffarah links stay.
+		$pattern = str_replace( 'cause=(?:fid|kaff)', 'cause=(?:fid|kaff(?!arah))', $pattern );
 	}
 	$content = preg_replace( $pattern, daan_fk_notice_html(), $content );
 	if ( in_array( (int) get_the_ID(), DAAN_OT_FK_POSTS, true ) && in_the_loop() && is_singular() ) {

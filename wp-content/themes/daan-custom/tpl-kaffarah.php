@@ -60,7 +60,7 @@ if ( daan_kf_look_v2() ) :
 			'subtitle'    => wp_strip_all_tags( $p['lead'] ),
 			'gradient'    => 'from-orange-600 to-amber-600',
 			'button_text' => 'Give Kaffarah',
-			'button_url'  => '#donate',
+			'button_url'  => function_exists( 'daan_kf_own_form_on' ) && daan_kf_own_form_on() ? daan_kf_donate_url( 1 ) : '#donate', // D-093t
 		) );
 		$main  = '<section class="kf-sec">' . $p['intro'] . '</section>';
 		foreach ( $p['sections'] as $sec ) {
@@ -74,7 +74,7 @@ if ( daan_kf_look_v2() ) :
 			'subtitle'    => $p['lead'],
 			'gradient'    => 'from-orange-600 to-amber-600',
 			'button_text' => 'Give Kaffarah',
-			'button_url'  => '#donate',
+			'button_url'  => function_exists( 'daan_kf_own_form_on' ) && daan_kf_own_form_on() ? daan_kf_donate_url( 1 ) : '#donate', // D-093t
 		) );
 		$main  = '<section class="kf-sec">' . $p['list'] . $p['links'] . '</section>';
 		$aside = $p['box'];

@@ -26,6 +26,16 @@ $preset_qty    = isset( $_GET['qty'] ) ? max( 1, min( 100000, intval( $_GET['qty
 if ( '' !== $preset_cause && ! in_array( $preset_cause, $causes, true ) && in_array( $preset_cause, daan_donation_causes(), true ) ) {
     $causes[] = $preset_cause; // A valid cause without its own line on the form, reached from a link.
 }
+// D-093t: ?cause=kaffarah shows the kaffarah alone on this form (inc/e1226i.php); it is never in the general list.
+$kf = function_exists( 'daan_kfd_requested' ) && daan_kfd_requested();
+if ( $kf ) {
+    $preset_cause = DAAN_KF_NAME;
+    $causes       = array( DAAN_KF_NAME );
+    $fixed_causes = array( DAAN_KF_NAME => daan_kfd_fixed() );
+    $preset_qty   = daan_kf_clamp_qty( $preset_qty );
+    $fk_link_held = false;
+}
+$kf_t = $kf ? daan_kfd_texts() : array();
 get_header();
 ?>
 
@@ -44,8 +54,8 @@ get_header();
 <section style="background:linear-gradient(135deg, #EA580C, #F97316);position:relative;overflow:hidden;">
 	<div style="position:relative;max-width:1280px;margin:0 auto;padding:48px 16px;">
 		<div style="max-width:768px;">
-			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;">Make a Donation</h1>
-			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;">Thank you for thinking of someone in need. You can give by UPI from within India, and every confirmed donation gets a receipt by email.</p>
+			<h1 style="font-size:2.25rem;font-weight:800;color:#fff;line-height:1.1;margin:0 0 16px;"><?php echo esc_html( $kf ? $kf_t['h1'] : 'Make a Donation' ); ?></h1>
+			<p style="font-size:1.125rem;color:rgba(255,255,255,0.9);line-height:1.625;max-width:576px;margin:0;"><?php echo esc_html( $kf ? $kf_t['lead'] : 'Thank you for thinking of someone in need. You can give by UPI from within India, and every confirmed donation gets a receipt by email.' ); ?></p>
 		</div>
 	</div>
 </section>
@@ -79,6 +89,7 @@ get_header();
 	<!-- STEP 1: Amount -->
 	<div id="step-1">
 		<div style="background:#fff;border-radius:16px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);padding:32px;">
+			<div<?php echo $kf ? ' hidden' : ''; // D-093t: one cause, one-time ?>>
 			<h2 style="font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 24px;">Choose Your Giving Type</h2>
 			<div style="display:flex;gap:12px;margin-bottom:32px;">
 				<button type="button" id="giving-onetime" onclick="setGivingType('one-time')" style="flex:1;padding:12px 0;border-radius:12px;border:2px solid #F97316;background:#FFF7ED;color:#C2410C;font-weight:700;font-size:0.9375rem;cursor:pointer;transition:all 0.2s;">One-Time</button>
@@ -98,6 +109,7 @@ get_header();
 					</label>
 				<?php endforeach; ?>
 			</div></fieldset>
+			</div>
 			<p id="donate-cause-err" role="alert" style="display:none;margin:-20px 0 24px;color:#B91C1C;font-weight:600;">Please choose a cause.</p>
 
 			<div id="donate-amount-free">
@@ -121,7 +133,7 @@ get_header();
 				<p id="donate-rk-note" style="display:none;margin:10px 0 0;font-size:0.9375rem;"><a href="/product/ration-kit-donation/#ration-kit-note" style="color:#9A3412;font-weight:600;text-decoration:underline;">About this Ration Kit</a></p>
 			</div>
 
-			<?php echo function_exists( 'daan_p8_impact_html' ) ? daan_p8_impact_html() : ''; // Phase 8 step 1 ?>
+			<?php echo $kf ? daan_kfd_sunday_html() : ( function_exists( 'daan_p8_impact_html' ) ? daan_p8_impact_html() : '' ); // Phase 8 step 1; D-093t. phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<button type="button" onclick="goToStep(2)" style="width:100%;border-radius:12px;background:#C2410C;color:#fff;padding:16px 0;font-size:1.125rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s;">
 				Continue — <span id="step1-amount-display">₹<?php echo number_format($preset_amount); ?></span>
 			</button>
@@ -218,6 +230,7 @@ get_header();
 				<input type="text" id="donor-pincode" maxlength="6" inputmode="numeric" pattern="[1-9][0-9]{5}" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
 			</div>
 
+			<?php echo $kf ? daan_kfd_note_html() : ''; // D-093t. phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<p class="daan-dpdp-note" style="margin:0 0 12px;font-size:0.8125rem;color:#475569;line-height:1.5;">We use your details only for your donation receipt and updates. See our <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" style="color:#C2410C;text-decoration:underline;">Privacy Policy</a>.</p>
 			<div style="display:flex;gap:12px;">
 				<button type="button" onclick="goToStep(1)" style="flex:1;border-radius:12px;border:2px solid #E2E8F0;background:#fff;color:#475569;padding:14px 0;font-size:1rem;font-weight:600;cursor:pointer;transition:border-color 0.2s;">Back</button>
@@ -240,12 +253,13 @@ get_header();
 					<span style="font-size:0.9375rem;color:#64748B;">Cause:</span>
 					<span id="summary-cause" style="font-size:1rem;font-weight:600;color:#111827;"><?php echo esc_html($preset_cause); ?></span>
 				</div>
-				<div style="display:flex;justify-content:space-between;margin-top:8px;">
+				<div style="display:<?php echo $kf ? 'none' : 'flex'; ?>;justify-content:space-between;margin-top:8px;">
 					<span style="font-size:0.9375rem;color:#64748B;">Frequency:</span>
 					<span id="summary-frequency" style="font-size:1rem;font-weight:600;color:#111827;">One-Time</span>
 				</div>
 			</div>
 
+			<?php echo $kf ? daan_kfd_sunday_html() : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<fieldset style="border:0;margin:0 0 20px;padding:0;min-width:0;"><legend class="screen-reader-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0;">Payment method</legend>
 				<label for="pay-upi" style="display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:12px;border:2px solid #F97316;background:#FFF7ED;cursor:pointer;" id="payment-upi-label">
 					<input type="radio" id="pay-upi" name="payment_method" value="upq_manual_qr" checked onchange="selectPaymentMethod(this)" style="accent-color:#F97316;width:20px;height:20px;margin-top:2px;">
@@ -272,7 +286,7 @@ get_header();
 
 			<label for="donate-terms" style="display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;font-size:0.9375rem;color:#334155;line-height:1.5;cursor:pointer;">
 				<input type="checkbox" id="donate-terms" required style="accent-color:#F97316;width:20px;height:20px;margin-top:2px;flex-shrink:0;">
-				<span><?php echo function_exists( 'daan_d055_label_html' ) ? daan_d055_label_html() : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+				<span><?php echo $kf ? daan_kfd_terms_label() : ( function_exists( 'daan_d055_label_html' ) ? daan_d055_label_html() : '' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 			</label>
 			<p id="donate-terms-error" role="alert" style="display:none;font-size:0.875rem;color:#B91C1C;margin:-8px 0 16px;"></p>
 
@@ -351,7 +365,7 @@ get_header();
 		var box = document.getElementById('donate-qty-stepper');
 		box.innerHTML = '';
 		// One stepper; the number chosen in a widget arrives as ?qty= and is shown here, still changeable.
-		box.appendChild(window.daanStepper({ label: label, unit: f.unit, max: maxQty(f), value: qty, onChange: function(n) { setQty(n, true); } }));
+		box.appendChild(window.daanStepper({ label: label, unit: f.unit, meals: f.meals || 0, max: maxQty(f), value: qty, onChange: function(n) { setQty(n, true); } }));
 	}
 
 	window.selectDonateAmount = function(btn, amt) {
@@ -486,6 +500,8 @@ get_header();
 			if (qty < 1 || qty > maxQty(fxc)) { alert('Please choose between 1 and ' + maxQty(fxc) + ' ' + fxc.many + '.'); processing.style.display = 'none'; btn.disabled = false; btn.textContent = 'Confirm Donation'; return; }
 			formData.append('qty', qty);
 		}
+		var noteBox = document.getElementById('donor-note');
+		if (noteBox) formData.append('donor_note', noteBox.value);
 		formData.append('first_name', first);
 		formData.append('last_name', last);
 		formData.append('email', email);
