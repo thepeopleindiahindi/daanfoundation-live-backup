@@ -487,3 +487,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093k (owner, 2026-12-25): kaffarah searches land on /kaffarah/
 - The owner named 6790 for a title/meta change (D-082 exception): "Pay Kaffarah in India Online: ₹2,400 Feeds 10 People" and a new meta. The old meta was untrue ("broken fast", "two separate times"). Focus "pay kaffarah in india". Keyword-anchored links from the articles, and service + FAQ schema. Prompt: docs/drafts/E-1226-B-kaffarah-landing.md.
+
+### D-096 (owner, 2026-12-25): order-source tracking script back on content pages
+- The owner approved restoring WooCommerce's order-attribution script (~10 KB) on content pages, which was removed on 16 Dec for speed. This lets a donor who first lands on an article be recorded with the true first source (Google, etc.), not "direct".
