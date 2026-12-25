@@ -522,3 +522,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ### D-093t (owner, 2026-12-25, urgent): kaffarah through our own donate form
 - Kaffarah no longer uses the WooCommerce cart/checkout; "Give Kaffarah" goes to our /donate/ form (?cause=kaffarah&qty=N), with our stepper and an optional note box "Anything you want to tell us?" (300 chars, staff/donor only, never in Telegram/MIS). All D-093 rules unchanged. Prompt E-1226-I. STATUS: live 2026-12-25 (owner "haan"; option daan_kf_ownform=yes; =no goes back to the checkout).
+
+### D-097 (owner, 2026-12-25): ration kit ₹1,586, oil 2 L, 20 kg, weight ±2%
+- Kit price ₹1,536 -> ₹1,586; refined oil 2 pouches = 2 L; total about 20 kg; terms: weight may vary by up to 2% (was 10%), "we make every effort to make sure the weight is never less". New orders only; old post text listed for the owner, not changed (D-082). Prompt E-1226-J.
