@@ -1845,3 +1845,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Note: the date switch (Ramadan start/end settings) still pauses kitchen donations by itself; donors now read only "not accepted right now". By hand = leave the dates empty and pause otherwise.
 - Thinking 25 Dec: E-1226-M verified live (kitchen/kaffarah pages 0 old phrases, iftar 'around 300'). Owner: remove month claim; Terms separate; appeals meta NO; 6812 title kept (SEO). Prompt E-1226-N.
 - Thinking 25 Dec: owner haan 6812 canonical -> /kaffarah/ (D-093v), added to E-1226-N.
+- Thinking 25 Dec: checked Terms at 375: /kaffarah-terms/ text has 0 side padding (touches edge). D-093w justify Terms everywhere; prompt E-1226-O.

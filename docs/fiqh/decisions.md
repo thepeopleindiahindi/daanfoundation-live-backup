@@ -553,3 +553,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-101c (owner, 2026-12-25): Terms 22, 23, 29, 40D rewritten so the kitchen and iftar are separate, with no "kitchen closes in Ramadan"; shown to the owner first.
 - Owner 2026-12-25: /appeals/ meta stays as it is. 6812 SEO title stays (thinking: avoids competing with /kaffarah/ for "pay kaffarah").
 - D-093v (owner, 2026-12-25): product 6812 canonical -> /kaffarah/, out of the sitemap; URL stays, no redirect.
+- D-093w (owner, 2026-12-25): Terms pages (general, kaffarah, /kaffarah/ Terms box) justified on mobile and desktop (exception to D-093o); /kaffarah-terms/ gets 16px mobile side padding.
