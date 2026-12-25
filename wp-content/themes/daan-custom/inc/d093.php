@@ -110,6 +110,7 @@ add_filter( 'the_content', function ( $c ) {
 /** D-093h: the v3 body (owner order, this page only): lead + facts, then the v3 sections; old donate box kept. */
 function daan_kf_v3_parts( $out ) {
 	$html = (string) file_get_contents( __DIR__ . '/d093/kaffarah-v3.html' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$html = function_exists( 'daan_kf_why_apply' ) ? daan_kf_why_apply( $html ) : $html; // E-1226-H
 	$pos  = strpos( $html, '<h2' );
 	$out['intro']    = trim( substr( $html, 0, $pos ) );
 	$out['sections'] = array();

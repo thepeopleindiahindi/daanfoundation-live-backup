@@ -131,6 +131,7 @@ add_action( 'daan_sidebar_main_end', function () {
  */
 function daan_kf_faq_items() {
 	$html = (string) @file_get_contents( __DIR__ . '/d093/kaffarah-v3.html' ); // phpcs:ignore
+	$html = function_exists( 'daan_kf_why_apply' ) ? daan_kf_why_apply( $html ) : $html; // E-1226-H: FAQ schema
 	$p    = strpos( $html, '<h2>Common questions</h2>' );
 	if ( false === $p ) {
 		return array();

@@ -253,63 +253,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	return $data;
 }, 99 );
 
-add_filter( 'rank_math/json_ld', function ( $data ) {
-	// D-039 (2026-11-23): this older FAQ said kaffara could be paid through Daan and fidyah = one meal (wrong).
-	// The corrected FAQ for this post comes from the SEO27 json_ld filter (daan_seo27_*), so this one is off.
-	return $data;
-	if ( ! is_singular( 'post' ) || 'kaffara-missed-ramadan-fast' !== get_post_field( 'post_name', get_queried_object_id() ) ) {
-		return $data;
-	}
-
-	$data['faqPage'] = array(
-		'@type'      => 'FAQPage',
-		'@id'        => home_url( '/kaffara-missed-ramadan-fast/#faqpage' ),
-		'mainEntity' => array(
-			array(
-				'@type'          => 'Question',
-				'name'           => 'How can I pay kaffara online in India?',
-				'acceptedAnswer' => array(
-					'@type' => 'Answer',
-					'text'  => "You can donate the equivalent value of feeding 60 people directly through Daan Foundation's donation page, mentioning it's a kaffara payment -- we distribute it as real meals through our Amroha community kitchen.",
-				),
-			),
-			array(
-				'@type'          => 'Question',
-				'name'           => 'What is kaffara in Islam for a missed fast?',
-				'acceptedAnswer' => array(
-					'@type' => 'Answer',
-					'text'  => "It's the compensation required for deliberately breaking a Ramadan fast without a valid excuse -- typically feeding 60 poor people or fasting 60 consecutive days if feeding isn't possible.",
-				),
-			),
-			array(
-				'@type'          => 'Question',
-				'name'           => 'Is kaffara the same as fidyah?',
-				'acceptedAnswer' => array(
-					'@type' => 'Answer',
-					'text'  => 'No. Fidyah is for people with a valid long-term reason for not fasting, usually one meal per missed day. Kaffara is for deliberately breaking a fast without excuse, and is a larger obligation -- typically feeding 60 people.',
-				),
-			),
-			array(
-				'@type'          => 'Question',
-				'name'           => 'Kya main kaffara ek hi baar mein online de sakta hoon?',
-				'acceptedAnswer' => array(
-					'@type' => 'Answer',
-					'text'  => 'Haan: Daan Foundation ke kaffarah page se ek qasam ke kaffarah ke liye ₹2,400 de sakte hain; Itwar ko 10 zarooratmand logon ko 2-2 pet bhar khane milte hain. Roze ka kaffara hum nahi lete.',
-				),
-			),
-			array(
-				'@type'          => 'Question',
-				'name'           => 'Where does my kaffara donation actually go?',
-				'acceptedAnswer' => array(
-					'@type' => 'Answer',
-					'text'  => "It goes directly into Daan Foundation's community kitchen operations in Amroha -- real ingredients, real cooking, and real meals served to families in need, with no funds diverted elsewhere.",
-				),
-			),
-		),
-	);
-
-	return $data;
-}, 99 );
+// E-1226-H (2026-12-25): the old, switched-off FAQ block for kaffara-missed-ramadan-fast (D-039) is removed; its FAQ comes from daan_seo27_*.
 
 /**
  * Social-sharing meta tag fixes (M8 + M9).

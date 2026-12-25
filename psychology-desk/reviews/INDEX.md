@@ -20,3 +20,4 @@
 | 2026-12-23 | SEO article #53 /group-ration-donation/ (naya) | 10/10 | programming | [file](2026-12-23-article-53-group-ration-donation.md) |
 | 2026-12-24 | SEO article #54 /ration-kit-faq/ (naya) | 10/10 | programming | [file](2026-12-24-article-54-ration-kit-faq.md) |
 - 2026-12-24 | SEO #55 community-kitchen-faq | seo-article | 10/10
+| 2026-12-25 | /kaffarah/ why ₹2,400 + FAQ + kitchen line (E-1226-H) | 9/10 | execution | [file](2026-12-25-kaffarah-why-2400.md) |
