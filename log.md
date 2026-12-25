@@ -1854,3 +1854,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: lint 8.2/8.3, md5 live = repo; 176 URLs read; only intended head changes (6812 canonical, 7798 meta); /kaffarah/ title/meta/canonical same; 6812 = 200 with Give Kaffarah link; no overflow at 375/1366; 1 kit = ₹1,586, cart emptied; guard 1 (draft 7997). Desk: score 10/10, checklist QUICK-CHECK.
 - Backup: ~/backups-daan/e1226n and d:\claude\daan-backups\e1226n-2026-12-25 (sha256 same).
 - Open: Terms 22/23/29/40D NOT live, old | new in docs/drafts/E-1226-N-terms-old-new.md, waits for owner haan. "for weeks" claims in 9 articles listed, not changed. Wide gap on mobile in Terms 42.3 heading line and 1. Introduction (long words), reported.
+- Thinking 25 Dec: D-098c donor-path pages review, prompt E-1226-P (stop at preview).

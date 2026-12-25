@@ -558,3 +558,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-093v LIVE (execution, 2026-12-25): 6812 canonical = /kaffarah/, out of product-sitemap.xml, URL open and indexable.
 - D-093w LIVE (execution, 2026-12-25, E-1226-O): CSS in e1226f.css (end of file).
 - D-101c NOT LIVE: old | new in docs/drafts/E-1226-N-terms-old-new.md, waits for the owner's haan.
+- D-098c (owner, 2026-12-25): all donor-path pages (home sections, header/footer/menus, every page linked from them; menu-linked articles first screen only) get the full desk + Convincing review and v2 drafts. Prompt E-1226-P.
