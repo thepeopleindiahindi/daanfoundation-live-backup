@@ -1823,3 +1823,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Left on purpose: shariah measures, government ration numbers, meta of 7670 and 7653 (no room).
 - Owner to decide: Terms 40E "Weight of lihaf" still says "somewhat more or less than 3 kg", next to the new ±2% line.
 - Thinking 25 Dec: ±2% live verified per report (69f684b, 7681b9e). Owner chose lihaf ±5% (D-097d); fix prompt in PENDING-PROMPTS.
+- Thinking 25 Dec: D-097e garam masala line simplify; prompt in PENDING-PROMPTS.

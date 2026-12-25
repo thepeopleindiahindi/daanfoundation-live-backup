@@ -23,3 +23,6 @@ Everywhere the kit text says "the weight may vary by up to 2%" (Terms 28.2, prod
 
 ## D-097d fix (owner 25 Dec): lihaf ±5%
 On every place the lihaf weight is stated (Terms 40E, lihaf product, /winter-appeal/, lihaf/razai articles + FAQ schema, kit-like lists): the note becomes "Weight may be up to 5% more or less (±5%)." (Hinglish/Hindi same meaning). Keep the old 40E "somewhat more or less ... not a defect" paragraph. Blanket, ration kit and the rest stay ±2%. Update the desk RULES line (lihaf exception). Scan: lihaf places show ±5%, none ±2%. Backup, cache, log + push.
+
+## Kit list fix (owner 25 Dec, D-097e): garam masala line
+In the ration kit list (setting behind daan_kit_items_text, and wherever the list is written out: product, /ration-kit-distribution-india/, articles, FAQ schema): the garam masala line that says "100 g (jeera 60 g, baaki 40 g)" or similar -> just "Garam Masala — 100 g". No breakdown. The total weight stays the same (check it still shows about 20 kg). Scan: 0 "jeera 60". Backup, cache, log + push.
