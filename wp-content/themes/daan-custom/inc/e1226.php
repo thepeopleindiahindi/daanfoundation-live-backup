@@ -96,3 +96,31 @@ foreach ( array( 'rank_math/frontend/title' => 0, 'rank_math/opengraph/facebook/
 		return ( $k && isset( $m[ $k ][ $daan_i ] ) ) ? $m[ $k ][ $daan_i ] : $v;
 	}, 300 );
 }
+
+/** 7. Orphan pages (owner, 2026-12-25): links in NEW blocks only; old text unchanged (D-082). */
+function daan_orphan_blocks() {
+	return array(
+		6796 => array( 'More of our work', array( '/our-work/empowering-livelihoods/', '/our-work/supporting-women/', '/water/' ) ),
+		5856 => array( 'Related reading', array( '/sood-ka-paisa-kahan-de-bank-interest-ration-kit/' ) ),
+	);
+}
+function daan_orphan_block_html( $id ) {
+	$m = daan_orphan_blocks();
+	if ( ! isset( $m[ $id ] ) ) {
+		return '';
+	}
+	$li = '';
+	foreach ( $m[ $id ][1] as $path ) {
+		$pid = url_to_postid( home_url( $path ) );
+		if ( ! $pid || 'publish' !== get_post_status( $pid ) ) {
+			continue;
+		}
+		$li .= '<li style="margin:0 0 6px;"><a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( get_the_title( $pid ) ) . '</a></li>';
+	}
+	return '' === $li ? '' : '<aside class="daan-related" style="border:1px solid #E2E8F0;border-radius:14px;padding:16px 18px;margin:28px 0;background:#F8FAFC;"><p style="margin:0 0 8px;font-weight:700;color:#111827;">' . esc_html( $m[ $id ][0] ) . '</p><ul style="margin:0;padding-left:20px;">' . $li . '</ul></aside>';
+}
+add_action( 'daan_sidebar_main_end', function () {
+	if ( is_singular() ) {
+		echo daan_orphan_block_html( (int) get_queried_object_id() ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above
+	}
+} );

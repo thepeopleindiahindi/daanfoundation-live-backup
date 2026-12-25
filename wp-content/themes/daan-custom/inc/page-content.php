@@ -2170,6 +2170,7 @@ function daan_sidebar_page_start( $default_cause = 'where-needed' ) {
  * Close the sidebar page layout wrapper and render the donation sidebar.
  */
 function daan_sidebar_page_end() {
+	do_action( 'daan_sidebar_main_end' ); // E-1226-A: new blocks at the end of the main column
 	?>
 			</div>
 			<aside class="lg:col-span-1 mt-8 lg:mt-0">
