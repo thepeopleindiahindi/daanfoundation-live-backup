@@ -24,6 +24,8 @@ G. Mails (neutral layout, no shop words): on order: amount, Sunday date, "2 full
 I. Site search: add one plain search box (search icon in the header, opening a small field; on mobile in the menu). On the site's search (?s=), if the normalised text contains any keyword in docs/drafts/d093-kaffarah/search-keywords.md (all scripts and spellings, with the notes there), go straight to /kaffarah/ (302). Other searches work as normal, but Kaffarah items are left out of normal results and suggestions, so the segment stays hidden. Search results pages stay noindex. Keep only a count of searches that matched the rule (no personal data).
 H. Do not touch: article 6946 /kaffara-for-broken-oath-qasam/, 6978, 6768, /fidya/, product 5922, the Community Kitchen, or any title/meta (D-082). If old text there now looks wrong, report it in one line; do not change it.
 
+J. After go-live, hand over to the Kaffarah SEO segment: docs/drafts/d093-kaffarah/SEO-SEGMENT-KAFFARAH.md (SEO window).
+
 STEP 3: CHECK, LOG
 Mail-block tests: a Friday-night order → the coming Sunday; a Saturday order → the Sunday after; quantity 2 = ₹4,800; tampered amount rejected; cart mixing blocked. Kaffarah absent from home/menu/donate/widgets (count 0). /kaffarah/ title/meta/canonical are byte-identical to before. /kaffarah-terms/ is noindex. 375/768/1366: overflow 0, JS error 0, guard 0. Lint clean, md5 live = repo, cache purged, no real order, test orders deleted (say whether a TEST row reached the sheet).
 decisions.md (under D-093 "Live"), log.md, commit + push backup main.
