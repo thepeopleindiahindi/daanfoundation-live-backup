@@ -143,10 +143,15 @@ function daan_guard_run( $send = true ) {
 			$hits[] = array_merge( array( $where ), $h );
 		}
 	};
+	// D-093 (owner 2026-12-25): Kaffarah (Qasam) is open again. Only on its own pages (/kaffarah/ 6790, /kaffarah-terms/,
+	// product 6812, posts in category kaffarah-articles) the closed-cause rules (d048/d060) are skipped. Live home, /donate/,
+	// header, footer and checkout are still scanned below and still alert on any kaffarah word.
+	$kf_ids = array_map( 'intval', array_merge( array( 6790, 6812 ), (array) $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_name='kaffarah-terms' AND post_type='page'" ), (array) $wpdb->get_col( "SELECT r.object_id FROM {$wpdb->term_relationships} r JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id=r.term_taxonomy_id JOIN {$wpdb->terms} t ON t.term_id=x.term_id WHERE x.taxonomy='category' AND t.slug='kaffarah-articles'" ) ) );
 	$posts = $wpdb->get_results( "SELECT ID, post_type, post_status, post_title, post_excerpt, post_content FROM {$wpdb->posts} WHERE post_type IN ('post','page','product','wp_block','nav_menu_item') AND post_status IN ('publish','draft','pending','private','future')" );
 	foreach ( $posts as $p ) {
 		$w  = $p->post_type . ':' . $p->ID . ( 'publish' === $p->post_status ? '' : '(' . $p->post_status . ')' );
 		$sk = in_array( (int) $p->ID, $band, true ) ? array( 'd048', 'd051', 'd058' ) : array();
+		$sk = in_array( (int) $p->ID, $kf_ids, true ) ? array_merge( $sk, array( 'd048', 'd060' ) ) : $sk;
 		$add( $w . ' title', $p->post_title, $sk );
 		$add( $w . ' excerpt', $p->post_excerpt, $sk );
 		$add( $w . ' content', $p->post_content, $sk );
@@ -155,7 +160,8 @@ function daan_guard_run( $send = true ) {
 	foreach ( $wpdb->get_results( "SELECT m.post_id, m.meta_key, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id WHERE m.meta_key IN ($keys) AND p.post_status NOT IN ('trash','auto-draft')" ) as $r ) {
 		$fk = 6812 === (int) $r->post_id ? array( 'd060' ) : array(); // D-073: this one page keeps its own old text.
 		$sk = ( in_array( (int) $r->post_id, $band, true ) || ( '_wp_attachment_image_alt' === $r->meta_key && daan_guard_band_only_image( (int) $r->post_id ) ) ) ? array( 'd048', 'd051', 'd058' ) : array();
-		$add( 'meta:' . $r->post_id . ' ' . $r->meta_key, $r->meta_value, array_merge( $sk, $fk ) );
+		$kf = in_array( (int) $r->post_id, $kf_ids, true ) ? array( 'd048', 'd060' ) : array(); // D-093
+		$add( 'meta:' . $r->post_id . ' ' . $r->meta_key, $r->meta_value, array_merge( $sk, $fk, $kf ) );
 	}
 	foreach ( $wpdb->get_results( "SELECT t.term_id, t.name, x.description FROM {$wpdb->terms} t JOIN {$wpdb->term_taxonomy} x ON x.term_id=t.term_id" ) as $t ) {
 		$add( 'term:' . $t->term_id, $t->name . '. ' . $t->description );
@@ -185,6 +191,9 @@ function daan_guard_run( $send = true ) {
 		array( get_template_directory() . '/inc/snippets.php', get_template_directory() . '/inc/payment-instructions.php', get_template_directory() . '/inc/mail-reliability.php' )
 	);
 	foreach ( array_filter( $mail_files, 'is_file' ) as $f ) {
+		if ( 'kaffarah.php' === basename( $f ) ) {
+			continue; // D-093b: owner-approved kaffarah mail ("Allah qubool farmaye" / "May Allah accept it")
+		}
 		if ( preg_match_all( '/.{0,50}' . trim( daan_guard_mail_regex(), '/i' ) . '.{0,50}/i', file_get_contents( $f ), $mm ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
 			foreach ( array_unique( $mm[0] ) as $x ) {
 				$hits[] = array( 'mail:' . basename( $f ), 'mail', 'religious wording', trim( $x ) );
