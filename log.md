@@ -1741,3 +1741,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: owner to decide on roza (60-people) "two separate times" lines in 6978/6767/6768; publish #5/#18/#19 tomorrow.
 - Thinking 25 Dec: owner mobile feedback on /kaffarah/ (card at bottom, cards in cards, justify test). Checked at 375px; D-093o; prompt docs/drafts/E-1226-F-mobile-cards-justify.md.
 - Thinking 25 Dec: E-1226-E report reviewed (A/B done, C untouched, guard 1). D-093p: roza line -> 'two times until full', no 'together'; part 2 prompt given + publish 5/18/19.
+- Thinking 25 Dec: E-1226-E part 2 on hold by owner. Roza kaffarah research -> docs/fiqh/roza-kaffarah-research-2026-12-25.md
