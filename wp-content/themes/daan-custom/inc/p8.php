@@ -81,9 +81,13 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( daan_p8_shop_page() ) {
 		return;
 	}
-	// Order attribution (sourcebuster) is dropped too: GA4 keeps the visit source (owner 2026-12-16).
-	foreach ( array( 'wc-add-to-cart', 'wc-jquery-blockui', 'jquery-blockui', 'sourcebuster-js', 'wc-order-attribution', 'woocommerce', 'wc-js-cookie', 'js-cookie' ) as $h ) {
+	// D-096 (owner, 2026-12-25): order attribution (sourcebuster) is kept on content pages again, deferred,
+	// so the first visit source (Google, utm, social) reaches the order. It was dropped on 2026-12-16 for speed.
+	foreach ( array( 'wc-add-to-cart', 'wc-jquery-blockui', 'jquery-blockui', 'woocommerce', 'wc-js-cookie', 'js-cookie' ) as $h ) {
 		wp_dequeue_script( $h );
+	}
+	foreach ( array( 'sourcebuster-js', 'wc-order-attribution' ) as $h ) {
+		wp_script_add_data( $h, 'strategy', 'defer' );
 	}
 }, 1000 );
 // jquery-migrate always goes here; jQuery itself goes only if no queued script still needs it.
