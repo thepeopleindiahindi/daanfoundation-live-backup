@@ -1864,3 +1864,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Found: home "Real stories" shows FAQ posts; /where-we-work/ lists 5 South India states and 3 UP towns without a record; /our-work/impact/ heading "Islamic Social Finance"; hadith on /orphan-sponsorship/; refund page and Terms differ (2 business days / 2 days); footer QR against Terms 40G.
 - RULES.md: blanket price corrected ₹300 -> ₹385 (live setting since E-1223-A).
 - Open: owner answers + haan before anything goes live; Terms 22/23/29/40D also wait.
+- Thinking 25 Dec: read-only design review (reports/design-review-2026-12-25.md); nothing changed.
