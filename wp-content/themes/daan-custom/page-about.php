@@ -143,7 +143,7 @@ get_header();
 				</div>
 
 				<!-- 6. Our Mission -->
-				<div style="background:#F8FAFC;border-radius:16px;padding:32px;">
+				<div class="about-box" style="background:#F8FAFC;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 16px;">Our Mission</h2>
 					<p style="font-size:1.25rem;font-weight:600;color:#C2410C;margin:0 0 16px;">"So that more people in need get a meal."</p>
 					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 16px;">Our primary mission is to feed the hungry. Our current work:</p>
@@ -251,7 +251,7 @@ get_header();
 				</div>
 
 				<!-- 12. Looking Ahead -->
-				<div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:16px;padding:32px;">
+				<div class="about-box" style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:16px;padding:32px;">
 					<h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin:0 0 24px;">Looking Ahead</h2>
 					<p style="font-size:1rem;color:#475569;line-height:1.625;margin:0 0 24px;">While we are proud of what we have achieved, we know there is much more to do. Our goals for the future include:</p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;">

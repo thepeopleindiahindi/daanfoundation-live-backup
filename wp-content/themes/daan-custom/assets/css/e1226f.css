@@ -1,0 +1,14 @@
+/* E-1226-F (D-093o, owner 2026-12-25): layout only, no text.
+   1) Mobile (<768px): no card inside a card - the outer box goes flat.
+   2) Body text: justify on desktop/tablet (>=768px) in the content column, left on mobile. */
+@media (max-width: 767px) {
+  .about-box { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+  .daan-terms-note { background: none !important; border-left: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+  .footer-bank .upi-card { background: none; border: 0; padding: 0; }
+  #content { --daan-p-align: left; }
+}
+@media (min-width: 768px) {
+  /* content-type.css (D-067) reads this variable for body p/li inside #content. */
+  #content { --daan-p-align: justify; }
+  #content :is(.bg-white.rounded-xl, .bg-white.rounded-2xl, .bg-orange-50.rounded-xl, .qa-card, .campaign-card, .faq-answer, .story-card, .kf-facts, .kf-card, table, .daan-terms-note, .daan-related, footer, .text-center, [style*="text-align:center"]) { --daan-p-align: left; }
+}

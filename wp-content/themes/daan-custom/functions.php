@@ -42,6 +42,7 @@ function daan_enqueue_assets() {
     wp_enqueue_style( 'daan-tailwind', site_url( '/css/tailwind.min.css' ), [], filemtime( ABSPATH . 'css/tailwind.min.css' ) );
     $theme_css = file_exists( get_template_directory() . '/assets/css/theme.min.css' ) ? '/assets/css/theme.min.css' : '/assets/css/theme.css';
     wp_enqueue_style( 'daan-theme', get_template_directory_uri() . $theme_css, ['daan-tailwind'], filemtime( get_template_directory() . $theme_css ) );
+    wp_enqueue_style( 'daan-e1226f', get_template_directory_uri() . '/assets/css/e1226f.css', ['daan-theme'], filemtime( get_template_directory() . '/assets/css/e1226f.css' ) ); // E-1226-F (D-093o)
 
     // Scripts
     wp_enqueue_script( 'daan-theme', get_template_directory_uri() . '/assets/js/theme.js', [], filemtime( get_template_directory() . '/assets/js/theme.js' ), true );

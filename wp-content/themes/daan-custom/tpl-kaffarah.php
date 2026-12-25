@@ -48,6 +48,9 @@ if ( daan_kf_look_v2() ) :
 	.kf2 .kf-hindi-btn{display:inline-block;background:#C2410C;color:#fff;border-radius:12px;padding:14px 22px;font-weight:700;font-size:1.0625rem;text-decoration:none;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s}
 	.kf2 .kf-hindi-btn:hover{background:#9A3412;color:#fff}
 	@media(max-width:700px){.kf2 .steps{grid-template-columns:1fr 1fr}}
+	/* E-1226-F (D-093o): donate card first on mobile; no card inside a card on mobile. */
+	@media(max-width:1023px){.kf2 .kf-top{display:flex;flex-direction:column}.kf2 .kf-top>aside{order:-1;margin-top:0;margin-bottom:2rem}}
+	@media(max-width:767px){.kf2 .kf-sec,.kf2 .kf-sec:nth-child(even){background:none;border:0;box-shadow:none;padding:0;border-radius:0}}
 	</style>
 	<?php
 	if ( 'page' === $daan_kf_view ) {
@@ -85,7 +88,7 @@ if ( daan_kf_look_v2() ) :
 	?>
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 md:py-12 kf2">
 		<?php if ( function_exists( 'wc_print_notices' ) ) { wc_print_notices(); } ?>
-		<div class="lg:grid lg:grid-cols-3 lg:gap-10">
+		<div class="lg:grid lg:grid-cols-3 lg:gap-10 kf-grid<?php echo in_array( $daan_kf_view, array( 'page', 'product' ), true ) ? ' kf-top' : ''; ?>">
 			<div class="lg:col-span-2 space-y-10"><?php echo $main; // phpcs:ignore WordPress.Security.EscapeOutput -- theme file + shortcodes ?></div>
 			<aside class="lg:col-span-1 mt-8 lg:mt-0" id="donate">
 				<div class="lg:sticky lg:top-24"><div class="kf-card" id="kf-donate"><?php echo $aside; // phpcs:ignore WordPress.Security.EscapeOutput ?></div></div>
