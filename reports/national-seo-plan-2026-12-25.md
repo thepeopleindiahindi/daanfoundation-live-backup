@@ -70,7 +70,7 @@ Rollback rule: if a batch's pages fall >5 positions for 3 weeks, restore the sav
 | Date | Task |
 |---|---|
 | 25-26 Dec | E-1226-S running (links + schema + 6 new articles linked); thinking window checks report |
-| Sun 27 Dec | Titles batch 1: 5 money pages (ration kit, kitchen, /donate/, blanket, lihaf); old values saved |
+| Sun 27 Dec | Titles batch 1: DONE 26 Dec on 4 pages (ration kit, kitchen, blanket, lihaf), /donate/ left as is; old values in reports/seo-batches/batch1-old-2026-12-26.md |
 | Mon 28 Dec | Social: schedule posts for 28 Dec - 5 Jan (9 days, holiday cover). Monday article check. Delete 3 inactive plugins (moved from 30 Dec) |
 | 29 Dec - 5 Jan | HOLIDAY: no work. Do not touch batch-1 pages |
 | Wed 6 Jan | Monthly (moved from 1 Jan): MIS + date update + PHP error log read, WP_DEBUG off. Guide 1 (article window). Favicon/kaffarah title check in Google |

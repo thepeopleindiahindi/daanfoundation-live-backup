@@ -203,6 +203,9 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 		if ( $img && is_array( $node ) && 'Product' === ( $node['@type'] ?? '' ) && empty( $node['image'] ) ) {
 			$data[ $i ]['image'] = home_url( $img );
 		}
+		if ( is_array( $node ) && 'Product' === ( $node['@type'] ?? '' ) && 'community-kitchen' === get_post_field( 'post_name', get_queried_object_id() ) ) {
+			$data[ $i ]['name'] = 'Community Kitchen - Daan Foundation'; // E-1226-U: the cause name, not the SEO title.
+		}
 	}
 	return $data;
 }, 320 );

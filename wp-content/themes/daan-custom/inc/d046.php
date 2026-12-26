@@ -231,11 +231,11 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 function daan_d046_seo() {
 	return array(
 		'post:ration-kit-distribution-india' => array( 'Ration Kit Donation for Poor Families in India | Daan', 'Donate a ration kit for a poor family in India: atta, rice, dal, oil and more, 18 essentials, given with care. Registered trust, UPI receipt.' ),
-		'product:ration-kit-donation'        => array( 'Donate a Ration Kit for a Poor Family | Daan Foundation', 'Give a dry ration kit to a poor family in India: 18 essential items such as atta, rice, dal and oil. Pay by UPI from India and get a receipt by email.' ),
+		'product:ration-kit-donation'        => array( 'Donate Ration Kit Online in India, ' . daan_d046_money( 'daan_kit_price', 1586 ) . ' | Daan Foundation', 'Donate a ration kit online in India: 18 essentials, about 20 kg (±2%), for one family for ' . daan_d046_money( 'daan_kit_price', 1586 ) . '. Pay by Indian UPI and get a receipt by email.' ),
 		'page:ramadan'                       => array( 'Iftar Donation India: Sponsor Ramadan 2027 Iftar Kits', 'Donate iftar in India this Ramadan: sponsor iftar kits (veg biryani, dates, fruit, egg) for fasting people in Amroha, around 300 served a day.' ),
 		'product:ramadan-iftar'              => array( 'Sponsor an Iftar Kit for a Fasting Person | Daan', 'Sponsor iftar for a fasting person in India: each iftar kit has veg biryani, dates, fruit and an egg, handed out in Amroha after Asr.' ),
 		'page:community-kitchen'             => array( 'Community Kitchen in Amroha: Free Meals for the Poor', 'Our community kitchen in Amroha serves a hot, freshly cooked meal to 100–120 people every day, since 2020, for people of every faith.' ),
-		'product:community-kitchen'          => array( 'Sponsor a Meal at Our Community Kitchen | Daan', 'Sponsor a hot, freshly cooked meal at our community kitchen in Amroha: 100–120 people fed every day. Pay by UPI and get a receipt.' ),
+		'product:community-kitchen'          => array( 'Donate Food Online in India: Sponsor a Meal, ' . daan_d046_money( 'daan_meal_price', 60 ) . ' | Daan', 'Donate food online in India: ' . daan_d046_money( 'daan_meal_price', 60 ) . ' gives one person a hot, freshly cooked meal at our Community Kitchen, every day. Pay by Indian UPI, receipt by email.' ),
 	);
 }
 function daan_d046_seo_now( $i ) {

@@ -320,12 +320,12 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 
 function daan_p2_meta() {
 	return array(
-		'ration'  => array( 'Donate Ration Kit Online for a Family in Need | Daan', 'Donate ration kit online: one complete kit of 18 essential items, given with care to a family in need. Pay by Indian UPI, get a receipt by email.' ),
+		'ration'  => array( 'Donate Ration Kit Online in India, ' . daan_d046_money( 'daan_kit_price', 1586 ) . ' | Daan Foundation', 'Donate a ration kit online in India: 18 essentials, about 20 kg (±2%), for one family for ' . daan_d046_money( 'daan_kit_price', 1586 ) . '. Pay by Indian UPI and get a receipt by email.' ),
 		'kitchen' => array( 'Community Kitchen: Free Hot Meals for People in Need', 'Our community kitchen in Amroha, India, serves a hot meal to 100–120 people in need every day, since 2020. Sponsor meals by Indian UPI.' ),
-		'blanket' => array( 'Donate Blanket Online for the Poor This Winter | Daan', 'Donate blanket online: a warm blanket for a person in need this winter, given with care by our team. Pay by Indian UPI and get a receipt by email.' ),
+		'blanket' => array( 'Donate Blanket Online in India, ' . daan_d046_money( 'daan_blanket_price', 385 ) . ' | Daan Foundation', 'Donate a blanket online in India: ' . daan_d046_money( 'daan_blanket_price', 385 ) . ' gives a warm blanket to a person in need this winter, handed over by our team. Pay by Indian UPI, receipt by email.' ),
 		'hub'     => array( 'Ration Kit Donation for Poor Families in India | Daan', 'Ration kit donation for poor families in India: a complete kit of 18 essential items, given with care and respect. Pay by Indian UPI, get a receipt.' ),
 		'winter'  => array( 'Blanket Donation for the Poor | Winter Relief | Daan', 'Blanket donation for poor people this winter: a warm blanket or a thick cotton lihaf, given with care. Pay by Indian UPI, get a receipt by email.' ),
-		'lihaf'   => array( 'Lihaf Daan: Donate a Winter Quilt for the Poor', 'Lihaf daan: a thick cotton quilt filled with cotton, about 3 kg including cover, made locally in Amroha, for a family facing cold winter nights. Pay by Indian UPI.' ),
+		'lihaf'   => array( 'Lihaf Daan Online in India: Cotton Quilt, ' . daan_d046_money( 'daan_lihaf_price', 450 ) . ' | Daan', 'Lihaf daan online: a thick cotton quilt, about 3 kg (±5%), for a family facing cold winter nights in India. ' . daan_d046_money( 'daan_lihaf_price', 450 ) . ', pay by Indian UPI, receipt by email.' ),
 	);
 }
 add_filter( 'rank_math/frontend/title', function ( $t ) {

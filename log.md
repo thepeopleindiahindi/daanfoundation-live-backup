@@ -1923,3 +1923,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 26 Dec: E-1226-S report OK (cf9c33b). Correction: titles batch 1 is Sun 27 Dec (schedule v2), not 29 Dec. Owner: blanket photo; Google Business Profile suspended (old text has ₹1,536 and '200-300', fix before reinstating).
 - Thinking 26 Dec: prompt E-1226-U titles batch 1 (4 pages; /donate/ left as is, pos 7 CTR 5.4%).
 - Thinking 26 Dec: D-105 80:20 + prompt E-1226-V (Terms 20.2, 28.4, 30; kaffarah pending fiqh check).
+
+## 2026-12-26 (window: execution) — E-1226-U titles batch 1: LIVE
+- Done: new title + meta on /product/ration-kit-donation/, /product/community-kitchen/, /product/blanket-daan/, /product/lihaf-daan/, words as in docs/drafts/E-1226-U-titles-batch1.md. The live values came from theme code (inc/seo-p2.php, inc/d046.php), so both the code rows and the Rank Math fields were changed; in the code the price comes from the setting. /donate/ not touched. inc/p8.php keeps the kitchen's schema product name "Community Kitchen - Daan Foundation".
+- Verified: live prices 1,586 / 60 / 385 / 450 = as in the prompt; titles 53-59, metas 143-154 characters; plain URLs show title, meta, Open Graph and Twitter as planned; canonical, robots, H1 same; the other 33 checked pages keep title/meta; 171 sitemap URLs 200, no duplicate title, JSON-LD valid; lint 8.2/8.3, md5 live = repo; guard 1 (draft 7997, old); LiteSpeed purged. Desk: score 10/10, checklist QUICK-CHECK.
+- Old values + rollback: reports/seo-batches/batch1-old-2026-12-26.md. Backup: ~/backups-daan/e1226u and d:\claude\daan-backups\e1226u-2026-12-26 (sha256 same).
+- Risks / notes: "Last updated" on the 6 money pages moved to 26 December by itself (p9.php takes the date of seo-p2.php). Schema page name (4 pages) and the kitchen's product description follow the new title/meta. If a price setting changes, the live title follows; the Rank Math field stays as typed.
+- Open / next: Sun 10 Jan 2027 GSC check of batch 1; restore if the pages fall more than 5 positions for 3 weeks.
