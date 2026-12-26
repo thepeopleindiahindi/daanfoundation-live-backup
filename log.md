@@ -1967,3 +1967,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1226v; PC d:\claude\daan-backups\e1226v-2026-12-26 (DB, sha256 same; original photos).
 
 - 2026-12-27: Kaffarah drafts published (Update 2.0): 7996 /pay-kaffarah-on-behalf-of-someone/ 1,154 words, 7997 /kaffarah-one-person-ten-days/ 1,151 words. Backups backups/drafts-2026-12-27/. 'your kaffarah', fatwa wording unchanged, one /kaffarah/ link, Hinglish FAQ out, 404 related links replaced. Rank Math title/desc/keyword set. HTTP 200, JSON-LD valid, guard only kaffarah-segment words (same as 7980). Desk 9/10 each.
+- Thinking 27 Dec: 7996/7997 live (1,154/1,151 words) checked: Sunday method matches D-093; small: 7996 'On the next Sunday' ignores Friday cut-off. Owner: WP login for sitemap, then GSC Request indexing.
