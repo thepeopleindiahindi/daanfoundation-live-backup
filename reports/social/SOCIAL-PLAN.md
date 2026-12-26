@@ -79,4 +79,4 @@ Budh 30 Dec: relief-1 | Budh 6 Jan: relief-3 | Budh 13 Jan: relief-5 (close-up) 
 
 ## Ration kit video (V9), owner order 26 Dec 2026: post now, outside the schedule (FB + IG)
 File: d:\claude\daan-social\photo-store\2026-12-videos\edited\ration-kit-explained-vertical.mp4 (4:53, 165 MB). Speaker = founder (owner confirmed), face may show. Phone number in the video = owner's order. Desk 8/10, social-post + photo-video (longer than 30 s; spoken "one month" lines, D-097f, told to owner).
-Status: caption v2 in Business Suite reel composer (owner: no rate, no list; daily food + new drive to take ration to homes); owner must pick the file (tool limit 10 MB). NOT posted yet.
+Status: LIVE 26 Dec 16:28, FB https://www.facebook.com/reel/1630587459096980 | IG https://www.instagram.com/reel/DhaMSVDlc0r/ (caption v2, cover = first frame "1 kit, 18 cheezein", FB story off, no boost).
