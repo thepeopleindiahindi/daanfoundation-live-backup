@@ -1940,3 +1940,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1226t and d:\claude\daan-backups\e1226t-2026-12-26 (sha256 same).
 - Owner actions: haan for T. Open: old photos show recipients' faces; one ration photo used 4 times; "Health (starting soon)" still on /our-work/impact/.
 - Thinking 26 Dec: brief for article window (rules D-082..D-105, convincing 8, from 27 Dec, new articles only).
+- Thinking 26 Dec: E-1226-T preview reviewed. Not ON yet: recipient faces in old photos break photo rule -> blur first; Health also off /our-work/impact/; gallery 17 -> 6 (mobile length).
