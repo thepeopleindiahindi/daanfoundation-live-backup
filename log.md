@@ -1941,3 +1941,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: haan for T. Open: old photos show recipients' faces; one ration photo used 4 times; "Health (starting soon)" still on /our-work/impact/.
 - Thinking 26 Dec: brief for article window (rules D-082..D-105, convincing 8, from 27 Dec, new articles only).
 - Thinking 26 Dec: E-1226-T preview reviewed. Not ON yet: recipient faces in old photos break photo rule -> blur first; Health also off /our-work/impact/; gallery 17 -> 6 (mobile length).
+
+- 2026-12-26: Article brief (Update 2.0) added to SEO programming: seo-secular-2026-12-10/Update 2.0 (2026-12-27).md, master prompt section 0, CLAUDE.md top, validator D103_RULES/d103_check (900+ words, D-100/101/103/105, facts). New articles only (D-082).
