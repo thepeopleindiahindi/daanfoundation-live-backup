@@ -1983,3 +1983,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 27 Dec: E-1226-V live (14cb497) reviewed OK. E-1227-A mapping reviewed: recommend haan + keep old anchors (#40c..#44) as hidden aliases.
 
 - 2026-12-27: Rank Math sitemap saved (Chrome, owner login): 7996 and 7997 checked in post sitemap.
+- E-1227-A LIVE (execution, 26 Dec, owner haan): Terms 40C-44 renumbered to 39-49 (post_content + Elementor of 693); references in inc/seo-p2.php (ration kit FAQ -> section 47, blanket FAQ -> section 42, page + schema) and the code note in daan-order-tools.php (Terms 41). Old jump links kept as hidden aliases (page-legal.php). "Last Updated: December 26, 2026" on both Terms pages. Mapping line in docs/fiqh/decisions.md.
+- Verified: both Terms pages run 1..49, no gap, no double; old references 0 in 178 URLs; only the numbers changed; title/meta/canonical same; schema valid; no duplicate ids. 375/1366 fine. Kaffarah 48/48 (52-check test not run, privacy guard). Guard 1 (post 7997, as before). Cache purged. Desk: quick-check 10/10.
+- Backup: ~/backups-daan/e1227a; PC d:\claude\daan-backups\e1227a-2026-12-26 (sha256 same).

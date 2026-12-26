@@ -1,4 +1,4 @@
-# E-1227-A: Terms numbering, references and new numbers (NOT live; waiting for the owner's "haan")
+# E-1227-A: Terms numbering, references and new numbers (LIVE 2026-12-26)
 
 ## Mapping
 | Now | New | Heading |
@@ -28,6 +28,6 @@
 
 Order matters: change section 42 to 47 first, then 40E-1 to 42.
 
-Searched, none found: other pages, posts, products, Rank Math and other meta, options (including WooCommerce mail and checkout texts), upi-qr-payment, daan-alerts, rest of the theme, HTML and schema of 176 public URLs. Links that jump into the Terms use only 20.x, 23, 26, 28 and 30, so none break. The jump addresses of the renumbered headings (such as #40d-...) change with the heading; no page on the site links to them.
+Searched, none found: other pages, posts, products, Rank Math and other meta, options (including WooCommerce mail and checkout texts), upi-qr-payment, daan-alerts, rest of the theme, HTML and schema of 176 public URLs. Links that jump into the Terms use only 20.x, 23, 26, 28 and 30, so none break. Old jump addresses (#40c-... to #44-..., and short #40c to #40i, #40e-1) are kept as hidden aliases in page-legal.php. No short #42, #43, #44: those never existed and now would mean other sections.
 
 Internal notes with old numbers (decisions.md, two desk reviews) are not rewritten; decisions.md gets one mapping line.

@@ -68,12 +68,28 @@ while ( have_posts() ) :
 		);
 	}
 
+	// E-1227-A: sections 40C to 44 became 39 to 49. Old jump links (#40d-...) still land on the right section.
+	// No short alias for 42, 43 and 44: those numbers now belong to other sections.
+	$daan_legal_old = array(
+		'39-' => array( '40c', '40c-ration-kits-nature-of-donation' ),
+		'40-' => array( '40d', '40d-when-a-cause-is-not-accepting-donations' ),
+		'41-' => array( '40e', '40e-lihaf-daan-winter-relief' ),
+		'42-' => array( '40e-1', '40e-1-blanket-daan-winter-relief' ),
+		'43-' => array( '40f', '40f-donated-warm-clothes-in-kind' ),
+		'44-' => array( '40g', '40g-official-payment-channels-and-fraud' ),
+		'45-' => array( '40h', '40h-safeguarding-of-children-and-vulnerable-people' ),
+		'46-' => array( '40i', '40i-beneficiary-data-privacy' ),
+		'47-' => array( '42-donation-verification-photography-video-policy' ),
+		'48-' => array( '43-communication-beneficiary-welfare-policy' ),
+		'49-' => array( '44-policy-updates' ),
+	);
+
 	// Anchor ids for H2/H3 + table of contents.
 	$daan_legal_toc  = array();
 	$daan_legal_used = array();
 	$daan_legal_html = preg_replace_callback(
 		'#<(h[23])(\s[^>]*)?>(.*?)</\1>#s',
-		function ( $mm ) use ( &$daan_legal_toc, &$daan_legal_used ) {
+		function ( $mm ) use ( &$daan_legal_toc, &$daan_legal_used, $daan_legal_old ) {
 			$text = trim( wp_strip_all_tags( $mm[3] ) );
 			$id   = sanitize_title( $text );
 			$id   = $id ? $id : 'section';
@@ -84,7 +100,11 @@ while ( have_posts() ) :
 			}
 			$daan_legal_used[ $id ] = true;
 			$daan_legal_toc[]       = array( 'level' => $mm[1], 'id' => $id, 'text' => $text );
-			return '<' . $mm[1] . ' id="' . esc_attr( $id ) . '"' . ( $mm[2] ?? '' ) . '>' . $mm[3] . '</' . $mm[1] . '>';
+			$alias                  = '';
+			foreach ( is_page( 693 ) ? ( $daan_legal_old[ substr( $id, 0, 3 ) ] ?? array() ) : array() as $old ) {
+				$alias .= '<span id="' . esc_attr( $old ) . '" style="scroll-margin-top:96px;" aria-hidden="true"></span>';
+			}
+			return '<' . $mm[1] . ' id="' . esc_attr( $id ) . '"' . ( $mm[2] ?? '' ) . '>' . $alias . $mm[3] . '</' . $mm[1] . '>';
 		},
 		$daan_legal_html
 	);

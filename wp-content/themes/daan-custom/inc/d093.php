@@ -261,7 +261,6 @@ function daan_kf_general_terms_old( $html ) {
 		'~related running costs, as stated in section 30\.2\.~' => 'related running costs, such as our website.',
 		'~(<h3>30\. Operational Expenses Policy</h3>).*?(?=<h3>31\.)~s' => '$1<p>Website, payment, communication, technology, audit, accounting, office staff and other general running costs of the Foundation are met from &#8220;Where Most Needed&#8221; and &#8220;General Donation&#8221; contributions. The direct cost of carrying out a named cause is part of that cause, as stated in section 20.2. The fixed price of a ration kit also covers some of these costs, as stated in section 28.4.</p>',
 		'~, within the 80:20 structure in section 30\.1~' => '',
-		'~(Last Updated: )December 26, 2026~' => '${1}December 25, 2026',
 	);
 	foreach ( $map as $re => $to ) {
 		$html = (string) preg_replace( $re, $to, (string) $html );

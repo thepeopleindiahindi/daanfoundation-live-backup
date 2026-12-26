@@ -1262,7 +1262,7 @@ add_shortcode( 'daan_numbers', function () {
 	return $h . '</div></div>';
 } );
 
-add_shortcode( 'daan_lihaf_price', function () { // D-054: Terms 40E, price from the setting.
+add_shortcode( 'daan_lihaf_price', function () { // D-054: Terms 41, price from the setting.
 	return daan_rupees( daan_lihaf_price() );
 } );
 add_shortcode( 'daan_blanket_price', function () { // D-057
