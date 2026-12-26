@@ -1997,3 +1997,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 - 2026-12-27: #97 /feed-a-fasting-person/ written (939 words body, 9.3 pre-score), scheduled 2027-01-07 09:00 (D-106: nothing live 29 Dec-5 Jan). Validator: iftar proof block accepts 'around 300' (D-101, no kitchen number in iftar articles). Desk 9/10.
 - Thinking 27 Dec: prompt E-1227-B sizing review (standards table; sizes only, preview first).
+
+## 2026-12-26 (window: ration kit video)
+- Done: edited the owner's 5:07 ration kit video into a vertical 1080x1920 file, 4:53 (daan-social/photo-store/2026-12-videos/edited/ration-kit-explained-vertical.mp4). First rice part cut (source 3:52.1 to 4:16.5), colour/light/sound improved, 18-item labels, Donate Now, website, phone number (owner's order for this video), recap and end slides. No new voice or music.
+- Verified: file decodes fully, sound in sync (30 ms), sample frames checked at 15 points. Not posted anywhere.
+- Owner actions: watch it; confirm the speaker is owner/team; decide on the spoken "one month" lines (about 2:11, 2:19 and 4:23), which go against D-097f.
+- Open / next: caption, desk check and posting after the owner's yes.
+- Risks / notes: file is 165 MB, over the 10 MB browser upload limit, so the owner picks the file when posting.
