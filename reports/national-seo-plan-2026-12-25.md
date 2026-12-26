@@ -80,3 +80,18 @@ Rollback rule: if a batch's pages fall >5 positions for 3 weeks, restore the sav
 | Sat 24 Jan | GSC check batch 2. OK -> batch 3: 35 metas |
 | Mon 25 Jan | Guide 4 + iftar titles for Ramadan |
 | From 1 Feb | as in the first table |
+
+## SEO PHASES (owner 26 Dec: call them "SEO Phase N", not Kadam). Supersedes the Kadam names.
+| Phase | What | Date | Status |
+|---|---|---|---|
+| SEO Phase 1 | Internal links (16 articles) + NGO/DonateAction schema (E-1226-S) | 25 Dec | DONE (cf9c33b) |
+| SEO Phase 2 | Titles batch 1: 4 money pages (E-1226-U) | 26 Dec | DONE (7ba4b39) |
+| SEO Phase 3 | GSC check of Phase 2; if OK titles batch 2: 10 "Amroha" titles -> India; recheck 6 new articles' indexing | Sun 10 Jan | next |
+| SEO Phase 4 | Trust pages: Registration & Documents, Team, How we choose families (owner papers by 10 Jan) | Mon 11 Jan | |
+| SEO Phase 5 | GSC check of Phase 3; if OK batch 3: 35 metas with "Amroha" | Sun 24 Jan | |
+| SEO Phase 6 | Ramadan: iftar page titles/metas (Ramadan 8 Feb) | Mon 25 Jan | |
+| SEO Phase 7 | GSC check of Phases 5-6 | Sun 7 Feb | |
+| SEO Phase 8 | Monthly from 1 Feb: positions report + 2 Indian listings/backlinks | 1st of each month | |
+| SEO Phase 9 | Target checks: top 20 (1 Apr), top 10 (1 Jul) | 1 Apr / 1 Jul 2027 | |
+Parallel track (article window, Mondays): Guides G1 (6 Jan) ... G6 (8 Feb).
+Rule: every title phase waits 14 days for the GSC check; rollback if >5 positions lost for 3 weeks.
