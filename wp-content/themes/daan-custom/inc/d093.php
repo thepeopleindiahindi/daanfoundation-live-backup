@@ -251,6 +251,24 @@ add_shortcode( 'daan_kaffarah_donate_box', function () {
 	return ob_get_clean();
 } );
 
+/**
+ * D-105a: Part B of /kaffarah-terms/ keeps the older 20.2, 28.4 and 30 (kaffarah pays only for cooking, packing and
+ * delivery until a scholar says otherwise). The 80:20 words added to 31 and 33 point to 30.1, so they are left out here too.
+ */
+function daan_kf_general_terms_old( $html ) {
+	$map = array(
+		'~your donation is used for that cause\. If you give an amount of your own choosing, it follows the 80:20 structure in section 30\. If you give a fixed price, section 30\.2 applies\.~' => 'your donation is used only for that cause.',
+		'~related running costs, as stated in section 30\.2\.~' => 'related running costs, such as our website.',
+		'~(<h3>30\. Operational Expenses Policy</h3>).*?(?=<h3>31\.)~s' => '$1<p>Website, payment, communication, technology, audit, accounting, office staff and other general running costs of the Foundation are met from &#8220;Where Most Needed&#8221; and &#8220;General Donation&#8221; contributions. The direct cost of carrying out a named cause is part of that cause, as stated in section 20.2. The fixed price of a ration kit also covers some of these costs, as stated in section 28.4.</p>',
+		'~, within the 80:20 structure in section 30\.1~' => '',
+		'~(Last Updated: )December 26, 2026~' => '${1}December 25, 2026',
+	);
+	foreach ( $map as $re => $to ) {
+		$html = (string) preg_replace( $re, $to, (string) $html );
+	}
+	return $html;
+}
+
 /** [daan_general_terms_live]: the General Terms, rendered live from page 693 (never copied). */
 add_shortcode( 'daan_general_terms_live', function () {
 	static $busy = false;
@@ -266,7 +284,7 @@ add_shortcode( 'daan_general_terms_live', function () {
 		$html = apply_filters( 'the_content', get_post_field( 'post_content', 693 ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 	}
 	$busy = false;
-	return '<div class="kf-general-terms">' . $html . '</div>';
+	return '<div class="kf-general-terms">' . daan_kf_general_terms_old( $html ) . '</div>';
 } );
 
 /* ---- Kept out of the main site ---- */

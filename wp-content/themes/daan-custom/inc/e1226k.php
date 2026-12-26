@@ -17,9 +17,9 @@ function daan_k_trust_html( $text = DAAN_K_TRUST, $style = '' ) {
 	return '<p class="daan-k-trust" style="margin:10px 0 0;font-size:.875rem;line-height:1.5;color:#475569;overflow-wrap:anywhere;' . esc_attr( $style ) . '">' . esc_html( $text ) . '</p>';
 }
 
-/** "Where does my money go?" for a named cause (Terms 20.2). */
+/** "Where does my money go?" for a named cause (Terms 20.2 and 30, D-105). */
 function daan_k_where_faq( $more = '' ) {
-	return array( 'Where does my money go?', 'Only to the cause you choose, including its direct costs such as buying, cooking, packing and delivery. This is written in our Terms, section 20.2.' . $more );
+	return array( 'Where does my money go?', 'To the cause you choose. A fixed price already includes all costs, such as buying, cooking, packing and delivery. If you give an amount of your own, at least 80% goes to the work itself and up to 20% meets running costs. This is written in our Terms, sections 20.2 and 30.' . $more );
 }
 
 function daan_k_price( $fn, $fallback ) {
@@ -61,7 +61,7 @@ function daan_k_data( $slug ) {
 			'hear'  => $mail,
 			'faq'   => array(
 				array( 'Who decides, and how?', 'Our team, according to the needs at that time: food, ration kits, winter help or help for a family. Terms, section 20.3 explains this in full.' ),
-				array( 'Can I choose the cause myself?', 'Yes. Pick a cause on the donation form, and your gift is used only for that.' ),
+				array( 'Can I choose the cause myself?', 'Yes. Pick a cause on the donation form, and your gift is used for that. Terms, sections 20.2 and 30 explain how.' ),
 			),
 		),
 		'donation-general-2' => array(

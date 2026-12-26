@@ -175,7 +175,7 @@ get_header();
 </section>
 
 <!-- E-1226-K: what the donor gets back -->
-<p style="max-width:768px;margin:0 auto;padding:40px 16px 0;text-align:center;color:#334155;line-height:1.7;"><strong>What you get back:</strong> a receipt by email with our PAN and, for most donations, a short mail when your gift is put to use. Your gift is used only for the cause you choose.</p>
+<p style="max-width:768px;margin:0 auto;padding:40px 16px 0;text-align:center;color:#334155;line-height:1.7;"><strong>What you get back:</strong> a receipt by email with our PAN and, for most donations, a short mail when your gift is put to use. <?php echo esc_html( DAAN_EP_MONEY_SHORT ); ?></p>
 
 <!-- CTA -->
 <section style="padding:48px 16px;">

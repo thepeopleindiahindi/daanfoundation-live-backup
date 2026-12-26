@@ -161,7 +161,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
             <p class="daan-impact" style="margin:0 0 14px;font-size:.8125rem;line-height:1.5;color:#475569;text-align:center;"><?php echo esc_html( daan_k_impact_text() ); // E-1226-K ?></p>
             <button type="button" class="donate-now-btn" onclick="daanWidgetGo(this)">Continue to Donate</button>
 
-            <?php echo daan_k_trust_html( 'Registered Trust · NGO Darpan UP/2024/0462835 · Receipt by email · Since 2020, 100–120 people fed every day. A gift for a named cause is used only for that cause. For most donations we mail you again when it has been put to use.', 'text-align:center;margin-top:14px;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+            <?php echo daan_k_trust_html( 'Registered Trust · NGO Darpan UP/2024/0462835 · Receipt by email · Since 2020, 100–120 people fed every day. A gift for a named cause is used for that cause (Terms, sections 20.2 and 30). For most donations we mail you again when it has been put to use.', 'text-align:center;margin-top:14px;' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         </div>
     </div>
 </section>

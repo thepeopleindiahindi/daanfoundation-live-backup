@@ -9,7 +9,8 @@
 defined( 'ABSPATH' ) || exit;
 
 const DAAN_EP_MAIL  = 'You get a receipt by email. For most donations, a short mail also tells you when your gift has been put to use.';
-const DAAN_EP_MONEY = 'Money given for a named cause is used only for that cause, including its direct costs such as buying, cooking, packing and delivery (Terms, section 20.2).';
+const DAAN_EP_MONEY = 'Money given for a named cause is used for that cause. A fixed price, such as a ration kit or a meal, already includes all costs. An amount of your own follows an 80:20 structure: at least 80% goes to the work itself, and up to 20% meets running costs (Terms, sections 20.2 and 30).'; // D-105
+const DAAN_EP_MONEY_SHORT = 'Your gift is used for the cause you choose. A fixed price already includes all costs. From an amount of your own, up to 20% can meet running costs (Terms, section 30).'; // D-105
 
 /** Button text and link per cause. While kitchen donations are not accepted, the meal button opens the donate page. */
 function daan_ep_btn( $type ) {

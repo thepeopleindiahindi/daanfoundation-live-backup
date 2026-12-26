@@ -974,7 +974,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Before You Give',
 					'paragraphs' => array(
-						'Contributions here may also support our other work and our essential running costs, as our Terms explain. This is also the fund that pays our running costs, such as office and website. If you want your gift to go only to food, choose a named cause.',
+						'Contributions here may also support our other work and our essential running costs, as our Terms explain. At least 80% of a gift here goes to the work itself, and up to 20% meets running costs, such as office and website (Terms, section 30). If you want to give food, choose a food cause at its fixed price: that price already includes all costs.',
 					)
 				),
 				array(
@@ -1407,7 +1407,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Where the Money Goes',
 					'paragraphs' => array(
-						DAAN_EP_MONEY . ' "Where Most Needed" and general gifts also meet our running costs.',
+						DAAN_EP_MONEY . ' "Where Most Needed" and general gifts follow the same 80:20 structure.',
 					)
 				),
 				array(
@@ -1880,7 +1880,7 @@ function daan_get_page_data( $slug ) {
 					'heading' => 'Transparency & Responsibility',
 					'paragraphs' => array(
 						'Daan Foundation understands that donors place trust in the organization when they contribute through charity donations, food support, or community welfare contributions.',
-						DAAN_EP_MONEY . ' Office, website and other running costs are met from "Where Most Needed" and general gifts. The price of a ration kit is fixed and is explained in section 28.4.',
+						DAAN_EP_MONEY . ' "Where Most Needed" and general gifts follow the same 80:20 structure. The price of a ration kit is fixed and is explained in section 28.4.',
 						'The organization believes honesty and transparency are more important than unrealistic promises.'
 					)
 				),
@@ -1995,7 +1995,7 @@ function daan_get_page_data( $slug ) {
 				array( // D-076
 					'type'    => 'shortcode',
 					'heading' => '',
-					'code'    => '<div class="prose max-w-none"><p class="text-gray-700 leading-relaxed mb-3">How these costs are met: when you choose a named cause, your donation is used only for that cause and the direct cost of carrying it out, such as buying, cooking, packing and delivery. Website, payment, office and other general running costs are met from &quot;Where Most Needed&quot; and &quot;General Donation&quot; contributions. The ration kit has a fixed price: we commit to deliver the complete kit, and the price also covers packing, transport and related running costs, such as our website. See our <a href="' . esc_url( home_url( '/terms-conditions/#30-operational-expenses-policy' ) ) . '" style="color:#C2410C;text-decoration:underline;">Terms, section 30</a>.</p></div>',
+					'code'    => '<div class="prose max-w-none"><p class="text-gray-700 leading-relaxed mb-3">How these costs are met: when you choose a named cause, your donation is used for that cause. A fixed price, such as a ration kit, a meal, a blanket or a lihaf, already includes all costs, and no separate share is taken. Gifts that are not a fixed price, including &quot;Where Most Needed&quot; and &quot;General Donation&quot;, follow an 80:20 structure: at least 80% goes to the work itself, and up to 20% meets running costs, such as website, payment and office. See our <a href="' . esc_url( home_url( '/terms-conditions/#30-operational-expenses-policy' ) ) . '" style="color:#C2410C;text-decoration:underline;">Terms, section 30</a>.</p></div>',
 				),
 				array(
 					'type'    => 'text',

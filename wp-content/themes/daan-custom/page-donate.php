@@ -140,7 +140,7 @@ get_header();
 
 			<p id="donate-does" aria-live="polite" style="display:none;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#FFF7ED;color:#7C2D12;font-weight:600;font-size:0.9375rem;line-height:1.5;text-align:center;"></p>
 			<?php echo $kf ? daan_kfd_sunday_html() : ( function_exists( 'daan_p8_impact_html' ) ? daan_p8_impact_html() : '' ); // Phase 8 step 1; D-093t. phpcs:ignore WordPress.Security.EscapeOutput ?>
-			<?php if ( ! $kf ) : // E-1226-K ?><p style="margin:0 0 14px;color:#475569;font-size:0.875rem;line-height:1.6;text-align:center;">Since 2020 our Community Kitchen has fed 100–120 people every day. Your gift is used only for the cause you choose.</p><?php endif; ?>
+			<?php if ( ! $kf ) : // E-1226-K ?><p style="margin:0 0 14px;color:#475569;font-size:0.875rem;line-height:1.6;text-align:center;">Since 2020 our Community Kitchen has fed 100–120 people every day. <?php echo esc_html( DAAN_EP_MONEY_SHORT ); ?></p><?php endif; ?>
 			<button type="button" onclick="goToStep(2)" style="width:100%;border-radius:12px;background:#C2410C;color:#fff;padding:16px 0;font-size:1.125rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 6px -1px rgba(249,115,22,0.3);transition:background 0.2s;">
 				Continue with <span id="step1-amount-display">₹<?php echo number_format($preset_amount); ?></span>
 			</button>

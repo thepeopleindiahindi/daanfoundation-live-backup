@@ -128,7 +128,7 @@ function daan_get_faq_data() {
 		array( // E-1226-P (owner, 2026-12-25)
 			'topic' => 'Before You Give',
 			'faqs'  => array(
-				array( 'Where does my money go?', DAAN_EP_MONEY . ' "Where Most Needed" and general gifts can also meet running costs.' ),
+				array( 'Where does my money go?', DAAN_EP_MONEY . ' "Where Most Needed" and general gifts follow the same 80:20 structure.' ),
 				array( 'What does my money become?', daan_k_price( 'daan_meal_price', 60 ) . ' is one hot meal. ' . daan_k_price( 'daan_iftar_kit_price', 91 ) . ' is one iftar kit. ' . ( daan_k_winter() ? daan_k_price( 'daan_blanket_price', 385 ) . ' is one blanket. ' . daan_k_price( 'daan_lihaf_price', 450 ) . ' is one lihaf. ' : '' ) . daan_k_price( 'daan_kit_price', 1586 ) . ' is one ration kit of 18 items.' ),
 				array( 'Will I hear from you after I give?', 'Yes, a receipt by email once your payment is confirmed. For most donations, a short mail also tells you when your gift has been put to use.' ),
 				array( 'How do I know you are real?', 'We are a Registered Trust, Reg. No. 149/11-20/302 (Tehsil Amroha), NGO Darpan UP/2024/0462835. Our kitchen has run since 2020 and serves 100–120 people every day.' ),
