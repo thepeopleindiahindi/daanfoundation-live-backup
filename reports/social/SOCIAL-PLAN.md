@@ -79,4 +79,4 @@ Budh 30 Dec: relief-1 | Budh 6 Jan: relief-3 | Budh 13 Jan: relief-5 (close-up) 
 
 ## Ration kit video (V9), owner order 26 Dec 2026: post now, outside the schedule (FB + IG)
 File: d:\claude\daan-social\photo-store\2026-12-videos\edited\ration-kit-explained-vertical.mp4 (4:53, 165 MB). Speaker = founder (owner confirmed), face may show. Phone number in the video = owner's order. Desk 8/10, social-post + photo-video (longer than 30 s; spoken "one month" lines, D-097f, told to owner).
-Status: caption filled in Business Suite reel composer (18 items, about 20 kg ±2%, daanfoundation.in, no price, 5 hashtags); owner must pick the file (tool limit 10 MB). NOT posted yet.
+Status: caption v2 in Business Suite reel composer (owner: no rate, no list; daily food + new drive to take ration to homes); owner must pick the file (tool limit 10 MB). NOT posted yet.
