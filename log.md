@@ -1991,3 +1991,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - 2026-12-27: G4 /sponsor-a-meal-online/ (8167) Update 2.0, ~920 words body, pre-score 9.3, scheduled 2027-01-25 09:00. G2 and G3 held: G2 close to /how-to-check-an-ngo-before-you-donate/, G3 keyword 'donate ration kit online' = money page 7357 (owner to decide). Desk 9/10.
 
 - 2026-12-27: Technical batch: #43, #46-#50 re-verified 9.3 (state fixed, repair queue empty); internal link scan 130 posts / 104 links, 0 broken; sitemap 129/130 (6986 qurbani is noindex on purpose); queue file seo-secular-2026-12-10/QUEUE-2026-12-27.md (22 writable, rest held with reason).
+- Thinking 27 Dec: D-106 article queue decisions + final prompt for article window.
