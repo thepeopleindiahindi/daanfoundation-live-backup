@@ -1930,3 +1930,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Old values + rollback: reports/seo-batches/batch1-old-2026-12-26.md. Backup: ~/backups-daan/e1226u and d:\claude\daan-backups\e1226u-2026-12-26 (sha256 same).
 - Risks / notes: "Last updated" on the 6 money pages moved to 26 December by itself (p9.php takes the date of seo-p2.php). Schema page name (4 pages) and the kitchen's product description follow the new title/meta. If a price setting changes, the live title follows; the Rank Math field stays as typed.
 - Open / next: Sun 10 Jan 2027 GSC check of batch 1; restore if the pages fall more than 5 positions for 3 weeks.
+- Thinking 26 Dec: E-1226-U live (7ba4b39), 4 titles/metas; theme code sets them (price auto from setting). GSC check 10 Jan. Note: 'Last updated' auto-changes when the code file changes.
