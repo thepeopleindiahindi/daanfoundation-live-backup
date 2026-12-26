@@ -155,7 +155,15 @@ function daan_dv2_html( $html ) {
 	if ( daan_dv2_long_page() ) {
 		$out = daan_dv2_jump( $out );
 	}
+	if ( daan_dt_on() ) {
+		$out = daan_dt_content( $out );
+	}
 	$html = substr( $html, 0, $a ) . $out . substr( $html, $b );
+	if ( daan_dt_on() && ! is_singular( 'post' ) ) { // the preloaded photo must be the same file as the shown one
+		$html = preg_replace_callback( '#<link[^>]*rel=["\']preload["\'][^>]*>#', function ( $m ) {
+			return daan_dt_faces( $m[0] );
+		}, $html ) ?? $html;
+	}
 	$pv = daan_dt_preview() ? 'dt=1' : ( daan_dv2_preview() ? 'dv2=1' : '' );
 	if ( '' !== $pv ) { // links inside the preview skip the public page cache
 		$html = preg_replace_callback( '#(<a\b[^>]*\shref=")((?:' . preg_quote( home_url(), '#' ) . ')?/(?!wp-|images/)[^"\#?]*)((?:\?[^"\#]*)?)((?:\#[^"]*)?")#', function ( $m ) use ( $pv ) {
@@ -163,6 +171,42 @@ function daan_dv2_html( $html ) {
 		}, $html ) ?? $html;
 	}
 	return $html;
+}
+
+/** E-1226-T: photos with recipients' or children's faces -> the copy with blurred faces in /images/fb/ (made by scripts/photo/blur-faces.py). */
+function daan_dt_faces( $html ) {
+	return preg_replace( '#/images/((?:about-hero|aid-distribution-elderly|campaign-[123]|extra-[123567]|food-distribution-ramadan|hero-[12]|hero-p-ck-handover|hero-p-iftar-kit|hero-p-ramadan-iftar|hero-r27|iftaar-distribution|impact-[12]|impact-story-[123]|news-[123]|ration-kit-front)(?:-(?:480|640|768|1024|1536))?\.(?:jpg|webp))#', '/images/fb/$1', $html ) ?? $html;
+}
+
+/** E-1226-T changes inside <main>. Runs in the output buffer, so no ob_*() here. Articles (posts) keep their photos (D-082). */
+function daan_dt_content( $main ) {
+	if ( is_page( 'our-work' ) ) {
+		$main .= daan_dt_more_photos();
+	}
+	if ( is_page( 'impact' ) ) {
+		$main = str_replace( 'Planned for the future: Health (starting soon): health camps, eye check-ups and glasses, help with treatment, and hygiene kits for women; marriage support (planned)', 'Planned for the future: marriage support', $main );
+	}
+	return is_singular( 'post' ) ? $main : daan_dt_faces( $main );
+}
+
+/** The photos that left the home gallery, on /our-work/ ("See more of our work"). */
+function daan_dt_more_photos() {
+	$h = '';
+	foreach ( array(
+		array( '/images/campaign-1.jpg', 'Eggs and dates being handed out at our free food and iftar stall, Ramadan 2026' ),
+		array( '/images/campaign-3.jpg', 'A pot of food being handed to a woman at our free food stall, Ramadan 2026' ),
+		array( '/images/impact-1.jpg', 'Women receiving iftar food at our stall under a tree, Ramadan 2026' ),
+		array( '/images/news-2.jpg', 'A woman in front of the Daan Foundation Ramadan 2026 banner' ),
+		array( '/images/news-3.jpg', 'Iftar food being handed out in a lane, Ramadan 2026' ),
+		array( '/images/extra-6.jpg', 'People gathered at a Daan Foundation distribution' ),
+		array( '/images/hero-p-ration-warehouse-crop-640.webp', daan_ration_photo()['alt'] ),
+		array( '/images/extra-7.jpg', 'People seated at a Daan Foundation distribution' ),
+		array( '/images/hero-p-lihaf-man-640.webp', 'Lihaf (quilt) distribution by Daan Foundation, December 2026' ),
+		array( '/images/hero-p-lihaf-daan-640.webp', 'A folded cotton lihaf (quilt) with a floral cover' ),
+	) as $g ) {
+		$h .= '<img src="' . esc_url( $g[0] ) . '" alt="' . esc_attr( $g[1] ) . '" width="640" height="480" loading="lazy" decoding="async">';
+	}
+	return '<section class="section section-alt" id="photos"><div class="container"><h2>More Photos From Our Work</h2><div class="dt-photos dt-photos-5">' . $h . '</div></div></section>';
 }
 
 /** Fix D: "On this page" links from the page's own H2 headings. */

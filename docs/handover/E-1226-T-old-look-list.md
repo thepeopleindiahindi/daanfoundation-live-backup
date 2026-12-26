@@ -29,3 +29,11 @@ Choose How to Help (icon cards), What We Are Doing Now, the second list of artic
 
 Titles, meta descriptions, canonicals and JSON-LD: same on 176 pages. Text of the other 173 pages: same.
 Not touched, not in the order: "Health (starting soon)" in inc/page-content.php, seen on /our-work/impact/ (other pages that use this file may show it too).
+
+## Changes after the owner's review (26 December 2026; preview only)
+- Faces: 27 photos have a copy with blurred faces in /images/fb/ (script scripts/photo/blur-faces.py). The preview shows the copies on the home page and all pages/products; the originals are unchanged. This part replaces the "11 old photos + 6" gallery row above.
+- Home gallery: 6 photos. The other 10 are on /our-work/#photos, section "More Photos From Our Work".
+- /our-work/impact/: "Health (starting soon)" removed; the line is now "Planned for the future: marriage support".
+- "Health ... starting soon" still on: /our-work/annual-report/, /our-work/donation-is-trust/, /our-work/history/.
+- Articles with unblurred photos (not touched, D-082): /how-to-check-an-ngo-before-you-donate/, /inside-amroha-community-kitchen/, /ration-kit-list-price/, /whats-inside-iftar-kit/, /where-does-your-iftar-donation-go/, /behind-the-scenes-how-we-cook-1000-meals-a-day/.
+- People to confirm as team (A-J): reports/e1226t-preview/team-kaun-hai.jpg (local only, not in git).

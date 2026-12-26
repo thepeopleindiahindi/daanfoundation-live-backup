@@ -58,5 +58,8 @@ body.dt:has(#daan-sticky-donate) #daan-wa{bottom:calc(78px + env(safe-area-inset
 .dt-causes .daan-emergency-card{background:#0F172A}
 .dt-causes .daan-emergency-card>img[src*="ration"]{inset:auto;left:0;top:-42%;height:112%}
 .dt-causes .daan-emergency-card:has(>img[src*="ration"]) .daan-emergency-shade{background:linear-gradient(to top,#0F172A 0%,#0F172A 32%,rgba(15,23,42,.86) 50%,rgba(15,23,42,.2) 78%,rgba(15,23,42,.05) 100%)!important}
-.dt #content#content [aria-labelledby="dt-h-work"] .gallery-grid-2+p{text-align:center!important}
+.dt #content#content [aria-labelledby="dt-h-work"] .dt-photos+p{text-align:center!important}
 .dt #content#content .dt-cta .cta-content>p{display:table;padding:6px 14px;border-radius:8px;background:rgba(124,45,18,.82);color:#fff!important}
+.dt-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.dt-photos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+@media (min-width:768px){.dt-photos{grid-template-columns:repeat(3,1fr);gap:16px}.dt-photos-5{grid-template-columns:repeat(5,1fr)}}

@@ -176,39 +176,26 @@ $dt_icons = array(
 	</div>
 </section>
 
-<!-- 7. Our work in action: the old gallery (all photos) + the newer face-free ones -->
+<!-- 7. Our work in action: 6 photos; the others are on /our-work/#photos -->
 <section class="section" aria-labelledby="dt-h-work">
 	<div class="container">
 		<div class="section-header"><h2 id="dt-h-work">Our Work in Action</h2><p>Photos from our own work.</p></div>
-		<div class="gallery-grid-1">
-			<div class="gallery-featured"><img src="/images/hero-2.jpg" alt="People waiting as food is served from large pots at our free food and iftar stall, Ramadan 2026" width="800" height="600" loading="lazy" decoding="async"></div>
-			<div class="gallery-thumb"><img src="/images/campaign-1.jpg" alt="Eggs and dates being handed out at our free food and iftar stall, Ramadan 2026" width="800" height="600" loading="lazy" decoding="async"></div>
-			<div class="gallery-thumb"><img src="/images/campaign-2.jpg" alt="Rice being served into a container at our free food and iftar stall, Ramadan 2026" width="800" height="600" loading="lazy" decoding="async"></div>
-			<div class="gallery-thumb"><img src="/images/campaign-3.jpg" alt="A pot of food being handed to a woman at our free food stall, Ramadan 2026" width="800" height="600" loading="lazy" decoding="async"></div>
-			<div class="gallery-thumb"><img src="/images/impact-1.jpg" alt="Women receiving iftar food at our stall under a tree, Ramadan 2026" width="800" height="600" loading="lazy" decoding="async"></div>
-		</div>
-		<div class="gallery-grid-2">
+		<div class="dt-photos">
 			<?php
 			$dt_up = '/wp-content/uploads/2026/12/lihaf-daan-amroha-winter-relief-';
 			foreach ( array(
-				array( '/images/news-1.jpg', 'A cooked meal being handed over at our free food stall, Ramadan 2026' ),
-				array( '/images/news-2.jpg', 'A woman in front of the Daan Foundation Ramadan 2026 banner' ),
-				array( '/images/news-3.jpg', 'Iftar food being handed out in a lane, Ramadan 2026' ),
-				array( '/images/extra-6.jpg', 'People gathered at a Daan Foundation distribution' ),
-				array( '/images/hero-p-ration-warehouse-crop-640.webp', daan_ration_photo()['alt'] ),
-				array( '/images/extra-7.jpg', 'People seated at a Daan Foundation distribution' ),
 				array( '/images/dv2-kitchen-serving-640.webp', 'Hot rice being served from the pot at our Community Kitchen, December 2026' ),
-				array( '/images/dv2-kitchen-handover-470.webp', 'A packet of rusk being handed over at our Community Kitchen, December 2026' ),
 				array( $dt_up . '1-768x576.webp', 'A person carrying a rolled lihaf (quilt) beside our Winter Relief banner, December 2026' ),
+				array( '/images/hero-2.jpg', 'People waiting as food is served from large pots at our free food and iftar stall, Ramadan 2026' ),
+				array( '/images/campaign-2.jpg', 'Rice being served into a container at our free food and iftar stall, Ramadan 2026' ),
+				array( '/images/dv2-kitchen-handover-470.webp', 'A packet of rusk being handed over at our Community Kitchen, December 2026' ),
 				array( $dt_up . '3-768x576.webp', 'An open floral lihaf (quilt) held up beside our Winter Relief banner, December 2026' ),
-				array( '/images/hero-p-lihaf-man-640.webp', 'Lihaf (quilt) distribution by Daan Foundation, December 2026' ),
-				array( '/images/hero-p-lihaf-daan-640.webp', 'A folded cotton lihaf (quilt) with a floral cover' ),
 			) as $g ) :
 				?>
-			<img src="<?php echo esc_url( $g[0] ); ?>" alt="<?php echo esc_attr( $g[1] ); ?>" width="640" height="640" loading="lazy" decoding="async">
+			<img src="<?php echo esc_url( $g[0] ); ?>" alt="<?php echo esc_attr( $g[1] ); ?>" width="640" height="480" loading="lazy" decoding="async">
 			<?php endforeach; ?>
 		</div>
-		<p style="margin:24px 0 0;text-align:center;"><a href="<?php echo esc_url( home_url( '/our-work/' ) ); ?>" style="color:#C2410C;font-weight:600;text-decoration:underline;">See more of our work</a></p>
+		<p style="margin:24px 0 0;text-align:center;"><a href="<?php echo esc_url( home_url( '/our-work/' ) ); ?>#photos" style="color:#C2410C;font-weight:600;text-decoration:underline;">See more of our work</a></p>
 	</div>
 </section>
 
