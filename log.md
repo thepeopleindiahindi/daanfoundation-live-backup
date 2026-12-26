@@ -1921,3 +1921,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: Tue 29 Dec titles batch 1; 12 Jan recheck of the 6 new articles in Search Console.
 - Thinking 26 Dec: owner rejects v2 look, keeps v2 content -> D-104a, prompt E-1226-T (old design + new content, preview first).
 - Thinking 26 Dec: E-1226-S report OK (cf9c33b). Correction: titles batch 1 is Sun 27 Dec (schedule v2), not 29 Dec. Owner: blanket photo; Google Business Profile suspended (old text has ₹1,536 and '200-300', fix before reinstating).
+- Thinking 26 Dec: prompt E-1226-U titles batch 1 (4 pages; /donate/ left as is, pos 7 CTR 5.4%).
