@@ -31,3 +31,4 @@
 - 2026-12-27 | #94 year-end-donation-in-india (8168) | seo-article | 9/10
 - 2026-12-27 | G2 section on 7615 | seo-article | 9/10
 - 2026-12-27 | #97 feed-a-fasting-person (scheduled 7 Jan) | seo-article | 9/10
+- 2026-12-26 | E-1227-B sizing (preview) | button-colour-layout | 9/10
