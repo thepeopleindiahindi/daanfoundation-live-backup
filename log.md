@@ -1961,3 +1961,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 26 Dec: article window Update 2.0 (76 posts, 1e77984) reviewed; D-082b written in CLAUDE.md, brief, memory.
 - Thinking 26 Dec: pending sweep: E-1226-V not run; media 7646 children faces open; /press/ broken photo; article window needs D-082b paragraph.
 - Thinking 27 Dec: article window has D-082b (CLAUDE.md, Update 2.0 brief, SEO_MEMORY). Recommended go ahead for drafts 7996/7997 to 900+.
+- E-1226-V, part 1 (execution, 26 Dec): Terms 20.2, 28.4, 30 old | new written in docs/handover/E-1226-V-terms-old-new.md. NOT live, waiting for the owner's "haan". Clashes listed there: /kaffarah-terms/ shows the General Terms live; sections 31 and 33; pages that still state the old rule. Kaffarah: D-093 names only cooking, packing, delivery.
+- Media 7646 (community-kitchen-amroha-serving-og, 5 sizes): two children's faces (and the edge of a third) blurred, live at the same addresses; originals in ~/backups-daan/unblurred-photos-2026-12-26. The adult in white is unchanged: no record names this person, owner to say if they are team.
+- /press/ (7790): photo address in post_content 2026/11 -> 2026/12 (file exists). Visible text same, all photo addresses on the page answer 200. Cache purged. Guard 1 (draft 7997). Desk: quick-check 10/10.
+- Backup: ~/backups-daan/e1226v; PC d:\claude\daan-backups\e1226v-2026-12-26 (DB, sha256 same; original photos).
