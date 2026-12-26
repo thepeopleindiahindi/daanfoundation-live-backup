@@ -1952,3 +1952,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1226t-live and d:\claude\daan-backups\e1226t-live-2026-12-26 (sha256 same; first DB dump came out empty, was taken again and checked).
 - Open for owner: which of A-J are team; unused photo files with open faces on the server (list in docs/handover/E-1226-T-old-look-list.md); second ration photo.
 - Thinking 26 Dec: E-1226-T live. Recommend moving unused face photos to private server backup (not delete) after DB reference check. Pending owner: team A-J, 2nd ration photo.
+
+- 2026-12-26: Owner order: repair all live SEO articles to Update 2.0 (facts + sentences only; D-082 changed permanently). 76 of 77 posts patched via u20_fix.py (backups backups/u20-2026-12-26/): Amroha -> India voice (kept in legal line, #35 volunteer, #55 location), weights +-note, kitchen/iftar split, #55 visit Q replaced. Live: 77/77 HTTP 200, JSON-LD valid, old text 0; guard 1 old (7871 'one or two meals a day', restaurant tip, left).
