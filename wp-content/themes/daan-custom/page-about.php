@@ -158,13 +158,16 @@ get_header();
 						<?php endforeach; ?>
 					</div>
 					<h3 style="font-size:1.375rem;font-weight:700;color:#111827;margin:0 0 8px;">Future Projects (planned)</h3>
-					<p style="font-size:0.9375rem;color:#475569;line-height:1.6;margin:0 0 16px;">These projects are not active yet, and we are not accepting donations for them. Health (starting soon): health camps, eye check-ups and glasses, help with treatment, and hygiene kits for women.</p>
+					<p style="font-size:0.9375rem;color:#475569;line-height:1.6;margin:0 0 16px;">These projects are not active yet, and we are not accepting donations for them.<?php if ( ! ( function_exists( 'daan_dt_on' ) && daan_dt_on() ) ) : ?> Health (starting soon): health camps, eye check-ups and glasses, help with treatment, and hygiene kits for women.<?php endif; // E-1226-T: owner removed Health ?></p>
 					<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;">
 						<?php
 						$future = array(
 							array( '🏥 Health', 'Starting soon' ),
 							array( '💍 Marriage Support', 'Planned' ),
 						);
+						if ( function_exists( 'daan_dt_on' ) && daan_dt_on() ) {
+							array_shift( $future ); // Health
+						}
 						foreach ( $future as $f ) :
 							$soon = ( 'Starting soon' === $f[1] ); ?>
 							<div style="background:#fff;border-radius:12px;padding:12px 16px;font-size:0.9375rem;font-weight:600;color:#334155;border:1px dashed #CBD5E1;text-align:center;"><?php echo esc_html( $f[0] ); ?><span style="display:block;margin:6px auto 0;width:max-content;border-radius:9999px;padding:2px 10px;font-size:0.75rem;font-weight:700;<?php echo $soon ? 'background:#DCFCE7;color:#166534;' : 'background:#F1F5F9;color:#475569;'; ?>"><?php echo esc_html( $f[1] ); ?></span></div>
@@ -260,6 +263,9 @@ get_header();
 							'🏥 Start health support (starting soon)',
 							'🤝 Build stronger partnerships for greater impact',
 						);
+						if ( function_exists( 'daan_dt_on' ) && daan_dt_on() ) {
+							unset( $goals[3] ); // health support
+						}
 						foreach ( $goals as $g ) : ?>
 							<div style="background:#fff;border-radius:12px;padding:16px;font-size:0.9375rem;font-weight:600;color:#065F46;border:1px solid #A7F3D0;text-align:center;"><?php echo $g; ?></div>
 						<?php endforeach; ?>

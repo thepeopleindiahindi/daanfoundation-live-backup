@@ -17,7 +17,20 @@ function daan_dv2_preview() {
 	return strlen( $key ) >= 20 && isset( $_COOKIE[ DAAN_DV2_COOKIE ] ) && hash_equals( $key, (string) $_COOKIE[ DAAN_DV2_COOKIE ] );
 }
 
+/** E-1226-T (D-104a): old look + new content. Option daan_design_t = yes wins over v2; preview ?dt_preview=<key in daan_design_t_key>. */
+function daan_dt_preview() {
+	$key = (string) get_option( 'daan_design_t_key', '' );
+	return strlen( $key ) >= 20 && isset( $_COOKIE['daan_dt'] ) && hash_equals( $key, (string) $_COOKIE['daan_dt'] );
+}
+
+function daan_dt_on() {
+	return 'yes' === get_option( 'daan_design_t', 'no' ) || daan_dt_preview();
+}
+
 function daan_design_v2_on() {
+	if ( daan_dt_on() ) {
+		return false;
+	}
 	return 'yes' === get_option( 'daan_design_v2', 'no' ) || daan_dv2_preview();
 }
 
@@ -33,7 +46,18 @@ add_action( 'init', function () {
 			$_COOKIE[ DAAN_DV2_COOKIE ] = $v;
 		}
 	}
-	if ( daan_dv2_preview() ) { // preview pages are never cached
+	if ( isset( $_GET['dt_preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$v   = sanitize_text_field( wp_unslash( $_GET['dt_preview'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		$key = (string) get_option( 'daan_design_t_key', '' );
+		if ( 'off' === $v ) {
+			setcookie( 'daan_dt', '', time() - 3600, '/', '', true, true );
+			unset( $_COOKIE['daan_dt'] );
+		} elseif ( strlen( $key ) >= 20 && hash_equals( $key, $v ) ) {
+			setcookie( 'daan_dt', $v, time() + 2 * HOUR_IN_SECONDS, '/', '', true, true );
+			$_COOKIE['daan_dt'] = $v;
+		}
+	}
+	if ( daan_dv2_preview() || daan_dt_preview() ) { // preview pages are never cached
 		do_action( 'litespeed_control_set_nocache', 'design v2 preview' );
 		if ( ! headers_sent() ) {
 			nocache_headers();
@@ -44,17 +68,24 @@ add_action( 'init', function () {
 
 /** Pages where the design layer runs: everything public except cart, checkout and account. */
 function daan_dv2_here() {
-	return daan_design_v2_on() && ! is_admin() && ! is_feed() && ! ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) );
+	return ( daan_design_v2_on() || daan_dt_on() ) && ! is_admin() && ! is_feed() && ! ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) );
 }
 
 add_filter( 'body_class', function ( $c ) {
 	if ( daan_dv2_here() ) {
-		$c[] = 'dv2';
+		$c[] = daan_dt_on() ? 'dt' : 'dv2';
 	}
 	return $c;
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
+	if ( daan_dt_on() ) {
+		if ( daan_dv2_here() ) {
+			$f = '/assets/css/design-t.css';
+			wp_enqueue_style( 'daan-design-t', get_template_directory_uri() . $f, array( 'daan-theme' ), filemtime( get_template_directory() . $f ) );
+		}
+		return;
+	}
 	if ( daan_dv2_here() ) {
 		$f = '/assets/css/design-v2.css';
 		// Same typography rules, three text colours, nothing under 14px (E2-E4). Made from content-type.css by scripts/make-content-type-v2.py.
@@ -110,12 +141,12 @@ function daan_dv2_html( $html ) {
 	}
 	$main = substr( $html, $a, $b - $a );
 	$out  = preg_replace_callback( '/\sstyle="([^"]*)"/', function ( $m ) {
-		$s = daan_dv2_colour( $m[1] );
+		$s = daan_dt_on() ? $m[1] : daan_dv2_colour( $m[1] ); // E-1226-T keeps the old colours
 		// E4: no text under 14px in the content.
 		$s = preg_replace( '/font-size:\s*(?:0?\.(?:6|7|80|81|82|83|84|85|86)\d*rem|0?\.8rem|1[0-3](?:\.\d+)?px)/', 'font-size:0.875rem', $s );
 		return ' style="' . $s . '"';
 	}, $main );
-	$out = null === $out ? null : preg_replace_callback( '#(<style[^>]*>)(.*?)(</style>)#s', function ( $m ) {
+	$out = null === $out || daan_dt_on() ? $out : preg_replace_callback( '#(<style[^>]*>)(.*?)(</style>)#s', function ( $m ) {
 		return $m[1] . daan_dv2_colour( $m[2] ) . $m[3];
 	}, $out );
 	if ( null === $out ) {
@@ -125,9 +156,10 @@ function daan_dv2_html( $html ) {
 		$out = daan_dv2_jump( $out );
 	}
 	$html = substr( $html, 0, $a ) . $out . substr( $html, $b );
-	if ( daan_dv2_preview() ) { // links inside the preview skip the public page cache
-		$html = preg_replace_callback( '#(<a\b[^>]*\shref=")((?:' . preg_quote( home_url(), '#' ) . ')?/(?!wp-|images/)[^"\#?]*)((?:\?[^"\#]*)?)((?:\#[^"]*)?")#', function ( $m ) {
-			return $m[1] . $m[2] . ( '' === $m[3] ? '?dv2=1' : $m[3] . '&amp;dv2=1' ) . $m[4];
+	$pv = daan_dt_preview() ? 'dt=1' : ( daan_dv2_preview() ? 'dv2=1' : '' );
+	if ( '' !== $pv ) { // links inside the preview skip the public page cache
+		$html = preg_replace_callback( '#(<a\b[^>]*\shref=")((?:' . preg_quote( home_url(), '#' ) . ')?/(?!wp-|images/)[^"\#?]*)((?:\?[^"\#]*)?)((?:\#[^"]*)?")#', function ( $m ) use ( $pv ) {
+			return $m[1] . $m[2] . ( '' === $m[3] ? '?' . $pv : $m[3] . '&amp;' . $pv ) . $m[4];
 		}, $html ) ?? $html;
 	}
 	return $html;

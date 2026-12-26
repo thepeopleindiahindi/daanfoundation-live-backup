@@ -121,6 +121,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
 </script>
 <?php endif; ?>
 
+<?php if ( function_exists( 'daan_dt_on' ) && daan_dt_on() ) { get_template_part( 'template-parts/home-t' ); get_footer(); return; } // E-1226-T: old look, new content ?>
 <?php if ( function_exists( 'daan_design_v2_on' ) && daan_design_v2_on() ) { get_template_part( 'template-parts/home-v2' ); get_footer(); return; } // E-1226-Q: new home; everything below is the old one ?>
 <!-- ═══════════════════════════════════════════════════════════════════ -->
 <!-- DONATION WIDGET + QUICK ACTIONS — side-by-side on desktop (>=1024px) -->

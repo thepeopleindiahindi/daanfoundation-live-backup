@@ -30,7 +30,7 @@
                              width="164" height="56" loading="lazy" decoding="async">
                         <div class="footer-logo-text">
                             <h3>Daan Foundation</h3>
-                            <span>Amroha, Uttar Pradesh</span>
+                            <span><?php echo function_exists( 'daan_dt_on' ) && daan_dt_on() ? 'India' : 'Amroha, Uttar Pradesh'; ?></span>
                         </div>
                     </a>
                     <?php echo function_exists( 'daan_tagline_footer_html' ) ? daan_tagline_footer_html() : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- D-087 ?>
@@ -54,7 +54,7 @@
                     </div>
                 </div>
 
-<?php if ( function_exists( 'daan_design_v2_on' ) && daan_design_v2_on() ) { get_template_part( 'template-parts/footer-cols-v2' ); } else { // E-1226-Q ?>
+<?php if ( function_exists( 'daan_design_v2_on' ) && ( daan_design_v2_on() || daan_dt_on() ) ) { get_template_part( 'template-parts/footer-cols-v2' ); } else { // E-1226-Q ?>
                 <!-- Appeals -->
                 <div class="footer-col">
                     <h4>Appeals</h4>

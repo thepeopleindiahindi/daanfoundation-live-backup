@@ -148,6 +148,7 @@ get_header();
 					<a href="/product/blanket-daan/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;">Donate a Blanket →</a>
 					<a href="/product/lihaf-daan/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#C2410C;text-decoration:none;font-size:0.875rem;margin-left:12px;">Donate a Lihaf →</a>
 				</div>
+<?php if ( ! ( function_exists( 'daan_dt_on' ) && daan_dt_on() ) ) : // E-1226-T: owner removed Health ?>
 				<div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05);">
 					<div style="width:56px;height:56px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
 						<svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
@@ -157,6 +158,7 @@ get_header();
 					<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:0 0 8px;">Health (Starting soon)</h3>
 					<p style="font-size:0.9375rem;color:#475569;margin:0 0 16px;">Health camps, eye check-ups and glasses, help with treatment, and hygiene kits for women. Not active yet; no donations are taken for it.</p>
 				</div>
+<?php endif; ?>
 				<div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05);">
 					<div style="width:56px;height:56px;border-radius:9999px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
 						<svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">

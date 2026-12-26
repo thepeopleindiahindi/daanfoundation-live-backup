@@ -1,0 +1,62 @@
+/* E-1226-T (D-104a): old look + new content. Loaded only when daan_dt_on(); every rule sits under body.dt. No colour theme here: colours come from the old CSS. */
+/* readability kept from E-1226-Q: Terms 17/18px, nothing under 14px */
+.dt:is(.page-id-693,.page-id-7978,.page-template-page-legal) #content#content :is(.legal-content,.page-content) :is(p,li){font-size:17px!important;line-height:1.7!important}
+.dt.page-id-6790 #content#content details:has(ol.t) :is(p,li){font-size:17px!important;line-height:1.7!important}
+@media (min-width:1024px){.dt:is(.page-id-693,.page-id-7978,.page-template-page-legal) #content#content :is(.legal-content,.page-content) :is(p,li){font-size:18px!important}}
+.dt #content#content :is(.text-xs,small,.trust-item,[id^="step-label-"],.story-category,.daan-emergency-tag,.kf2 .week){font-size:14px!important}
+.dt .site-footer .upi-card-contact{font-size:14px}
+/* WhatsApp button above the sticky donate bar */
+@media (max-width:768px){
+body.dt:has(#daan-sticky-donate) #daan-wa{bottom:calc(78px + env(safe-area-inset-bottom))}
+.dt #daan-sticky-donate{padding-right:12px!important}
+}
+/* "On this page" links and short lists on the trust pages */
+.dt .dv2-jump{background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px 16px}
+.dt .dv2-jump summary{cursor:pointer;font-weight:700;min-height:28px;color:#111827}
+.dt #content#content .dv2-jump-list{list-style:none!important;margin:10px 0 4px!important;padding:0!important;display:grid;gap:2px 20px}
+.dt #content#content .dv2-jump-list li{margin:0;font-size:16px!important;line-height:1.4!important;text-align:left!important}
+.dt .dv2-jump-list a{display:block;padding:7px 0;color:#C2410C;text-decoration:underline;text-underline-offset:3px}
+.dt #content h2[id]{scroll-margin-top:96px}
+@media (min-width:768px){.dt #content#content .dv2-jump-list{grid-template-columns:1fr 1fr}}
+.dt .dv2-hid[hidden]{display:none!important}
+.dt .dv2-more{display:block;margin:14px auto 0;border:2px solid #C2410C;background:#fff;color:#C2410C;border-radius:9999px;padding:10px 24px;font-weight:700;font-size:16px;cursor:pointer}
+.dt :is(.dv2-more,.dv2-jump a,.dv2-jump summary,.daan-emergency-btn):focus-visible{outline:3px solid #111;outline-offset:2px}
+/* footer: three columns */
+@media (min-width:1024px){.dt .footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}.dt .footer-brand{grid-column:auto}}
+/* home */
+.dt .dt-note{margin:10px 0 0;font-size:14px;line-height:1.5;text-align:center;color:#475569}
+.dt-causes{display:grid;gap:1.25rem}
+@media (min-width:640px){.dt-causes{grid-template-columns:1fr 1fr}.dt-causes>.daan-emergency-card:first-child:nth-last-child(odd){grid-column:span 2}}
+.dt-causes .daan-emergency-body{width:100%;box-sizing:border-box}
+.dt-causes .daan-emergency-body h3 a{color:#fff;text-decoration:none}
+.dt-causes .daan-emergency-body h3 a:hover{text-decoration:underline}
+@media (max-width:639px){.dt-causes .daan-emergency-btn{width:100%;justify-content:center;box-sizing:border-box}}
+@media (min-width:1024px){.dt .impact-grid.dt-three{grid-template-columns:repeat(3,1fr)}}
+.dt #content#content .dt-why h3{margin:0 0 4px;font-size:20px!important;font-weight:700!important;color:#111827!important}
+.dt #content#content .dt-why p{margin:0 0 18px;text-align:left!important}
+.dt-stories{position:relative;overflow:hidden}
+.dt-stories-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dt-stories::before{content:"";position:absolute;inset:0;background:rgba(15,23,42,.84);z-index:1}
+.dt-stories .container{position:relative;z-index:2}
+.dt-quote{margin:0;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:1.5rem}
+.dt-quote blockquote{margin:0;font-size:17px;line-height:1.6;color:#fff}
+.dt-quote figcaption{margin-top:14px;font-weight:700;color:#FDBA74}
+.dt-blog .story-overlay{background:linear-gradient(to top,#0F172A 0%,rgba(15,23,42,.86) 45%,rgba(15,23,42,.1) 100%)}
+.dt-blog .story-content p{margin:8px 0 0;font-size:16px;line-height:1.5;color:#E2E8F0}
+@media (max-width:767px){.dt-blog .story-card{aspect-ratio:1}}
+.dt .dt-cta{padding-top:0}
+@media (max-width:1023px){.dt-row{display:flex;flex-direction:column}.dt-row .quick-actions-section{order:1}.dt-row .hero-donate-section{order:2}}
+/* headings, their lines, the number cards and the last call share one centre line */
+.dt #content#content :is(.section-dark,[aria-labelledby="dt-h-work"]) .section-header :is(h2,p),.dt #content#content .impact-card-desc,.dt #content#content .dt-cta :is(h2,p){text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+/* let the photo show on the cause cards; text keeps its dark base */
+.dt-causes .daan-emergency-card .daan-emergency-shade{background:linear-gradient(to top,rgba(15,23,42,.96) 0%,rgba(15,23,42,.88) 48%,rgba(15,23,42,.35) 78%,rgba(15,23,42,.1) 100%)!important}
+.dt-causes .daan-emergency-card{min-height:420px}
+.dt-stories::before{background:rgba(15,23,42,.72)}
+.dt .impact-grid.dt-three .impact-card-bg img{opacity:.55}
+.dt .footer-logo-text span{font-size:14px;letter-spacing:.04em}
+/* ration photo: lift it so the kits, not the wall behind them, show above the text */
+.dt-causes .daan-emergency-card{background:#0F172A}
+.dt-causes .daan-emergency-card>img[src*="ration"]{inset:auto;left:0;top:-42%;height:112%}
+.dt-causes .daan-emergency-card:has(>img[src*="ration"]) .daan-emergency-shade{background:linear-gradient(to top,#0F172A 0%,#0F172A 32%,rgba(15,23,42,.86) 50%,rgba(15,23,42,.2) 78%,rgba(15,23,42,.05) 100%)!important}
+.dt #content#content [aria-labelledby="dt-h-work"] .gallery-grid-2+p{text-align:center!important}
+.dt #content#content .dt-cta .cta-content>p{display:table;padding:6px 14px;border-radius:8px;background:rgba(124,45,18,.82);color:#fff!important}

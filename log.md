@@ -1932,3 +1932,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: Sun 10 Jan 2027 GSC check of batch 1; restore if the pages fall more than 5 positions for 3 weeks.
 - Thinking 26 Dec: E-1226-U live (7ba4b39), 4 titles/metas; theme code sets them (price auto from setting). GSC check 10 Jan. Note: 'Last updated' auto-changes when the code file changes.
 - Thinking 26 Dec: renamed Kadam -> SEO Phase 1-9 (1, 2 done; 3 on 10 Jan).
+
+## 2026-12-26 (window: execution) — E-1226-T old design + new content: PREVIEW ONLY
+- Done: option daan_design_t (no) + preview ?dt_preview=<key>; template-parts/home-t.php, assets/css/design-t.css, branches in design-v2.php, front-page, footer, page-about, page-appeals. List: docs/handover/E-1226-T-old-look-list.md. Screenshots: reports/e1226t-preview/ (gitignored).
+- Verified: live site 176/176 pages byte-same before/after the deploy (v2 still live). Preview: 176 pages 200; title/meta/canonical/JSON-LD same; text differs only on home, /about/, /appeals/ (main) and the footer line. 18 pages at 375/1366: no overflow, no broken image, contrast under 4.5 = 0 on plain backgrounds; under 14px only in the site header on mobile (as before). Home 7,476 px (1366), 11,540 px (375). Donate box opens /donate/ with the chosen cause. 1 kit = Rs 1,586, cart emptied; kaffarah 48/48; guard 1 (draft 7997). Desk: score 8/10, checklist donation-page + button-colour-layout + photo-video.
+- NOT run: the 52-check kaffarah own-form test (privacy guard). T switch-on/rollback commands not run on the public site; the switch table was simulated on the server.
+- Backup: ~/backups-daan/e1226t and d:\claude\daan-backups\e1226t-2026-12-26 (sha256 same).
+- Owner actions: haan for T. Open: old photos show recipients' faces; one ration photo used 4 times; "Health (starting soon)" still on /our-work/impact/.

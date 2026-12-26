@@ -1,24 +1,40 @@
-# Rollback of the new design (E-1226-Q, D-104)
+# Rollback of the home design (E-1226-Q v2, E-1226-T)
 
-When the owner says "roll back" / "rollback karo" / "purana design wapas": run step 1 at once, no questions first.
+Two switches. `daan_design_t` (old look + new content) wins over `daan_design_v2`.
 
-## 1. One command (over SSH, on the server)
-```
-cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes option update daan_design_v2 no; f=pg$RANDOM$RANDOM.php; echo '<?php header("X-LiteSpeed-Purge: *"); echo "purged";' > $f; curl -s https://daanfoundation.in/$f; rm -f $f; }
-```
-Expected: "Success: Updated ..." (or "unchanged") and "purged".
-Then check the plain URL https://daanfoundation.in/ at 375 and 1366: the old home has "What We Are Doing Now" and "Current Appeals"; `<body>` has no class `dv2`. Report to the owner.
+| daan_design_t | daan_design_v2 | Site shows |
+|---|---|---|
+| yes | any | T: old look + new content (E-1226-T) |
+| no | yes | v2 (live since 25 December 2026) |
+| no | no | the design before v2 (git tag pre-design-v2) |
 
-Switch on again: the same command with `yes` instead of `no`.
+This table was checked on the server on 26 December 2026 (options simulated in one request, nothing saved). The v2 -> old command was run for real on 25 December. The T commands use the same form but have not been run on the public site yet.
 
-## 2. Only if the switch itself fails: restore the theme folder
+All commands: over SSH, one line.
+
+## A. Back to v2 (from T)
 ```
-cd ~/domains/daanfoundation.in/public_html && mkdir -p ~/restore-q && tar xzf ~/backups-daan/e1226q/code.tgz -C ~/restore-q && mv wp-content/themes/daan-custom ~/daan-custom-v2-off && mv ~/restore-q/wp-content/themes/daan-custom wp-content/themes/daan-custom
+cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes option update daan_design_v2 yes; wp --skip-plugins --skip-themes option update daan_design_t no; f=pg$RANDOM$RANDOM.php; echo '<?php header("X-LiteSpeed-Purge: *"); echo "purged";' > $f; curl -s https://daanfoundation.in/$f; rm -f $f; }
 ```
-Then run step 1 (purge). Same backup on the PC: `d:\claude\daan-backups\e1226q-2026-12-25\code.tgz`; in git: tag `pre-design-v2` (commit ce911c3).
-Note: theme changes made after 25 December 2026 would be lost with step 2, so prefer step 1.
+## B. Back to the design before v2 (from T or v2)
+```
+cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes option update daan_design_t no; wp --skip-plugins --skip-themes option update daan_design_v2 no; f=pg$RANDOM$RANDOM.php; echo '<?php header("X-LiteSpeed-Purge: *"); echo "purged";' > $f; curl -s https://daanfoundation.in/$f; rm -f $f; }
+```
+## C. T on (only after the owner's haan)
+```
+cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes option update daan_design_t yes; f=pg$RANDOM$RANDOM.php; echo '<?php header("X-LiteSpeed-Purge: *"); echo "purged";' > $f; curl -s https://daanfoundation.in/$f; rm -f $f; }
+```
+Expected each time: "Success: Updated ..." (or "unchanged") and "purged". Then check the plain home at 375 and 1366. `<body>` class: `dt` = T, `dv2` = v2, neither = before v2.
+
+If the owner says "rollback karo" without a name: while T is live run B if they say "purana", A if they say "v2"; if it is not clear, ask which one.
+
+## D. Only if the switches themselves fail: restore the theme folder
+Backups: `~/backups-daan/e1226t/code.tgz` (state before T, v2 live), `~/backups-daan/e1226q/code.tgz` (before v2). PC: `d:\claude\daan-backups\e1226t-2026-12-26\`, `d:\claude\daan-backups\e1226q-2026-12-25\`.
+```
+cd ~/domains/daanfoundation.in/public_html && mkdir -p ~/restore-t && tar xzf ~/backups-daan/e1226t/code.tgz -C ~/restore-t && mv wp-content/themes/daan-custom ~/daan-custom-off && mv ~/restore-t/wp-content/themes/daan-custom wp-content/themes/daan-custom
+```
+Then purge (run A or B). Theme changes made after the backup would be lost, so prefer A or B.
 
 ## How it works
-- Switch: option `daan_design_v2` (`yes` = new; missing or `no` = old). Code: `inc/design-v2.php`, `template-parts/home-v2.php`, `template-parts/footer-cols-v2.php`, `assets/css/design-v2.css`, `assets/css/content-type-v2.css`.
-- Old home, footer, CSS and WhatsApp position are still in their files, unchanged.
-- Preview for the owner while the switch is off: `/?dv2_preview=<key>` (key in option `daan_design_v2_key`), 2 hours; `/?dv2_preview=off` ends it.
+- Code: `inc/design-v2.php` (both switches), `template-parts/home-v2.php`, `template-parts/home-t.php`, `template-parts/footer-cols-v2.php`, `assets/css/design-v2.css`, `assets/css/design-t.css`, `assets/css/content-type-v2.css`.
+- Preview while off: `/?dt_preview=<key>` (key in option `daan_design_t_key`) or `/?dv2_preview=<key>`; 2 hours; `=off` ends it.
