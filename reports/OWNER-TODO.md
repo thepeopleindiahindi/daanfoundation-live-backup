@@ -82,3 +82,17 @@ Claude सोमवार को गुरुवार की video का व�
 - 2FA (owner khud): Users → Profile → Two-Factor Options → QR scan (Google Authenticator) → code daal kar Save → Backup codes generate karke kaagaz par likh lo. Scan ke baad hi 2FA chalu hoga.
 - [x] D-093 Kaffarah: live 25 Dec 2026 (decisions D-093 to D-093j). Open items: reports/REMAINING-2026-12-25.md.
 - 1 Jan 2027 and the 1st of every month: run docs/drafts/MONTHLY-DATE-UPDATE.md (D-102).
+
+## Article questions (D-106, 2026-12-27): one line each, articles wait for these
+- #24 Floods/disasters: have we given ration in a flood or disaster? Which month/year and place, and are there real photos (no faces)?
+- #28 Packing day: can you share real photos of kits being packed (hands only, no faces) and the usual packing day?
+- #29 Distribution day: real photos (faces blurred) and one true distribution day (date, how many kits)?
+- #56 Iftar distribution day: real photos from Ramadan 2026 (faces blurred) and one true day (date, roughly how many kits)?
+- #58 One family's month: is there a true family story we may tell (no name, no face, with their consent)?
+- #70 Kitchen guest story: is there a regular kitchen guest whose true story we may tell (no name, no face, with consent)?
+- #81 Fasting person's story: a true iftar story we may tell (no name, no face, with consent)?
+- #76 Iftar kit quality: how is iftar food checked before Asr (who checks, what is checked, when)?
+- #89 Ration kit quality: how are kit items checked (brand/expiry/weight check, who does it)?
+- #90 Starting a kitchen: 3-5 real lessons from running our kitchen since 2020?
+- G3 "Where Most Needed: how a general gift is used": clashes with /where-most-needed/ (Donate Where Most Needed). New keyword, add a section to that page, or drop?
+- Photos for articles: no true ration-kit photo in photo-store; #94 and other ration articles need one (kit bags, hands only).

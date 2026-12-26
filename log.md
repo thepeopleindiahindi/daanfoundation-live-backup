@@ -1992,3 +1992,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 - 2026-12-27: Technical batch: #43, #46-#50 re-verified 9.3 (state fixed, repair queue empty); internal link scan 130 posts / 104 links, 0 broken; sitemap 129/130 (6986 qurbani is noindex on purpose); queue file seo-secular-2026-12-10/QUEUE-2026-12-27.md (22 writable, rest held with reason).
 - Thinking 27 Dec: D-106 article queue decisions + final prompt for article window.
+
+- 2026-12-27 (D-106): #94 /year-end-donation-in-india/ (8168) live, 938 words body, 9.3/10, sitemap saved, desk 9/10. G2: section 'How to check Daan Foundation, step by step' (225 words) added to 7615, backup backups/d106-2026-12-27/7615.json, title/slug/meta same. Dropped #60 #63 #64 #85 #83 #98 #75 #65 #100 #88 #71 (keyword map 'covered by' lines). Owner questions in reports/OWNER-TODO.md. G3 stopped: clashes with /where-most-needed/. Validator allows Indian govt/institution links only. Queue: seo-secular-2026-12-10/QUEUE-2026-12-27.md.
