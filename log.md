@@ -1965,3 +1965,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Media 7646 (community-kitchen-amroha-serving-og, 5 sizes): two children's faces (and the edge of a third) blurred, live at the same addresses; originals in ~/backups-daan/unblurred-photos-2026-12-26. The adult in white is unchanged: no record names this person, owner to say if they are team.
 - /press/ (7790): photo address in post_content 2026/11 -> 2026/12 (file exists). Visible text same, all photo addresses on the page answer 200. Cache purged. Guard 1 (draft 7997). Desk: quick-check 10/10.
 - Backup: ~/backups-daan/e1226v; PC d:\claude\daan-backups\e1226v-2026-12-26 (DB, sha256 same; original photos).
+
+- 2026-12-27: Kaffarah drafts published (Update 2.0): 7996 /pay-kaffarah-on-behalf-of-someone/ 1,154 words, 7997 /kaffarah-one-person-ten-days/ 1,151 words. Backups backups/drafts-2026-12-27/. 'your kaffarah', fatwa wording unchanged, one /kaffarah/ link, Hinglish FAQ out, 404 related links replaced. Rank Math title/desc/keyword set. HTTP 200, JSON-LD valid, guard only kaffarah-segment words (same as 7980). Desk 9/10 each.

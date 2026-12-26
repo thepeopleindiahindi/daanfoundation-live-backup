@@ -24,3 +24,5 @@
 | 2026-12-25 | 14 product/donation pages, Convincing review + v2 drafts (E-1226-K, D-098; live nahi) | Rules 6-9, Convincing 3.1-7.5 | execution | [file](2026-12-26-product-pages-convincing.md) |
 | 2026-12-25 | Donor-path pages: home sections, menu, footer, linked pages (E-1226-P, D-098c; live nahi) | Rules 3-9, Convincing 1.3-7.5 | execution | [file](2026-12-26-donor-path-pages.md) |
 | 2026-12-26 | Purana design + naya content (E-1226-T, D-104a/c; LIVE 26 Dec) | 9/10 | execution | [file](2026-12-26-design-t.md) |
+- 2026-12-27 | kaffarah draft 7996 | seo-article | 9/10
+- 2026-12-27 | kaffarah draft 7997 | seo-article | 9/10
