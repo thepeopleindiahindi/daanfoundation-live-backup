@@ -1978,3 +1978,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: 176 URLs 200; title, meta, canonical, og same; schema valid; only the ordered sentences differ; old-rule lines left only on /kaffarah-terms/. 375/1366 no overflow or broken photo. 1 kit = Rs 1,586, cart emptied. Kaffarah 48/48. Guard: 1 hit, post 7997 (now published by the article window, same sentence as before). 52-check test not run (privacy guard). Desk: quick-check 10/10.
 - Backup: ~/backups-daan/e1226v2; PC d:\claude\daan-backups\e1226v2-2026-12-26 (sha256 same).
 - E-1227-A: mapping and reference list in docs/handover/E-1227-A-terms-numbering.md. Nothing renumbered yet; waiting for the owner's "haan".
+
+- 2026-12-27: G1 /donate-food-online-in-india/ (8164) written to Update 2.0, 1,049 words, pre-score 9.3, scheduled for 2027-01-06 09:00 (brief schedule). Desk 9/10. Sitemap fix waits for WordPress login.
