@@ -28,6 +28,10 @@ for n in('ramadan-iftar',):
 for v in('','-480','-640','-1024','-1200'): ALIAS[f'hero-p-iftar-kit{v}.webp']='impact-story-3.jpg'
 B['r27']=[(465,84,36,42)]
 for v in('480','768','1024','1536'): ALIAS[f'hero-r27-{v}.webp']='r27'
+B['rain']=[(42,159,12,18),(244,168,20,22),(323,122,18,22),(295,137,9,11),(518,136,18,20),(459,164,10,18),(425,176,14,10),(228,213,8,14)]
+ALIAS['community-kitchen-rain-queue.webp']='rain'
+for v in('community-queue.jpg','community-queue.webp'): ALIAS[v]='impact-2.jpg'
+for v in('','-480','-640'): ALIAS[f'hero-p-fitrana-kit{v}.webp']='aid-distribution-elderly.jpg'; ALIAS[f'hero-p-community-kitchen{v}.webp']='food-distribution-ramadan.jpg'
 CK=[(147,100,18,22)]
 def go(f):
     i=Image.open(f).convert('RGB');s=i.width/640

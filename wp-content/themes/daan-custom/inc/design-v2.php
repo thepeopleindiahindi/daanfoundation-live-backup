@@ -158,8 +158,9 @@ function daan_dv2_html( $html ) {
 	if ( daan_dt_on() ) {
 		$out = daan_dt_content( $out );
 	}
+	$out = daan_dt_faces( $out ); // D-104c: in every design
 	$html = substr( $html, 0, $a ) . $out . substr( $html, $b );
-	if ( daan_dt_on() && ! is_singular( 'post' ) ) { // the preloaded photo must be the same file as the shown one
+	if ( false !== strpos( $html, 'preload' ) ) { // the preloaded photo must be the same file as the shown one
 		$html = preg_replace_callback( '#<link[^>]*rel=["\']preload["\'][^>]*>#', function ( $m ) {
 			return daan_dt_faces( $m[0] );
 		}, $html ) ?? $html;
@@ -173,20 +174,18 @@ function daan_dv2_html( $html ) {
 	return $html;
 }
 
-/** E-1226-T: photos with recipients' or children's faces -> the copy with blurred faces in /images/fb/ (made by scripts/photo/blur-faces.py). */
+/** E-1226-T: photos with recipients' or children's faces -> the copy with blurred faces in /images/fb/ (made by scripts/photo/blur-faces.py). The files at the old addresses are blurred too (D-104c); the new address only gets round old browser caches. */
 function daan_dt_faces( $html ) {
-	return preg_replace( '#/images/((?:about-hero|aid-distribution-elderly|campaign-[123]|extra-[123567]|food-distribution-ramadan|hero-[12]|hero-p-ck-handover|hero-p-iftar-kit|hero-p-ramadan-iftar|hero-r27|iftaar-distribution|impact-[12]|impact-story-[123]|news-[123]|ration-kit-front)(?:-(?:480|640|768|1024|1536))?\.(?:jpg|webp))#', '/images/fb/$1', $html ) ?? $html;
+	$html = preg_replace( '#(/community-kitchen-rain-queue(?:-\d+x\d+)?\.webp)(?!\?)#', '$1?b=1', $html ) ?? $html;
+	return preg_replace( '#/images/((?:about-hero|aid-distribution-elderly|campaign-[123]|community-queue|extra-[123567]|food-distribution-ramadan|hero-[12]|hero-p-ck-handover|hero-p-community-kitchen|hero-p-fitrana-kit|hero-p-iftar-kit|hero-p-ramadan-iftar|hero-r27|iftaar-distribution|impact-[12]|impact-story-[123]|news-[123]|ration-kit-front)(?:-(?:480|640|768|1024|1536))?\.(?:jpg|webp))#', '/images/fb/$1', $html ) ?? $html;
 }
 
-/** E-1226-T changes inside <main>. Runs in the output buffer, so no ob_*() here. Articles (posts) keep their photos (D-082). */
+/** E-1226-T changes inside <main>. Runs in the output buffer, so no ob_*() here. */
 function daan_dt_content( $main ) {
 	if ( is_page( 'our-work' ) ) {
 		$main .= daan_dt_more_photos();
 	}
-	if ( is_page( 'impact' ) ) {
-		$main = str_replace( 'Planned for the future: Health (starting soon): health camps, eye check-ups and glasses, help with treatment, and hygiene kits for women; marriage support (planned)', 'Planned for the future: marriage support', $main );
-	}
-	return is_singular( 'post' ) ? $main : daan_dt_faces( $main );
+	return $main;
 }
 
 /** The photos that left the home gallery, on /our-work/ ("See more of our work"). */

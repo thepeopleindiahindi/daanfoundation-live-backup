@@ -37,3 +37,9 @@ Not touched, not in the order: "Health (starting soon)" in inc/page-content.php,
 - "Health ... starting soon" still on: /our-work/annual-report/, /our-work/donation-is-trust/, /our-work/history/.
 - Articles with unblurred photos (not touched, D-082): /how-to-check-an-ngo-before-you-donate/, /inside-amroha-community-kitchen/, /ration-kit-list-price/, /whats-inside-iftar-kit/, /where-does-your-iftar-donation-go/, /behind-the-scenes-how-we-cook-1000-meals-a-day/.
 - People to confirm as team (A-J): reports/e1226t-preview/team-kaun-hai.jpg (local only, not in git).
+
+## LIVE, 26 December 2026
+- Design T on for everyone. Blurred copies now sit at the old photo addresses too (and in the .jpg.webp twins), so no design or rollback shows the faces.
+- Articles: photos only, in the 6 ordered ones; also /communal-kitchen-vs-community-kitchen/ and /community-kitchen-meaning-in-hindi/, which use a copy of the same iftar photo.
+- "Health ... starting soon" removed from impact, annual-report, donation-is-trust and history (in the text source, so in every design). /about/ and /appeals/: removed in design T only; a rollback would show it again there.
+- Files with open faces still on the server but not used by any page or theme file (not touched): images/hero-mobile*, hero-new-banner.webp, hero-slide-1/2/3.jpg, hero-lihaf-winter-*.webp, community-kitchen-amroha-serving*.webp, hero-p-ration-kit*.webp, uploads/2026/08/zakat-distribution-drive-community-kitchen*.jpg. Uploads from 2024 were not checked one by one. Their direct addresses still open.

@@ -5,10 +5,12 @@ Two switches. `daan_design_t` (old look + new content) wins over `daan_design_v2
 | daan_design_t | daan_design_v2 | Site shows |
 |---|---|---|
 | yes | any | T: old look + new content (E-1226-T) |
-| no | yes | v2 (live since 25 December 2026) |
+| no | yes | v2 (was live 25-26 December 2026) |
 | no | no | the design before v2 (git tag pre-design-v2) |
 
-This table was checked on the server on 26 December 2026 (options simulated in one request, nothing saved). The v2 -> old command was run for real on 25 December. The T commands use the same form but have not been run on the public site yet.
+This table was checked on the server on 26 December 2026 (options simulated in one request, nothing saved). The v2 -> old command was run for real on 25 December. **T is LIVE since 26 December 2026** (command C was run then). Commands A and B have not been run from T yet; they only change the same two options.
+
+**Photos (D-104c, owner):** faces of recipients and children stay blurred in every design. The files at the old addresses in /images/ were replaced by the blurred copies, so A, B and D cannot bring the faces back. The originals are only in `~/backups-daan/e1226t-live/photos-original.tgz` and on the PC. Never unpack that file into public_html.
 
 All commands: over SSH, one line.
 
@@ -20,7 +22,7 @@ cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes 
 ```
 cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes option update daan_design_t no; wp --skip-plugins --skip-themes option update daan_design_v2 no; f=pg$RANDOM$RANDOM.php; echo '<?php header("X-LiteSpeed-Purge: *"); echo "purged";' > $f; curl -s https://daanfoundation.in/$f; rm -f $f; }
 ```
-## C. T on (only after the owner's haan)
+## C. T on (used for go-live on 26 December 2026)
 ```
 cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes option update daan_design_t yes; f=pg$RANDOM$RANDOM.php; echo '<?php header("X-LiteSpeed-Purge: *"); echo "purged";' > $f; curl -s https://daanfoundation.in/$f; rm -f $f; }
 ```
@@ -29,7 +31,7 @@ Expected each time: "Success: Updated ..." (or "unchanged") and "purged". Then c
 If the owner says "rollback karo" without a name: while T is live run B if they say "purana", A if they say "v2"; if it is not clear, ask which one.
 
 ## D. Only if the switches themselves fail: restore the theme folder
-Backups: `~/backups-daan/e1226t/code.tgz` (state before T, v2 live), `~/backups-daan/e1226q/code.tgz` (before v2). PC: `d:\claude\daan-backups\e1226t-2026-12-26\`, `d:\claude\daan-backups\e1226q-2026-12-25\`.
+Backups: `~/backups-daan/e1226t-live/theme.tgz` (just before go-live), `~/backups-daan/e1226t/code.tgz` (state before T, v2 live), `~/backups-daan/e1226q/code.tgz` (before v2). PC: `d:\claude\daan-backups\e1226t-2026-12-26\`, `d:\claude\daan-backups\e1226q-2026-12-25\`.
 ```
 cd ~/domains/daanfoundation.in/public_html && mkdir -p ~/restore-t && tar xzf ~/backups-daan/e1226t/code.tgz -C ~/restore-t && mv wp-content/themes/daan-custom ~/daan-custom-off && mv ~/restore-t/wp-content/themes/daan-custom wp-content/themes/daan-custom
 ```
