@@ -1973,3 +1973,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 - 2026-12-27: 7996 + 7997 'When' line -> 'on the set Sunday (payments confirmed by Friday night go that Sunday; later ones the Sunday after), or the nearest possible day'. Backups *-before-when.json. Live 200, old 0, JSON-LD valid.
 - Thinking 27 Dec: E-1226-V check reviewed; recommend haan for all parts; D-105a; Mufti question added.
+- Thinking 27 Dec: Terms numbering gap found (39, 40, 40A, 40B, 41 missing; 40C-40I lettered) -> prompt E-1227-A (renumber 39-49 + all references).
