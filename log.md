@@ -1939,3 +1939,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - NOT run: the 52-check kaffarah own-form test (privacy guard). T switch-on/rollback commands not run on the public site; the switch table was simulated on the server.
 - Backup: ~/backups-daan/e1226t and d:\claude\daan-backups\e1226t-2026-12-26 (sha256 same).
 - Owner actions: haan for T. Open: old photos show recipients' faces; one ration photo used 4 times; "Health (starting soon)" still on /our-work/impact/.
+- Thinking 26 Dec: brief for article window (rules D-082..D-105, convincing 8, from 27 Dec, new articles only).
