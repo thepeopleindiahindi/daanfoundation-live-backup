@@ -1972,3 +1972,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - 2026-12-27: 7996 one sentence: 'On the next Sunday' -> 'On the set Sunday (payments confirmed by Friday night go that Sunday; later ones the Sunday after)'. Backup 7996-before-sunday.json. Live 200, new 1, old 0, JSON-LD valid.
 
 - 2026-12-27: 7996 + 7997 'When' line -> 'on the set Sunday (payments confirmed by Friday night go that Sunday; later ones the Sunday after), or the nearest possible day'. Backups *-before-when.json. Live 200, old 0, JSON-LD valid.
+- Thinking 27 Dec: E-1226-V check reviewed; recommend haan for all parts; D-105a; Mufti question added.

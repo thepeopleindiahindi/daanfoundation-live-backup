@@ -580,3 +580,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-104 / D-104a LIVE (execution, 2026-12-26, owner haan in chat): daan_design_t=yes (old look + new content).
 - D-104c (owner, 2026-12-26): blurred faces stay in every design; no rollback may bring unblurred photos back. Exception to D-082: photos (only photos) of 6 old articles replaced. "Health (starting soon)" off annual-report, donation-is-trust, history. Faces A-J stay blurred until the owner names the team members.
 - D-082b (owner delegated, 2026-12-26): old content fact/rule fixes allowed in batches; title/slug/meta/keyword never; titles via SEO Phase only.
+- D-105a (2026-12-27): kaffarah ₹2,400 covers only cooking, packing, delivery; no office/website/staff share until Mufti confirms; /kaffarah-terms/ keeps old 20.2/28.4/30 text. Terms 31, 33 get 'within the 80:20 structure in section 30.1'; other pages' 'used only for that cause' lines aligned (D-082b, no title/meta).
