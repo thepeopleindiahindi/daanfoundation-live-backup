@@ -1919,3 +1919,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1226s and d:\claude\daan-backups\e1226s-2026-12-25 (sha256 same). LiteSpeed purged.
 - Owner actions: real blanket photo (Google's test still shows 1 invalid item on /product/blanket-daan/, most likely the missing image); Business Profile login or a screenshot.
 - Open / next: Tue 29 Dec titles batch 1; 12 Jan recheck of the 6 new articles in Search Console.
+- Thinking 26 Dec: owner rejects v2 look, keeps v2 content -> D-104a, prompt E-1226-T (old design + new content, preview first).

@@ -573,3 +573,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-101c LIVE (execution, 2026-12-25, owner haan in chat): Terms 22, 23, 29, 40D as in docs/drafts/E-1226-N-terms-old-new.md, on /terms-conditions/ and /kaffarah-terms/. Leftover iftar money after about 20 Ramadan may go to any of our other food work.
 - D-104 BUILT, switch OFF (execution, 2026-12-25): preview shown to the owner; goes live only after the owner's haan. Rollback: docs/drafts/ROLLBACK-DESIGN-V2.md.
 - D-104 LIVE (execution, 2026-12-25, owner haan in chat): daan_design_v2=yes. Rollback in one command: docs/drafts/ROLLBACK-DESIGN-V2.md.
+- D-104a (owner, 2026-12-26): design v2 look rejected (too few photos, colour theme changed). Content of E-1226-Q/P/R, stories and removal of repeats approved. Bring back the old design (colours, photos, photo-backed dark sections) with the new content (prompt E-1226-T).
