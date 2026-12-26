@@ -1970,3 +1970,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 27 Dec: 7996/7997 live (1,154/1,151 words) checked: Sunday method matches D-093; small: 7996 'On the next Sunday' ignores Friday cut-off. Owner: WP login for sitemap, then GSC Request indexing.
 
 - 2026-12-27: 7996 one sentence: 'On the next Sunday' -> 'On the set Sunday (payments confirmed by Friday night go that Sunday; later ones the Sunday after)'. Backup 7996-before-sunday.json. Live 200, new 1, old 0, JSON-LD valid.
+
+- 2026-12-27: 7996 + 7997 'When' line -> 'on the set Sunday (payments confirmed by Friday night go that Sunday; later ones the Sunday after), or the nearest possible day'. Backups *-before-when.json. Live 200, old 0, JSON-LD valid.
