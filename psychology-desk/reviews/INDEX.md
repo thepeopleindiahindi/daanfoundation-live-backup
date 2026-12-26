@@ -30,3 +30,4 @@
 - 2026-12-27 | G4 sponsor-a-meal-online (8167) | seo-article | 9/10
 - 2026-12-27 | #94 year-end-donation-in-india (8168) | seo-article | 9/10
 - 2026-12-27 | G2 section on 7615 | seo-article | 9/10
+- 2026-12-27 | #97 feed-a-fasting-person (scheduled 7 Jan) | seo-article | 9/10
