@@ -264,6 +264,7 @@ require_once get_template_directory() . '/inc/e1226i.php'; // E-1226-I (D-093t):
 require_once get_template_directory() . '/inc/e1226k.php'; // E-1226-K (D-098): convincing product text, named buttons, trust line, kaffarah wording
 require_once get_template_directory() . '/inc/e1226p.php'; // E-1226-P (D-098c): donor-path pages, shared lines and buttons
 require_once get_template_directory() . '/inc/design-v2.php'; // E-1226-Q (D-104): new design, switch = option daan_design_v2 (rollback: docs/drafts/ROLLBACK-DESIGN-V2.md)
+require_once get_template_directory() . '/inc/sizes.php'; // E-1227-B: sizes only, switch = option daan_sizes (rollback: docs/drafts/ROLLBACK-DESIGN-V2.md, part E)
 require_once get_template_directory() . '/inc/d093.php'; // D-093 Kaffarah (Qasam) segment; switch = option daan_kf_live (daan-order-tools/kaffarah.php)
 require_once get_template_directory() . '/inc/p9.php'; // SEO Phase 9 (D-065): answer boxes, last updated // Newsletter: unsubscribe link + admin list (owner 2026-12-16) // SEO Phase 8 (D-063): technical strength
 

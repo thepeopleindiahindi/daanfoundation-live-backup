@@ -1,0 +1,129 @@
+/* E-1227-B: sizes only. Every rule sits under body.sz (switch: option daan_sizes). No colours, no font families, no order. */
+
+/* 1. Tap areas: 44px */
+.sz .site-header .site-logo{min-height:44px}
+.sz .site-header .donate-btn{min-height:44px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.sz .site-header :is(.menu-toggle,.search-btn){width:44px;height:44px}
+.sz .desktop-nav .nav-link{min-height:44px}
+.sz .mobile-submenu a{min-height:44px;padding-top:10px;padding-bottom:10px}
+.sz .footer-social a{width:44px;height:44px}
+.sz :is(.amount-btn,.appeals-grid a[style*="background"],.upq-copy,.upq-save-btn){min-height:44px!important}
+.sz :is(.upq-copy,.upq-save-btn){display:inline-flex!important;align-items:center;justify-content:center}
+.sz .amount-btn{min-height:48px!important}
+.sz :is(.dv2-jump,.kf-sec,.daan-iftar-more) summary{min-height:44px;padding-top:9px;padding-bottom:9px;box-sizing:border-box}
+.sz .bg-white a.flex.gap-3{min-height:44px}
+.sz .daan-hs-ctrl .daan-hs-dot{position:relative;margin:0 5px}
+.sz .daan-hs-ctrl .daan-hs-dot::after{content:"";position:absolute;inset:-15px -9px} /* same dot, 44px tall tap area */
+/* links that stand alone: a taller tap area, the page does not move */
+.sz #page#page :is(#content nav:not(.dv2-jump,.dv2-jump *) a:not(.dv2-jump a),.home p[style*="text-align:center"]>a,nav[aria-label*="readcrumb"] a,.daan-related a,.seasonal-grid a,.mission-text>a,.kf-sec p>a:only-child,.daan-emergency-body h3 a,.lg\:sticky li>a,.lg\:sticky p>a:only-child,.header-with-link a.view-all,.view-all-mobile a,.footer-legal a,.site-footer .footer-contact a){padding-top:12px;padding-bottom:12px;margin-top:-12px;margin-bottom:-12px}
+.sz a.text-slate-400[aria-label^="Share"]{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-12px}
+.sz :has(>a.text-slate-400[aria-label^="Share"]){column-gap:32px}
+@media (max-width:1023px){
+.sz .site-footer .footer-col ul{gap:0}
+.sz .site-footer .footer-col a{display:flex;align-items:center;min-height:44px}
+.sz .site-footer .footer-contact{gap:24px}
+.sz .site-footer .footer-legal{row-gap:24px}
+.sz .legal-toc-list a{display:flex;align-items:center;min-height:44px}
+.sz .dv2-jump-list a{display:flex!important;align-items:center;min-height:44px}
+}
+@media (min-width:1024px){
+.sz .desktop-nav{gap:8px}
+.sz .dv2-jump-list a{min-height:32px;box-sizing:border-box}
+.sz .site-footer .footer-col a{display:inline-block;padding:3px 0}
+.sz .site-footer .footer-contact{gap:16px}
+}
+
+.sz .daan-emergency-btn{white-space:nowrap;padding-left:12px;padding-right:12px}
+@media (max-width:420px){.sz .site-header .donate-btn{padding-left:6px;padding-right:6px}.sz .site-logo{column-gap:4px}.sz .header-actions{gap:0}.sz .menu-toggle{margin-left:0}}
+@media (max-width:350px){.sz .site-header .donate-btn{font-size:12px;padding-left:4px;padding-right:4px}}
+
+/* 2. Text */
+.sz #content#content#content :is(p,li,.faq-answer):is([style*="0.9375rem"],[style*="font-size:15px"],.daan-p2-faq *,.daan-kit-note,.bg-white *,.bg-orange-50 *,.appeals-grid *,.seasonal-grid *,.about-layout-grid li,.daan-winter-cards *,.daan-how-rules *,.daan-iftar-more *,ol[style*="list-style:none"]>*):not(aside *,form *,.donation-widget *,.dv2-jump *,.daan-k-trust,.daan-terms-note,.daan-impact,.text-xs,.daan-winter-cards>div>p[style*="1.125rem"],.daan-kit-card *,[style*="17px"]){font-size:16px!important;line-height:1.6!important}
+.sz .site-footer :is(.footer-logo-text span,.upi-card-contact,.upi-card-contact a){font-size:14px}
+.sz .upq-box .upq-trust{font-size:14px!important}
+
+/* 3. Headings: mobile H1 32, H2 24, H3 18; laptop H1 40-48, H2 30-36, H3 18-22 */
+.sz #content#content :is(.daan-emergency-body,.site-footer) h3{font-size:22px!important}
+.sz .site-footer .container h3{font-size:22px}
+.sz .site-footer .footer-logo-text h3{font-size:20px}
+.sz #content#content#content aside h3,.sz #content#content#content .bg-white h3{font-size:18px!important}
+.sz #content#content#content :is(.appeals-grid,.seasonal-grid,.daan-winter-cards,.about-layout-grid,.daan-p2-faq,.daan-how-rules,.daan-iftar-more,.prose,.qa-card,.bg-orange-50) h3{font-size:18px!important}
+.sz #content#content .prose>h3{font-size:20px!important}
+.sz #content#content :is(aside,form,.donation-widget,[id^="step-"]) h2{font-size:22px!important;line-height:1.3!important}
+.sz .legal-intro h2{font-size:22px!important;line-height:1.3}
+@media (max-width:767px){
+.sz:not(.home) #content#content h1,.sz .legal-title{font-size:32px!important;line-height:1.2!important}
+.sz.home #content#content :is(.section-header,.header-with-link) h2,.sz.home #content#content .mission-text h2,.sz.home #content#content .cta-content h2{font-size:26px!important;line-height:1.25!important}
+.sz.woocommerce-checkout h1.page-title{font-size:28px}
+}
+@media (min-width:1024px){
+.sz #content#content h1[style*="2.25rem"],.sz.woocommerce-checkout h1.page-title{font-size:40px!important;line-height:1.2!important}
+.sz.home #content#content :is(.section-header,.header-with-link,.mission-text,.cta-content) h2{line-height:1.25!important}
+.sz:not(.home) #content#content#content h2:not(:is(aside,form,.donation-widget,[id^="step-"],.rounded-2xl,.rounded-xl,.legal-hero,.daan-kit-list) *){font-size:30px!important}
+.sz .legal-intro h2{font-size:30px!important}
+.sz #content#content .bg-gradient-to-br.rounded-xl h2,.sz #content#content .bg-gradient-to-br h2.text-2xl{font-size:30px!important}
+}
+
+/* 4. Line length on laptop: 60-80 characters */
+@media (min-width:1024px){
+.sz #content#content :is(.prose,.kf-sec,.summary,.daan-product-desc,.about-layout-grid,.woocommerce-product-details__short-description) :is(p,li):not([style*="flex"],[style*="background"],.daan-k-trust,.daan-kit-hl,.daan-terms-note,aside *,table *,.text-center *){max-width:700px}
+.sz.single-post #content#content .prose :is(p,li){max-width:740px}
+.sz #content#content :is(.daan-p2-faq,.daan-how-rules,.bg-white,ol[style*="list-style:none"],.daan-iftar-more) :is(p,li>div,li>span):not(aside *,.text-center *){max-width:660px}
+.sz #content#content#content .daan-terms-note{max-width:none;padding-right:max(12px,calc(100% - 580px))!important}
+.sz #content#content :is(.daan-roza-note p,.bg-orange-50 p,.about-layout-grid li){max-width:640px}
+.sz #content#content p[style*="max-width:768px"]{max-width:700px!important}
+}
+
+/* 5. Buttons 48-52, fields 48 */
+.sz #content#content :is(#step-1 button[onclick],#step-2 button,.donation-widget .donate-now-btn,.kf-form button.btn,aside button[style*="font-size:1.125rem"],.cta-content>a,.dt-cta a[style*="padding"]){min-height:52px;padding-top:10px!important;padding-bottom:10px!important}
+.sz .hero-iftar :is(.hero-iftar-btn,.hero-iftar-btn-ghost){min-height:52px;padding-top:10px;padding-bottom:10px;box-sizing:border-box}
+.sz #content#content :is(.donate-amount-btn){min-height:52px;padding-top:10px!important;padding-bottom:10px!important}
+.sz #content#content :is(input.custom-amount,#custom-donate-amount,#donate-cause){height:48px;padding-top:8px!important;padding-bottom:8px!important;box-sizing:border-box}
+.sz #newsletter-email,.sz #newsletter-submit-btn{height:48px;box-sizing:border-box}
+
+.sz #content#content a[style*="background"]:is([style*="padding:16px"],[style*="padding:18px"],[style*="padding:20px"],[style*="padding:1rem"]):not(.about-box *){min-height:52px;line-height:1.4!important;padding-top:12px!important;padding-bottom:12px!important;box-sizing:border-box}
+
+/* 6. Page width and side space */
+.sz .donate-quickactions-row{max-width:1280px;margin-left:auto;margin-right:auto}
+@media (min-width:1024px){
+.sz .donate-quickactions-row .container{padding-left:32px;padding-right:32px}
+.sz :is(.legal-hero-inner,.legal-layout){max-width:1280px;padding-left:32px;padding-right:32px}
+}
+@media (max-width:639px){.sz .header-inner{padding-left:16px;padding-right:8px}}
+@media (max-width:374px){.sz .header-inner{padding-left:12px}} /* the menu icon has its own 10px inside the tap area */
+@media (max-width:639px){.sz .donate-quickactions-row .container{padding-left:16px;padding-right:16px}}
+
+/* 7. Section space: mobile 48, laptop 80 (main sections) and 64 (page body) */
+@media (max-width:1023px){
+.sz #content .section:not(.hero-donate-section,.dt-cta){padding-top:48px;padding-bottom:48px}
+.sz #content .hero-donate-section{padding-bottom:48px}
+.sz #content .dt-cta{padding-bottom:48px}
+.sz #content#content .mx-auto.max-w-7xl.py-8{padding-top:40px;padding-bottom:40px}
+}
+@media (min-width:1024px){
+.sz #content .section:not(.hero-donate-section,.dt-cta){padding-top:80px;padding-bottom:80px}
+.sz #content .dt-cta{padding-bottom:80px}
+.sz #content#content .mx-auto.max-w-7xl.py-8{padding-top:64px;padding-bottom:64px}
+.sz #content#content :is(section,div)[style*="padding:48px"]:not(section[style*="linear-gradient"]>*){padding-top:64px!important;padding-bottom:64px!important}
+.sz #content#content div[style*="max-width:1280px"][style*="16px"]{padding-left:32px!important;padding-right:32px!important}
+}
+
+/* 8. Fixed bar on phones */
+@media (max-width:768px){.sz #daan-sticky-donate{height:64px;box-sizing:content-box;padding-top:0!important;padding-bottom:env(safe-area-inset-bottom)!important;display:flex;align-items:center}}
+
+/* 9. Photos keep their own shape */
+.sz .hero-iftar .hero-iftar-img{object-fit:cover}
+
+/* 10. Thank-you page and the open laptop menu */
+.sz.woocommerce-order-received .form-row input.input-text{min-height:48px;box-sizing:border-box}
+.sz.woocommerce-order-received .form-row button.button{min-height:44px}
+.sz .mega-menu a:not(.mega-menu-featured){min-height:28px}
+@media (max-width:767px){.sz.woocommerce-order-received #content h2.elementor-heading-title{font-size:26px!important;line-height:1.3!important}}
+
+/* 11. Last small ones */
+.sz .quantity input.qty{min-height:44px;box-sizing:border-box}
+.sz #content .daan-kf-sunday,.sz .upq-steps li{font-size:16px!important}
+.sz .lg\:sticky button+a,.sz .lg\:sticky a+button{margin-top:8px}
+@media (max-width:767px){.sz #content#content .prose a[style*="background"][style*="1.25rem"],.sz #content#content .prose a[style*="background"][style*="20px"]{font-size:16px!important;padding:12px 16px!important}}
+/* /kaffarah/: at 34px the title takes 3 lines before and after the web font loads, so the page does not jump */
+@media (max-width:767px){.sz.page-id-6790:not(.home) #content#content#content h1{font-size:34px!important}}

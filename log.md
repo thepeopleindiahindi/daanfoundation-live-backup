@@ -2004,3 +2004,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: watch it; confirm the speaker is owner/team; decide on the spoken "one month" lines (about 2:11, 2:19 and 4:23), which go against D-097f.
 - Open / next: caption, desk check and posting after the owner's yes.
 - Risks / notes: file is 165 MB, over the 10 MB browser upload limit, so the owner picks the file when posting.
+
+- E-1227-B PREVIEW (execution, 26 Dec): sizing review of 22 pages at 375/360/1366/1920; fixes in inc/sizes.php + assets/css/sizes.css behind option daan_sizes (OFF). Tables: docs/handover/E-1227-B-sizing.md. Rollback: part E of docs/drafts/ROLLBACK-DESIGN-V2.md.
+- Verified: public site unchanged (179 URLs 200, visible text and schema same as before, sizes.css loaded on 0). Preview: sideways scroll 0; 1 kit = Rs 1,586, cart emptied; kaffarah 48/48 (52-check test not run, privacy guard); guard 1 (post 7997). Layout shift on mobile at or below live level in repeat runs, all under 0.1; Lighthouse itself is to be run after go-live. Desk 9/10, button-colour-layout.
+- Backup: ~/backups-daan/e1227b; PC d:\claude\daan-backups\e1227b-2026-12-26 (sha256 same). Waiting for the owner's "haan".
