@@ -1,6 +1,6 @@
 # Brief for the ARTICLE (programming) window — rules decided 20-26 Dec 2026
 
-APPLIES FROM 27 DEC 2026, TO NEW ARTICLES ONLY (D-082). Do NOT change any article that is already published: no text, title, meta, slug or focus keyword. If an old article has a wrong fact, do not fix it: tell the owner in one line. Drafts not yet published (e.g. 7996, 7997) count as new and follow this brief.
+APPLIES FROM 27 DEC 2026. Old articles (D-082b): when a new rule/fact is decided, wrong facts and rule-breaking sentences in old articles are corrected in one batch with backup; title, slug, meta and focus keyword are NEVER changed; no whole-article rewrite or polish. Everything else in this brief is for new articles and unpublished drafts (7996, 7997).
 
 ## 1. Before writing
 - Read docs/fiqh/decisions.md (Islamic content) and reports/seo-competitor-plan-2026-12-14/KEYWORD-MAP.md (no keyword clash; add the new keyword after).

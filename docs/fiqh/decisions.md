@@ -579,3 +579,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-104b (owner, 2026-12-26): in E-1226-T the faces of recipients and children are blurred (team and owner may show; unknown = ask); home gallery 6 photos, the rest on /our-work/; "Health (starting soon)" off /our-work/impact/. Built, switch still OFF.
 - D-104 / D-104a LIVE (execution, 2026-12-26, owner haan in chat): daan_design_t=yes (old look + new content).
 - D-104c (owner, 2026-12-26): blurred faces stay in every design; no rollback may bring unblurred photos back. Exception to D-082: photos (only photos) of 6 old articles replaced. "Health (starting soon)" off annual-report, donation-is-trust, history. Faces A-J stay blurred until the owner names the team members.
+- D-082b (owner delegated, 2026-12-26): old content fact/rule fixes allowed in batches; title/slug/meta/keyword never; titles via SEO Phase only.
