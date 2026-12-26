@@ -1960,3 +1960,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Found, not touched: uploads/2026/12/community-kitchen-amroha-serving-og*.jpg (media 7646), two children's faces open, not on the approved list; one photo address on /press/ (uploads/2026/11/ration-kits-head-office-amroha-crop-768x481.webp) was already 404 before this work.
 - Thinking 26 Dec: article window Update 2.0 (76 posts, 1e77984) reviewed; D-082b written in CLAUDE.md, brief, memory.
 - Thinking 26 Dec: pending sweep: E-1226-V not run; media 7646 children faces open; /press/ broken photo; article window needs D-082b paragraph.
+- Thinking 27 Dec: article window has D-082b (CLAUDE.md, Update 2.0 brief, SEO_MEMORY). Recommended go ahead for drafts 7996/7997 to 900+.
