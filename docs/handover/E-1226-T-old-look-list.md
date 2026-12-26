@@ -43,3 +43,49 @@ Not touched, not in the order: "Health (starting soon)" in inc/page-content.php,
 - Articles: photos only, in the 6 ordered ones; also /communal-kitchen-vs-community-kitchen/ and /community-kitchen-meaning-in-hindi/, which use a copy of the same iftar photo.
 - "Health ... starting soon" removed from impact, annual-report, donation-is-trust and history (in the text source, so in every design). /about/ and /appeals/: removed in design T only; a rollback would show it again there.
 - Files with open faces still on the server but not used by any page or theme file (not touched): images/hero-mobile*, hero-new-banner.webp, hero-slide-1/2/3.jpg, hero-lihaf-winter-*.webp, community-kitchen-amroha-serving*.webp, hero-p-ration-kit*.webp, uploads/2026/08/zakat-distribution-drive-community-kitchen*.jpg. Uploads from 2024 were not checked one by one. Their direct addresses still open.
+
+## Moved out of the website folder, 26 December 2026 (owner haan)
+Now in ~/backups-daan/unblurred-photos-2026-12-26 (private, same sub-folders; to restore, move back). Each address gives 404.
+- images/community-kitchen-amroha-serving-480.webp
+- images/community-kitchen-amroha-serving-640.webp
+- images/community-kitchen-amroha-serving.webp
+- images/hero-lihaf-winter-1000.webp
+- images/hero-lihaf-winter-480.webp
+- images/hero-lihaf-winter-800.webp
+- images/hero-mobile-828.webp
+- images/hero-mobile.jpg
+- images/hero-mobile.jpg.webp
+- images/hero-mobile.webp
+- images/hero-new-banner.webp
+- images/hero-p-ration-kit-480.webp
+- images/hero-p-ration-kit-640.webp
+- images/hero-p-ration-kit.webp
+- images/hero-slide-1.jpg
+- images/hero-slide-2.jpg
+- images/hero-slide-2.jpg.webp
+- images/hero-slide-3.jpg
+- images/hero-slide-3.jpg.webp
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-100x100.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1024x768.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1024x768.jpg.webp
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1-100x100.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1-1024x768.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1-1024x768.jpg.webp
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1-150x150.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1-1536x1152.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1-1536x1152.jpg.webp
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1-300x225.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1-300x300.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-150x150.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1536x1152.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1536x1152.jpg.webp
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1-600x450.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1-768x576.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-1.jpg.webp
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-300x225.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-300x300.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-600x450.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen-768x576.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen.jpg
+- wp-content/uploads/2026/08/zakat-distribution-drive-community-kitchen.jpg.webp
