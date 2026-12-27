@@ -1,5 +1,5 @@
 # Daan Foundation: Social media plan (shuru 2026-12-19)
-Accounts: Instagram daan_foundation_amroha + Facebook Page "Daan Foundation". Tool: Meta Business Suite (Chrome me owner ka login). Aur koi account nahi.
+Accounts: Instagram daanfoundationindia (27 Dec 2026 tak: daan_foundation_amroha) + Facebook Page "Daan Foundation". Tool: Meta Business Suite (Chrome me owner ka login). Aur koi account nahi.
 
 ## D-107b (owner, 2026-12-27): 2 nayi post + 1 share, roz. Neeche ki kisi line se takraav ho to YE jeetegi
 09:00 nayi post | 13:00 share | 19:00 nayi post. Reel share ab 13:00 par (Mangal, Shani); in dono ke 19:00 par nayi post: Mangal = ration kit ki photo, Shani = ration kit packing/taiyari. Tareeka: skill daan-social.
