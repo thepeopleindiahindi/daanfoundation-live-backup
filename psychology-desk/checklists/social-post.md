@@ -17,6 +17,8 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 
 12. [ ] Video: music sirf Meta ka free wala, bolne wale ki awaaz se dheema (D-107)?
 13. [ ] Video: neeche ke 35% me zaroori likhai nahi?
+14. [ ] Nazariya (D-107a): dekh kar log rukenge, judenge, kaam samjhenge ya website kholenge? Kaunsa ek, saaf hai?
+15. [ ] Hafte me ration kit sabse zyada (14 me 8)?
 
 ## Aam galtiyan
 - Lihaf photo ko blanket kehna.

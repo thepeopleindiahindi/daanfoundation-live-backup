@@ -2018,3 +2018,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: owner's new social strategy D-107: 2 posts a day (09:00 + 19:00), no prices on social, light music from Meta's own free library in videos. Updated SOCIAL-PLAN.md, social-post checklist, RULES.md, VIDEO-PLAN.md, memory.
 - Verified: only today's 19:00 Sunday question is scheduled (FB + IG), no price in it.
 - Open / next: Mon 28 Dec: 18 posts for 28 Dec-5 Jan (36 entries). Ration kit reel: re-edit waits for the owner's yes (text higher, 3:54 cut, remove the Rs 1,586 end slide text, light music).
+- D-107a (owner): social focus = ration kit distribution; aim = watch, engage, understand, visit the website; ration kit reel shared twice a week (Tue + Sat 19:00). SOCIAL-PLAN grid (8 of 14 ration kit), checklist, memory, Hub updated.
