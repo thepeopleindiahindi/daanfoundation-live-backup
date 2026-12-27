@@ -98,3 +98,11 @@ LIVE since 27 December 2026 (owner's order). Old header brand block back, in one
 bash ~/backups-daan/e1227i/header.sh old
 ```
 `new` puts the two equal lines back. It copies header.php and sizes.css as they were on 27 December, checks the PHP, clears the page cache and checks the live header. Use it only while these two files have no later change; after that, undo the E-1227-I commit instead. PC copy: d:\claude\daan-backups\e1227i-2026-12-27. Tested on the live site: new -> old -> new.
+
+## L. Phone header, symbol beside the two lines (E-1227-J): "rollback mobile header"
+LIVE since 27 December 2026 (owner's order). Back to the E-1227-I phone header, in one command:
+```
+bash ~/backups-daan/e1227j/mobile-header.sh old
+```
+`new` puts it back. It copies only sizes.css, clears the page cache and checks the live CSS; laptop is not touched. PC copy: d:\claude\daan-backups\e1227j-2026-12-27. Tested on the live site: new -> old -> new.
+Together with part K: `header.sh old` (rollback header) also removes E-1227-J, because both use sizes.css. To return after that: `header.sh new`, then `mobile-header.sh new`.
