@@ -33,3 +33,4 @@
 - 2026-12-27 | #97 feed-a-fasting-person (scheduled 7 Jan) | seo-article | 9/10
 - 2026-12-26 | E-1227-B sizing (preview) | button-colour-layout | 9/10
 - 2026-12-27 | E-1227-C givers' photos (preview) | photo-video | 9/10
+- 2026-12-27 | E-1227-D India-level voice (list only) | QUICK-CHECK | 9/10
