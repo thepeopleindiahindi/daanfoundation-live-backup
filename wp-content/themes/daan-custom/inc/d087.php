@@ -22,7 +22,7 @@ function daan_tagline_line_html( $style ) {
 	return '<p class="daan-tagline" style="' . esc_attr( $style ) . '">' . esc_html( DAAN_TAGLINE ) . '</p>';
 }
 function daan_tagline_footer_html() {
-	return daan_tagline_line_html( 'margin:10px 0 16px;font-size:0.875rem;line-height:1.5;font-weight:600;color:#FDBA74;' );
+	return daan_tagline_line_html( 'margin:0 0 20px;font-size:16.5px;line-height:1.5;font-weight:600;color:#FDBA74;' );
 }
 add_action( 'woocommerce_thankyou', function () {
 	echo daan_tagline_line_html( 'margin:20px 0 0;font-size:0.875rem;line-height:1.5;font-weight:600;color:#9A3412;text-align:center;' ); // phpcs:ignore WordPress.Security.EscapeOutput

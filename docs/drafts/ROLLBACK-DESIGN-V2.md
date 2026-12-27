@@ -84,3 +84,10 @@ cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes 
 - Code: `inc/home-g.php`, `template-parts/home-g.php`, `assets/css/home-g.css`. The sections that did not change are read from `home-t.php`, so a change there shows in both homes.
 - Backup from before: `~/backups-daan/e1227g/` (theme.tgz, db.sql.gz, options-daan.json, home-before.html, home.sh, SHA256SUMS) and d:\claude\daan-backups\e1227g-2026-12-27.
 - Tested 27 December: `home.sh old` run on the live site (home HTML same as before the task, apart from version numbers and nonces); preview on -> off gives the same HTML. On going live: on -> off -> on on the public home; off = same HTML as before the task, on = same as the first time.
+
+## J. Footer name and tagline (E-1227-H): "rollback footer"
+LIVE since 27 December 2026 (owner's order). Old footer brand block back, in one command:
+```
+bash ~/backups-daan/e1227h/footer.sh old
+```
+`new` puts the two equal lines back. It copies footer.php, inc/d087.php, theme.css and theme.min.css as they were on 27 December, checks the PHP, clears the page cache and checks the live footer. Use it only while these four files have no later change; after that, undo the E-1227-H commit instead. PC copy: d:\claude\daan-backups\e1227h-2026-12-27. Tested on the live site: new -> old -> new.

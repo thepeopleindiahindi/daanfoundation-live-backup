@@ -29,8 +29,7 @@
                              alt="Daan Foundation"
                              width="164" height="56" loading="lazy" decoding="async">
                         <div class="footer-logo-text">
-                            <h3>Daan Foundation</h3>
-                            <span><?php echo function_exists( 'daan_dt_on' ) && daan_dt_on() ? 'India' : 'Amroha, Uttar Pradesh'; ?></span>
+                            <h3>Daan Foundation India</h3>
                         </div>
                     </a>
                     <?php echo function_exists( 'daan_tagline_footer_html' ) ? daan_tagline_footer_html() : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- D-087 ?>
