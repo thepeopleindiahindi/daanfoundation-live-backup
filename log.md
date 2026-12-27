@@ -2033,3 +2033,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Monday article check (read-only, 37 posts from 21-26 Dec): all 200, indexable, right canonical, in sitemap, valid schema, 925+ words, internal links 200, external links only darulifta-deoband.com. Notes: 13 kaffarah articles have no FAQ schema; 29 of 37 show the logo as share image. Faces in article photos and Google index status not checked. Nothing changed.
 - Numbers 27 Dec: Facebook 62 followers (60 on 19 Dec), Instagram 0. Packing photo 101 views. Hub posts + metrics updated.
 - Open / next: shares do not go to Instagram; next schedule from 6 Jan; 3 inactive plugins = execution window with the owner's haan. Desk 8/10, social-post.
+
+## 2026-12-27 (window: execution, D-090 plugins)
+- Done: deleted the 3 inactive plugins upi-qr-code-payment-for-woocommerce, variation-swatches-woo, white-label-cms (owner "haan" today, planned for 30 Dec). Nothing else removed; the active plugin list is unchanged. LiteSpeed cache purged.
+- Verified before deleting: all 3 inactive; ~/backups/e1223c/code.tgz opens and its copies are identical to the live files; db.sql complete (77 tables).
+- Verified after: home, /donate/, /donate/?cause=kaffarah, /kaffarah/, product pages ration kit, community kitchen, ramadan iftar, blanket, lihaf and 6812 all HTTP 200, same page size as before; ration kit added to cart (Rs 1,586), checkout shows the UPI method (upq_manual_qr) and the order button; test cart emptied, no order placed; PHP error log 59 lines before and after.
+- Owner actions: none.
+- Open / next: none for D-090 plugins; admin 2FA as noted in D-090.
+- Risks / notes: `wp plugin delete` fails on this host (proc_open disabled), so the 3 folders were removed directly. Restore: extract the folder from code.tgz into wp-content/plugins.
