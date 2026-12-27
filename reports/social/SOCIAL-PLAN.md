@@ -35,7 +35,7 @@ Share NAHI: 60/600/6,000, 22, 23 aur 25 Dec (daam); 19 Dec 12:50 izzat wali phot
 | 3 Jan | shukriya | paisa/samay/saaman sawaal |
 | 4 Jan | chai patti | katora, garam chawal |
 | 5 Jan | surf | reel A (deg se thali) |
-Files aur captions: d:/claude/daan-social/2-taiyar/2026-12-28/. Reels bina music ke: "Add audio" lagane par Business Suite Instagram par reel nahi lagne deta. Agli schedule 6 Jan se.
+Files aur captions: d:/claude/daan-social/2-taiyar/2026-12-28/. Reels bina music ke: "Add audio" lagane par Business Suite Instagram par reel nahi lagne deta. Agli schedule 6 Jan se, **Meta API tool se (owner, 27 Dec)**: scripts/social/meta_post.py, guide docs/drafts/META-API-SETUP.md. Pehle owner ka app + token; tab tak na bane to Business Suite se, taaki koi din khaali na jaye.
 
 ### Comments
 Achhe comment ka jawab khud dena; gaali/spam/nafrat hide karna (owner ne ijazat di). Asli shikayat, refund, receipt, aarop: hide nahi, owner ko dikhana. 27 Dec: 3 jawab diye, 0 hide.

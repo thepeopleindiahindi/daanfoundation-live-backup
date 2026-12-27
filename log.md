@@ -2044,3 +2044,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner asked for a way to post without Chrome (GitHub tool or direct). Searched GitHub + Meta docs: nothing installed; every API tool needs our own Meta app + token anyway. Built own tool scripts/social/meta_post.py (official Graph API): checks (price, phone number, file, clash), Facebook scheduling (photo, reel, link), Instagram publish-when-due, never posts twice.
 - Verified: mock-server test only (9 runs, all as expected). NOT yet run against real Meta: no token. This week's 36 entries are in its ledger, so it cannot double them.
 - Owner actions: create the Meta app + token once (docs/drafts/META-API-SETUP.md). Then: a test post; server cron for Instagram (execution window, owner's haan).
+- Owner: next posts (from 6 Jan) to be made with the Meta API tool; do not forget. Saved in memory, SOCIAL-PLAN.md and OWNER-TODO.md. Fallback: Business Suite if the token is not ready.
