@@ -2020,3 +2020,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: Mon 28 Dec: 18 posts for 28 Dec-5 Jan (36 entries). Ration kit reel: re-edit waits for the owner's yes (text higher, 3:54 cut, remove the Rs 1,586 end slide text, light music).
 - D-107a (owner): social focus = ration kit distribution; aim = watch, engage, understand, visit the website; ration kit reel shared twice a week (Tue + Sat 19:00). SOCIAL-PLAN grid (8 of 14 ration kit), checklist, memory, Hub updated.
 - Owner: live posts and reels stay as they are (no edit/delete, ration kit reel not re-edited for now); D-107 only for new posts.
+- D-107b (owner): 2 new posts + 1 share a day (13:00), share chosen by numbers, reply to good comments, hide abuse/spam, Monday engagement review. Post analysis (22 FB/IG entries, 90 days) in SOCIAL-PLAN.md: reel 357 views/17 interactions in 18 h; photos 23-93; text cards 15-36; Instagram about 0.
+- Done live: 3 thank-you replies on the Facebook ration kit reel, 0 comments hidden (none abusive; one good comment is hidden by Facebook itself, no unhide option found). No Instagram comments, no messages.
+- New project skill .claude/skills/daan-social (own text, method read from an MIT GitHub skill; nothing installed).
+- Owner actions: OK for Instagram name/bio, pins; send the Instagram account to friends/team; short clips.
+- Open / next: Mon 28 Dec: 18 posts + 9 shares for 28 Dec-5 Jan; first test how a scheduled share looks.

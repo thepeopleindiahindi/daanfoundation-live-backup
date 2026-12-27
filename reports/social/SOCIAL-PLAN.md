@@ -1,6 +1,37 @@
 # Daan Foundation: Social media plan (shuru 2026-12-19)
 Accounts: Instagram daan_foundation_amroha + Facebook Page "Daan Foundation". Tool: Meta Business Suite (Chrome me owner ka login). Aur koi account nahi.
 
+## D-107b (owner, 2026-12-27): 2 nayi post + 1 share, roz. Neeche ki kisi line se takraav ho to YE jeetegi
+09:00 nayi post | 13:00 share | 19:00 nayi post. Reel share ab 13:00 par (Mangal, Shani); in dono ke 19:00 par nayi post: Mangal = ration kit ki photo, Shani = ration kit packing/taiyari. Tareeka: skill daan-social.
+Share kaise: Facebook par usi post ka link nayi line ke saath; Instagram par story. Pehli baar 28 Dec ko schedule karke jaanchna ki dono theek dikhte hain.
+
+### Kya chala, kya nahi (27 Dec, 10:30; Facebook views / viewers / judav)
+| Post | Ank |
+|---|---|
+| Ration kit reel, 26 Dec (founder), 18 ghante me | 357 / 276 / 17 (11 like, 3 comment, 3 share), ausat 14 s, 3-second 108 |
+| Purani 4 reels, Nov | 225-308 / 203-226 / 1-4, ausat 4-5 s |
+| Ration kit packing photo, 26 Dec, 15 ghante me | 93 / 46 / 4 (1 share) |
+| 60 rupaye photo, 19 Dec | 71 / 30 / 5 (4 comment hamare apne) |
+| Baaki photo | 23-61 / 11-27 / 0-2 |
+| Likhe hue card (22, 24, 25 Dec) | 15-36 / 7-12 / 0-2 |
+| Instagram photos | lagbhag 0 views, 0 followers |
+Nateeja (posts kam hain, isliye ishaara, pakka nahi): video > asli photo > likha card. Founder ka chehra + ration kit sabse aage.
+
+### Share list 28 Dec - 5 Jan (13:00)
+Som 28 packing photo (26 Dec) | Mangal 29 REEL | Budh 30 izzat wali photo (19 Dec 12:50) | Guru 31 Som 28 ki subah wali | Shukra 1 packing photo ya us hafte ki sabse achhi | Shani 2 REEL | Ravi 3 Budh 30 ki shaam wali | Som 4 Shukra 1 ki subah wali | Mangal 5 REEL
+Share NAHI: 60/600/6,000, 22 aur 23 Dec (daam); 19 Dec 13:00 aur 21 Dec ("Ramzan ke alawa"); Nov ki reels (dharmik caption, chehre jaanche nahi).
+
+### Comments
+Achhe comment ka jawab khud dena; gaali/spam/nafrat hide karna (owner ne ijazat di). Asli shikayat, refund, receipt, aarop: hide nahi, owner ko dikhana. 27 Dec: 3 jawab diye, 0 hide.
+
+### Log kyon nahi jud rahe
+1. Instagram: 0 follower, aur photo naye logon tak kam jaati hai; reel jaati hai. 2. Likhe card aur daam wali posts par koi rukta nahi. 3. Reels ausat 4-14 second dekhi jaati hain: shuru dheema. 4. Zyadatar posts koi sawaal nahi poochhti. 5. Instagram profile: naam me kaam nahi likha, highlight nahi, pin nahi.
+
+### Followers badhane ka kaam
+Claude: roz 2+1, comments ke jawab, har Somvar audit, chhote tukdon ke captions/script. Owner ki haan ke baad: Instagram naam/bio, 3 pin post, Facebook se Instagram ka nyota.
+Owner/team: apne phone se Instagram account ko dosto, team, donors ko bhejna; WhatsApp status par reel; hafte me 1-2 chhoti video 15-30 s (kit pack hoti, uthti, nikalti; lene wale ka chehra nahi). Pehla lakshya: 100 asli follower.
+Kabhi nahi: kharide follower, auto follow/like/message.
+
 ## NAYI STRATEGY (owner, 2026-12-27, D-107): neeche ki kisi purani line se takraav ho to YE jeetegi
 1. **Din me 2 post:** subah 09:00 aur shaam 19:00, Instagram + Facebook dono par. Hafte me 14 post = 28 entries. Subah aur shaam ka vishay alag; ek hi photo ek hafte me do baar nahi.
 2. **Koi rate nahi:** na caption, na card, na video, na cover me. ₹60 / ₹600 / ₹6,000, kit, lihaf, blanket, iftar: kisi ka daam nahi. "Sirf itne me" jaisi line bhi nahi. Rate sirf website par.

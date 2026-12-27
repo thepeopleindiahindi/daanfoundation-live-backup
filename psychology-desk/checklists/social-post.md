@@ -19,6 +19,7 @@ Har sawaal ka jawab haan/nahi. Ek bhi 'nahi' = theek karo ya owner se poochho. N
 13. [ ] Video: neeche ke 35% me zaroori likhai nahi?
 14. [ ] Nazariya (D-107a): dekh kar log rukenge, judenge, kaam samjhenge ya website kholenge? Kaunsa ek, saaf hai?
 15. [ ] Hafte me ration kit sabse zyada (14 me 8)?
+16. [ ] Share (13:00, D-107b): us post me daam, "Ramzan ke alawa", lene wale ka chehra ya dharmik line nahi; nayi line likhi?
 
 ## Aam galtiyan
 - Lihaf photo ko blanket kehna.
