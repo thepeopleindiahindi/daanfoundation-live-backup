@@ -10,6 +10,7 @@ function daan_social_urls() {
 	return array(
 		'facebook'  => 'https://www.facebook.com/profile.php?id=61572036906613',
 		'instagram' => 'https://www.instagram.com/daanfoundationindia/', // Owner, 2026-12-27: renamed from @daan_foundation_amroha.
+		'youtube'   => 'https://www.youtube.com/@DaanFoundation', // Owner, 2026-12-27.
 	);
 }
 
@@ -18,6 +19,7 @@ function daan_social_icons_html() {
 	$icons = array(
 		'facebook'  => array( 'Daan Foundation on Facebook', '<path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>' ),
 		'instagram' => array( 'Daan Foundation on Instagram', '<path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 7.1a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.1-9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z"/>' ),
+		'youtube'   => array( 'Daan Foundation on YouTube', '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/>' ),
 	);
 	$out = '';
 	foreach ( daan_social_urls() as $k => $url ) {
