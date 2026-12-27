@@ -174,10 +174,27 @@ function daan_dv2_html( $html ) {
 	return $html;
 }
 
+/** E-1227-C (D-104d): photos with the givers' faces open + phone sizes. Option daan_photos = old -> the 26 Dec files ("rollback photos", ROLLBACK-DESIGN-V2.md part F). */
+function daan_photos_new() {
+	return 'old' !== get_option( 'daan_photos', 'new' );
+}
+
 /** E-1226-T: photos with recipients' or children's faces -> the copy with blurred faces in /images/fb/ (made by scripts/photo/blur-faces.py). The files at the old addresses are blurred too (D-104c); the new address only gets round old browser caches. */
 function daan_dt_faces( $html ) {
-	$html = preg_replace( '#(/community-kitchen-rain-queue(?:-\d+x\d+)?\.webp)(?!\?)#', '$1?b=1', $html ) ?? $html;
-	return preg_replace( '#/images/((?:about-hero|aid-distribution-elderly|campaign-[123]|community-queue|extra-[123567]|food-distribution-ramadan|hero-[12]|hero-p-ck-handover|hero-p-community-kitchen|hero-p-fitrana-kit|hero-p-iftar-kit|hero-p-ramadan-iftar|hero-r27|iftaar-distribution|impact-[12]|impact-story-[123]|news-[123]|ration-kit-front)(?:-(?:480|640|768|1024|1536))?\.(?:jpg|webp))#', '/images/fb/$1', $html ) ?? $html;
+	$html = preg_replace( '#(/community-kitchen-rain-queue(?:-\d+x\d+)?\.webp)(?!\?)#', '$1?b=' . ( daan_photos_new() ? '2' : '3' ), $html ) ?? $html;
+	$html = preg_replace( '#/images/((?:about-hero|aid-distribution-elderly|campaign-[123]|community-queue|extra-[123567]|food-distribution-ramadan|hero-[12]|hero-p-ck-handover|hero-p-community-kitchen|hero-p-fitrana-kit|hero-p-iftar-kit|hero-p-ramadan-iftar|hero-r27|iftaar-distribution|impact-[12]|impact-story-[123]|news-[123]|ration-kit-front)(?:-(?:480|640|768|1024|1536))?\.(?:jpg|webp))#', '/images/fb/$1', $html ) ?? $html;
+	// E-1227-C: images are cached for a year, so a changed photo needs a new address.
+	$v    = daan_photos_new() ? '2' : '3';
+	$html = preg_replace( '#(/images/fb/[a-z0-9-]+\.(?:jpg|webp))(?!\?|\.webp)#', '$1?v=' . $v, $html ) ?? $html;
+	if ( ! daan_photos_new() ) {
+		return $html;
+	}
+	$html = preg_replace( '#(url\([^)]*/images/fb/hero-1)\.jpg#', '$1-800.webp', $html ) ?? $html; // background under a dark layer
+	return preg_replace_callback( '#<img\b(?![^>]*\ssrcset=)[^>]*\ssrc="([^"]*/images/fb/)((?:about-hero|aid-distribution-elderly|campaign-[123]|community-queue|extra-[123567]|food-distribution-ramadan|hero-[12]|iftaar-distribution|impact-[12]|impact-story-[123]|news-[123]|ration-kit-front))\.jpg\?v=2"[^>]*>#', function ( $m ) {
+		$b = $m[1] . $m[2];
+		$w = preg_match( '#\swidth="(\d+)"#', $m[0], $x ) ? (int) $x[1] : 800;
+		return '<img srcset="' . $b . '-480.webp?v=2 480w, ' . $b . '-800.webp?v=2 800w, ' . $b . '-1200.webp?v=2 1200w, ' . $b . '.jpg?v=2 1600w" sizes="(max-width: 767px) calc(100vw - 32px), ' . $w . 'px"' . substr( $m[0], 4 );
+	}, $html ) ?? $html;
 }
 
 /** E-1226-T changes inside <main>. Runs in the output buffer, so no ob_*() here. */

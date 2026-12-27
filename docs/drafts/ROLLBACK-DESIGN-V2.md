@@ -39,11 +39,18 @@ Then purge (run A or B). Theme changes made after the backup would be lost, so p
 
 ## How it works
 - Code: `inc/design-v2.php` (both switches), `template-parts/home-v2.php`, `template-parts/home-t.php`, `template-parts/footer-cols-v2.php`, `assets/css/design-v2.css`, `assets/css/design-t.css`, `assets/css/content-type-v2.css`.
-- Preview while off: `/?dt_preview=<key>` (key in option `daan_design_t_key`) or `/?dv2_preview=<key>`; 2 hours; `=off` ends it.
+- Preview while off (only after a rollback): `/?dt_preview=<key>` (key in option `daan_design_t_key`) or `/?dv2_preview=<key>`; 2 hours; `=off` ends it.
 
 ## E. Sizes (E-1227-B), separate switch `daan_sizes`
-OFF since it was made (26 December 2026); goes ON only after the owner's "haan". It works on top of design T and does not touch the design switches. Off = sizes.css is not loaded at all. For ON use the same line with `yes`.
+ON for everyone since 27 December 2026 (owner's "haan"; four fixes added in section 12 of sizes.css). It works on top of design T and does not touch the design switches. Off = sizes.css is not loaded at all. For ON use the same line with `yes`.
 ```
 cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes option update daan_sizes no; f=pg$RANDOM$RANDOM.php; echo '<?php header("X-LiteSpeed-Purge: *"); echo "purged";' > $f; curl -s https://daanfoundation.in/$f; rm -f $f; }
 ```
-Preview while off: `/?sz_preview=<key>` (option `daan_sizes_key`), 2 hours, `=off` ends it. If the owner says "size rollback", run this one only.
+Preview while off (only after a rollback): `/?sz_preview=<key>` (option `daan_sizes_key`), 2 hours, `=off` ends it. If the owner says "size rollback", run this one only.
+
+## F. Photos (E-1227-C): "rollback photos"
+LIVE since 27 December 2026. One command, tested on 27 December (old, then new again; checksums same):
+```
+bash ~/backups-daan/e1227c/photos.sh old
+```
+`old` = the blurred photos of 26 December (givers hidden too), phone sizes removed, option `daan_photos` = old, cache cleared. `new` brings today's photos back. In both, the faces of receivers and children are hidden; no open original is in this folder. Copy on the PC: d:\claude\daan-backups\e1227c-2026-12-27.
