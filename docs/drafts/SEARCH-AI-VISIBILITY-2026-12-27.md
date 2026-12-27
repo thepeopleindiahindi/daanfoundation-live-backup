@@ -35,8 +35,8 @@ Bing/DuckDuckGo: "donate ration kit india" par 2 aur 4. ChatGPT aur Perplexity k
 ## Kaam ki list
 | Kya | Kaun | Kab |
 |---|---|---|
-| GSC: Request indexing /product/ration-kit-donation/ aur /ration-kit-distribution-india/ | owner | abhi |
-| Hostinger support ko message | owner | abhi |
+| GSC: Request indexing /product/ration-kit-donation/ aur /ration-kit-distribution-india/ | owner | HO GAYA 27 Dec (dono pehle se index the, dobara request ki) |
+| Hostinger support ko message | owner | HO GAYA 27 Dec, jawab neeche |
 | Naya page "Sponsor a Family" (docs/drafts/FAMILY-PLAN-PAGE.md) | is window se | owner ki haan |
 | Hindi lekh, Devanagari title: "राशन दान कैसे करें" (keyword: राशन दान) | article window | owner ki haan |
 | /rashan-kit-daan/ ka title "ration dena" ke hisaab se | SEO phase, owner ki haan (D-082b) | |
@@ -44,3 +44,7 @@ Bing/DuckDuckGo: "donate ration kit india" par 2 aur 4. ChatGPT aur Perplexity k
 | "donate food online in india" guide (8164) | pehle se 6 Jan | |
 | Bharat ki sansthaon se link (Darpan profile, listing) | owner + thinking | har mahine 2 |
 | Dobara naap, yahi 13 sawaal | 26 Jan 2027 | |
+
+## Hostinger ka jawab (27 Dec, owner ne bheja)
+429 server ki saanjhi seema hai, GPTBot par bhi. CDN is domain par band hai; robots.txt sahi hai. Ek site ya plan ke liye chhoot nahi milti; wo VPS ka raasta batate hain. Unki gehri jaanch ka doosra sandesh baaki.
+Salah: sirf iske liye VPS nahi. GPTBot training ka bot hai; search wale bot khule hain. Mudda band, jab tak doosra sandesh kuch naya na kahe.
