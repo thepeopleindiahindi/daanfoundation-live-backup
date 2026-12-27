@@ -100,6 +100,51 @@ $dt_icons = array(
 	</div>
 </section>
 
+<?php if ( daan_wt_on() ) : // E-1227-E: three cards ?>
+<!-- 4. Why trust us: three cards -->
+<section class="section section-alt" aria-labelledby="dt-h-trust">
+	<div class="container">
+		<div class="section-header">
+			<h2 id="dt-h-trust">Why Trust Us</h2>
+			<p>Three things you can check before you give.</p>
+		</div>
+		<div class="dt-wt">
+			<div class="dt-wt-card">
+				<div class="dt-wt-top dt-wt-photo">
+					<img src="/images/about-hero.jpg" alt="Food being served at a Daan Foundation stall, Ramadan 2026" width="560" height="420" loading="lazy" decoding="async">
+					<div class="dt-wt-badge"><strong>2020</strong><span>Serving Since</span></div>
+				</div>
+				<div class="dt-wt-body">
+					<h3>We did not stop on day 15</h3>
+					<p>In the 2020 lockdown a small group planned to give food for 15 days. The need did not end, so the work goes on every day.</p>
+				</div>
+			</div>
+			<div class="dt-wt-card">
+				<dl class="dt-wt-top dt-wt-ids">
+					<div><dt>Registered Trust, Reg. No.</dt><dd>149/11-20/302</dd></div>
+					<div><dt>NGO Darpan ID</dt><dd>UP/2024/0462835</dd></div>
+				</dl>
+				<div class="dt-wt-body">
+					<h3>You can check who we are</h3>
+					<p>Our registration number and NGO Darpan ID are shown here. Every confirmed donation gets a receipt by email.</p>
+				</div>
+			</div>
+			<div class="dt-wt-card">
+				<div class="dt-wt-top dt-wt-split">
+					<p class="dt-wt-t">An amount of your own</p>
+					<div class="dt-wt-bar" aria-hidden="true"><span>80%</span><span>20%</span></div>
+					<div class="dt-wt-l"><span>At least 80%<br>the work itself</span><span>Up to 20%<br>running costs</span></div>
+				</div>
+				<div class="dt-wt-body">
+					<h3>Your gift goes where you said</h3>
+					<p><?php echo esc_html( DAAN_EP_MONEY_SHORT ); ?></p>
+				</div>
+			</div>
+		</div>
+		<p class="dt-wt-go"><a class="btn btn-primary" href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About us</a></p>
+	</div>
+</section>
+<?php else : ?>
 <!-- 4. Why trust us: old photo + text section -->
 <section class="section section-alt" aria-labelledby="dt-h-trust">
 	<div class="container mission-grid">
@@ -121,6 +166,7 @@ $dt_icons = array(
 		</div>
 	</div>
 </section>
+<?php endif; ?>
 
 <?php $dt_st = daan_dv2_stories(); if ( $dt_st ) : ?>
 <!-- 5. Stories: dark section over a kitchen photo -->

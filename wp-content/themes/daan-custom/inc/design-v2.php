@@ -66,6 +66,26 @@ add_action( 'init', function () {
 	}
 }, 1 );
 
+/** E-1227-E: home "Why Trust Us" as three cards. Option daan_why3 = yes shows it to everyone; preview: /?wt_preview=<key in option daan_why3_key> (that one page view only, never cached). */
+function daan_wt_preview() {
+	$key = (string) get_option( 'daan_why3_key', '' );
+	return strlen( $key ) >= 20 && isset( $_GET['wt_preview'] ) && hash_equals( $key, sanitize_text_field( wp_unslash( $_GET['wt_preview'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
+}
+
+function daan_wt_on() {
+	return 'yes' === get_option( 'daan_why3', 'no' ) || daan_wt_preview();
+}
+
+add_action( 'init', function () {
+	if ( daan_wt_preview() ) {
+		do_action( 'litespeed_control_set_nocache', 'why trust us preview' );
+		if ( ! headers_sent() ) {
+			nocache_headers();
+			header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		}
+	}
+}, 1 );
+
 /** Pages where the design layer runs: everything public except cart, checkout and account. */
 function daan_dv2_here() {
 	return ( daan_design_v2_on() || daan_dt_on() ) && ! is_admin() && ! is_feed() && ! ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) );

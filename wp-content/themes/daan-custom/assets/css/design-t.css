@@ -63,3 +63,35 @@ body.dt:has(#daan-sticky-donate) #daan-wa{bottom:calc(78px + env(safe-area-inset
 .dt-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .dt-photos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 @media (min-width:768px){.dt-photos{grid-template-columns:repeat(3,1fr);gap:16px}.dt-photos-5{grid-template-columns:repeat(5,1fr)}}
+/* E-1227-E: home "Why Trust Us", three cards */
+.dt #content#content#content [aria-labelledby="dt-h-trust"] .section-header :is(h2,p){text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+.dt #content#content [aria-labelledby="dt-h-trust"] .section-header{margin-bottom:32px}
+.dt #content#content [aria-labelledby="dt-h-trust"] .section-header h2{margin-bottom:8px}
+.dt-wt{display:grid;gap:16px}
+.dt-wt-card{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,.08)}
+.dt-wt-top{position:relative;height:248px;margin:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:24px}
+.dt-wt-photo{padding:0}
+.dt-wt-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.dt-wt-badge{position:absolute;right:16px;bottom:16px;background:#C2410C;color:#fff;border-radius:12px;padding:8px 14px;line-height:1.3}
+.dt-wt-badge strong{display:block;font-size:22px}
+.dt-wt-badge span{font-size:14px}
+.dt-wt-ids{background:#0F172A;gap:16px}
+.dt-wt-ids dt{font-size:14px;line-height:1.4;font-weight:400;color:#CBD5E1}
+.dt-wt-ids dd{margin:4px 0 0;font-size:18px;line-height:1.4;font-weight:700;color:#fff}
+.dt-wt-split{background:#FFF7ED}
+.dt #content#content#content .dt-wt-t{margin:0 0 12px;font-size:16px!important;line-height:1.4!important;font-weight:700;color:#111827;text-align:left!important}
+.dt-wt-bar{display:flex;height:44px;border-radius:10px;overflow:hidden;color:#fff;font-size:16px;font-weight:700}
+.dt-wt-bar span{display:flex;align-items:center;justify-content:center;width:80%;background:#C2410C}
+.dt-wt-bar span+span{width:20%;background:#475569}
+.dt-wt-l{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;line-height:1.6;color:#334155}
+.dt-wt-l span+span{text-align:right}
+.dt-wt-body{padding:24px;flex:1}
+.dt #content#content#content .dt-wt-body h3{margin:0 0 8px;font-size:18px!important;line-height:1.35!important;font-weight:700!important;color:#111827!important;text-align:left!important}
+.dt #content#content#content .dt-wt-body p{margin:0;max-width:none;font-size:16px!important;line-height:1.6!important;color:#334155;text-align:left!important}
+.dt #content#content .dt-wt-go{margin:32px 0 0;text-align:center!important}
+.dt #content .dt-wt-go .btn{justify-content:center;min-height:48px;box-sizing:border-box;background:#C2410C;color:#fff}
+.dt #content .dt-wt-go .btn:hover{background:#9A3412}
+.dt #content .dt-wt-go .btn:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media (max-width:767px){.dt-wt-ids,.dt-wt-split{height:auto}.dt-wt-top:not(.dt-wt-photo),.dt-wt-body{padding:20px}.dt #content .dt-wt-go .btn{display:flex}}
+@media (min-width:768px) and (max-width:1023px){.dt-wt-card{display:grid;grid-template-columns:320px 1fr}.dt-wt-body{align-self:center}}
+@media (min-width:1024px){.dt-wt{grid-template-columns:repeat(3,1fr);gap:24px}.dt #content#content#content .dt-wt-body h3{font-size:20px!important}}
