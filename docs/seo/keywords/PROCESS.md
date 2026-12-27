@@ -45,7 +45,7 @@ Nichod: jaankari wale sawaal par hum pehle page par, par "donation / pay / in in
 | 3 | /product/community-kitchen/ | food donation in india ~44, food donation india ~31, food charity india ~21 | guide 8164 (6 Jan) se link |
 | 4 | /kaffarah/ | kaffarah donation ~43, pay kaffarah ~56, donate kaffarah ~52 | andar ke 15 lekh se link |
 | 5 | /donate/ | donate india ~22, online donation india ~39, donations in india ~56 | bahar ke link zaroori |
-| 6 | naya | राशन दान, गरीबों को खाना, कंबल दान | Hindi lekh (owner ki haan) |
+| 6 | /rashan-kit-daan/, /garibon-ko-khana-khilana/, /kambal-daan/ | राशन दान, गरीबों को खाना, कंबल दान | Naya lekh NAHI: teeno irade ke page pehle se hain (kambal par owner ka faisla 15 Dec). Inhi ke title me Hindi shabd, SEO Phase me, owner ki haan se |
 
 ## Hafte ka hisaab (Google, sab sawaal)
 | Hafta | Click | Dikhe |

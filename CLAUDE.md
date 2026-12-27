@@ -22,6 +22,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 > **Monthly date update (owner, 2026-12-25, PERMANENT, D-102):** on the 1st of every month run docs/drafts/MONTHLY-DATE-UPDATE.md: every visible "Last updated"/"Updated" date on the site is set to that day. Never change "Published on" dates.
 
+> **Daily keyword check (owner, 2026-12-27, PERMANENT):** every day, without the owner asking, the first window opened that day checks 8 keywords on Google and its AI answer, following `docs/seo/keywords/PROCESS.md` (`python -X utf8 scripts/seo/keyword_day.py next`), saves the results and reports in five lines. Skip if today's date is already in the `check_date` column. Stop at a captcha or 403. New Search Console zips in Downloads are imported first.
+
 > **India-level voice (owner, 2026-12-25, PERMANENT, D-103):** write Daan Foundation as an India-level trust ("in India", "families in need in India"), not a one-city NGO. "Amroha" only for the address/contact, legal text, or at most once where the place matters. No invented places.
 
 ## What this repo is

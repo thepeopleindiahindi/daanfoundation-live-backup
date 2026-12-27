@@ -36,8 +36,8 @@ Apne aap banti hai (build_keywords.py); haath se mat badlo. Google = haath se de
 | 29 | donate in india | Sab / Where Most Needed | English | ~49.75 |  | kamzor (20 ke baad) | /donate/ | 2026-12-31 |
 | 30 | indian donation website | Sab / Where Most Needed | English | ~47.92 |  | kamzor (20 ke baad) | /donate/ | 2026-12-31 |
 | 31 | ration donation | Ration Kit | English | 6 | haan | pehla page | /product/ration-kit-donation/ | 2026-12-31 |
-| 32 | भूखे को खाना खिलाना | Community Kitchen | Hindi |  |  | pata nahi | NAYA गरीबों को खाना लेख | 2026-12-31 |
-| 33 | भोजन दान | Community Kitchen | Hindi |  |  | pata nahi | NAYA गरीबों को खाना लेख | 2027-01-01 |
+| 32 | भूखे को खाना खिलाना | Community Kitchen | Hindi |  |  | pata nahi | /garibon-ko-khana-khilana/ | 2026-12-31 |
+| 33 | भोजन दान | Community Kitchen | Hindi |  |  | pata nahi | /garibon-ko-khana-khilana/ | 2027-01-01 |
 | 34 | blanket donation india | Kambal (Blanket) | English | nahi | nahi | nahi | /product/blanket-daan/ | 2027-01-01 |
 | 35 | blanket donation ngo | Kambal (Blanket) | English |  |  | pata nahi | /product/blanket-daan/ | 2027-01-01 |
 | 36 | kambal donate | Kambal (Blanket) | Hinglish |  |  | pata nahi | /kambal-daan/ | 2027-01-01 |
@@ -59,14 +59,14 @@ Apne aap banti hai (build_keywords.py); haath se mat badlo. Google = haath se de
 | 52 | rashan daan | Ration Kit | Hinglish |  |  | pata nahi | /rashan-kit-daan/ | 2027-01-03 |
 | 53 | ration dena hai | Ration Kit | Hinglish |  |  | pata nahi | /rashan-kit-daan/ | 2027-01-03 |
 | 54 | garib parivar ki madad | Ration Kit | Hinglish |  |  | pata nahi | /rashan-kit-daan/ | 2027-01-03 |
-| 55 | राशन किट | Ration Kit | Hindi |  |  | pata nahi | NAYA राशन दान लेख | 2027-01-03 |
+| 55 | राशन किट | Ration Kit | Hindi |  |  | pata nahi | /rashan-kit-daan/ | 2027-01-03 |
 | 56 | donate food online india | Community Kitchen | English | nahi | nahi | nahi | /product/community-kitchen/ | 2027-01-03 |
 | 57 | food donation ngo in india | Community Kitchen | English |  |  | pata nahi | /product/community-kitchen/ | 2027-01-04 |
 | 58 | donate on birthday india | Community Kitchen | English |  |  | pata nahi | /donate-on-birthday/ | 2027-01-04 |
 | 59 | garib ko khana dena | Community Kitchen | Hinglish |  |  | pata nahi | /garibon-ko-khana-khilana/ | 2027-01-04 |
 | 60 | khana donate kaise kare | Community Kitchen | Hinglish |  |  | pata nahi | /garibon-ko-khana-khilana/ | 2027-01-04 |
-| 61 | गरीबों को खाना खिलाना | Community Kitchen | Hindi |  |  | pata nahi | NAYA गरीबों को खाना लेख | 2027-01-04 |
-| 62 | गरीबों को भोजन कराना | Community Kitchen | Hindi |  |  | pata nahi | NAYA गरीबों को खाना लेख | 2027-01-04 |
+| 61 | गरीबों को खाना खिलाना | Community Kitchen | Hindi |  |  | pata nahi | /garibon-ko-khana-khilana/ | 2027-01-04 |
+| 62 | गरीबों को भोजन कराना | Community Kitchen | Hindi |  |  | pata nahi | /garibon-ko-khana-khilana/ | 2027-01-04 |
 | 63 | kaffarah india | Kaffarah | English |  |  | pata nahi | /kaffarah/ | 2027-01-04 |
 | 64 | kaffarah donation india | Kaffarah | English |  |  | pata nahi | /kaffarah/ | 2027-01-04 |
 | 65 | kaffarah payment online | Kaffarah | English |  |  | pata nahi | /kaffarah/ | 2027-01-05 |
@@ -88,11 +88,11 @@ Apne aap banti hai (build_keywords.py); haath se mat badlo. Google = haath se de
 | 77 | monthly ration sponsorship for poor family | Sponsor a Family (naya) | English | 1 | haan | pehla page | NAYA /sponsor-a-family/ | 2027-01-06 |
 | 78 | garib ko ration dena hai | Ration Kit | Hinglish | nahi | nahi | nahi | /rashan-kit-daan/ | 2027-01-06 |
 | 79 | garib ko rashan kaise de | Ration Kit | Hinglish |  |  | pata nahi | /rashan-kit-daan/ | 2027-01-06 |
-| 80 | राशन दान | Ration Kit | Hindi |  |  | pata nahi | NAYA राशन दान लेख | 2027-01-06 |
-| 81 | राशन दान कैसे करें | Ration Kit | Hindi |  |  | pata nahi | NAYA राशन दान लेख | 2027-01-07 |
-| 82 | गरीब परिवार को राशन | Ration Kit | Hindi |  |  | pata nahi | NAYA राशन दान लेख | 2027-01-07 |
-| 83 | राशन दान करना है | Ration Kit | Hindi | nahi | nahi | nahi | NAYA राशन दान लेख | 2027-01-07 |
-| 84 | अन्न दान ऑनलाइन | Ration Kit | Hindi |  |  | pata nahi | NAYA राशन दान लेख | 2027-01-07 |
+| 80 | राशन दान | Ration Kit | Hindi |  |  | pata nahi | /rashan-kit-daan/ | 2027-01-06 |
+| 81 | राशन दान कैसे करें | Ration Kit | Hindi |  |  | pata nahi | /rashan-kit-daan/ | 2027-01-07 |
+| 82 | गरीब परिवार को राशन | Ration Kit | Hindi |  |  | pata nahi | /rashan-kit-daan/ | 2027-01-07 |
+| 83 | राशन दान करना है | Ration Kit | Hindi | nahi | nahi | nahi | /rashan-kit-daan/ | 2027-01-07 |
+| 84 | अन्न दान ऑनलाइन | Ration Kit | Hindi |  |  | pata nahi | /rashan-kit-daan/ | 2027-01-07 |
 | 85 | donate food | Community Kitchen | English |  |  | pata nahi | /product/community-kitchen/ | 2027-01-07 |
 | 86 | food donation | Community Kitchen | English |  |  | pata nahi | /product/community-kitchen/ | 2027-01-07 |
 | 87 | donate food to poor | Community Kitchen | English | ~20 |  | pata nahi | /product/community-kitchen/ | 2027-01-07 |
@@ -131,7 +131,7 @@ Apne aap banti hai (build_keywords.py); haath se mat badlo. Google = haath se de
 | 120 | qasam ka kaffara | Kaffarah | Hinglish | ~2.92 |  | pehla page | /kasam-todne-ka-kaffara/ | 2027-01-11 |
 | 121 | ration kit items list | Ration Kit | English | ~3.77 |  | pehla page | /ration-kit-list-price/ | 2027-01-12 |
 | 122 | kambal vitran | Kambal (Blanket) | Hinglish |  |  | pata nahi | /kambal-daan/ | 2027-01-12 |
-| 123 | कंबल वितरण | Kambal (Blanket) | Hindi |  |  | pata nahi | NAYA कंबल दान लेख | 2027-01-12 |
+| 123 | कंबल वितरण | Kambal (Blanket) | Hindi |  |  | pata nahi | /kambal-daan/ | 2027-01-12 |
 | 124 | iftar kit | Ramadan Iftar | English | ~7 |  | pata nahi | /whats-inside-iftar-kit/ | 2027-01-12 |
 | 125 | how much is kaffarah | Kaffarah | English | ~12 |  | pata nahi | /kaffarah-amount-in-india/ | 2027-01-12 |
 | 126 | kasam ka kaffara | Kaffarah | Hinglish | ~5.5 |  | pehla page | /kasam-todne-ka-kaffara/ | 2027-01-12 |
@@ -142,7 +142,7 @@ Apne aap banti hai (build_keywords.py); haath se mat badlo. Google = haath se de
 | 131 | razai donation | Lihaf | English |  |  | pata nahi | /product/lihaf-daan/ | 2027-01-13 |
 | 132 | garib ki madad | Sab / Where Most Needed | Hinglish |  |  | pata nahi | /donate/ | 2027-01-13 |
 | 133 | kambal daan karne se kya hota hai | Kambal (Blanket) | Hinglish | ~8.27 |  | pehla page | /kambal-daan/ | 2027-01-13 |
-| 134 | कंबल दान करने से क्या होता है | Kambal (Blanket) | Hindi | ~8.95 |  | pehla page | NAYA कंबल दान लेख | 2027-01-13 |
+| 134 | कंबल दान करने से क्या होता है | Kambal (Blanket) | Hindi | ~8.95 |  | pehla page | /kambal-daan/ | 2027-01-13 |
 | 135 | ration kit distribution | Ration Kit | English | ~7.24 |  | pehla page | /ration-kit-distribution-india/ | 2027-01-13 |
 | 136 | kaffarah for breaking oath | Kaffarah | English | ~36.5 |  | kamzor (20 ke baad) | /kaffara-for-broken-oath-qasam/ | 2027-01-13 |
 | 137 | दान का महत्व | Sab / Where Most Needed | Hindi |  |  | pata nahi | /donate/ | 2027-01-14 |
@@ -150,9 +150,9 @@ Apne aap banti hai (build_keywords.py); haath se mat badlo. Google = haath se de
 | 139 | bhojan daan | Community Kitchen | Hinglish |  |  | pata nahi | /annadaan-kya-hai/ | 2027-01-14 |
 | 140 | kambal kab daan karna chahiye | Kambal (Blanket) | Hinglish |  |  | pata nahi | /kambal-daan/ | 2027-01-14 |
 | 141 | kambal daan karne ke fayde | Kambal (Blanket) | Hinglish |  |  | pata nahi | /kambal-daan/ | 2027-01-14 |
-| 142 | कंबल दान | Kambal (Blanket) | Hindi |  |  | pata nahi | NAYA कंबल दान लेख | 2027-01-14 |
-| 143 | गरीबों को कंबल वितरण | Kambal (Blanket) | Hindi |  |  | pata nahi | NAYA कंबल दान लेख | 2027-01-14 |
-| 144 | कंबल दान करने के फायदे | Kambal (Blanket) | Hindi |  |  | pata nahi | NAYA कंबल दान लेख | 2027-01-14 |
+| 142 | कंबल दान | Kambal (Blanket) | Hindi |  |  | pata nahi | /kambal-daan/ | 2027-01-14 |
+| 143 | गरीबों को कंबल वितरण | Kambal (Blanket) | Hindi |  |  | pata nahi | /kambal-daan/ | 2027-01-14 |
+| 144 | कंबल दान करने के फायदे | Kambal (Blanket) | Hindi |  |  | pata nahi | /kambal-daan/ | 2027-01-14 |
 | 145 | lihaf price | Lihaf | Hinglish | ~3 |  | pehla page | /product/lihaf-daan/ | 2027-01-15 |
 | 146 | kasam ka kaffara kaise ada kare | Kaffarah | Hinglish | ~3 |  | pata nahi | /kasam-todne-ka-kaffara/ | 2027-01-15 |
 | 147 | qasam ka kaffara kya hai | Kaffarah | Hinglish | ~2.4 |  | pehla page | /kasam-todne-ka-kaffara/ | 2027-01-15 |

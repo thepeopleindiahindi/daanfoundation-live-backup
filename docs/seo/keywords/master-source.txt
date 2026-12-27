@@ -49,7 +49,7 @@ ann daan kab karna chahiye
 anna daan near me
 atta daan karne ke fayde
 chawal daan karne ke fayde
-@Ration Kit|Hindi|3|NAYA राशन दान लेख
+@Ration Kit|Hindi|3|/rashan-kit-daan/
 राशन किट
 राशन दान
 राशन दान कैसे करें
@@ -111,7 +111,7 @@ garib ko khana khilane ke fayde
 janamdin par kya daan kare
 @Community Kitchen|Hinglish|2|/donate-in-memory-of-loved-one/
 barsi par kya daan karna chahiye
-@Community Kitchen|Hindi|3|NAYA गरीबों को खाना लेख
+@Community Kitchen|Hindi|3|/garibon-ko-khana-khilana/
 गरीबों को खाना खिलाना
 भूखे को खाना खिलाना
 गरीबों को भोजन कराना
@@ -148,7 +148,7 @@ kambal donate
 kambal vitran
 kambal kab daan karna chahiye
 kambal daan karne ke fayde
-@Kambal (Blanket)|Hindi|2|NAYA कंबल दान लेख
+@Kambal (Blanket)|Hindi|2|/kambal-daan/
 कंबल दान
 कंबल वितरण
 गरीबों को कंबल वितरण
@@ -315,7 +315,7 @@ food donation organizations in india
 charity kitchen
 @Kambal (Blanket)|Hinglish|2|/kambal-daan/
 kambal daan karne se kya hota hai
-@Kambal (Blanket)|Hindi|2|NAYA कंबल दान लेख
+@Kambal (Blanket)|Hindi|2|/kambal-daan/
 कंबल दान करने से क्या होता है
 @Ramadan Iftar|English|3|/ramadan/
 iftar meals donation
