@@ -185,7 +185,7 @@ function daan_dv2_html( $html ) {
 			return daan_dt_faces( $m[0] );
 		}, $html ) ?? $html;
 	}
-	$pv = daan_dt_preview() ? 'dt=1' : ( daan_dv2_preview() ? 'dv2=1' : '' );
+	$pv = daan_dt_preview() ? 'dt=1' : ( daan_dv2_preview() ? 'dv2=1' : ( daan_hg_preview() ? 'hg=1' : '' ) );
 	if ( '' !== $pv ) { // links inside the preview skip the public page cache
 		$html = preg_replace_callback( '#(<a\b[^>]*\shref=")((?:' . preg_quote( home_url(), '#' ) . ')?/(?!wp-|images/)[^"\#?]*)((?:\?[^"\#]*)?)((?:\#[^"]*)?")#', function ( $m ) use ( $pv ) {
 			return $m[1] . $m[2] . ( '' === $m[3] ? '?' . $pv : $m[3] . '&amp;' . $pv ) . $m[4];

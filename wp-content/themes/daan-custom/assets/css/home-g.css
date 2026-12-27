@@ -1,0 +1,72 @@
+/* E-1227-G: the new home. Loaded only when daan_hg_on(); every rule sits under body.hg (design-t.css and sizes.css stay loaded and unchanged). */
+
+/* 1 + 2. Hero with the donate box */
+.hg .g-hero{background:#0F172A}
+.hg #content#content .g-donate{position:relative;z-index:3;margin:0;padding:0 0 40px;background:none;pointer-events:none}
+.hg .g-donate .container{display:flex;justify-content:center}
+.hg .g-donate .donation-widget{pointer-events:auto}
+@media (max-width:639px){.hg #content .g-donate .container{padding-left:16px;padding-right:16px}}
+@media (min-width:1024px){
+.hg .g-hero:has(.g-full){display:grid}
+.hg .g-hero:has(.g-full)>*{grid-area:1/1;min-width:0}
+.hg .g-hero .hero.hero-iftar.g-full{display:grid;grid-template-columns:100%;min-height:600px!important}
+.hg .g-full .hero-iftar-media{grid-area:1/1;position:absolute;inset:0;width:100%;height:100%}
+.hg .g-hero .g-full .hero-iftar-img{width:100%;height:100%;aspect-ratio:auto;object-position:50% 78%}
+/* winter photo: moved right, so the lihaf shows between the text and the box and the banner lies behind the box; its left edge fades into the dark */
+.hg .g-hero .g-full .daan-hs-slide+.daan-hs-slide .hero-iftar-img{object-position:50% 18%;transform:translateX(18%);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%);mask-image:linear-gradient(to right,transparent 0,#000 22%)}
+.hg .g-full .hero-iftar-shade{display:block;position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgba(15,23,42,.92) 0%,rgba(15,23,42,.86) 34%,rgba(15,23,42,.72) 56%,rgba(15,23,42,.34) 82%,rgba(15,23,42,.3) 100%)}
+.hg .g-full .hero-iftar-text{grid-area:1/1;display:flex;align-items:center;padding:40px 0}
+.hg .g-full .hero-iftar-inner{width:100%;max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.hg .g-full .hero-iftar-inner>*{max-width:min(600px,calc(100% - 440px))}
+.hg #content#content .g-hero:has(.g-full) .g-donate{padding:32px 0;align-self:center}
+.hg .g-hero:has(.g-full) .g-donate .container{width:100%;max-width:1280px;padding:0 32px;box-sizing:border-box;justify-content:flex-end}
+.hg .g-hero:has(.g-full) .g-donate .donation-widget{width:400px;max-width:400px;margin:0;padding:24px}
+.hg #content#content .g-hero:not(:has(.g-full)) .g-donate{padding-top:40px}
+}
+
+/* 3. Choose a cause */
+.hg #content#content#content .quick-actions-section .section-header :is(h2,p){text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+@media (min-width:1024px){
+.hg .dt-causes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px}
+.hg .dt-causes>.daan-emergency-card:first-child:nth-last-child(odd){grid-column:auto}
+}
+
+/* 5 + 6. Why Trust Us: cards 2 and 3 */
+.hg .g-id,.hg .g-split{background:#FFF7ED}
+.hg .g-id-panel{background:#fff;border-top:4px solid #C2410C;border-radius:8px;padding:14px 16px;box-shadow:0 2px 10px rgba(15,23,42,.08)}
+.hg .g-id-panel img{display:block;width:auto;height:40px}
+.hg .g-id-panel dl{margin:8px 0 0}
+.hg .g-id-panel dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid #E2E8F0}
+.hg .g-id-panel dl div:last-child{padding-bottom:0}
+.hg .g-id-panel dt{font-size:14px;line-height:1.4;font-weight:400;color:#475569}
+.hg .g-id-panel dd{margin:0;font-size:15px;line-height:1.4;font-weight:700;color:#111827;text-align:right}
+.hg #content#content#content#content .g-split p{margin:0;max-width:none;font-size:15px!important;line-height:1.45!important;color:#334155;text-align:left!important}
+.hg #content#content#content#content .g-split .g-80{margin:2px 0 0;font-size:17px!important;line-height:1.4!important;font-weight:700;color:#111827}
+.hg .g-80 strong{font-size:44px;line-height:1.15;font-weight:800;color:#C2410C}
+.hg .g-blocks{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:10px 0}
+.hg .g-blocks i{height:24px;border-radius:5px;background:#C2410C}
+.hg .g-blocks i:nth-child(n+9){background:#94A3B8}
+.hg .dt-wt-body a{color:#C2410C;text-decoration:underline;text-underline-offset:3px}
+.hg #content#content .dt-wt-go .btn{background:#fff;color:#C2410C;border:2px solid #C2410C;padding-top:10px;padding-bottom:10px;line-height:24px}
+.hg #content#content .dt-wt-go .btn:hover{background:#FFF7ED;color:#9A3412;border-color:#9A3412;box-shadow:none}
+@media (max-width:767px){.hg .g-id,.hg .g-split{height:auto}}
+@media (min-width:768px){.hg .dt-wt-top{height:264px;padding:20px}.hg .dt-wt-photo{padding:0}}
+
+/* 9. How would you like to help */
+.hg #content#content#content [aria-labelledby="g-h-help"] .section-header :is(h2,p){text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+.hg .g-help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hg .g-tile{display:block;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;color:#111827;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.hg .g-tile svg{display:block;box-sizing:border-box;width:44px;height:44px;padding:10px;border-radius:12px;background:#FFF7ED;color:#C2410C}
+.hg #content#content#content#content .g-tile h3{margin:14px 0 4px;font-size:18px!important;line-height:1.35!important;font-weight:700!important;color:#111827!important;text-align:left!important}
+.hg #content#content#content#content .g-tile p{margin:0;font-size:16px!important;line-height:1.5!important;color:#475569;text-align:left!important}
+.hg .g-tile:hover{border-color:#C2410C;box-shadow:0 4px 16px rgba(15,23,42,.08)}
+.hg .g-tile:focus-visible,.hg .dt-wt-body a:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media (min-width:768px){.hg .g-help{gap:20px}.hg .g-tile{padding:24px}}
+@media (min-width:1024px){.hg .g-help{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 10. New neighbours: the last call no longer follows a white section; Stories follows the dark Impact section */
+.hg #content .section.dt-cta{padding-top:48px}
+@media (min-width:1024px){.hg #content .section.dt-cta{padding-top:80px}}
+.hg .dt-stories{border-top:1px solid rgba(255,255,255,.2)}
+/* phones: as before, sections below the first two are laid out when scrolled to */
+@media (max-width:1023px){.hg .g-hero~.section:not(.quick-actions-section){content-visibility:auto;contain-intrinsic-size:auto 800px}}

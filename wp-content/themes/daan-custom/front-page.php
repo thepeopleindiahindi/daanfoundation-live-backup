@@ -26,8 +26,12 @@ get_header();
 // D-053a (owner, 2026-12-14): second slide "Lihaf Daan" only in the winter season (daan_winter_now()). Same markup and classes.
 $daan_iftar_price = function_exists( 'daan_menu_price' ) ? daan_menu_price( 'daan_iftar_kit_price', 91 ) : '₹91';
 $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() && function_exists( 'daan_lihaf_price' ) && function_exists( 'daan_blanket_price' );
+$daan_hg = daan_hg_on(); // E-1227-G: the hero and the donate box share one wrapper, closed in template-parts/home-g.php
+if ( $daan_hg ) {
+	echo '<div class="g-hero">';
+}
 ?>
-<section class="hero hero-iftar<?php echo $daan_hs_winter ? ' daan-hs' : ''; ?>" aria-labelledby="hero-iftar-title"<?php echo $daan_hs_winter ? ' aria-roledescription="carousel"' : ''; ?>>
+<section class="hero hero-iftar<?php echo ( $daan_hs_winter ? ' daan-hs' : '' ) . ( $daan_hg && ! daan_hg_split() ? ' g-full' : '' ); ?>" aria-labelledby="hero-iftar-title"<?php echo $daan_hs_winter ? ' aria-roledescription="carousel"' : ''; ?>>
     <?php if ( $daan_hs_winter ) : ?><div class="daan-hs-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2"><?php endif; ?>
     <?php
     if ( ! ( function_exists( 'daan_ramadan_now' ) && daan_ramadan_now() ) ) :
@@ -35,7 +39,7 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
         $daan_rp            = function_exists( 'daan_ration_photo' ) ? daan_ration_photo() : array( 'alt' => 'Ration kits packed and ready for distribution' );
         ?>
     <picture class="hero-iftar-media">
-        <img class="hero-iftar-img" src="/images/hero-p-ration-warehouse-crop-1200.webp" srcset="/images/hero-p-ration-warehouse-crop-480.webp 480w, /images/hero-p-ration-warehouse-crop-800.webp 800w, /images/hero-p-ration-warehouse-crop-1200.webp 1200w" sizes="(min-width: 1024px) 62vw, 100vw" width="1200" height="751" fetchpriority="high" alt="<?php echo esc_attr( $daan_rp['alt'] ); ?>">
+        <img class="hero-iftar-img" src="/images/hero-p-ration-warehouse-crop-1200.webp" srcset="/images/hero-p-ration-warehouse-crop-480.webp 480w, /images/hero-p-ration-warehouse-crop-800.webp 800w, /images/hero-p-ration-warehouse-crop-1200.webp 1200w" sizes="<?php echo esc_attr( daan_hero_sizes() ); ?>" width="1200" height="751" fetchpriority="high" alt="<?php echo esc_attr( $daan_rp['alt'] ); ?>">
     </picture>
     <div class="hero-iftar-shade" aria-hidden="true"></div>
     <div class="hero-iftar-text">
@@ -52,7 +56,7 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     </div>
     <?php else : ?>
     <picture class="hero-iftar-media">
-        <img class="hero-iftar-img" src="/images/hero-r27-1536.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w, /images/hero-r27-1536.webp 1536w" sizes="(min-width: 1024px) 62vw, 100vw" width="1536" height="1024" fetchpriority="high" alt="Ramadan 2027: Bringing Smiles Through Free Iftar. A boy holding an iftar kit and a food container from Daan Foundation">
+        <img class="hero-iftar-img" src="/images/hero-r27-1536.webp" srcset="/images/hero-r27-480.webp 480w, /images/hero-r27-768.webp 768w, /images/hero-r27-1024.webp 1024w, /images/hero-r27-1536.webp 1536w" sizes="<?php echo esc_attr( daan_hero_sizes() ); ?>" width="1536" height="1024" fetchpriority="high" alt="Ramadan 2027: Bringing Smiles Through Free Iftar. A boy holding an iftar kit and a food container from Daan Foundation">
     </picture>
     <div class="hero-iftar-shade" aria-hidden="true"></div>
     <div class="hero-iftar-text">
@@ -71,7 +75,7 @@ $daan_hs_winter   = function_exists( 'daan_winter_now' ) && daan_winter_now() &&
     <?php if ( $daan_hs_winter ) : ?></div>
     <div class="daan-hs-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" hidden>
     <picture class="hero-iftar-media"><?php /* D-066: lihaf distribution photo (owner, 2026-12-16; /images/lihaf-distribution-hero-*). Hidden slide: lazy, so slide 1 stays the LCP. */ ?>
-        <img class="hero-iftar-img" src="/images/lihaf-distribution-hero-1024.webp" srcset="/images/lihaf-distribution-hero-600.webp 600w, /images/lihaf-distribution-hero-1024.webp 1024w, /images/lihaf-distribution-hero-1600.webp 1600w" sizes="(min-width: 1024px) 62vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Lihaf (quilt) distributed by Daan Foundation, December 2026 — Winter Relief standee">
+        <img class="hero-iftar-img" src="/images/lihaf-distribution-hero-1024.webp" srcset="/images/lihaf-distribution-hero-600.webp 600w, /images/lihaf-distribution-hero-1024.webp 1024w, /images/lihaf-distribution-hero-1600.webp 1600w" sizes="<?php echo esc_attr( daan_hero_sizes() ); ?>" width="1600" height="1200" loading="lazy" decoding="async" alt="Lihaf (quilt) distributed by Daan Foundation, December 2026 — Winter Relief standee">
     </picture>
     <div class="hero-iftar-shade" aria-hidden="true"></div>
     <div class="hero-iftar-text">
@@ -121,6 +125,7 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
 </script>
 <?php endif; ?>
 
+<?php if ( $daan_hg ) { get_template_part( 'template-parts/home-g' ); get_footer(); return; } // E-1227-G: ten home improvements ?>
 <?php if ( function_exists( 'daan_dt_on' ) && daan_dt_on() ) { get_template_part( 'template-parts/home-t' ); get_footer(); return; } // E-1226-T: old look, new content ?>
 <?php if ( function_exists( 'daan_design_v2_on' ) && daan_design_v2_on() ) { get_template_part( 'template-parts/home-v2' ); get_footer(); return; } // E-1226-Q: new home; everything below is the old one ?>
 <!-- ═══════════════════════════════════════════════════════════════════ -->
