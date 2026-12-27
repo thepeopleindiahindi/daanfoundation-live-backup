@@ -1,0 +1,62 @@
+# Ek ghar ka saath: ration kit 3 / 6 / 12 mahine (PROPOSAL, 27 Dec 2026)
+Haal: sirf charcha. Live kuch nahi, faisla owner ka. Namoona: reports/family-plan-mockup/both.png
+
+## 1. Kya hai
+Donor ek baar UPI se deta hai. Hum ek zarooratmand ghar chunte hain aur usi ghar ko har mahine 1 ration kit dete hain.
+| Plan | Kit | Daam (₹1,586 x kit, setting se) |
+|---|---|---|
+| 3 months | 3 | ₹4,758 |
+| 6 months | 6 | ₹9,516 |
+| 1 year | 12 | ₹19,032 |
+Maan kar chala: har mahine 1 kit. Discount nahi: kit ka kharch kam nahi hota.
+
+## 2. Naam
+Page par "Stand by One Family". "Adopt" bade logon ke ghar ke liye maalik-jaisa lagta hai (desk RULES 7). "Adopt a family" shabd khoj ke liye page par ek baar aa sakta hai. Pehle KEYWORD-MAP; /monthly-ration-sponsorship/ ka keyword nahi lena.
+
+## 3. Aaj kya takrata hai (pehle badalna hoga)
+1. /monthly-ration-sponsorship/ do jagah kehta hai "same family: No. We do not have that option". Sirf ye tathya badlega; title, slug, meta nahi (D-082b).
+2. Terms 47.1 "donations are pooled": naya section chahiye. Product FAQ "Which family gets my kit?" me ek line.
+3. Donor mail: kit wale order par "delivered" mail tay din (2/4/7) par khud jaata hai, asli delivery dekhe bina, ₹9,999 tak. 3 aur 6 mahine ke plan isi seema me aate hain: 7ve din hi "delivered" chala jayega. Plan ke order is niyam se bahar; mail sirf team ke button se.
+4. Terms 35: refund 2 din. Lambe plan ke liye alag niyam chahiye.
+5. "Poore mahine ka ration" kabhi nahi (D-097f). Sirf "one kit every month".
+
+## 4. Kaam kaise chalega
+1. Order + payment jaanch > receipt (kul rakam, plan, kit ki ginti).
+2. Ghar chunna: zaroorat ki jaanch team ke 2 log karein; team ke rishtedaar ho to owner ki manzoori. Dharm/jaati ka sawaal nahi, donor bhi nahi chun sakta.
+3. Ghar ko code milta hai (Home 001). Naam-pata sirf team ke paas; website, mail aur order note me nahi.
+4. Ghar ko pehle din bata dein: kitne mahine, aakhri mahina kab. Badle me kuch nahi maanga jaata, photo bhi nahi.
+5. Har mahine ek tay hafta. Kit dene par team "Kit 3 of 12 given" dabati hai > donor ko mail.
+6. Mahina chhoot gaya to laal nishan + owner ko Telegram; donor ko sach batao.
+7. Har 3 mahine ghar ki zaroorat dobara dekhein.
+8. Aakhri kit ke saath shukriya. Dobara dene ka nyota ek hi baar, dabaav nahi.
+
+## 5. Mushkil haalat
+| Haalat | Niyam (sujhav) |
+|---|---|
+| Ghar chala gaya / ab zaroorat nahi | Bachi kit doosre ghar ko; donor ko mail |
+| Kit ka daam badha | Purane donor se kuch nahi maangna; farq hum uthayein. Daam 10% badhe to 12 kit ke plan me aakhri 6 kit par lagbhag ₹952 prati ghar |
+| Cheez na mile | Terms 28.3: barabar daam ya wazan |
+| Donor rokna chahe | Jo kit nahi di gayi unka paisa wapas, ya doosre gharon ko: donor chune |
+| Hum band/ruk jayein | Bachi kit ka paisa isi kaam ke liye alag rakha hai |
+
+## 6. Paisa
+Pehle mila paisa kamaai nahi, vaada hai. Har mahine sirf us mahine ki kit kharch me; baaki alag hisaab (behtar: alag bank khata). 31 March paar karne wali rakam par CA se poochhna zaroori.
+UPI: aam seema ₹1 lakh, isliye 12 mahine ek baar me ho jata hai. AutoPay abhi hamare paas nahi (QR se payment); baad ka kaam.
+
+## 7. Website par kya banega
+A. Page "Stand by One Family" (naya URL): 3 card, 4 kadam, sawaal-jawab, Terms.
+B. Ek product, 3 option; daam daan_kit_price x 3/6/12. India niyam (d046) wahi.
+C. Admin list: order, Home code, "4 of 12", agli tareekh, button.
+D. Mail: ghar chun liya / har kit / aakhri kit.
+E. Home par chhota section, /donate/ aur ration kit page se link. Jab tak 5 ghar tayyar na hon, home par nahi.
+F. Terms ka naya section, refund page, purane lekh ka tathya.
+Switch + preview + rollback, jaise baaki kaam.
+
+## 8. Charan
+0. Owner ke jawab, CA se baat, 5 ghar ki suchi.
+1. Pilot: page + product + admin list, zyada se zyada 10 ghar.
+2. 3 mahine baad: kitne ghar ko har mahine kit samay par mili? 95% se kam ho to pehle wo theek.
+3. Home par section, social, phir har mahine dene ka vikalp (reminder ke saath).
+
+## 9. Bharose ka hisaab
+Safalta = samay par di gayi kit, na ki bikri. 10 ghar x 12 mahine = 120 kit = ₹1,90,320 ka vaada.
