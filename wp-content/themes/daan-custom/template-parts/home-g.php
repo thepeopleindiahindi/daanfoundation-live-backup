@@ -46,6 +46,8 @@ $g_box = str_replace( '<h2>Or Give Any Amount</h2>', '<h2 id="g-h-donate">Make a
 <!-- 2. Choose a cause -->
 <?php echo $g_causes; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
+<?php echo function_exists( 'daan_fam_home_html' ) ? daan_fam_home_html() : ''; // D-109, E-1227-M: Sponsor a Family. phpcs:ignore WordPress.Security.EscapeOutput ?>
+
 <!-- 3. Why trust us -->
 <section class="section section-alt" aria-labelledby="dt-h-trust">
 	<div class="container">

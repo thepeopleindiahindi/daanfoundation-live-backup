@@ -66,6 +66,7 @@ get_header();
 				'price'  => $daan_rk ? $daan_rk['price'] : '',
 				'href'   => '/product/ration-kit-donation/',
 				'button' => 'Donate Ration Kit',
+				'family' => function_exists( 'daan_fam_id' ) && daan_fam_id(), // D-109
 			),
 		);
 		$more_appeals = array(
@@ -109,6 +110,7 @@ get_header();
 						<?php if ( ! empty( $appeal['desc'] ) ) : ?><p style="font-size:0.9375rem;color:#475569;line-height:1.6;margin:0 0 10px;"><?php echo esc_html( $appeal['desc'] ); ?></p><?php endif; ?>
 						<?php if ( ! empty( $appeal['price'] ) ) : ?><p style="font-size:1.0625rem;font-weight:800;color:#C2410C;margin:0 0 14px;"><?php echo esc_html( $appeal['price'] ); ?></p><?php endif; ?>
 						<a href="<?php echo esc_url( $appeal['href'] ?? '/donate/' ); ?>" style="display:inline-flex;align-items:center;gap:6px;border-radius:9999px;background:#C2410C;padding:10px 24px;font-weight:700;color:#fff;text-decoration:none;font-size:0.875rem;transition:background 0.2s;" onmouseover="this.style.background='#9A3412'" onmouseout="this.style.background='#C2410C'"><?php echo esc_html( $appeal['button'] ?? 'Donate Now' ); ?></a>
+						<?php if ( ! empty( $appeal['family'] ) ) : ?><a href="/product/sponsor-a-family/" style="display:inline-flex;align-items:center;min-height:44px;margin-left:4px;padding:0 12px;font-weight:600;color:#C2410C;text-decoration:underline;font-size:0.9375rem;">Sponsor a Family</a><?php endif; ?>
 					</div>
 				</div>
 		<?php }; ?>

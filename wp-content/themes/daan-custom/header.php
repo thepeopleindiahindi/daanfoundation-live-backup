@@ -105,6 +105,10 @@
                         'Contact' => home_url( '/contact/' ),
                     );
 
+                    if ( function_exists( 'daan_fam_id' ) && daan_fam_id() ) { // D-109, E-1227-M: second place, after "Donate Ration Kit"
+                        array_splice( $menu_items['Ways to Give']['columns']['Give by Kit or Meal'], 1, 0, array( array( 'Sponsor a Family', '/product/sponsor-a-family/', '3, 6 or 12 months' ) ) );
+                    }
+
                     foreach ( $menu_items as $label => $data ) : ?>
                         <div class="nav-item">
                             <?php if ( is_array( $data ) && isset( $data['columns'] ) ) : ?>

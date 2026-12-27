@@ -116,3 +116,4 @@ bash ~/backups-daan/e1227k/justify.sh old
 
 ## Part L: product "Sponsor a Family" (D-109)
 "rollback family": `bash ~/backups-daan/e1227l/family.sh off` = product 8179 to draft, page 404, code asleep. Back: `family.sh on`. Old functions.php and donor-updates.php are in the same folder. PC copy: d:\claude\daan-backups\2026-12-27-family\.
+E-1227-M: the same command also hides the home section, menu, footer and page links and refreshes the sitemap (it prints "pages with a link: 0 of 8"). Old theme files, the two article texts and the three old titles: ~/backups-daan/e1227m/ and d:\claude\daan-backups\2026-12-27-e1227m\.

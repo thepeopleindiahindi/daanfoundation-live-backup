@@ -1,0 +1,25 @@
+/* Home section "Sponsor a Family" (D-109, E-1227-M). Loaded on the home page only by inc/family-plan.php. */
+.home .daan-fam.section{background:#FFF7ED}
+.daan-fam-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.daan-fam-card{display:block;background:#fff;border:1px solid #FED7AA;border-radius:16px;padding:20px;color:#334155;text-decoration:none;text-align:left;transition:border-color .2s,box-shadow .2s}
+.daan-fam-card:hover{border-color:#C2410C;box-shadow:0 8px 20px rgba(124,45,18,.1)}
+.daan-fam-card:focus-visible{outline:3px solid #1E40AF;outline-offset:2px}
+.daan-fam-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:#0F172A;line-height:1.3}
+.daan-fam-top b{font-size:18px;font-weight:700}
+.daan-fam-top strong{font-size:20px;font-weight:700;white-space:nowrap}
+.daan-fam-bar{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px 0}
+.daan-fam-bar i{height:12px;border-radius:3px;background:#E2E8F0}
+.daan-fam-bar i.on{background:#C2410C}
+.daan-fam-txt{display:block;font-size:17px;line-height:1.5}
+.daan-fam .daan-fam-note{max-width:680px;margin:20px auto 0;text-align:center;font-size:17px;line-height:1.7;color:#334155}
+.daan-fam .daan-fam-go{margin:20px 0 0;text-align:center}
+@media (max-width:767px){.daan-fam .daan-fam-go .btn{display:flex;width:100%;justify-content:center}}
+@media (min-width:768px){.daan-fam-grid{grid-template-columns:repeat(3,1fr);gap:24px}.daan-fam-card{padding:24px}.daan-fam-top{flex-wrap:wrap}}
+@media (min-width:1024px){.daan-fam-top b{font-size:20px}.daan-fam-top strong{font-size:24px}}
+@media (max-width:359px){.daan-fam-card{padding:20px 16px}.daan-fam-txt{font-size:16px}}
+/* Centred like the other home sections, and the dark orange button (home text rules set left / justify). */
+.home #content#content#content#content .daan-fam :is(.section-header h2,.section-header p,.daan-fam-note,.daan-fam-go){text-align:center!important;text-align-last:auto!important;margin-left:auto!important;margin-right:auto!important}
+.home #content#content#content#content .daan-fam-go .btn{background:#C2410C;color:#fff;text-align:center!important;justify-content:center;min-height:48px;line-height:24px;box-sizing:border-box}
+.home #content#content#content#content .daan-fam-go .btn:hover{background:#9A3412}
+.home #content#content#content#content .daan-fam-go .btn:focus-visible{outline:3px solid #1E40AF;outline-offset:2px}
+@media (max-width:767px){.home #content#content#content#content .daan-fam-go .btn{border-radius:12px}}

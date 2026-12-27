@@ -114,6 +114,7 @@ get_header();
 					</label>
 				<?php endforeach; ?>
 			</div></fieldset>
+			<?php if ( function_exists( 'daan_fam_id' ) && daan_fam_id() ) : // D-109 ?><p id="donate-fam-note" style="display:none;margin:-20px 0 28px;color:#475569;font-size:0.9375rem;line-height:1.5;">Same home every month? <a href="/product/sponsor-a-family/" style="color:#9A3412;font-weight:600;text-decoration:underline;">Sponsor a family</a></p><?php endif; ?>
 			</div>
 			<p id="donate-cause-err" role="alert" style="display:none;margin:-20px 0 24px;color:#B91C1C;font-weight:600;">Please choose a cause.</p>
 
@@ -375,6 +376,7 @@ get_header();
 	}
 	function applyCauseMode() {
 		var f = fixedNow();
+		var fam = document.getElementById('donate-fam-note'); if (fam) fam.style.display = causeText === 'Ration Kit' ? 'block' : 'none';
 		document.getElementById('donate-amount-free').style.display = f ? 'none' : 'block';
 		document.getElementById('donate-amount-qty').style.display = f ? 'block' : 'none';
 		if (!f) { selectedAmount = freeAmount; showTotal(); document.getElementById('donate-rk-note').style.display = 'none'; return; }

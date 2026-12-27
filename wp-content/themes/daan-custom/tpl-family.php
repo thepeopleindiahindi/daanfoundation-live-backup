@@ -8,6 +8,8 @@ $id    = daan_fam_id();
 $url   = get_permalink( $id );
 $unit  = daan_fam_unit();
 $homes = daan_fam_homes();
+$pick  = daan_fam_plan( wp_unslash( $_GET['plan'] ?? '' ) ); // phpcs:ignore WordPress.Security -- 3, 6 or 12, else 0
+$pick  = $pick ? $pick : 3;
 ?>
 <div id="fp"><div class="w notices"><?php wc_print_notices(); ?></div><section class="cr"><div class="w fph"><div><h1>Sponsor a Family in India with a Monthly Ration Kit</h1>
 <p>When you sponsor a family with Daan Foundation, the same home gets a ration kit every month for 3, 6 or 12 months. Our team finds the family and brings every kit.</p>
@@ -16,9 +18,9 @@ $homes = daan_fam_homes();
 <form class="box" id="plans" method="post" action="<?php echo esc_url( $url ); ?>">
 <fieldset><legend class="q">How long would you like to stand by one family?</legend>
 <?php foreach ( daan_fam_plans() as $n => $label ) : ?>
-<label class="o"><input type="radio" name="daan_plan" value="<?php echo (int) $n; ?>" data-t="Sponsor a Family for <?php echo 12 === $n ? '1 Year' : (int) $n . ' Months'; ?>"<?php checked( 3, $n ); ?>><b><?php echo esc_html( $label ); ?></b><span class="pr"><?php echo esc_html( daan_fam_money( $unit * $n ) ); ?></span><small><?php echo (int) $n; ?> ration kits, one every month<?php echo 12 === $n ? '. <strong>You get the family’s name, mobile number and address.</strong>' : ''; ?></small></label>
+<label class="o"><input type="radio" name="daan_plan" value="<?php echo (int) $n; ?>" data-t="Sponsor a Family for <?php echo 12 === $n ? '1 Year' : (int) $n . ' Months'; ?>"<?php checked( $pick, $n ); ?>><b><?php echo esc_html( $label ); ?></b><span class="pr"><?php echo esc_html( daan_fam_money( $unit * $n ) ); ?></span><small><?php echo (int) $n; ?> ration kits, one every month<?php echo 12 === $n ? '. <strong>You get the family’s name, mobile number and address.</strong>' : ''; ?></small></label>
 <?php endforeach; ?></fieldset>
-<button class="b" type="submit" name="add-to-cart" value="<?php echo (int) $id; ?>">Sponsor a Family for 3 Months</button><p class="sm">You give once, by Indian UPI. There is no auto-pay.</p><p class="sm" style="margin-top:8px!important">Registered Trust, Reg. No. 149/11-20/302 · NGO Darpan UP/2024/0462835 · Receipt by email</p></form></div></section>
+<button class="b" type="submit" name="add-to-cart" value="<?php echo (int) $id; ?>">Sponsor a Family for <?php echo 12 === $pick ? '1 Year' : (int) $pick . ' Months'; ?></button><p class="sm">You give once, by Indian UPI. There is no auto-pay.</p><p class="sm" style="margin-top:8px!important">Registered Trust, Reg. No. 149/11-20/302 · NGO Darpan UP/2024/0462835 · Receipt by email</p></form></div></section>
 <section><div class="w goal<?php echo $homes < 5 ? ' words' : ''; ?>"><?php if ( $homes >= 5 ) : // Desk: boxes only when a few are filled; the number is the real count. ?><div class="hm" role="img" aria-label="<?php echo (int) $homes; ?> of 100 homes sponsored"><?php for ( $i = 1; $i <= 100; $i++ ) { echo $i <= $homes ? '<i class="on"></i>' : '<i></i>'; } ?></div><?php endif; ?>
 <div><h2>Our goal for 2027: 100 homes</h2><p class="n">One ration kit for each home, every month, from 1 January to 31 December 2027. That is 1,200 kits in one year.<?php echo $homes >= 5 ? ' ' . (int) $homes . ' homes have a sponsor so far.' : ''; ?></p></div></div></section>
 <section class="cr"><div class="w"><h2>How it works</h2><ol>

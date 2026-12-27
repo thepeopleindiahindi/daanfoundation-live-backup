@@ -6,9 +6,11 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+$dv2_fam = function_exists( 'daan_fam_id' ) && daan_fam_id() ? array( 'Sponsor a Family' => '/product/sponsor-a-family/' ) : array(); // D-109
 foreach ( array(
 	'Give'     => array(
 		'Give a Ration Kit'  => '/product/ration-kit-donation/',
+	) + $dv2_fam + array(
 		'Community Kitchen'  => '/community-kitchen/',
 		'Winter Relief'      => '/winter-appeal/',
 		'Ramadan Iftar'      => '/ramadan/',

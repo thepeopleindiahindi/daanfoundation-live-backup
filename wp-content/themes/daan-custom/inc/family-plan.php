@@ -23,7 +23,7 @@ function daan_fam_plans() {
 }
 /** A valid plan, or 0. */
 function daan_fam_plan( $raw ) {
-	$n = is_scalar( $raw ) ? (int) $raw : 0;
+	$n = is_scalar( $raw ) && preg_match( '/^\d{1,2}$/', (string) $raw ) ? (int) $raw : 0;
 	return isset( daan_fam_plans()[ $n ] ) ? $n : 0;
 }
 function daan_fam_unit() {
@@ -213,3 +213,50 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	$data['daanFamilyFaq'] = array( '@type' => 'FAQPage', '@id' => get_permalink( daan_fam_id() ) . '#faq', 'mainEntity' => $q );
 	return $data;
 }, 330 );
+
+/* ---------- E-1227-M: links to the plan on other pages. All of them go away with the switch ("rollback family"). ---------- */
+
+function daan_fam_link( $text, $style = 'color:#9A3412;font-weight:600;text-decoration:underline;' ) {
+	return daan_fam_id() ? '<a href="' . esc_url( home_url( '/product/sponsor-a-family/' ) ) . '"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>' . esc_html( $text ) . '</a>' : esc_html( $text );
+}
+/** [daan_family_link]: used in articles; plain words when the plan is switched off. */
+add_shortcode( 'daan_family_link', function () {
+	return daan_fam_link( 'Sponsor a Family', '' );
+} );
+
+function daan_fam_line() {
+	return daan_fam_id() ? '<p class="daan-fam-line" style="margin:16px 0;padding:12px 16px;border-left:4px solid #FDBA74;background:#FFF7ED;border-radius:8px;color:#334155;line-height:1.6;">Want to help the same home every month? ' . daan_fam_link( 'Sponsor a family' ) . ' for 3, 6 or 12 months.</p>' : '';
+}
+add_action( 'woocommerce_after_add_to_cart_form', function () {
+	if ( function_exists( 'is_product' ) && is_product() && 'ration-kit-donation' === get_post_field( 'post_name', get_queried_object_id() ) ) {
+		echo daan_fam_line(); // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+}, 50 );
+// Ration hub: below the first section, that is before the second heading of the stored text.
+add_filter( 'the_content', function ( $c ) {
+	if ( ! daan_fam_id() || ! is_singular( 'post' ) || 'ration-kit-distribution-india' !== get_post_field( 'post_name', get_queried_object_id() ) || ! in_the_loop() || ! is_main_query() ) {
+		return $c;
+	}
+	$a = strpos( $c, '<h2' );
+	$b = false === $a ? false : strpos( $c, '<h2', $a + 3 );
+	return false === $b ? $c : substr( $c, 0, $b ) . daan_fam_line() . "\n" . substr( $c, $b );
+}, 5 );
+
+/** Home section, between "Choose a Cause" and "Why Trust Us". */
+function daan_fam_home_html() {
+	if ( ! daan_fam_id() ) {
+		return '';
+	}
+	$url = home_url( '/product/sponsor-a-family/' );
+	$h   = '<!-- Sponsor a Family (D-109) --><section class="section daan-fam" aria-labelledby="daan-fam-h"><div class="container"><div class="section-header"><h2 id="daan-fam-h">Sponsor a Family</h2><p>One ration kit every month, to the same home.</p></div><div class="daan-fam-grid">';
+	foreach ( daan_fam_plans() as $n => $label ) {
+		$h .= '<a class="daan-fam-card" href="' . esc_url( $url . '?plan=' . $n ) . '"><span class="daan-fam-top"><b>' . esc_html( $label ) . '</b> <strong>' . esc_html( daan_fam_money( daan_fam_unit() * $n ) ) . '</strong></span><span class="daan-fam-bar" aria-hidden="true">' . str_repeat( '<i class="on"></i>', $n ) . str_repeat( '<i></i>', 12 - $n ) . '</span><span class="daan-fam-txt">' . (int) $n . ' ration kits, one every month</span></a>';
+	}
+	return $h . '</div><p class="daan-fam-note">You give once, by UPI. We email you after each kit. Give for 1 year and, when the family agrees, you can call and visit them.</p><p class="daan-fam-go"><a class="btn btn-primary" href="' . esc_url( $url ) . '">Sponsor a Family</a></p></div></section>';
+}
+add_action( 'wp_enqueue_scripts', function () {
+	if ( daan_fam_id() && is_front_page() ) {
+		$f = '/assets/css/family-home.css';
+		wp_enqueue_style( 'daan-family-home', get_template_directory_uri() . $f, array( 'daan-theme' ), filemtime( get_template_directory() . $f ) );
+	}
+}, 150 );
