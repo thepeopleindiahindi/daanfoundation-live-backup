@@ -81,3 +81,6 @@ Shuru 1 Jan 2027, nateeja 31 Dec 2027. Upar ka "pilot 10 ghar" ab pehla charan h
 - 1 Jan: page + donation shuru. Pehli kit 20-31 Jan, taaki ghar jaanche ja sakein. Ramadan lagbhag 8 Feb se: February ki kit pehle hafte se pehle pack, kyunki iftar ka kaam bhi hoga.
 - Social: rate nahi (D-107); lakshya aur asli ginti dikhayein.
 - Khatra: owner ki chhutti 29 Dec-5 Jan; preview aur haan 31 Dec tak chahiye.
+
+## 12. Owner ka jawab (27 Dec)
+Saamaan pehle khareeda jayega, bill ada honge, har mahine kit team degi: zimmedari, CA aur kharid team ki; hum dobara nahi poochhenge. Hamara kaam: donor, keyword, page ki likhai, desk score. Page: FAMILY-PLAN-PAGE.md (8/10). Khoj: SEARCH-AI-VISIBILITY-2026-12-27.md.

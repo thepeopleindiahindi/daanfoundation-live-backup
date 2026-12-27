@@ -37,3 +37,4 @@
 - 2026-12-27 | E-1227-E Why Trust Us cards, live version (full review) | button-colour-layout + principles | 6/10
 - 2026-12-27 | E-1227-F Why Trust Us cards, new sample (full review) | button-colour-layout + principles | 8/10
 - 2026-12-27 | E-1227-G home, ten improvements (preview, full review) | home-section-design + button-colour-layout | 8/10
+- 2026-12-27 | Sponsor a Family, new donation page (sample, full review) | donation-page + website-text + button-colour-layout | 8/10

@@ -596,3 +596,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ### D-109 (owner, 2026-12-27): campaign 100 homes, one ration kit a month, for one year
 - Target: 100 homes, 1 kit each every month, 1,200 kits. Launch 1 January 2027; result looked at on 31 December 2027. Donor plans: 3, 6 or 12 months. Full plan: docs/drafts/FAMILY-PLAN-3-6-12.md.
 - Still open (owner to answer): what happens to the remaining kits if a family leaves, refund of kits not yet given, who pays when the price rises, who is responsible for the monthly delivery, and how the 1,200 is counted.
+- Owner (27 Dec, later): stock, bills, CA and monthly delivery are handled by the team; do not ask again. Our part is finding donors, keywords, the page and its text, with a desk score first. Still open: remaining kits when a family leaves, refund, price rise.
