@@ -69,3 +69,15 @@ Safalta = samay par di gayi kit, na ki bikri. 10 ghar x 12 mahine = 120 kit = �
 - Galti se daba: mail 1 ghante baad jaye, tab tak "Undo".
 - Donor har mail se "only first and last mail" chun sake.
 - Abhi ke 2/4/7 din wale apne aap mail plan ke order par band.
+
+## 11. Campaign 2027 (D-109, owner 27 Dec): 100 ghar, har mahine 1 kit, 1,200 kit
+Shuru 1 Jan 2027, nateeja 31 Dec 2027. Upar ka "pilot 10 ghar" ab pehla charan hai, seema nahi.
+- Kharch: 100 x ₹1,586 = ₹1,58,600 mahina; ₹19,03,200 saal. Wazan lagbhag 2 ton mahina. November 2026 ka kul daan ₹49,155 (saare kaam milakar), yaani sirf is campaign ko uska 3.2 guna chahiye.
+- Ginti ka sach: 2027 ke andar 1,200 kit tabhi, jab 100 ghar January se hi chalein. Ghar saal bhar barabar judein to 31 Dec tak lagbhag 650 kit di jayengi, baaki 2028 me.
+- Sujhav: do ginti alag rakhein: "homes supported" (lakshya 100) aur "kits given" (asli). "1,200 kit" = 100 ghar x 12 mahine ka vaada, har ghar ke apne 12 mahine.
+- Raftaar (homes, sujhav): 31 Mar 25, 30 Jun 50, 30 Sep 75, 31 Dec 100.
+- Ghar tabhi juda jab uske mahinon ka paisa aa chuka ho. 3 mahine ka plan khatam hone par agla donor usi ghar ko jode; 12 mahine ka ek ghar = 1, 2 ya 4 donor.
+- Website par asli ginti ("7 of 100 homes"), order se apne aap; jhoothi ya badhi hui nahi.
+- 1 Jan: page + donation shuru. Pehli kit 20-31 Jan, taaki ghar jaanche ja sakein. Ramadan lagbhag 8 Feb se: February ki kit pehle hafte se pehle pack, kyunki iftar ka kaam bhi hoga.
+- Social: rate nahi (D-107); lakshya aur asli ginti dikhayein.
+- Khatra: owner ki chhutti 29 Dec-5 Jan; preview aur haan 31 Dec tak chahiye.
