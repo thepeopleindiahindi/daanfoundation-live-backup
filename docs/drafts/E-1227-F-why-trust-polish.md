@@ -1,3 +1,5 @@
+> REPLACED by E-1227-G-home-10-improvements.md (27 Dec 2026). Do not run this one.
+
 # E-1227-F: "Why Trust Us" cards 2 and 3, better design and text (owner, 27 Dec 2026)
 Copy everything below into the execution window.
 
