@@ -2019,3 +2019,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: only today's 19:00 Sunday question is scheduled (FB + IG), no price in it.
 - Open / next: Mon 28 Dec: 18 posts for 28 Dec-5 Jan (36 entries). Ration kit reel: re-edit waits for the owner's yes (text higher, 3:54 cut, remove the Rs 1,586 end slide text, light music).
 - D-107a (owner): social focus = ration kit distribution; aim = watch, engage, understand, visit the website; ration kit reel shared twice a week (Tue + Sat 19:00). SOCIAL-PLAN grid (8 of 14 ration kit), checklist, memory, Hub updated.
+- Owner: live posts and reels stay as they are (no edit/delete, ration kit reel not re-edited for now); D-107 only for new posts.

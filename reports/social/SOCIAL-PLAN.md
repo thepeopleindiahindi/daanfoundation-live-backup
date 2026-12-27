@@ -10,6 +10,8 @@ Accounts: Instagram daan_foundation_amroha + Facebook Page "Daan Foundation". To
 6. Video hafte me 2 se zyada nahi (owner, 24 Dec) abhi bhi laagu; baaki photo aur card.
 7. "Amroha" har post me nahi (D-103); "Ramzan ke alawa" kitchen ke saath kabhi nahi, sirf "har din" (D-101).
 
+**Purana waisa hi (owner, 27 Dec):** jo posts aur reels lag chuki hain unme koi badlav, edit ya delete nahi, unme rate ho tab bhi. Naye niyam sirf aage ki posts par.
+
 ### Nazariya (owner, 2026-12-27, D-107a)
 **Mukhya vishay: RATION KIT ghar-ghar pahunchana.** Community Kitchen (paka khana) saath me dikhega, mukhya nahi.
 Har post ka maqsad, isi kram me: (1) log ruk kar dekhein, (2) jude: comment, share, save, (3) hamara kaam samjhein, (4) website dekhein. Abhi daan maangna pehla maqsad nahi.
@@ -17,7 +19,7 @@ Har post ka maqsad, isi kram me: (1) log ruk kar dekhein, (2) jude: comment, sha
 - Website wala nyota hafte me 5-6 post me. Facebook par ration kit page ka link (utm_source=facebook&utm_medium=social), Instagram par "link bio me hai" (caption ka link dabta nahi).
 - Hafte ka hisaab har Somvar: views, comments+shares, naye followers, website visits (social se). Jo vishay chala, agle hafte do baar.
 
-**Ration kit wali reel hafte me 2 baar share: Mangal 19:00 aur Shani 19:00.** Usi reel ko share karo (Facebook: page par share, har baar nayi line; Instagram: story/repost). File dobara upload nahi: views bant jaate hain aur Meta dohrayi video kam dikhata hai. Ye share "hafte me 2 video" ki ginti me nahi. Reel ki jagah nayi edit aaye to share usi ka. 4 hafte baad dekho: views gir rahe hon to usi video ke 20-30 second ke tukde.
+**Ration kit wali reel hafte me 2 baar share: Mangal 19:00 aur Shani 19:00.** Usi reel ko share karo (Facebook: page par share, har baar nayi line; Instagram: story/repost). File dobara upload nahi: views bant jaate hain aur Meta dohrayi video kam dikhata hai. Ye share "hafte me 2 video" ki ginti me nahi. 4 hafte baad dekho: views gir rahe hon to usi video ke 20-30 second ke tukde.
 Ration kit ka saamaan: V9 ki original video se saaf frame (18 cheezein, founder), packing photo, 18 cheezon ke card.
 
 | Din | Subah 09:00 | Shaam 19:00 |
