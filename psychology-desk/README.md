@@ -26,7 +26,7 @@ Sirf **naya** kaam (D-082). Purana page/article desk ki wajah se dobara nahi bad
 - [RULES.md](RULES.md): Daan ke pakke niyam, har principle se upar.
 - [principles/](principles/): 10 file, har principle ke saath saboot ki taakat (pakka / theek-thaak / kamzor), source, Daan ki misaal, aur kahan NAHI lagana.
 - [library/](library/): kitabon aur research ke notes (apne shabdon me) + [SOURCES.md](library/SOURCES.md).
-- [checklists/](checklists/): 7 checklist, 8-12 haan/nahi sawaal.
+- [checklists/](checklists/): 8 checklist (home-section-design naya, 27 Dec), 8-12 haan/nahi sawaal.
 - [reviews/](reviews/): har review ka record, [INDEX](reviews/INDEX.md).
 
 Desk sujhav deti hai; aakhri faisla owner ka.
