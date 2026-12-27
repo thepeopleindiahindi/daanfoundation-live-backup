@@ -1,5 +1,8 @@
 # E-1227-D: India-level voice, list before going live (27 Dec 2026)
 
+> **LIVE 27 December 2026.** Visible "Amroha" on 179 pages: 367 -> 121. Changes from this list by the owner's E-1227-GO-fixes: 9 kaffarah pages and /rashan-kit-daan/ keep one mention, in the sentence that says where the food or kit goes; the "Place: Amroha, after Asr" line of /sponsor-iftar-fasting-person/ stays. The Hindi FAQ sentence on /rashan-kit-daan/ was found (in the FAQ field) and changed. The visible "Meta Description" line of the Fidyah article is removed. Rollback: docs/drafts/ROLLBACK-DESIGN-V2.md, part G.
+
+
 Nothing is live yet. Waits for the owner's "haan". Source: all 179 live URLs (sitemap + a few extra), visible text without the footer.
 
 - "Amroha" in text: 367 -> 112. Changes: 255 places on 136 pages (125 different sentences).

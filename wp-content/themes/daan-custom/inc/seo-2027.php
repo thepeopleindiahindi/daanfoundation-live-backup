@@ -61,7 +61,7 @@ function daan_related_groups() {
 			'slugs' => array( 'iftar-ki-dua-roza-kholne-ki-dua', 'ramadan-2027-iftar-donation-guide-india', 'whats-inside-iftar-kit', 'roza-iftar-karane-ka-sawab', 'where-does-your-iftar-donation-go', 'donate-iftar-safely-upi', 'reliable-ramadan-iftar-donation-websites', 'ramadan-2026-iftar-donation-guide-how-to-support-families-in-need', 'the-timeless-virtue-of-feeding-a-fasting-person-a-tradition-over-a-millennium-old', 'ramadan-last-10-nights-iftar' ) ),
 		'ration'  => array( 'hub' => array( '/ration-kit-distribution-india/', 'Ration kit donation for poor families in India' ), 'links' => array( '/ration-kit-list-price/' => 'Ration kit list & price', '/cooked-meal-or-ration-kit-how-to-help/' => 'Cooked meal or ration kit?', '/winter-ration-kits-amroha/' => 'Winter ration kits for families', '/product/ration-kit-donation/' => 'Donate a ration kit' ),
 			'slugs' => array( 'winter-ration-kits-amroha', 'how-to-give-zakat-online-india-upi', 'lillah-sadaqah-zakat-me-farq', 'cooked-meal-or-ration-kit-how-to-help', 'ration-kit-list-price', 'can-zakat-be-given-as-ration-kit', 'sood-ka-paisa-kahan-de-bank-interest-ration-kit', 'fitrana-2027-india-amount', 'ration-kit-distribution-volunteers', 'zakat-distribution-drive-2027' ) ),
-		'kitchen' => array( 'hub' => array( '/community-kitchen/', 'Our Community Kitchen' ), 'links' => array( '/inside-amroha-community-kitchen/' => 'Inside our Amroha Community Kitchen', '/what-is-a-community-kitchen-and-how-does-it-work-in-india/' => 'What is a community kitchen?', '/ration-kit-distribution-india/' => 'Ration kit donation', '/product/community-kitchen/' => 'Feed a person' ),
+		'kitchen' => array( 'hub' => array( '/community-kitchen/', 'Our Community Kitchen' ), 'links' => array( '/inside-amroha-community-kitchen/' => 'Inside our Community Kitchen', '/what-is-a-community-kitchen-and-how-does-it-work-in-india/' => 'What is a community kitchen?', '/ration-kit-distribution-india/' => 'Ration kit donation', '/product/community-kitchen/' => 'Feed a person' ),
 			'slugs' => array( 'inside-amroha-community-kitchen', 'what-is-a-community-kitchen-and-how-does-it-work-in-india', 'behind-the-scenes-how-we-cook-1000-meals-a-day', 'volunteers-speak-serving-food-changed-my-life', 'feeding-the-poor-daily-life-inside-a-community-kitchen', 'meals-with-dignity-how-we-maintain-hygiene-and-respect-at-daan-foundation', 'how-%e2%82%b955-can-feed-a-hungry-person-for-a-day-a-ground-reality-from-the-daan-foundations-community-kitchen', 'why-no-one-should-sleep-hungry-daan-foundations-food-mission' ) ),
 	);
 }
@@ -254,7 +254,7 @@ add_shortcode( 'daan_trust', function () {
 	$meal  = function_exists( 'daan_meal_price' ) ? daan_hub_money( daan_meal_price() ) : '₹60';
 	$ram   = is_page( 'ramadan' ); // D-101a: iftar only on the Ramadan page, the kitchen only elsewhere
 	$items = array(
-		array( 'Registered Trust', 'Reg. No. 149/11-20/302 (Tehsil Amroha)' ),
+		array( 'Registered Trust', 'Reg. No. 149/11-20/302' ),
 		array( 'NGO Darpan ID', ( function_exists( 'daan_org_ids' ) ? daan_org_ids()['darpan'] : 'UP/2024/0462835' ) . ' (NITI Aayog NGO Darpan)' ),
 		array( 'PAN', 'AAETD5465E (shown on every receipt)' ),
 		array( 'Since 2020', $ram ? 'Founded in Ramadan 2020' : 'Founded in 2020' ),

@@ -54,3 +54,10 @@ LIVE since 27 December 2026. One command, tested on 27 December (old, then new a
 bash ~/backups-daan/e1227c/photos.sh old
 ```
 `old` = the blurred photos of 26 December (givers hidden too), phone sizes removed, option `daan_photos` = old, cache cleared. `new` brings today's photos back. In both, the faces of receivers and children are hidden; no open original is in this folder. Copy on the PC: d:\claude\daan-backups\e1227c-2026-12-27.
+
+## G. India-level voice (E-1227-D): "rollback voice"
+LIVE since 27 December 2026. One command (old text back in posts, FAQs and 7 code files; a post or file edited later is skipped and named):
+```
+bash ~/backups-daan/e1227d/voice.sh old
+```
+Then clear the page cache (the purge part of A). `new` puts today's text back. Full DB + code backup in the same folder; PC copy d:\claude\daan-backups\e1227d-2026-12-27. Note: the visible "Meta Description" line in the Fidyah article also comes back with `old`.

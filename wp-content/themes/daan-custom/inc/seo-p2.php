@@ -79,7 +79,7 @@ function daan_p2_data( $k ) {
 				array( 'Rashan kit me kya kya milta hai?', $n . ' essential items: ' . $items . '. The full list with quantities is on this page.' ),
 				array( 'Rashan kit kaise de?', 'Open the Ration Kit page, choose how many kits, and pay by UPI. We deliver each kit to a family in need.' ),
 				array( 'Where does Daan Foundation work?', 'Our ration kits and our Community Kitchen are based in Uttar Pradesh, India.' ),
-				array( 'How can I check an NGO before I donate?', 'Look for details you can check yourself. Daan Foundation is a registered public charitable trust (Registration No. 149/11-20/302, Tehsil Amroha) with NGO Darpan ID UP/2024/0462835. Our guide lists what else to check.' ),
+				array( 'How can I check an NGO before I donate?', 'Look for details you can check yourself. Daan Foundation is a registered public charitable trust (Registration No. 149/11-20/302) with NGO Darpan ID UP/2024/0462835. Our guide lists what else to check.' ),
 				$where,
 			),
 			'links' => array( array( '/product/ration-kit-donation/', 'Donate a ration kit online' ), array( '/community-kitchen/', 'Our Community Kitchen' ), $trust_g ),

@@ -236,7 +236,7 @@ function daan_get_page_data( $slug ) {
 					'paragraphs' => array(
 						$zakat_use,
 						$all_welcome,
-						'Each meal costs ' . $meal . ', so your Zakat can feed many eligible people. Our Community Kitchen in Amroha feeds 100–120 people every day, and many more on special days and occasions.'
+						'Each meal costs ' . $meal . ', so your Zakat can feed many eligible people. Our Community Kitchen feeds 100–120 people every day, and many more on special days and occasions.'
 					)
 				),
 				array(
@@ -328,7 +328,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'Community Kitchen',
 					'paragraphs' => array(
-						'Your Sadaqah directly supports our Community Kitchen programme, which feeds 100–120 people in need every day in Amroha, and many more on special days and occasions. Every contribution helps us prepare and distribute nutritious meals to those who cannot afford them, serving all community members without any discrimination.',
+						'Your Sadaqah directly supports our Community Kitchen programme, which feeds 100–120 people in need every day, and many more on special days and occasions. Every contribution helps us prepare and distribute nutritious meals to those who cannot afford them, serving all community members without any discrimination.',
 						'Whether you give ₹60 for one meal or ₹6,000 for a hundred meals, every rupee of your Sadaqah creates an immediate and tangible impact in someone\'s life. You can also consider Sadaqah Jariyah (ongoing charity), which we use only for the lasting assets of our kitchen, such as utensils, stoves and storage.'
 					)
 				),
@@ -1538,7 +1538,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => '',
 					'paragraphs' => array(
-						'There was no office and no big donor. In 2020 a few friends in Amroha decided to give food to people who had lost their daily wage.',
+						'There was no office and no big donor. In 2020 a few friends decided to give food to people who had lost their daily wage.',
 						'The plan was small: 15 days, then stop. They paid from their own pockets.',
 						'The lockdown had taken people\'s work, and that did not change because our plan was over. So we kept cooking.',
 						'In 2023 we became a registered trust. Today our Community Kitchen serves 100–120 people a hot meal every day.',

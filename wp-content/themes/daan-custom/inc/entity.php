@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const DAAN_ENTITY_DISAMBIG = 'Daan Foundation is a registered NGO based in Amroha, Uttar Pradesh, India (daanfoundation.in) providing ration kits, community kitchen meals and winter blankets to families in need.';
+const DAAN_ENTITY_DISAMBIG = 'Daan Foundation is a registered NGO in India (daanfoundation.in) providing ration kits, community kitchen meals and winter blankets to families in need.';
 
 function daan_entity_address() {
 	return array(
@@ -43,7 +43,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 			$n['@id']                       = 'https://daanfoundation.in/#organization';
 			$n['name']                      = 'Daan Foundation';
 			$n['legalName']                 = 'Daan Foundation';
-			$n['alternateName']             = array( 'Daan Foundation Amroha', 'दान फाउंडेशन', 'Daan Foundation India' );
+			$n['alternateName']             = array( 'दान फाउंडेशन', 'Daan Foundation India' );
 			$n['url']                       = 'https://daanfoundation.in/';
 			$n['foundingDate']              = '2020';
 			$n['address']                   = daan_entity_address();
@@ -94,7 +94,7 @@ function daan_entity_llms() {
 	$l[] = '';
 	$l[] = function_exists( 'daan_tagline_text' ) ? daan_tagline_text() : ''; // D-087
 	$l[] = '';
-	$l[] = 'Official website: daanfoundation.in · Amroha, Uttar Pradesh, India.';
+	$l[] = 'Official website: daanfoundation.in · India.';
 	$l[] = '';
 	$l[] = '## Who we are';
 	$l[] = '- Name: Daan Foundation (registered trust, founded 2020)';
@@ -106,7 +106,7 @@ function daan_entity_llms() {
 	$l[] = '';
 	$l[] = '## Our work and how to donate';
 	$l[] = '- [Ration kit for a family](' . $u( '/product/ration-kit-donation/' ) . '): ' . $r( 'daan_kit_price', 1586 ) . ' per kit. About ration kits: ' . $u( '/ration-kit-distribution-india/' );
-	$l[] = '- [Community Kitchen](' . $u( '/community-kitchen/' ) . '): a hot meal for ' . $r( 'daan_meal_price', 60 ) . ', served every day in Amroha. Donate meals: ' . $u( '/donate/?cause=community-kitchen' );
+	$l[] = '- [Community Kitchen](' . $u( '/community-kitchen/' ) . '): a hot meal for ' . $r( 'daan_meal_price', 60 ) . ', served every day. Donate meals: ' . $u( '/donate/?cause=community-kitchen' );
 	$l[] = '- [Blanket](' . $u( '/product/blanket-daan/' ) . '): ' . $r( 'daan_blanket_price', 450 ) . ' per blanket, in the winter season (' . $sea . ').';
 	$l[] = '- [Lihaf (cotton quilt)](' . $u( '/product/lihaf-daan/' ) . '): ' . $r( 'daan_lihaf_price', 1000 ) . ' per lihaf, in the winter season (' . $sea . '). Winter relief: ' . $u( '/winter-appeal/' );
 	$l[] = '- [Ramadan Iftar](' . $u( '/ramadan/' ) . '): Iftar kits in Ramadan.';

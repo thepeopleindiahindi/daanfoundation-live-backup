@@ -131,7 +131,7 @@ function daan_get_faq_data() {
 				array( 'Where does my money go?', DAAN_EP_MONEY . ' "Where Most Needed" and general gifts follow the same 80:20 structure.' ),
 				array( 'What does my money become?', daan_k_price( 'daan_meal_price', 60 ) . ' is one hot meal. ' . daan_k_price( 'daan_iftar_kit_price', 91 ) . ' is one iftar kit. ' . ( daan_k_winter() ? daan_k_price( 'daan_blanket_price', 385 ) . ' is one blanket. ' . daan_k_price( 'daan_lihaf_price', 450 ) . ' is one lihaf. ' : '' ) . daan_k_price( 'daan_kit_price', 1586 ) . ' is one ration kit of 18 items.' ),
 				array( 'Will I hear from you after I give?', 'Yes, a receipt by email once your payment is confirmed. For most donations, a short mail also tells you when your gift has been put to use.' ),
-				array( 'How do I know you are real?', 'We are a Registered Trust, Reg. No. 149/11-20/302 (Tehsil Amroha), NGO Darpan UP/2024/0462835. Our kitchen has run since 2020 and serves 100–120 people every day.' ),
+				array( 'How do I know you are real?', 'We are a Registered Trust, Reg. No. 149/11-20/302, NGO Darpan UP/2024/0462835. Our kitchen has run since 2020 and serves 100–120 people every day.' ),
 				array( 'Is anything taken automatically each month?', 'No. You pay each time yourself.' ),
 				array( 'Do I get a tax benefit?', 'No. Daan Foundation is not registered under Section 80G.' ),
 				array( 'Who receives the help?', 'Anyone in need. We do not ask about religion or caste.' ),
@@ -720,7 +720,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 			$items = function_exists( 'daan_iftar_kit_items_text' ) ? daan_iftar_kit_items_text() : '';
 			// D-055: only the questions shown on the page (bank interest / Zakat questions removed).
 			$data['faqPage'] = daan_seo27_faq( $url, array(
-				array( 'Where does my iftar donation actually go?', "It funds a specific Iftar kit \u{2014} " . $items . " \u{2014} prepared fresh by Daan Foundation in Amroha and handed out the same day after Asr, costed at " . $iftar . ' per kit.' ),
+				array( 'Where does my iftar donation actually go?', "It funds a specific Iftar kit \u{2014} " . $items . " \u{2014} prepared fresh by Daan Foundation and handed out the same day after Asr, costed at " . $iftar . ' per kit.' ),
 				array( 'How much does one Iftar kit cost through Daan Foundation?', $iftar . ' per kit. This figure is specific to Iftar kits during Ramadan.' ),
 				array( 'Is my iftar donation used only in Amroha, or in other cities too?', 'In Amroha.' ),
 			) );

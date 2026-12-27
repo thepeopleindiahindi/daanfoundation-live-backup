@@ -239,7 +239,7 @@ function upq_trust_html() {
 	if ( ! upq_easy_on() ) {
 		return '';
 	}
-	return '<p class="upq-trust">Registered Trust &middot; NGO Darpan UP/2024/0462835 &middot; Amroha</p>';
+	return '<p class="upq-trust">Registered Trust &middot; NGO Darpan UP/2024/0462835</p>';
 }
 
 /** 2) Three plain steps below the QR / UPI ID. */
