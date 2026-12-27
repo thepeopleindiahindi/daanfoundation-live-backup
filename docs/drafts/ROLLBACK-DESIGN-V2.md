@@ -63,7 +63,7 @@ bash ~/backups-daan/e1227d/voice.sh old
 Then clear the page cache (the purge part of A). `new` puts today's text back. Full DB + code backup in the same folder; PC copy d:\claude\daan-backups\e1227d-2026-12-27. Note: the visible "Meta Description" line in the Fidyah article also comes back with `old`.
 
 ## H. "Why Trust Us" cards (E-1227-E), switch `daan_why3`
-Built 27 December 2026, OFF for the public. Preview: `/?wt_preview=<key>` (key in option `daan_why3_key`; that page view only). ON after the owner's "haan": the line below with `yes`. Rollback ("rollback why trust"): the same line with `no`; the old section code is still in home-t.php.
+ON for everyone since 27 December 2026 (owner's "haan"). Preview: `/?wt_preview=<key>` (key in option `daan_why3_key`; that page view only). ON: the line below with `yes`. Rollback ("rollback why trust"): the same line with `no`; the old section code is still in home-t.php.
 ```
 cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes option update daan_why3 no; f=pg$RANDOM$RANDOM.php; echo '<?php header("X-LiteSpeed-Purge: *"); echo "purged";' > $f; curl -s https://daanfoundation.in/$f; rm -f $f; }
 ```
