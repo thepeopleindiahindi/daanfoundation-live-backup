@@ -10,7 +10,7 @@ Run after E-1227-B and E-1227-C. Copy everything below into the execution window
 **D. /donate/ and checkout UPI line:** "NGO Darpan UP/2024/0462835 · Amroha" -> "NGO Darpan UP/2024/0462835".
 **E. Schema (inc/entity.php):** alternateName: remove "Daan Foundation Amroha". DAAN_ENTITY_DISAMBIG "based in Amroha, Uttar Pradesh, India" -> "in India". Keep PostalAddress and areaServed India. inc/d043.php:121 old home label: change only if it is really shown anywhere.
 **F. Home meta description only (my OK for this one, SEO Phase 3a; save the old value):**
-new: "Daan karein Daan Foundation ke saath: India ke zaroorat-mand parivaron ko ration kit, aur Community Kitchen se roz 100–120 logon ko khana. Indian UPI, receipt email par."
+new: "Daan karein: India ke zaroorat-mand parivaron ko ration kit, aur Community Kitchen se roz 100–120 logon ko khana. Registered trust, Indian UPI."
 Home title and focus keyword stay.
 **G. Do NOT touch:** any other title, H1, slug, meta, focus keyword (SEO Phase 3 on 10 Jan and Phase 5 on 24 Jan); the 4 SEO Phase 2 product pages (ration kit, community kitchen, blanket, lihaf) until the 10 Jan check; Terms text; address; Qur'an/hadith/fatwa words; people's quoted words; the owner's approved line on /where-we-work/; URLs.
 **H. Report separately, do not change:** sentences that claim something without proof (example: /zakat-distribution-drive-2027/ says donors from other states "regularly contribute").
