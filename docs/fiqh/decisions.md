@@ -589,3 +589,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-107 (owner, 2026-12-27, social media only): 2 posts a day (09:00 + 19:00, FB + IG); no prices on social (caption, card, video, cover), show only that we are working; light music in videos only from Meta's own free library. Website prices unchanged. Full: reports/social/SOCIAL-PLAN.md.
 - D-107a (owner, 2026-12-27, social media): main focus = ration kit distribution, not cooked food; aim of every post = people watch, engage, understand our work, visit the website (not asking for donations first); the ration kit reel is shared twice a week (Tue + Sat 19:00).
 - D-107b (owner, 2026-12-27, social media): 2 new posts + 1 share a day (09:00, 13:00 share, 19:00), share chosen by numbers; Claude replies to favourable comments and hides abuse/spam itself; genuine complaints (money, refund, receipt, fraud claim) are shown to the owner, not hidden; every Monday a review of why people do not engage and what to change. Reel shares move to 13:00.
+
+### D-108 (owner, 2026-12-27): home page paragraphs justified, on mobile too
+- On the home page, full paragraphs (stories, card texts, hero text) are justified on laptop and mobile. Headings stay as they are. Exception to D-093o (left on mobile), for the home page only. Prompt E-1227-K.
