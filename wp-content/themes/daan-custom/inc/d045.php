@@ -28,7 +28,8 @@ function daan_social_icons_html() {
 		}
 		$out .= '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $icons[ $k ][0] ) . '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' . $icons[ $k ][1] . '</svg></a>';
 	}
-	return $out ? '<div class="footer-social">' . $out . '</div>' : '';
+	// 72px free on the right so the WhatsApp button does not cover the last icon (2026-12-27).
+	return $out ? '<style>@media(min-width:768px) and (max-width:1439px){.footer-bottom .footer-social{margin-right:72px}}</style><div class="footer-social">' . $out . '</div>' : '';
 }
 
 /** Organization schema: sameAs = official profiles. */
