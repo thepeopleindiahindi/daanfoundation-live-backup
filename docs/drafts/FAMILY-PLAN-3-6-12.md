@@ -84,3 +84,12 @@ Shuru 1 Jan 2027, nateeja 31 Dec 2027. Upar ka "pilot 10 ghar" ab pehla charan h
 
 ## 12. Owner ka jawab (27 Dec)
 Saamaan pehle khareeda jayega, bill ada honge, har mahine kit team degi: zimmedari, CA aur kharid team ki; hum dobara nahi poochhenge. Hamara kaam: donor, keyword, page ki likhai, desk score. Page: FAMILY-PLAN-PAGE.md (8/10). Khoj: SEARCH-AI-VISIBILITY-2026-12-27.md.
+
+## 13. LIVE (27 Dec 2026)
+Product 8179, /product/sponsor-a-family/. Owner: Terms me koi badlav nahi, product live karo, sudhaar baad me.
+- 1 saal (12 kit) ka USP: donor ko ghar ka naam, mobile number, pata. Aadhaar kabhi nahi. Sirf ghar ki likhit haan ke baad; detail team khud donor ko deti hai, code me kahin save nahi hoti.
+- Har kit ke baad: WooCommerce > order > Order actions > "Family plan: kit N of 12 given, email the donor". 24 ghante me ek hi baar; order Completed hona chahiye.
+- Purani automatic mail (72 ghante / din 2, 4, 7) is product par band.
+- 100 ghar ke khane tab dikhenge jab 5 ghar ho jayein; ginti asli Completed order se.
+- Rollback: "rollback family" = `bash ~/backups-daan/e1227l/family.sh off` (wapas: `on`).
+- Terms se takraav (owner ne Terms na badalne ko kaha): 46 (parivar ki jaankari gupt), 47.1 (daan jama hokar chalta hai, alag-alag pushti nahi). Aur /monthly-ration-sponsorship/ (7897) kehta hai kit ek tay parivar ko nahi jaati.

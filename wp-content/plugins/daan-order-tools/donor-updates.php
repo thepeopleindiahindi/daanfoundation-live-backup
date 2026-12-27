@@ -147,6 +147,10 @@ function daan_upd_kind( $order ) {
 		$names[] = strtolower( html_entity_decode( $item->get_name(), ENT_QUOTES, 'UTF-8' ) );
 	}
 	$blob = implode( ' | ', $names );
+	$family = (int) get_option( 'daan_family_product', 0 );
+	if ( ( $family && in_array( $family, $ids, true ) ) || false !== strpos( $blob, 'sponsor a family' ) ) {
+		return 'none'; // D-109: only the "kit given" mail from the order page (theme inc/family-plan.php).
+	}
 	if ( array_intersect( $ids, DAAN_UPD_FITRANA_IDS ) || false !== strpos( $blob, 'fitr' ) || false !== strpos( $blob, 'eid gift' ) || preg_match( '/fid[iy]a|kaff?ara/', $blob ) ) {
 		return 'none';
 	}

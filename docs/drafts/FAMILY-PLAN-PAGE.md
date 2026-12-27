@@ -1,4 +1,6 @@
 # Page "Sponsor a Family" (namoona, 27 Dec 2026; live nahi)
+
+> **LIVE since 27 Dec 2026:** https://daanfoundation.in/product/sponsor-a-family/ (product 8179). The live text is in wp-content/themes/daan-custom/tpl-family.php and inc/family-plan.php (FAQ); the text below is the older draft, without the 1 year promise.
 Tasveer: reports/family-plan-mockup/page/both.png (local). Desk: 8/10.
 - URL (sujhav): /sponsor-a-family/
 - Focus keyword: sponsor a family in india. Saath me: monthly ration kit for a family, adopt a family in india (ek FAQ me).

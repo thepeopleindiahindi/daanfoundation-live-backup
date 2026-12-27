@@ -113,3 +113,6 @@ LIVE since 27 December 2026 (owner's order). Back to left-aligned text, in one c
 bash ~/backups-daan/e1227k/justify.sh old
 ```
 `new` puts it back. It copies only design-t.css, clears the page cache and checks the live CSS. Use it only while design-t.css has no later change. PC copy: d:\claude\daan-backups\e1227k-2026-12-27. Tested on the live site: new -> old -> new.
+
+## Part L: product "Sponsor a Family" (D-109)
+"rollback family": `bash ~/backups-daan/e1227l/family.sh off` = product 8179 to draft, page 404, code asleep. Back: `family.sh on`. Old functions.php and donor-updates.php are in the same folder. PC copy: d:\claude\daan-backups\2026-12-27-family\.
