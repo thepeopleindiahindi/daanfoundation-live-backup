@@ -87,7 +87,7 @@ body.dt:has(#daan-sticky-donate) #daan-wa{bottom:calc(78px + env(safe-area-inset
 .dt-wt-l span+span{text-align:right}
 .dt-wt-body{padding:24px;flex:1}
 .dt #content#content#content .dt-wt-body h3{margin:0 0 8px;font-size:18px!important;line-height:1.35!important;font-weight:700!important;color:#111827!important;text-align:left!important}
-.dt #content#content#content .dt-wt-body p{margin:0;max-width:none;font-size:16px!important;line-height:1.6!important;color:#334155;text-align:left!important}
+.dt #content#content#content .dt-wt-body p{margin:0;max-width:none;font-size:16px!important;line-height:1.6!important;color:#334155;text-align:justify!important}
 .dt #content#content .dt-wt-go{margin:32px 0 0;text-align:center!important}
 .dt #content .dt-wt-go .btn{justify-content:center;min-height:48px;box-sizing:border-box;background:#C2410C;color:#fff}
 .dt #content .dt-wt-go .btn:hover{background:#9A3412}
@@ -95,3 +95,7 @@ body.dt:has(#daan-sticky-donate) #daan-wa{bottom:calc(78px + env(safe-area-inset
 @media (max-width:767px){.dt-wt-ids,.dt-wt-split{height:auto}.dt-wt-top:not(.dt-wt-photo),.dt-wt-body{padding:20px}.dt #content .dt-wt-go .btn{display:flex}}
 @media (min-width:768px) and (max-width:1023px){.dt-wt-card{display:grid;grid-template-columns:320px 1fr}.dt-wt-body{align-self:center}}
 @media (min-width:1024px){.dt-wt{grid-template-columns:repeat(3,1fr);gap:24px}.dt #content#content#content .dt-wt-body h3{font-size:20px!important}}
+/* E-1227-K (owner, 27 Dec 2026): home paragraphs justified, last line left; headings unchanged */
+.home :is(.dt-quote blockquote,.dt-wt-body p,.daan-emergency-body p:not(.daan-emergency-price),.dt-blog .story-content p,.hero-iftar .hero-iftar-sub){text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+@media (max-width:767px){.home .dt-quote blockquote{font-size:16px}}
+@media (max-width:374px){.home .dt-quote{padding-left:16px;padding-right:16px}}

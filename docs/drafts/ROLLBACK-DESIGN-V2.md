@@ -106,3 +106,10 @@ bash ~/backups-daan/e1227j/mobile-header.sh old
 ```
 `new` puts it back. It copies only sizes.css, clears the page cache and checks the live CSS; laptop is not touched. PC copy: d:\claude\daan-backups\e1227j-2026-12-27. Tested on the live site: new -> old -> new.
 Together with part K: `header.sh old` (rollback header) also removes E-1227-J, because both use sizes.css. To return after that: `header.sh new`, then `mobile-header.sh new`.
+
+## M. Home paragraphs justified (E-1227-K): "rollback justify"
+LIVE since 27 December 2026 (owner's order). Back to left-aligned text, in one command:
+```
+bash ~/backups-daan/e1227k/justify.sh old
+```
+`new` puts it back. It copies only design-t.css, clears the page cache and checks the live CSS. Use it only while design-t.css has no later change. PC copy: d:\claude\daan-backups\e1227k-2026-12-27. Tested on the live site: new -> old -> new.
