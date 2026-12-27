@@ -1,0 +1,335 @@
+# product|lang|intent (3 dena hai, 2 kaise/kitna/kaun, 1 jaankari)|page
+@Ration Kit|English|3|/product/ration-kit-donation/
+donate ration kit
+ration kit donation
+donate ration
+ration donation
+donate dry ration
+dry ration donation
+ration kit for donation
+grocery donation
+donate groceries
+donate to poor families
+donate rice online
+ration kit online
+monthly ration kit
+donate ration to poor family
+@Ration Kit|English|2|/ration-kit-list-price/
+ration kit price
+ration kit items list
+dry ration items list
+grocery donation list
+@Ration Kit|English|2|/ration-kit-distribution-india/
+ration kit distribution
+dry ration distribution
+help poor family
+@Ration Kit|English|3|/company-ration-drive/
+grocery donation drive
+@Sponsor a Family (naya)|English|3|NAYA /sponsor-a-family/
+sponsor a family in india
+adopt a family in india
+adopt a poor family
+monthly ration sponsorship for poor family
+sponsor a poor family
+@Ration Kit|Hinglish|3|/rashan-kit-daan/
+ration daan
+rashan daan
+ration dena hai
+rashan kit
+garib parivar ki madad
+garib ko ration dena hai
+garib ko rashan kaise de
+@Ration Kit|Hinglish|2|/annadaan-kya-hai/
+ann daan
+ann daan kaise kare
+anaj daan
+anaj daan karne ke fayde
+ann daan ke fayde
+ann daan kab karna chahiye
+anna daan near me
+atta daan karne ke fayde
+chawal daan karne ke fayde
+@Ration Kit|Hindi|3|NAYA राशन दान लेख
+राशन किट
+राशन दान
+राशन दान कैसे करें
+गरीब परिवार को राशन
+राशन दान करना है
+अन्न दान ऑनलाइन
+@Ration Kit|Hindi|1|/annadaan-kya-hai/
+अन्न दान
+अन्नदान
+अन्न दान का महत्व
+अनाज दान
+@Community Kitchen|English|3|/product/community-kitchen/
+donate food online india
+donate food online
+donate food
+food donation
+food donation online
+online donation for food
+donate food to poor
+sponsor a meal
+donate a meal
+feed the poor
+feed the needy
+feed hungry people
+food donation ngo in india
+food donation ngo
+donate meals online
+donate food packets
+@Community Kitchen|English|2|/product/community-kitchen/
+donate food price
+how to donate food
+@Community Kitchen|English|3|/donate-on-birthday/
+donate food on birthday
+donate on birthday india
+donate on birthday
+food donation for birthday
+@Community Kitchen|English|2|/donate-on-birthday/
+what to donate on birthday
+@Community Kitchen|English|3|/donate-in-memory-of-loved-one/
+food donation on death anniversary
+donate in memory of a loved one
+@Community Kitchen|English|2|/donate-in-memory-of-loved-one/
+what to donate on death anniversary
+@Community Kitchen|English|1|/community-kitchen/
+community kitchen
+community kitchen meaning
+@Community Kitchen|Hinglish|3|/garibon-ko-khana-khilana/
+garib ko khana khilana
+garibo ko khana khilana
+garib ko khana dena
+bhukhe ko khana khilana
+khana donate kaise kare
+garib ko khana khilana hai donate
+@Community Kitchen|Hinglish|2|/annadaan-kya-hai/
+bhojan daan
+khana daan karne ke fayde
+garib ko khana khilane ke fayde
+@Community Kitchen|Hinglish|2|/donate-on-birthday/
+janamdin par kya daan kare
+@Community Kitchen|Hinglish|2|/donate-in-memory-of-loved-one/
+barsi par kya daan karna chahiye
+@Community Kitchen|Hindi|3|NAYA गरीबों को खाना लेख
+गरीबों को खाना खिलाना
+भूखे को खाना खिलाना
+गरीबों को भोजन कराना
+भोजन दान
+@Community Kitchen|Hindi|1|/community-kitchen-meaning-in-hindi/
+सामुदायिक रसोई
+community kitchen meaning in hindi
+@Community Kitchen|Hindi|2|/donate-on-birthday/
+जन्मदिन पर दान क्या करें
+@Community Kitchen|Hindi|2|/donate-in-memory-of-loved-one/
+पुण्यतिथि पर क्या दान करना चाहिए
+@Kambal (Blanket)|English|3|/product/blanket-daan/
+blanket donation india
+blanket donation
+donate blankets
+blanket donation ngo
+donate blanket online
+blanket for donation
+@Kambal (Blanket)|English|2|/blanket-donation-for-poor/
+blanket for donation price
+bulk blankets for donation
+@Kambal (Blanket)|English|2|/winter-appeal/
+blanket distribution
+blanket distribution to poor
+winter donation
+winter donation drive
+@Kambal (Blanket)|English|2|/donate-warm-clothes/
+donate warm clothes
+winter clothes donation
+@Kambal (Blanket)|Hinglish|3|/kambal-daan/
+kambal daan
+kambal donate
+@Kambal (Blanket)|Hinglish|2|/kambal-daan/
+kambal vitran
+kambal kab daan karna chahiye
+kambal daan karne ke fayde
+@Kambal (Blanket)|Hindi|2|NAYA कंबल दान लेख
+कंबल दान
+कंबल वितरण
+गरीबों को कंबल वितरण
+कंबल दान करने के फायदे
+@Lihaf|English|3|/product/lihaf-daan/
+quilt donation india
+razai donation
+donate quilts
+@Lihaf|Hinglish|2|/product/lihaf-daan/
+razai daan
+lihaf daan
+lihaf price
+lihaf kya hota hai
+@Lihaf|Hindi|2|/product/lihaf-daan/
+रजाई दान
+रजाई की कीमत
+@Ramadan Iftar|English|3|/ramadan/
+iftar donation india
+iftar donation
+donate iftar
+sponsor iftar
+donate iftar meal
+ramadan food donation
+ramadan donation
+iftar for poor people
+iftar donation near me
+@Ramadan Iftar|English|2|/whats-inside-iftar-kit/
+iftar kit
+ramadan kit items list
+iftar kit box
+@Ramadan Iftar|English|2|/product/ramadan-iftar/
+feeding a fasting person
+@Ramadan Iftar|English|3|/product/ration-kit-donation/
+ramzan ration kit
+ramzan ration kit price
+@Ramadan Iftar|Hinglish|2|/roza-iftar-karane-ka-sawab/
+iftar karane ka sawab
+rozedar ko iftar karane ka sawab
+roza iftar karane ki fazilat
+@Ramadan Iftar|Hinglish|1|/iftar-ki-dua-roza-kholne-ki-dua/
+roza iftar ki dua
+@Ramadan Iftar|Hindi|1|/iftar-ki-dua-roza-kholne-ki-dua/
+रोजा इफ्तार की दुआ
+@Ramadan Iftar|Urdu|2|/roza-iftar-karane-ka-sawab/
+روزہ افطار کرانے کی فضیلت
+روزہ افطار کرانے کا ثواب
+@Kaffarah|English|3|/kaffarah/
+pay kaffarah
+pay kaffarah online
+kaffarah india
+kaffarah donation india
+kaffarah donation
+kaffarah payment online
+pay kaffarah for broken oath
+feed 10 poor people
+feed 10 poor people kaffarah
+@Kaffarah|English|2|/kaffarah-amount-in-india/
+kaffarah amount in india
+kaffarah calculator india
+how much is kaffarah
+@Kaffarah|English|2|/kaffara-for-broken-oath-qasam/
+kaffarah for breaking oath
+how to give kaffarah for breaking an oath
+@Kaffarah|English|1|/kaffarah/
+kaffarah
+@Kaffarah|Hinglish|2|/qasam-ka-kaffara-kitna-hai/
+qasam ka kaffara kitna hai
+kasam ka kaffara kitna hai
+qasam ka kaffara in rupees
+@Kaffarah|Hinglish|2|/kasam-todne-ka-kaffara/
+kasam ka kaffara
+kasam ka kaffara kaise ada kare
+kasam todne ka kaffara
+qasam ka kaffara kya hai
+@Kaffarah|Hinglish|2|/jhoothi-qasam-ka-kaffara/
+jhuthi kasam ka kaffara
+@Kaffarah|Hindi|2|/kasam-todne-ka-kaffara/
+कसम का कफ्फारा
+कसम का कफ्फारा कैसे अदा करें
+@Kaffarah|Urdu|2|NAYA Urdu page
+قسم کا کفارہ کتنا ہے
+قسم کا کفارہ
+قسم توڑنے کا کفارہ
+@Kaffarah|Bangla|2|NAYA Bangla page
+কসমের কাফফারা কিভাবে দিতে হয়
+কসম ভঙ্গের কাফফারা
+@Sab / Where Most Needed|English|3|/donate/
+donate money to poor in india
+online donation india
+online donation for poor
+donate online india
+donate to ngo online
+donate to ngo in india
+upi donation
+donate money to poor people
+@Sab / Where Most Needed|English|2|/how-to-check-an-ngo-before-you-donate/
+best ngo to donate in india
+trusted ngo in india
+how to check ngo before donating
+@Sab / Where Most Needed|Hinglish|2|/donate/
+garibo ki madad kaise kare
+garibo ki madad karne wali sanstha
+online daan kaise kare
+daan kaise kare
+garib ki madad
+@Sab / Where Most Needed|Hindi|2|/donate/
+गरीबों की मदद कैसे करें
+गरीबों की मदद करने वाली संस्था
+दान कैसे करें
+दान का महत्व
+@Regional: khana/ration|Kannada|2|NAYA Kannada page
+ಅನ್ನದಾನ
+ಅನ್ನದಾನದ ಮಹತ್ವ
+ಬಡವರಿಗೆ ಸಹಾಯ
+ರೇಷನ್ ಕಿಟ್
+@Regional: khana/ration|Telugu|2|NAYA Telugu page
+అన్నదానం
+అన్నదానం విశిష్టత
+పేదలకు దుప్పట్లు పంపిణీ
+annadanam donation online
+@Regional: khana/ration|Tamil|2|NAYA Tamil page
+அன்னதானம்
+அன்னதானம் நன்கொடை
+ஏழைகளுக்கு உதவி
+போர்வை தானம்
+@Regional: khana/ration|Bangla|2|NAYA Bangla page
+অন্নদান
+কম্বল বিতরণ
+গরিবদের সাহায্য
+@Regional: khana/ration|Marathi|2|NAYA Marathi page
+अन्नदान सेवा
+गरिबांना मदत करणारी संस्था
+रेशन किट
+@Regional: khana/ration|Gujarati|2|NAYA Gujarati page
+અન્નદાન
+રાશન કીટ
+@Regional: khana/ration|Malayalam|2|NAYA Malayalam page
+അന്നദാനം
+ഭക്ഷ്യ കിറ്റ്
+@Regional: khana/ration|Punjabi|2|NAYA Punjabi page
+ਰਾਸ਼ਨ ਦਾਨ
+ਲੰਗਰ ਸੇਵਾ
+@Regional: khana/ration|Urdu|2|NAYA Urdu page
+غریبوں کو کھانا کھلانا
+بھوکے کو کھانا کھلانے کی فضیلت
+راشن تقسیم
+غریب کی مدد کرنا
+@Regional: khana/ration|Odia|2|NAYA Odia page
+ଅନ୍ନ ଦାନ
+ରାସନ ଦାନ
+# 27 Dec 2026: Search Console se jude (Google ne hamari site in par dikhayi)
+@Ration Kit|English|3|/product/ration-kit-donation/
+ration kit
+support dry ration to poor people
+@Ration Kit|English|2|/mahine-ka-rashan/
+ration list for home
+@Community Kitchen|English|3|/product/community-kitchen/
+food donation in india
+food donation india
+food charity india
+donation for food in india
+food donation organizations in india
+@Community Kitchen|English|2|/charity-kitchen/
+charity kitchen
+@Kambal (Blanket)|Hinglish|2|/kambal-daan/
+kambal daan karne se kya hota hai
+@Kambal (Blanket)|Hindi|2|NAYA कंबल दान लेख
+कंबल दान करने से क्या होता है
+@Ramadan Iftar|English|3|/ramadan/
+iftar meals donation
+@Ramadan Iftar|Hinglish|1|/iftar-ki-dua-roza-kholne-ki-dua/
+iftar ki dua
+roza kholne ki dua
+@Kaffarah|English|3|/kaffarah/
+donate kaffarah
+@Kaffarah|Hinglish|2|/kasam-todne-ka-kaffara/
+qasam ka kaffara
+@Sab / Where Most Needed|English|3|/donate/
+donations in india
+donation for poor in india
+donate india
+donate in india
+best way to donate money in india
+indian donation website
