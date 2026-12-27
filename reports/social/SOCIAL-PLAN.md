@@ -17,9 +17,25 @@ Share kaise: Facebook par usi post ka link nayi line ke saath; Instagram par sto
 | Instagram photos | lagbhag 0 views, 0 followers |
 Nateeja (posts kam hain, isliye ishaara, pakka nahi): video > asli photo > likha card. Founder ka chehra + ration kit sabse aage.
 
-### Share list 28 Dec - 5 Jan (13:00)
-Som 28 packing photo (26 Dec) | Mangal 29 REEL | Budh 30 izzat wali photo (19 Dec 12:50) | Guru 31 Som 28 ki subah wali | Shukra 1 packing photo ya us hafte ki sabse achhi | Shani 2 REEL | Ravi 3 Budh 30 ki shaam wali | Som 4 Shukra 1 ki subah wali | Mangal 5 REEL
-Share NAHI: 60/600/6,000, 22 aur 23 Dec (daam); 19 Dec 13:00 aur 21 Dec ("Ramzan ke alawa"); Nov ki reels (dharmik caption, chehre jaanche nahi).
+### Share list 28 Dec - 5 Jan (13:00, sirf Facebook): SCHEDULE HO GAYI, 27 Dec
+Som 28 lekh year-end-donation-in-india | Mangal 29 REEL | Budh 30 lekh ration-card-scheme | Guru 31 lekh monthly-ration-sponsorship | Shukra 1 packing photo (26 Dec) | Shani 2 REEL | Ravi 3 lekh ration-kit-drive | Som 4 lekh group-ration-donation | Mangal 5 REEL
+Jo post abhi chhapi nahi uska link nahi hota, isliye pehle se sirf chhapi hui post ya website ka lekh share ho sakta hai. Lekh ki preview image/title/description me daam na ho, ye pehle dekhna. Link: ?utm_source=facebook&utm_medium=social.
+Instagram par share nahi laga (schedule share sirf Facebook par hua).
+Share NAHI: 60/600/6,000, 22, 23 aur 25 Dec (daam); 19 Dec 12:50 izzat wali photo (banner par phone number); 19 Dec 13:00 aur 21 Dec ("Ramzan ke alawa"); Nov ki reels (dharmik caption, chehre jaanche nahi).
+
+### Hafta 28 Dec - 5 Jan: 18 post, Instagram + Facebook (27 Dec ko lag gayi)
+| Din | 09:00 | 19:00 |
+|---|---|---|
+| 28 Dec | chawal | kitchen, deg |
+| 29 Dec | kin parivar | 18 cheezein |
+| 30 Dec | lihaf | thaile ke andar |
+| 31 Dec | kit muft hai | izzat |
+| 1 Jan | dal ka sawaal | reel B (kitchen) |
+| 2 Jan | sukha ya paka | packing |
+| 3 Jan | shukriya | paisa/samay/saaman sawaal |
+| 4 Jan | chai patti | katora, garam chawal |
+| 5 Jan | surf | reel A (deg se thali) |
+Files aur captions: d:/claude/daan-social/2-taiyar/2026-12-28/. Reels bina music ke: "Add audio" lagane par Business Suite Instagram par reel nahi lagne deta. Agli schedule 6 Jan se.
 
 ### Comments
 Achhe comment ka jawab khud dena; gaali/spam/nafrat hide karna (owner ne ijazat di). Asli shikayat, refund, receipt, aarop: hide nahi, owner ko dikhana. 27 Dec: 3 jawab diye, 0 hide.
