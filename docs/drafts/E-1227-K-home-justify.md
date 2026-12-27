@@ -2,7 +2,7 @@
 Copy everything below into the execution window.
 
 ---
-**Task E-1227-K.** Home page only, laptop and mobile. Paragraphs become justified. Every heading stays exactly as it is today. Sample (now / new): `reports/home-justify-sample.jpg`. When all checks pass, make it live without asking again. If a check fails, stop and tell me. If E-1227-J is not live yet, do J first.
+**Task E-1227-K.** Home page only, laptop and mobile. Paragraphs become justified. Every heading stays exactly as it is today. Sample (now / new): `reports/home-justify-sample.jpg`. When all checks pass, make it live without asking again. If a check fails, stop and tell me. E-1227-J is already live: do not repeat it.
 
 **Justify these paragraphs** (last line stays left):
 - Stories: the three quotes (`.dt-quote blockquote`)
