@@ -2041,3 +2041,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: none.
 - Open / next: none for D-090 plugins; admin 2FA as noted in D-090.
 - Risks / notes: `wp plugin delete` fails on this host (proc_open disabled), so the 3 folders were removed directly. Restore: extract the folder from code.tgz into wp-content/plugins.
+- Owner asked for a way to post without Chrome (GitHub tool or direct). Searched GitHub + Meta docs: nothing installed; every API tool needs our own Meta app + token anyway. Built own tool scripts/social/meta_post.py (official Graph API): checks (price, phone number, file, clash), Facebook scheduling (photo, reel, link), Instagram publish-when-due, never posts twice.
+- Verified: mock-server test only (9 runs, all as expected). NOT yet run against real Meta: no token. This week's 36 entries are in its ledger, so it cannot double them.
+- Owner actions: create the Meta app + token once (docs/drafts/META-API-SETUP.md). Then: a test post; server cron for Instagram (execution window, owner's haan).
