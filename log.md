@@ -2080,3 +2080,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Seen, not touched: header at 1024px, the name runs into the menu ("Appeals"); also on the live site today.
 - Risks / notes: `wp db export` makes an EMPTY file on this host (proc_open disabled); use mysqldump and check the table count. Pictures: reports/e1227g-preview/ (local).
 - Owner actions: "haan" for E-1227-G.
+- E-1227-G LIVE (owner haan, 27 Dec): daan_home_g = yes, page cache cleared. Tested on the public home: on -> off (HTML same as before the task) -> on again. Plain home checked at all 7 sizes: no overflow or overlap, layout shift 0.01 or less, JS errors 0; donate box used at 375 and 1366 (preset, own amount, 6 causes: right page and amount); 10 linked pages 200. home.sh printed a false "CHECK" for `new` (mistake in its own test line), fixed and run again: OK both ways. Desk: score 8/10, checklists home-section-design + button-colour-layout. Rollback: "rollback home" (part I).
+- Open: header at 1024px (name runs into the menu) waits for the owner's word.

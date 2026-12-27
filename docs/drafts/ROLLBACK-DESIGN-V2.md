@@ -70,7 +70,7 @@ cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes 
 Theme backup from before: ~/backups-daan/e1227e/theme.tgz and d:\claude\daan-backups\e1227e-2026-12-27.
 
 ## I. rollback home (E-1227-G), switch `daan_home_g`
-NOT LIVE yet (27 December 2026): waits for the owner's "haan". When the owner writes "rollback home" or "home wapas karo", run this at once, without asking again:
+LIVE since 27 December 2026 (owner's "haan"). When the owner writes "rollback home" or "home wapas karo", run this at once, without asking again:
 ```
 bash ~/backups-daan/e1227g/home.sh old
 ```
@@ -83,4 +83,4 @@ cd ~/domains/daanfoundation.in/public_html && { wp --skip-plugins --skip-themes 
 - Preview while off: `/?hg_preview=<key>` (option `daan_home_g_key`), 2 hours, `=off` ends it. Add `&hg_season=ramadan` to see the Ramadan home (preview only).
 - Code: `inc/home-g.php`, `template-parts/home-g.php`, `assets/css/home-g.css`. The sections that did not change are read from `home-t.php`, so a change there shows in both homes.
 - Backup from before: `~/backups-daan/e1227g/` (theme.tgz, db.sql.gz, options-daan.json, home-before.html, home.sh, SHA256SUMS) and d:\claude\daan-backups\e1227g-2026-12-27.
-- Tested 27 December: `home.sh old` run on the live site (home HTML same as before the task, apart from version numbers and nonces); preview on -> off gives the same HTML. The full on -> off -> on on the public home is done right after the owner's "haan".
+- Tested 27 December: `home.sh old` run on the live site (home HTML same as before the task, apart from version numbers and nonces); preview on -> off gives the same HTML. On going live: on -> off -> on on the public home; off = same HTML as before the task, on = same as the first time.
