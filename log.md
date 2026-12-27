@@ -2045,3 +2045,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: mock-server test only (9 runs, all as expected). NOT yet run against real Meta: no token. This week's 36 entries are in its ledger, so it cannot double them.
 - Owner actions: create the Meta app + token once (docs/drafts/META-API-SETUP.md). Then: a test post; server cron for Instagram (execution window, owner's haan).
 - Owner: next posts (from 6 Jan) to be made with the Meta API tool; do not forget. Saved in memory, SOCIAL-PLAN.md and OWNER-TODO.md. Fallback: Business Suite if the token is not ready.
+- Owner: givers must not be blurred on the website, only receivers; photo quality back and better. D-104d written (decisions.md, CLAUDE.md, memory). Checked all 23 blurred photos against the originals; larger clean originals found in git 07eb24b (1600x1200 / 4080x1840; live is mostly 1000x750). Prompt E-1227-C written (preview first). Nothing changed on the site.
+- Owner actions: paste E-1227-C in the execution window; tell who the 8 unclear people are (reports/photo-dene-wale-2026-12-27/kaun-hai-1-se-8.jpg, not in git).
