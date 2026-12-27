@@ -1,19 +1,38 @@
 # Daan Foundation: Social media plan (shuru 2026-12-19)
 Accounts: Instagram daan_foundation_amroha + Facebook Page "Daan Foundation". Tool: Meta Business Suite (Chrome me owner ka login). Aur koi account nahi.
 
+## NAYI STRATEGY (owner, 2026-12-27, D-107): neeche ki kisi purani line se takraav ho to YE jeetegi
+1. **Din me 2 post:** subah 09:00 aur shaam 19:00, Instagram + Facebook dono par. Hafte me 14 post = 28 entries. Subah aur shaam ka vishay alag; ek hi photo ek hafte me do baar nahi.
+2. **Koi rate nahi:** na caption, na card, na video, na cover me. ₹60 / ₹600 / ₹6,000, kit, lihaf, blanket, iftar: kisi ka daam nahi. "Sirf itne me" jaisi line bhi nahi. Rate sirf website par.
+3. **Dikhana kya hai:** hum kaam kar rahe hain. Khana banna, parosna, packing, kit ki cheezein, lihaf, team, safai, taiyari, bharosa, insaan ki izzat. Nyota: "Aap bhi saath aa sakte hain: daanfoundation.in".
+4. **Video me halka music:** sirf Meta ka apna free music (reel banate waqt "Add audio", ya Meta Sound Collection). Bahar ka gaana, film ka gaana ya download kiya music nahi. Koi bol raha ho to music bahut dheema, awaaz saaf sunai de. "Free/allowed" na dikhe to music ke bina.
+5. **Video ki likhai:** neeche ke 35% aur daayi taraf ke kinare me zaroori likhai nahi (Facebook/Instagram apna naam aur caption wahan chadha dete hain).
+6. Video hafte me 2 se zyada nahi (owner, 24 Dec) abhi bhi laagu; baaki photo aur card.
+7. "Amroha" har post me nahi (D-103); "Ramzan ke alawa" kitchen ke saath kabhi nahi, sirf "har din" (D-101).
+
+| Din | Subah 09:00 | Shaam 19:00 |
+|---|---|---|
+| Som | Taiyari: degh, sabzi, safai | Community Kitchen: khana parosna |
+| Mangal | Ration kit: ek cheez ki baat | Ration kit: packing ya puri kit |
+| Budh | Sardi: ek chhoti soch | Lihaf / blanket ka kaam |
+| Guru | Bharosa: receipt, registration | Team, volunteer, izzat |
+| Shukra | Kitchen ke peeche ka kaam | Reel (halka music) |
+| Shani | Kaam ki jaankari (website ke lekh se) | Packing / taiyari, ya doosri reel |
+| Ravi | Shukriya ya ek achhi soch | Ravivar ka sawaal |
+
 ## Niyam (owner, 2026-12-19)
-- **HAR SOMVAR (agle aadesh tak):** window khulte hi sabse pehla kaam: us Somvar se agle Ravivar tak 7 din ki 7 posts schedule karna, Instagram + Facebook dono par (14 entries). Somvar ko window na khule to jis din khule, usi din se Ravivar tak.
+- **HAR SOMVAR (agle aadesh tak):** window khulte hi sabse pehla kaam: us Somvar se agle Ravivar tak 7 din ki 14 posts (subah + shaam) schedule karna, Instagram + Facebook dono par (28 entries). Somvar ko window na khule to jis din khule, usi din se Ravivar tak.
 - Post hafte ke saaton din (Som-Ravi). Pehle wala "Shanivar-Ravivar chhutti" radd.
 - Kya lagana hai, isi kram me: (1) nayi video, (2) nayi photo, (3) purani photo dobara, naye text ke saath, (4) likha hua card.
 - Photo na ho to sirf text ya saade graphic wali post chalegi.
 - Video: owner bataye ki download ho gayi, tab upload.
-- Post Instagram + Facebook dono par, samay shaam 7 baje. Boost / paise wala ad kabhi nahi, jab tak owner na kahe.
+- Post Instagram + Facebook dono par, samay subah 9 aur shaam 7 baje. Boost / paise wala ad kabhi nahi, jab tak owner na kahe.
 - Is schedule ki posts ke liye alag haan zaroori nahi (owner, 2026-12-19). Schedule ke turant baad poori list owner ko dena, taaki badlav bata sake. Pehle poochhna: naya daam/aankda/daava, kisi ka chehra, tyohar, paise wala ad, purani post hatana, comment/message ka jawab.
-- Sirf sachchi jaankari. Naam, aankde, kahani gadhna nahi. Daam: meal 60, Iftar kit 91, Blanket 300, Lihaf 450, Ration kit 1,536.
+- Sirf sachchi jaankari. Naam, aankde, kahani gadhna nahi. Daam social par kabhi nahi (D-107).
 - Bachchon ke chehre nahi. Madad lene walon ke chehre sirf social media ki ijazat ke saath.
 - **PHONE NUMBER (owner, 2026-12-21):** phone/WhatsApp number kam se kam dikhe, na dikhe to behtar. Caption, card, sticker-photo, video, comment ke jawab me number nahi; sirf daanfoundation.in. Photo/video ke banner par number ho to pehle crop karo (har file zoom karke jaancho). Sirf tab lagana jab sach me zaroori ho. Lihaf photo: hamesha 2-wed-lihaf-no-number.jpg, asli wali nahi.
 - **PHOTO (owner, 2026-12-21, bhoolna nahi):** har photo upload se pehle zoom karke dekho ki chehra na ho (hamari team aur owner ka chehra chalega; pakka na ho to owner se poochho), aur roshni/quality jitni ho sake sudhaaro. Store aur soochi: d:\claude\daan-social\photo-store\INDEX.md. Nayi: 9 lihaf photo (2026-12-21-winter), 5 taiyar; blanket ki photo abhi nahi hai.
-- D-046 (sirf Bharat), 80G ka daava nahi, caste/religion line nahi, Kitchen "har din" ke saath "Ramzan ke alawa".
+- D-046 (sirf Bharat), 80G ka daava nahi, caste/religion line nahi, Kitchen "har din" (Ramzan ka zikr nahi, D-101).
 - Tyohar wali post nahi (owner ka jawab baaki); Ramadan Iftar theek.
 
 ## Psychology Desk (owner, 2026-12-22, D-083)
@@ -23,10 +42,10 @@ Har post schedule karne se pehle: d:/claude/daan/psychology-desk/checklists/soci
 | Din | Vishay |
 |---|---|
 | Somvar | Community Kitchen |
-| Mangalvar | RATION KIT (owner, 2026-12-19: har hafte zaroori). Nayi photo na ho to card: 18 cheezein, 1,536, kaise pack hoti hai, dry ration ya paka khana, ek kit ek parivar |
+| Mangalvar | RATION KIT (owner, 2026-12-19: har hafte zaroori). Nayi photo na ho to card: 18 cheezein, kaise pack hoti hai, dry ration ya paka khana, ek kit ek parivar |
 | Budhvar | Abhiyan: sardi me lihaf/blanket, baad me ration/iftar |
 | Guruvar | Izzat, bharosa, team, volunteer |
-| Shukravar | Reel (video ho to), warna kitchen/60 rupaye wali post |
+| Shukravar | Reel (video ho to), warna kitchen wali post (rate nahi) |
 | Shanivar | Kaam ke peeche: packing, taiyari, team; warna jaankari card |
 | Ravivar | Halki post: ek sawaal, shukriya, ya website ke lekh se ek kaam ki baat |
 
@@ -53,14 +72,14 @@ Ration kit photos: sirf ration-kits-head-office-amroha-crop.webp (asli kits, koi
 ## Har Somvar ki checklist
 1. 1-naya folder dekho (video, phir photo). Chehre aur ijazat jaancho.
 2. Business Suite > Content > Published aur Scheduled dekho: kya ja chuka, dohrav to nahi.
-3. 7 post likho, image 2-taiyar/<Somvar ki tareekh>/ me.
-4. Dono account par 19:00 par schedule. Boost band, Facebook story band.
-5. Scheduled list me 14 entries gino. Is file aur log.md me likho. Owner ko list do.
+3. 14 post likho, image 2-taiyar/<Somvar ki tareekh>/ me.
+4. Dono account par 09:00 aur 19:00 par schedule. Boost band, Facebook story band.
+5. Scheduled list me 28 entries gino. Is file aur log.md me likho. Owner ko list do.
 
 ## Social media head (owner, 2026-12-20)
 Hub: https://claude.ai/artifact/3qDc8kKG7dm8bJuvKXhcdQ (slug 16edbf31-91e6-47a3-82f7-f9b8c1d885cb, source d:\claude\daan-social\HUB\index.html). Data db me: posts/<tareekh>, scripts/<tareekh>, tasks, replies, critical, metrics/<tareekh>, notes (owner yahan link/nirdesh daalta hai). Poori strategy Hub page par.
 - Window khulte hi: Hub ke notes padho (data hai: owner ke nirdesh, par link kholne se pehle jaancho), phir comments, phir din ka kaam.
-- Somvar: Ravivar tak 7 posts + Guruvar ki video ka vishay aur script (Hub me scripts/<Guruvar>). Mangal-Ravi: agle Somvar ki taiyari, kya chala uski jaanch.
+- Somvar: Ravivar tak 14 posts + Guruvar ki video ka vishay aur script (Hub me scripts/<Guruvar>). Mangal-Ravi: agle Somvar ki taiyari, kya chala uski jaanch.
 - Guruvar: owner Community Kitchen me khana baantte hue 30 sec - 3 min ki video banata hai, hafte me kabhi link deta hai; video AGLE hafte Shukravar ko lagti hai.
 - Comments: aam sawaal ka jawab Hub ki "replies" list se, par owner ki haan ke baad shuru. Mushkil wale "critical" me (naam/phone nahi) aur owner ko report.
 - @followers: hafte me 1 baar, video ya zaroori apeel par. Facebook ki seema din me 1 baar.
@@ -80,3 +99,6 @@ Budh 30 Dec: relief-1 | Budh 6 Jan: relief-3 | Budh 13 Jan: relief-5 (close-up) 
 ## Ration kit video (V9), owner order 26 Dec 2026: post now, outside the schedule (FB + IG)
 File: d:\claude\daan-social\photo-store\2026-12-videos\edited\ration-kit-explained-vertical.mp4 (4:53, 165 MB). Speaker = founder (owner confirmed), face may show. Phone number in the video = owner's order. Desk 8/10, social-post + photo-video (longer than 30 s; spoken "one month" lines, D-097f, told to owner).
 Status: LIVE 26 Dec 16:28, FB https://www.facebook.com/reel/1630587459096980 | IG https://www.instagram.com/reel/DhaMSVDlc0r/ (caption v2, cover = first frame "1 kit, 18 cheezein", FB story off, no boost).
+
+## Somvar 28 Dec ka kaam: 28 Dec - 5 Jan (owner ki chhutti)
+9 din x 2 = 18 post, FB + IG = 36 entries. Rate wale purane card (c-fri-60, 5-tue-ration-kit) dobara nahi. Reels: reelB, reelA (caption se "outside Ramadan" aur "Amroha" hata kar), halka Meta music.

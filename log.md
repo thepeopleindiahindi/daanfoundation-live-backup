@@ -2013,3 +2013,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Thinking 26 Dec: ration kit reel LIVE 16:28 (owner's order): https://www.facebook.com/reel/1630587459096980 and https://www.instagram.com/reel/DhaMSVDlc0r/ . FB story off, no boost. Desk 9/10, social-post.
 - Owner says the video "gets cut". Checked: file has no freeze or gap; IG and FB play 292.8 s in full, 5 points x 4 s, no stall (FB dropped 3 frames of 1,332). Found: Facebook's own name/caption layer covers the lower part of the video, where our item labels, Donate Now and website sit; plus one editing cut near 3:54 (rice). Fix = new edit with these higher up, then delete + re-upload (owner's yes needed; a posted reel's video cannot be swapped). Waiting for the owner.
 - Seen, not touched: Facebook page cover photo shows recipients' faces (photo rule).
+
+## 2026-12-27 (window: thinking)
+- Done: owner's new social strategy D-107: 2 posts a day (09:00 + 19:00), no prices on social, light music from Meta's own free library in videos. Updated SOCIAL-PLAN.md, social-post checklist, RULES.md, VIDEO-PLAN.md, memory.
+- Verified: only today's 19:00 Sunday question is scheduled (FB + IG), no price in it.
+- Open / next: Mon 28 Dec: 18 posts for 28 Dec-5 Jan (36 entries). Ration kit reel: re-edit waits for the owner's yes (text higher, 3:54 cut, remove the Rs 1,586 end slide text, light music).

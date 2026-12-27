@@ -35,6 +35,7 @@ Koi principle, kitab ya research in niyamon ke khilaf kahe, to niyam jeetega. Ek
 
 ## 6. Photo (owner, 2026-12-21)
 - Lene wale aur bachchon ka chehra nahi (zoom karke jaancho). Team aur owner ka chehra chal sakta hai; pata na ho to owner se poochho.
+- **Social par rate/daam nahi (D-107, pakka).** Website par daam waise hi.
 - Social par phone number nahi. Photo sachchi: roshni/saaf-pan sudhaaro, kuch joda ya hataya nahi.
 - Caption/alt me wahi jo photo me hai (lihaf ko blanket nahi).
 
