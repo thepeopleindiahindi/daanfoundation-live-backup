@@ -34,3 +34,5 @@
 - 2026-12-26 | E-1227-B sizing (preview) | button-colour-layout | 9/10
 - 2026-12-27 | E-1227-C givers' photos (preview) | photo-video | 9/10
 - 2026-12-27 | E-1227-D India-level voice (list only) | QUICK-CHECK | 9/10
+- 2026-12-27 | E-1227-E Why Trust Us cards, live version (full review) | button-colour-layout + principles | 6/10
+- 2026-12-27 | E-1227-F Why Trust Us cards, new sample (full review) | button-colour-layout + principles | 8/10
