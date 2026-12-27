@@ -1,50 +1,136 @@
+"""Website photos (owner, D-104d / E-1227-C): the giver is never blurred, only receivers and children are.
+Builds every website copy from the clean original: natural light/clarity, then the face masks, then one save per size.
+
+  python blur-faces.py SRC OUT [open=1,2,y3]
+
+SRC (private, never in git): git/<name>.jpg = clean originals, pre/ = photos-original.tgz unpacked, list147.txt = addresses to make.
+Masks: x, y, rx, ry in a frame 1600 px wide. H = always hidden. ASK = hidden until the owner says who it is (numbers 1-8 =
+reports/photo-dene-wale-2026-12-27/kaun-hai-1-se-8.jpg; y1-y10 = givers who may be under 18, umar-y1-se-y10.jpg).
+Nothing here adds, removes or invents detail: no AI tools.
+"""
 import os,sys
-from PIL import Image,ImageDraw,ImageFilter,ImageChops
-B={
-'extra-5.jpg':[(65,133,16,11),(112,104,18,22),(133,74,10,10),(180,76,22,26),(157,145,22,32),(182,120,14,12),(228,80,12,12),(245,115,13,11),(278,80,13,11),(205,132,9,14),(465,60,10,12),(478,84,16,18),(533,84,11,13),(430,135,24,16),(572,85,10,14)],
-'extra-6.jpg':[(108,84,16,20),(8,75,10,12),(55,128,12,16),(98,108,14,14),(38,178,28,22),(80,245,36,46),(225,250,64,46),(255,133,20,26),(290,85,13,14),(318,70,10,10),(355,112,20,28),(398,112,18,22),(365,65,14,12),(403,65,12,14),(305,205,14,22),(418,215,28,28),(455,55,14,14),(475,48,10,10),(508,42,16,20),(522,75,12,14),(552,75,14,16),(588,80,18,26),(540,108,18,16),(625,62,14,12),(558,245,30,18),(545,168,20,20)],
-'extra-7.jpg':[(115,115,22,14),(182,197,20,14),(283,95,10,13),(278,127,14,13),(293,168,16,14),(313,220,20,24),(330,108,10,12),(225,108,8,10),(372,126,16,13),(415,96,16,20),(410,156,14,12),(403,203,18,14),(462,100,10,12),(470,156,18,24),(513,122,16,20),(560,172,16,26),(603,118,16,22),(625,172,16,16),(532,215,22,14),(498,230,12,24),(480,250,30,46),(12,268,16,24),(548,94,8,8),(525,84,10,12)],
-'ration-kit-front.jpg':[(38,228,22,18),(155,112,12,12),(143,145,15,14),(210,109,8,10),(197,180,14,12),(183,216,22,16),(243,134,15,14),(283,160,14,12),(263,205,22,16),(293,104,16,20),(337,92,10,12),(352,98,10,12),(388,110,16,18),(337,152,18,24),(357,145,10,16),(410,155,18,20),(462,100,16,20),(472,152,14,22),(518,157,18,12),(570,170,24,16),(390,196,16,12),(362,230,16,22),(340,245,28,50),(485,195,14,16),(540,235,28,30),(588,202,24,20)],
-'extra-3.jpg':[(20,14,26,26),(113,24,26,28),(166,14,24,24),(196,8,18,18),(216,25,15,18),(226,35,13,16),(237,15,13,15),(258,14,12,14),(274,20,12,14),(295,10,14,14),(310,12,16,14),(325,14,14,12),(340,16,12,12),(470,20,8,8)],
-'extra-2.jpg':[(115,18,12,14),(127,63,12,12),(137,53,7,8),(186,52,8,12),(251,25,12,14),(295,118,10,12),(455,130,18,24),(436,88,10,14),(263,45,8,8)],
-'impact-story-2.jpg':[(6,188,12,20),(90,250,12,14),(250,188,12,14),(332,219,9,11),(350,208,10,14),(372,225,12,14),(405,215,12,14),(445,218,13,16),(495,208,18,20),(542,222,14,14),(588,248,16,18),(558,205,10,12),(588,202,10,10),(607,210,12,10),(440,190,10,10),(457,188,10,8),(398,195,8,10),(365,190,8,8)],
-'news-3.jpg':[(128,177,22,26),(268,198,18,24),(365,240,22,26),(488,222,16,22),(562,192,12,12),(575,217,10,12),(510,320,10,22),(582,305,14,26),(375,210,8,14),(430,325,14,18),(523,179,8,8),(480,198,10,8),(600,268,10,10)],
-'food-distribution-ramadan.jpg':[(182,152,18,24),(260,128,20,26),(425,158,15,18),(425,243,22,26),(497,130,20,28),(525,140,24,40),(592,205,16,34),(215,153,6,8),(142,202,7,10),(5,200,10,30)],
-'hero-2.jpg':[(308,152,17,20),(365,126,18,20),(508,227,24,28),(50,210,9,16),(232,190,10,10),(292,190,12,12),(512,352,12,32),(428,160,24,12),(330,170,8,12),(216,165,6,12)],
-'campaign-2.jpg':[(202,118,22,28),(318,165,26,36),(443,270,30,36),(128,265,14,34),(148,262,14,24),(38,198,14,18),(370,145,34,14),(135,208,10,10),(275,170,12,14)],
-'campaign-1.jpg':[(228,175,34,36),(200,172,12,26),(385,395,32,44),(55,242,22,22),(92,226,16,22),(14,240,18,16),(16,285,22,22),(425,225,110,20),(512,205,10,10),(526,207,10,10),(503,222,8,8),(152,235,8,8),(333,255,14,12)],
-'campaign-3.jpg':[(340,75,32,42),(205,280,38,44)],
-'about-hero.jpg':[(366,40,28,36),(222,278,34,42)],
-'aid-distribution-elderly.jpg':[(433,58,34,42),(228,280,42,50)],
-'hero-1.jpg':[(515,75,24,30),(240,285,28,26),(368,190,22,28)],
-'impact-1.jpg':[(188,145,22,26),(302,140,28,30),(478,225,18,20)],
-'impact-2.jpg':[(240,175,28,34),(228,105,12,14),(340,90,12,14),(408,80,8,10)],
-'impact-story-3.jpg':[(25,55,28,38),(280,280,36,44),(515,100,20,18)],
-'news-2.jpg':[(310,145,42,14)],
+import cv2,numpy as np
+from PIL import Image
+
+H={
+'campaign-1':[(140,602,52,50),(230,565,36,50),(38,612,38,26),(4,618,8,16),(4,682,11,18),(28,745,42,48),(823,561,17,16),(820,592,14,15),(843,606,12,16),(806,642,10,17),(937,548,15,15),(1024,575,10,14),(1087,565,18,18),(1112,530,15,17),(1149,536,14,16),(1191,565,14,15),(1221,576,13,15),(1253,570,14,15),(1276,515,14,15),(1310,526,13,15),(1283,552,13,15)],
+'campaign-2':[(97,478,22,28),(308,690,26,62),(365,655,30,48),(345,607,22,36),(863,356,11,13),(849,376,9,12),(878,355,9,10),(922,354,9,11),(916,375,9,11),(945,376,8,10),(986,342,8,10),(718,432,13,11),(850,412,8,10),(667,402,9,8)],
+'campaign-3':[],'about-hero':[],
+'hero-1':[(948,500,66,60),(1590,690,20,42)],
+'hero-2':[(128,535,22,34),(130,506,22,14),(574,478,24,22),(733,476,22,20),(1274,895,24,58),(1056,390,8,8),(1074,387,8,8),(1042,408,7,9),(1052,417,10,7),(1080,405,9,9),(1100,411,9,9),(1115,391,9,9),(824,416,9,12),(542,425,12,42),(860,458,10,9)],
+'food-distribution-ramadan':[(1060,400,36,32),(1243,350,34,48),(1300,368,42,62),(1478,480,48,84),(537,398,10,12),(363,468,10,14),(12,500,24,58),(716,331,8,7),(725,340,7,7)],
+'impact-1':[(236,372,10,11),(254,380,10,9),(258,395,11,10),(271,393,10,11),(379,357,9,9),(362,377,10,11),(378,380,10,11),(400,371,8,11),(414,371,8,11),(376,405,10,10),(350,380,6,8)],
+'impact-story-2':[(228,625,26,32),(830,546,17,18),(890,485,10,16),(925,565,26,36),(963,500,13,22),(1008,535,26,36),(1098,490,30,11),(1138,473,22,10),(1105,532,24,40),(1228,530,46,52),(1322,555,34,30),(1395,522,22,28),(1470,522,20,11),(1505,518,27,11),(1465,625,34,36),(668,583,9,18),(1540,512,16,12)],
+'impact-story-3':[(1278,258,32,20)],
+'news-3':[(918,605,52,55),(948,550,15,28),(1222,565,26,48),(1408,478,19,21),(1448,562,18,19),(1278,785,22,48),(1452,760,40,48),(1085,830,24,22),(1310,455,12,9),(1222,488,22,11),(1500,660,26,30)],
+'rain':[(105,397,26,44),(740,343,20,25),(1295,340,42,48),(1148,410,24,44),(572,532,18,32)],
+'aid-distribution-elderly':[(1082,140,72,95),(572,700,92,108)],
+'impact-2':[(605,440,62,62),(572,268,26,26),(858,228,26,30),(1015,200,13,15),(880,187,14,14),(726,116,9,11),(706,160,8,10),(716,170,9,10),(926,165,8,8),(782,110,8,9),(792,114,9,9),(751,115,6,8),(749,130,7,8),(907,121,7,8),(846,112,7,7),(930,149,8,8),(712,148,8,9),(852,167,9,8),(449,61,8,8),(476,66,8,9)],
+'news-2':[(748,364,94,24)],
+'r27':[(1163,210,88,103)],
+'extra-3':[(52,30,60,64),(282,58,54,64),(412,30,47,50),(495,22,40,40),(540,62,25,36),(566,85,19,26),(594,42,24,26),(687,48,21,24),(668,22,15,19),(715,33,9,13),(722,20,9,12),(736,15,8,9),(737,31,8,10),(742,46,8,11),(748,28,8,10),(700,40,8,12),(935,38,11,11),(1090,118,11,15),(1176,55,20,24)],
+'extra-2':[(288,45,28,30),(318,157,26,26),(343,132,16,20),(465,128,18,28),(622,62,24,32),(738,295,20,30),(1088,218,16,28),(1134,325,42,52)],
+'extra-5':[(162,332,42,28),(280,260,45,55),(332,185,25,25),(392,362,50,72),(455,300,35,30),(570,200,32,30),(612,288,34,28),(695,200,34,28),(512,330,24,36),(1162,150,26,30),(1195,210,38,42),(1332,210,28,33),(1075,337,62,42),(1430,212,26,36)],
+'extra-6':[(270,210,38,48),(20,188,26,30),(138,320,30,40),(245,270,36,36),(95,445,70,56),(200,612,90,112),(638,332,48,62),(725,212,34,36),(795,175,26,26),(888,280,46,66),(995,280,44,54),(912,162,36,30),(1008,162,30,36),(762,512,36,56),(1138,138,36,36),(1188,120,26,26),(1305,188,30,36),(1380,188,34,40),(1470,200,44,64),(1350,270,46,40),(1562,155,36,30),(1395,612,76,46),(1362,420,50,50)],
+'extra-7':[(288,288,56,36),(455,492,50,36),(708,238,26,33),(695,318,36,34),(732,420,42,36),(782,550,50,60),(825,270,26,30),(562,270,20,26),(930,315,42,34),(1038,240,40,50),(1025,390,36,32),(1008,508,46,36),(1155,250,26,30),(1175,390,46,60),(1282,305,40,50),(1400,430,40,66),(1508,295,40,55),(1562,430,42,40),(1330,538,56,36),(1245,575,30,60),(1200,625,76,115),(30,670,42,60),(1370,235,20,20),(1312,210,25,30)],
+'ration-kit-front':[(95,570,56,46),(388,280,31,31),(358,362,38,36),(525,272,20,26),(492,450,36,31),(458,540,56,41),(608,335,36,36),(708,400,36,31),(658,512,56,41),(732,260,40,50),(842,230,26,30),(880,245,26,30),(970,275,40,45),(842,380,46,60),(892,362,26,40),(1025,388,46,50),(1155,250,40,50),(1180,380,36,56),(1295,392,46,30),(1425,425,60,41),(975,490,40,30),(905,575,41,55),(850,612,70,122),(1212,488,36,41),(1350,588,70,76),(1470,505,61,51),(915,252,14,16)],
+'ck':[(368,250,45,55)],
 }
-ALIAS={'extra-1.jpg':'extra-2.jpg','news-1.jpg':'campaign-3.jpg','iftaar-distribution.jpg':'hero-2.jpg','impact-story-1.jpg':'impact-1.jpg'}
-for n in('ramadan-iftar',):
-    for v in('','-480','-640','-1024','-1200'): ALIAS[f'hero-p-{n}{v}.webp']='hero-2.jpg'
-for v in('','-480','-640','-1024','-1200'): ALIAS[f'hero-p-iftar-kit{v}.webp']='impact-story-3.jpg'
-B['r27']=[(465,84,36,42)]
-for v in('480','768','1024','1536'): ALIAS[f'hero-r27-{v}.webp']='r27'
-B['rain']=[(42,159,12,18),(244,168,20,22),(323,122,18,22),(295,137,9,11),(518,136,18,20),(459,164,10,18),(425,176,14,10),(228,213,8,14)]
-ALIAS['community-kitchen-rain-queue.webp']='rain'
-for v in('community-queue.jpg','community-queue.webp'): ALIAS[v]='impact-2.jpg'
-for v in('','-480','-640'): ALIAS[f'hero-p-fitrana-kit{v}.webp']='aid-distribution-elderly.jpg'; ALIAS[f'hero-p-community-kitchen{v}.webp']='food-distribution-ramadan.jpg'
-CK=[(147,100,18,22)]
-def go(f):
-    i=Image.open(f).convert('RGB');s=i.width/640
-    key=ALIAS.get(f,f); boxes=CK if f.startswith('hero-p-ck-handover') else B.get(key)
-    if not boxes: return None
-    for cx,cy,rx,ry in boxes:
-        cx,cy,rx,ry=[v*s for v in(cx,cy,rx,ry)]; m=int(max(rx,ry)*1.6); bx=(max(0,int(cx-rx-m)),max(0,int(cy-ry-m)),min(i.width,int(cx+rx+m)),min(i.height,int(cy+ry+m)))
-        r=i.crop(bx); n=max(3,round(2*min(rx,ry)/5)); lo=r.resize((max(1,r.width//n),max(1,r.height//n)),Image.BOX).resize(r.size,Image.BICUBIC).filter(ImageFilter.GaussianBlur(min(rx,ry)*.32))
-        k=Image.new('L',r.size,0); x,y=cx-bx[0],cy-bx[1]; ImageDraw.Draw(k).ellipse((x-rx,y-ry,x+rx,y+ry),fill=255); k=k.filter(ImageFilter.GaussianBlur(min(rx,ry)*.12))
-        i.paste(lo,bx[:2],k)
-    return i
+ASK={
+'hero-1':{'1':(1287,187,54,72)},'rain':{'2':(610,420,46,54),'3':(807,305,40,52)},'impact-story-2':{'4':(25,470,30,48),'y7':(625,472,32,38)},
+'extra-5':{'5':(450,190,56,66)},'extra-6':{'6':(562,628,160,118),'7':(1045,538,70,72),'8':(1270,105,42,52)},
+'campaign-1':{'y1':(566,437,82,92)},'campaign-2':{'y2':(505,298,54,68)},'campaign-3':{'y3':(850,190,82,106)},'about-hero':{'y4':(915,102,72,92)},
+'hero-2':{'y5':(912,312,42,54)},'food-distribution-ramadan':{'y6':(645,325,46,54)},'impact-1':{'y8':(755,342,52,48)},
+'impact-story-3':{'y9':(60,138,74,98)},'news-3':{'y10':(328,440,56,68)},
+}
+# faces of givers that a neighbour's mask must never touch
+KEEP={'campaign-1':[(970,985,90,120),(498,435,16,60)],'campaign-2':[(796,410,50,78),(1108,675,72,88)],'hero-2':[(764,378,36,50)],'impact-1':[(470,362,42,62)],'news-3':[(682,495,42,62)],'food-distribution-ramadan':[(455,380,45,60),(1062,600,52,62)]}
+ALIAS={'news-1':'campaign-3','iftaar-distribution':'hero-2','impact-story-1':'impact-1','extra-1':'extra-2','team':'impact-story-2','community-queue':'impact-2','hero-p-ramadan-iftar':'hero-2','hero-p-iftar-kit':'impact-story-3','hero-p-fitrana-kit':'aid-distribution-elderly','hero-p-community-kitchen':'food-distribution-ramadan','hero-r27':'r27','hero-p-ck-handover':'ck','community-kitchen-rain-queue':'rain'}
+# per photo: shadow lift, black point, white point (percentiles), extra midtone, colour, noise strength, warmth correction
+G={
+'campaign-1':(.12,.3,99.8,1.0,1.03,0,0),'campaign-2':(.16,.3,99.8,1.0,1.04,0,0),'campaign-3':(.10,.2,99.7,1.04,1.02,0,0),'about-hero':(.08,.2,99.7,1.02,1.02,0,0),
+'hero-1':(.10,.3,99.6,1.05,1.05,0,0),'hero-2':(.20,.3,99.8,1.02,1.03,0,0),'food-distribution-ramadan':(.10,.4,99.8,1.0,1.03,0,0),'impact-1':(.18,.3,99.8,1.04,1.04,0,0),
+'impact-story-2':(.12,.3,99.8,1.02,1.03,0,0),'impact-story-3':(.12,.2,99.6,1.06,1.03,0,0),'news-3':(.12,.3,99.8,1.0,1.03,0,0),'rain':(.16,.3,99.7,1.05,1.03,4,0),
+'aid-distribution-elderly':(.10,.3,99.7,1.04,1.02,0,0),'impact-2':(.12,.3,99.8,1.02,1.03,0,0),'news-2':(.06,.2,99.7,1.03,1.0,0,0),'r27':None,
+'extra-2':(.10,.6,99.7,1.02,1.05,3,0),'extra-3':(.10,.6,99.8,1.0,1.05,3,0),'extra-5':(.10,.8,99.8,1.0,1.06,3,0),'extra-6':(.10,.8,99.9,.98,1.06,3,0),'extra-7':(.10,.8,99.9,.98,1.06,3,0),'ration-kit-front':(.10,.8,99.9,.96,1.07,3,0),
+'ck':(.12,.3,99.6,1.05,1.03,3,0),
+}
+
+def source(src,k):
+    if k=='r27': f='git/hero-r27-1536.webp'
+    elif k=='rain': f='pre/wp-content/uploads/2026/12/community-kitchen-rain-queue.webp'
+    elif k=='ck': f='pre/images/hero-p-ck-handover.webp'
+    else: f=f'git/{k}.jpg'
+    return Image.open(os.path.join(src,f)).convert('RGB')
+
+def grade(im,k):
+    if not G[k]: return im
+    sh,b,w,gm,col,dn,_=G[k]
+    a=cv2.cvtColor(np.asarray(im),cv2.COLOR_RGB2BGR)
+    if dn: a=cv2.fastNlMeansDenoisingColored(a,None,dn,dn+2,5,15)
+    L,A,B=cv2.split(cv2.cvtColor(a.astype(np.float32)/255,cv2.COLOR_BGR2LAB)); L/=100
+    lo,hi=np.percentile(L,b),np.percentile(L,w); lo=min(lo,.10); hi=max(hi,.90)
+    L=np.clip((L-lo*.85)/(hi-lo*.85),0,1)
+    r=max(8,im.width//60); m=cv2.GaussianBlur(L,(0,0),r); m=.5*m+.5*cv2.bilateralFilter(L,9,.15,7)
+    L=L+sh*np.clip(1-m/.5,0,1)*L*(1-L)*2.2          # open the shadows only
+    L=np.clip(L,0,1)**(1/gm)
+    L=np.clip(L+.10*(L-cv2.GaussianBlur(L,(0,0),im.width/90)),0,1)  # gentle clarity
+    A*=col;B*=col
+    o=cv2.cvtColor(cv2.merge([L*100,A,B]),cv2.COLOR_LAB2BGR)
+    return Image.fromarray(cv2.cvtColor((np.clip(o,0,1)*255+.5).astype(np.uint8),cv2.COLOR_BGR2RGB))
+
+def mask(im,boxes,keep):
+    a=np.asarray(im).astype(np.float32); s=im.width/1600; hh,ww=a.shape[:2]; yy,xx=np.mgrid[0:hh,0:ww].astype(np.float32)
+    guard=np.ones((hh,ww),np.float32)
+    for x,y,rx,ry in keep:
+        d=((xx-x*s)/(rx*s))**2+((yy-y*s)/(ry*s))**2; guard*=np.clip((d-1)/.15,0,1)
+    for x,y,rx,ry in boxes:
+        x,y,rx,ry=x*s,y*s,max(rx*s,3),max(ry*s,3); p=int(max(rx,ry)*1.5)+2
+        x0,x1,y0,y1=max(0,int(x-rx-p)),min(ww,int(x+rx+p)),max(0,int(y-ry-p)),min(hh,int(y+ry+p)); r=a[y0:y1,x0:x1]
+        n=max(3,round(2*min(rx,ry)/4.5)); lo=cv2.resize(r,(max(1,(x1-x0)//n),max(1,(y1-y0)//n)),interpolation=cv2.INTER_AREA)
+        lo=cv2.GaussianBlur(cv2.resize(lo,(x1-x0,y1-y0),interpolation=cv2.INTER_CUBIC),(0,0),max(1,min(rx,ry)*.34))
+        d=np.sqrt(((xx[y0:y1,x0:x1]-x)/rx)**2+((yy[y0:y1,x0:x1]-y)/ry)**2)
+        m=np.clip((1.12-d)/.2,0,1); m=(m*m*(3-2*m)*guard[y0:y1,x0:x1])[...,None]
+        a[y0:y1,x0:x1]=r*(1-m)+lo*m
+    return Image.fromarray(np.clip(a+.5,0,255).astype(np.uint8))
+
+def sized(m,w,h=None):
+    h=h or round(m.height*w/m.width)
+    if abs(m.width/m.height-w/h)>.02:   # square thumbnail: same centre crop as WordPress
+        c=min(m.width,int(m.height*w/h)); x=(m.width-c)//2; m=m.crop((x,0,x+c,m.height))
+    if m.size==(w,h): return m
+    o=cv2.resize(np.asarray(m),(w,h),interpolation=cv2.INTER_AREA).astype(np.float32); k=.35 if m.width/w>1.05 else .15
+    return Image.fromarray(np.clip(o+k*(o-cv2.GaussianBlur(o,(0,0),.8))+.5,0,255).astype(np.uint8))
+
+def master(src,k,opened=()):
+    im=grade(source(src,k),k)
+    if im.width>1600: im=sized(im,1600)
+    return mask(im,H[k]+[b for n,b in ASK.get(k,{}).items() if n not in opened],KEEP.get(k,[]))
+
+def key(name):
+    import re
+    b=re.sub(r'(\.jpg|\.webp)+$','',os.path.basename(name)); b=re.sub(r'-\d+x\d+$','',b); c=re.sub(r'-(480|640|768|1024|1536)$','',b)
+    return ALIAS.get(b) or ALIAS.get(c) or (b if b in H else c)
+
 if __name__=='__main__':
-    os.makedirs('../fb',exist_ok=True)
-    for f in sorted(os.listdir('.')):
-        r=go(f) if f.endswith(('.jpg','.webp')) else None
-        if r: r.save('../fb/'+f,quality=88 if f.endswith('jpg') else 84,**({'progressive':True,'optimize':True} if f.endswith('jpg') else {'method':6})); print(f,r.size,os.path.getsize('../fb/'+f)//1024,'KB')
+    src,out=sys.argv[1:3]; opened=set(sys.argv[3].split('=')[1].split(',')) if len(sys.argv)>3 else set()
+    only=set(os.environ.get('ONLY','').split(',')) - {''}
+    M={};saved={}
+    for rel in open(os.path.join(src,'list147.txt')).read().split():
+        k=key(rel)
+        if only and k not in only: continue
+        if k not in M: M[k]=master(src,k,opened)
+        live=Image.open(os.path.join(src,'live',rel)).size; w,h=live
+        jpg=rel.endswith(('.jpg','.jpg.webp')) or os.path.basename(rel)=='community-queue.webp'
+        if jpg and w<M[k].width: w,h=M[k].size
+        jobs=[(rel,(w,h))]
+        if '/fb/' in rel and rel.endswith('.jpg'): jobs+=[(rel[:-4]+f'-{v}.webp',(v,round(v*M[k].height/M[k].width))) for v in(480,800,1200)]
+        for r,z in jobs:
+            f=os.path.join(out,r); os.makedirs(os.path.dirname(f),exist_ok=True); cap=1.14*os.path.getsize(os.path.join(src,'live',r)) if '/hero-' in r and r.endswith('.webp') and not r.endswith('.jpg.webp') and r==rel else 0; c=(k,z,r.endswith('.jpg'),cap)
+            if c in saved: open(f,'wb').write(open(saved[c],'rb').read()); continue
+            i=sized(M[k],*z)
+            i.save(f,**({'quality':88,'progressive':True,'optimize':True} if r.endswith('.jpg') else {'quality':84,'method':5})); saved[c]=f
+            q=84
+            while cap and os.path.getsize(f)>cap and q>60: q-=3; i.save(f,quality=q,method=5)   # first photo of a page: phones must not get a heavier file
+            if cap and q<84: print(r,'q',q)
+    for k,m in M.items(): os.makedirs(os.path.join(out,'_master'),exist_ok=True); m.save(os.path.join(out,'_master',k+'.png'),compress_level=1)
