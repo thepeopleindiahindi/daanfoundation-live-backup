@@ -2026,3 +2026,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: OK for Instagram name/bio, pins; send the Instagram account to friends/team; short clips.
 - Open / next: Mon 28 Dec: 18 posts + 9 shares for 28 Dec-5 Jan; first test how a scheduled share looks.
 - Owner asked which Instagram account is in use: daan_foundation_amroha (the only profile in its Accounts Centre, login by the trust's Gmail). Told how to log in on the phone and reset the password; owner types passwords. Nothing changed. Profile name/bio/pins still wait for the owner's yes.
+- Owner is logged in to Instagram daan_foundation_amroha on the phone (told: skip follow suggestions and contact sync). Asked when the weekly posts are made: Monday 28 Dec as scheduled; the 28 Dec 09:00 slot is the only one that needs today or an early window.
