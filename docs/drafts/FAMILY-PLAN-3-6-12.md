@@ -60,3 +60,12 @@ Switch + preview + rollback, jaise baaki kaam.
 
 ## 9. Bharose ka hisaab
 Safalta = samay par di gayi kit, na ki bikri. 10 ghar x 12 mahine = 120 kit = ₹1,90,320 ka vaada.
+
+## 10. Donor ke mail (owner ke sawaal par, 27 Dec; sujhav)
+12 mahine ke plan me kul 14 mail: receipt 1 + "family chosen" 1 + har di gayi kit par 1 (12; aakhri me shukriya). 6 mahine: 8. 3 mahine: 5.
+- Kit ka mail sirf team ke button "Kit given" se, har mahine alag. Ek baar dabane se ek hi mail; saal bhar ke mail apne aap kabhi nahi.
+- Ek mahine me button ek hi baar chalega (do baar mail nahi). Kai ghar ek saath tick karke ek button.
+- Tay hafta nikal gaya aur button nahi daba: team/owner ko Telegram; donor ko delivered mail nahi. Der ho to donor ko alag, sach mail ("this month's kit is late").
+- Galti se daba: mail 1 ghante baad jaye, tab tak "Undo".
+- Donor har mail se "only first and last mail" chun sake.
+- Abhi ke 2/4/7 din wale apne aap mail plan ke order par band.
