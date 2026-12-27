@@ -91,3 +91,10 @@ LIVE since 27 December 2026 (owner's order). Old footer brand block back, in one
 bash ~/backups-daan/e1227h/footer.sh old
 ```
 `new` puts the two equal lines back. It copies footer.php, inc/d087.php, theme.css and theme.min.css as they were on 27 December, checks the PHP, clears the page cache and checks the live footer. Use it only while these four files have no later change; after that, undo the E-1227-H commit instead. PC copy: d:\claude\daan-backups\e1227h-2026-12-27. Tested on the live site: new -> old -> new.
+
+## K. Header name and tagline (E-1227-I): "rollback header"
+LIVE since 27 December 2026 (owner's order). Old header brand block back, in one command:
+```
+bash ~/backups-daan/e1227i/header.sh old
+```
+`new` puts the two equal lines back. It copies header.php and sizes.css as they were on 27 December, checks the PHP, clears the page cache and checks the live header. Use it only while these two files have no later change; after that, undo the E-1227-I commit instead. PC copy: d:\claude\daan-backups\e1227i-2026-12-27. Tested on the live site: new -> old -> new.
