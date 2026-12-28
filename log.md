@@ -2240,3 +2240,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 - (thinking) 18:56: on the owner's order, nameservers of daanfoundation.in changed at GoDaddy in his Chrome: ns1/ns2.dns-parking.com -> byte.dns-parking.com + pixel.dns-parking.com. GoDaddy: "change is in progress". Nothing else changed there. Undo: put ns1/ns2 back in the same place (that brings the old, dead address back).
 - Open: registry and public DNS still showed the old pair at 18:57; two watches running. After the site opens: check home, /kaffarah/, /donate/, /whatsapp, cron and mail; then Request indexing for /kaffarah/. The 19:00 Facebook post went out on schedule with the site down (owner did not ask to move it).
+
+- Owner: review the site 48 hours after the nameserver change = 30 Dec 2026, about 19:00 (saved in memory with the checklist).
