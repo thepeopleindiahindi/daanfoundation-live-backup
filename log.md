@@ -2251,3 +2251,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 - (thinking) **SITE BACK, 28 Dec 19:05.** Registry updated 19:02, Google DNS 19:04. Checked at the plain URL: /, /kaffarah/, /donate/, /rashan-kit-daan/, /product/sponsor-a-family/ 200; /checkout/ and /whatsapp 302 as normal; a second outside check of /kaffarah/ 200. Down for about one hour (last seen working about 18:05). Some networks may keep the old address for up to 48 hours.
 - Orders 28 Dec: only 9 trashed ones, no live order in the database; mail not tested yet. The server itself could not yet reach its own public address at 19:05 (its DNS still old): recheck running, matters for cron.
+
+- (thinking) 19:32: the server reaches its own site again (200). No late wp-cron job, no overdue or newly failed scheduler action. Outage closed; only mail still to be tested at the 30 Dec review.
