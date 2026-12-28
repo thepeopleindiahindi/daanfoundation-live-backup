@@ -2248,3 +2248,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Outage: Hostinger moved the server around 24-25 Dec; the domain still pointed to the old address, which stopped answering. Fix at 18:56: GoDaddy nameservers byte/pixel.dns-parking.com. At 19:00 the site was still down, waiting for the registry.
 - Owner still to do: two links in the Instagram bio (phone app); after the review, Request indexing for /kaffarah/.
 - Next: 29 Dec keywords 9-16; 30 Dec about 19:00 site review; 1 Jan monthly date update + PHP error log; 6 Jan next social schedule; 8 Jan kaffarah measure.
+
+- (thinking) **SITE BACK, 28 Dec 19:05.** Registry updated 19:02, Google DNS 19:04. Checked at the plain URL: /, /kaffarah/, /donate/, /rashan-kit-daan/, /product/sponsor-a-family/ 200; /checkout/ and /whatsapp 302 as normal; a second outside check of /kaffarah/ 200. Down for about one hour (last seen working about 18:05). Some networks may keep the old address for up to 48 hours.
+- Orders 28 Dec: only 9 trashed ones, no live order in the database; mail not tested yet. The server itself could not yet reach its own public address at 19:05 (its DNS still old): recheck running, matters for cron.
