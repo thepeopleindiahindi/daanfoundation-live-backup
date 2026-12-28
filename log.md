@@ -2215,3 +2215,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1228c/ and d:\claude\daan-backups\e1228c-2026-12-28\live-before.tar. Rollback: `cp -rp ~/backups-daan/e1228c/inc ~/domains/daanfoundation.in/public_html/wp-content/themes/daan-custom/` then purge the page cache.
 - Risks / notes: the server time of inc/page-content.php sets "Last updated" on 6 money pages, so it was kept at 27 Dec; use `cp -p` or `touch -r` when a change is not about those pages. Reported only, not changed: page-sitemap.xml still gives 25 June for /kaffarah/, and /fidya/ still has dateModified 25 June.
 - Open / next: owner: Search Console > /kaffarah/ > Request indexing. Measure 8 January; no other kaffarah SEO change before that.
+
+- (thinking) D-111 on scheduled posts: E-1228-B checked by us (/whatsapp, /whatsapp/ and with utm: 302, right number and text). 17 scheduled Facebook posts, 28 Dec 19:00 to 5 Jan 19:00 incl. 2 reels, now carry "WhatsApp: daanfoundation.in/whatsapp" and the website link; rest of each caption unchanged.
+- Verified: Scheduled list read again: 25 Facebook + 17 Instagram entries, the 17 Facebook posts all have the link, dates as before, reels still reels. Not changed: 8 shares at 13:00 (editor opens empty) and Instagram captions (wait for the bio links). Desk: 10/10, QUICK-CHECK.
+- Owner actions: link the WhatsApp number to the Facebook Page with the code; two links in the Instagram bio; Request indexing for /kaffarah/.

@@ -5,7 +5,10 @@ Accounts: Instagram daanfoundationindia (27 Dec 2026 tak: daan_foundation_amroha
 - **Facebook:** har post me "Get WhatsApp messages" button (Business Suite > Create post > Text ke neeche WhatsApp ka nishan; sirf Facebook) + caption me dabne wala link: daanfoundation.in aur daanfoundation.in/whatsapp. Ek post par ek hi button lagta hai, isliye button = WhatsApp, website = link.
 - **Instagram:** post par button hota hi nahi aur caption ka link dabta nahi. Isliye caption me "Website aur WhatsApp, dono ke link bio me hain"; bio me dono link; story me link sticker.
 - Phone number caption me ab bhi nahi (21 Dec): button aur /whatsapp link number likhe bina pahunchate hain.
-- Haal 28 Dec: button ke liye owner ko number ek baar code se jodna hai (abhi juda nahi). /whatsapp link: prompt E-1228-B. Dono ke baad 28 Dec-5 Jan ki bachi posts ek saath theek karni hain. meta_post.py lines khud jodta hai; API se WhatsApp button lagta hai ya nahi, pata nahi (Meta ke docs me sirf ads ke liye mila): 6 Jan ki test post par dekho, na lage to Facebook Business Suite se.
+- Haal 28 Dec shaam: /whatsapp link LIVE. Facebook ki 17 scheduled posts (28 Dec 19:00 se 5 Jan 19:00, 2 reels samet) ke caption me website + WhatsApp link lag gaya. 13:00 wale 8 shares nahi badle: unka editor khaali khulta hai, save mat karna. Pehle se scheduled post par WhatsApp button band rehta hai: button sirf nayi post banate waqt, aur owner ke number ko code se jodne ke baad.
+- Instagram ki 17 scheduled posts: bio me dono link lagne ke BAAD hi "link bio me hain" wali line jodni hai.
+- Scheduled post ka caption badalna: hashtag ke paas Enter na dabao (suggestion list use kha leti hai); poora caption chun kar ek saath paste karo, "Post details" par click karke list band karo, preview dekho, phir Schedule.
+- meta_post.py lines khud jodta hai. API se button lagta hai ya nahi, pata nahi: 6 Jan ki test post par dekho, na lage to Business Suite se.
 
 ## D-107b (owner, 2026-12-27): 2 nayi post + 1 share, roz. Neeche ki kisi line se takraav ho to YE jeetegi
 09:00 nayi post | 13:00 share | 19:00 nayi post. Reel share ab 13:00 par (Mangal, Shani); in dono ke 19:00 par nayi post: Mangal = ration kit ki photo, Shani = ration kit packing/taiyari. Tareeka: skill daan-social.
