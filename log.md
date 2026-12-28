@@ -2219,3 +2219,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - (thinking) D-111 on scheduled posts: E-1228-B checked by us (/whatsapp, /whatsapp/ and with utm: 302, right number and text). 17 scheduled Facebook posts, 28 Dec 19:00 to 5 Jan 19:00 incl. 2 reels, now carry "WhatsApp: daanfoundation.in/whatsapp" and the website link; rest of each caption unchanged.
 - Verified: Scheduled list read again: 25 Facebook + 17 Instagram entries, the 17 Facebook posts all have the link, dates as before, reels still reels. Not changed: 8 shares at 13:00 (editor opens empty) and Instagram captions (wait for the bio links). Desk: 10/10, QUICK-CHECK.
 - Owner actions: link the WhatsApp number to the Facebook Page with the code; two links in the Instagram bio; Request indexing for /kaffarah/.
+
+- (thinking) Owner asked us to link the WhatsApp number to the Facebook Page in Chrome: number entered, code sent; the owner types the code himself and presses Save (not Publish). Not finished yet.
+- Not possible from here: Instagram bio links (phone app only); Search Console (the Google account in this Chrome has no access to daanfoundation.in).
+- Owner tested /whatsapp in Search Console: "Blocked by robots.txt". Expected: it is only a redirect to WhatsApp with noindex, not a page for Google. Our robots.txt does not block it. The page to request is /kaffarah/ (index, follow).
