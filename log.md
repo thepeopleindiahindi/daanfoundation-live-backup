@@ -2229,3 +2229,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 - (thinking) **SITE DOWN for visitors, found 28 Dec about 18:20.** daanfoundation.in points to 91.108.107.19 (Hostinger CDN address): connection times out from the PC and from a second check. The site itself is fine: straight from the server (193.203.184.96) / answers 200. Nothing of ours was changed. Search Console "Indexing request rejected" for the home page fits this (live test could not load the page); not proven.
 - Owner action: Hostinger support or hPanel > Websites > daanfoundation.in > CDN > disable; do NOT change nameservers. A watch runs until the site opens again.
+
+- (thinking) CORRECTION on the outage: not a CDN fault (my first reading was wrong). 91.108.107.19 is the OLD server address; Hostinger moved the account to srv1493 around 24-25 Dec and forwarded the old address for a few days (their ticket: 3 days). That forwarding has now stopped and the domain's A record was never changed.
+- Verified: new address 93.127.208.39 (from Hostinger's ticket and hPanel) serves daanfoundation.in and www with a valid certificate: /kaffarah/ and robots.txt 200, www and http 301. Nameservers ns1/ns2.dns-parking.com are Hostinger's own (SOA dns.hostinger.com; qurbanieasy.com uses the same and works): do NOT change them.
+- FIX: DNS zone, record A @ 91.108.107.19 -> 93.127.208.39. TTL is 600, so visitors return in about 10 minutes. The wrong AAAA record (parked since 13 Nov) should be deleted at the same time. MX, TXT, CNAME stay.
