@@ -600,3 +600,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - **Owner (27 Dec, last): LIVE.** Product 8179 /product/sponsor-a-family/. Only the 12-month donor gets the family's name, mobile number and address (never Aadhaar), and only after the family's written yes. The Terms are not changed (owner's order), although 46 and 47.1 read differently.
 - **Owner (27 Dec, E-1227-M):** if a family leaves, the remaining kits go to another family in need, and the donor is told. Confirmed.
 - **Where the product is linked (E-1227-M):** home section below "Choose a Cause"; menu Ways to Give (second place); footer Give; /product/ration-kit-donation/; /ration-kit-distribution-india/; /appeals/; /donate/ (Ration Kit chosen); articles 7897 and 7966 (shortcode [daan_family_link]). All follow the switch: "rollback family" hides them.
+
+## D-110 (owner, 2026-12-28, PERMANENT): greeting and old facts
+- No "Namaste" and no "Assalamu alaikum" to anyone, in any script; "Hi", "Hello" or "Good morning", or no greeting. Never mention an old price or what was before; only what is true now. Holds for comments, messages, emails, posts, pages. Text already live is not edited for this unless the owner names it.

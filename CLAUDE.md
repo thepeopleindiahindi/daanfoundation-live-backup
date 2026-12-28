@@ -24,6 +24,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 > **Daily keyword check (owner, 2026-12-27, PERMANENT):** every day, without the owner asking, the first window opened that day checks 8 keywords on Google and its AI answer, following `docs/seo/keywords/PROCESS.md` (`python -X utf8 scripts/seo/keyword_day.py next`), saves the results and reports in five lines. Skip if today's date is already in the `check_date` column. Stop at a captcha or 403. New Search Console zips in Downloads are imported first.
 
+> **Greeting and old facts (owner, 2026-12-28, PERMANENT, D-110):** never greet anyone with "Namaste" or "Assalamu alaikum" (any script or spelling); use "Hi", "Hello" or "Good morning", or start directly. Never mention an old price or what was before; write only what is true now. Applies to comments, messages, emails, posts and pages. Qur'an/hadith/fatwa words are never changed.
+
 > **India-level voice (owner, 2026-12-25, PERMANENT, D-103):** write Daan Foundation as an India-level trust ("in India", "families in need in India"), not a one-city NGO. "Amroha" only for the address/contact, legal text, or at most once where the place matters. No invented places.
 
 ## What this repo is

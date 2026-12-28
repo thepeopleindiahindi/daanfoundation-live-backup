@@ -52,5 +52,9 @@ Koi principle, kitab ya research in niyamon ke khilaf kahe, to niyam jeetega. Ek
 ## 8a. Tagline (D-087)
 - "Daan — insaan se insaan tak" (sirf Roman, owner 2026-12-22). Padhne layak: mobile 12px+, desktop 14px+, capital letters nahi, contrast 4.5:1+. Jagah: header, footer, donor mail, thank-you page, 404, schema, llms.txt, social bio; har hisse me max 1 baar. SEO title/meta/slug aur purane articles me nahi (D-082).
 
+## 8b. Salaam aur purani baat (D-110, owner 2026-12-28, hamesha)
+- Kisi ko bhi "Namaste" ya "Assalamu alaikum" nahi (kisi bhi lipi ya spelling me). Sirf "Hi", "Hello" ya "Good morning" (samay ke hisaab se), ya seedha baat.
+- Purane daam ya purani baat ka zikr nahi ("pehle itna tha", "purani post me"). Sirf abhi ka sach likho.
+
 ## 9. Aakhri faisla owner ka
 Desk sujhav deti hai. Owner ki baat desk se upar.
