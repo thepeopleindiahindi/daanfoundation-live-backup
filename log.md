@@ -2165,3 +2165,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ## 2026-12-28 (window: execution)
 - Owner asked how many people visited the kaffarah page since it went live (25 Dec). Analytics (GA4, G-L5T6XW3M8L) runs on the site, but the Google account signed in to Chrome sees only the Qurbani Easy property, not Daan. The server keeps no visit log. Steps to give that account Viewer access were given to the owner; numbers follow after that.
+- Owner pasted the Analytics home card (21-27 Dec): 240 active users, India 53, United States 63; sessions Direct 227, Organic Search 75, Organic Social 5, AI Assistant 2. The card has no row for /kaffarah/. 11 "purchasers" in GA4 against 6 completed donations in WooCommerce (21-27 Dec): GA4 also counts orders later cancelled and our 5 test orders can be in it. Our browser tests were not blocked from Analytics; from now on they are (memory block-ga-in-tests).
