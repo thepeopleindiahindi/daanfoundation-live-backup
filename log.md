@@ -2162,3 +2162,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner chose the universal way; scope: front pages and product pages only, no blog, guides or backend; he also wants the nightly guard there. Done: skill D:\claude\qubanueasy\.claude\skills\human-desk\ (29 files; no Daan rules inside; facts from the Qurbani Easy Facts Lock), page batches, and a read-only guard plugin with 18 rules.
 - Verified: guard php -l clean (PHP 8.2), 33/33 rule tests, 54 live pages read from the server without writing any file: 3 real findings ("sister initiative" on / and /about/, "instant confirmation" on /bank-details/). Not tested: inside that WordPress (timer, real mail). Nothing installed or changed on qurbanieasy.com; files not committed in that repo (left to its own window).
 - Next: owner opens a Qurbani Easy window and pastes the prompt: guard + batch 1 report.
+
+## 2026-12-28 (window: execution)
+- Owner asked how many people visited the kaffarah page since it went live (25 Dec). Analytics (GA4, G-L5T6XW3M8L) runs on the site, but the Google account signed in to Chrome sees only the Qurbani Easy property, not Daan. The server keeps no visit log. Steps to give that account Viewer access were given to the owner; numbers follow after that.
