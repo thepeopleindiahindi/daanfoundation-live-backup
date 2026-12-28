@@ -73,6 +73,27 @@ def mark(k, v):
     HOME.mkdir(exist_ok=True); LEDGER.write_text(json.dumps({**done(), k: v}, indent=1))
 
 
+def text(p, net):
+    """D-111: every post leads to the website and WhatsApp (added above the hashtags when missing)."""
+    t, add = p['text'].rstrip(), []
+    if net == 'fb':
+        if not re.search(r'daanfoundation\.in(?!/whatsapp)', t): add.append('Website: daanfoundation.in')
+        if 'daanfoundation.in/whatsapp' not in t: add.append('WhatsApp: daanfoundation.in/whatsapp')
+    elif 'bio में' not in t: add.append('Website और WhatsApp, दोनों के link bio में हैं।')
+    m = re.search(r'\n\s*#\w[^\n]*\Z', t)
+    i = m.start() if m else len(t)
+    return t if not add else t[:i].rstrip() + '\n\n' + '\n'.join(add) + ('\n\n' + t[i:].strip() if m else '')
+
+
+def wa_live():
+    class Stay(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a): return None
+    try: urllib.request.build_opener(Stay).open('https://daanfoundation.in/whatsapp/', timeout=20)
+    except urllib.error.HTTPError as e: return 'wa.me/' in (e.headers.get('Location') or '')
+    except OSError: pass
+    return False
+
+
 def problems(posts):
     out, seen = [], set()
     for p in posts:
@@ -98,9 +119,9 @@ def fb(p, tok):
         call('POST', v['upload_url'], tok, raw=Path(f).read_bytes(),
              headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(os.path.getsize(f)), 'Content-Type': 'application/octet-stream'})
         call('POST', f'{PAGE}/video_reels', tok, {'upload_phase': 'finish', 'video_id': v['video_id'], 'video_state': 'SCHEDULED',
-             'scheduled_publish_time': s['scheduled_publish_time'], 'description': p['text']})
+             'scheduled_publish_time': s['scheduled_publish_time'], 'description': text(p, 'fb')})
         return v['video_id']
-    a = {'message': p['text'], 'unpublished_content_type': 'SCHEDULED', **s}
+    a = {'message': text(p, 'fb'), 'unpublished_content_type': 'SCHEDULED', **s}
     if f:
         a['attached_media'] = [{'media_fbid': call('POST', f'{PAGE}/photos', tok, {'published': False, 'temporary': True}, file=f)['id']}]
     elif p.get('link'): a['link'] = p['link']
@@ -110,13 +131,13 @@ def fb(p, tok):
 def ig(p, tok, uid):
     f = p['file']
     if f.lower().endswith('.mp4'):
-        c = call('POST', f'{uid}/media', tok, {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': p['text']})
+        c = call('POST', f'{uid}/media', tok, {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': text(p, 'ig')})
         call('POST', c['uri'], tok, raw=Path(f).read_bytes(),
              headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(os.path.getsize(f)), 'Content-Type': 'application/octet-stream'})
     else:  # Instagram takes photos only from a public URL: use Facebook's own copy of an unpublished photo
         pid = call('POST', f'{PAGE}/photos', tok, {'published': False, 'temporary': True}, file=f)['id']
         img = call('GET', pid, tok, {'fields': 'images'})['images'][0]['source']
-        c = call('POST', f'{uid}/media', tok, {'image_url': img, 'caption': p['text']})
+        c = call('POST', f'{uid}/media', tok, {'image_url': img, 'caption': text(p, 'ig')})
     for _ in range(60):
         st = call('GET', c['id'], tok, {'fields': 'status_code'})['status_code']
         if st == 'FINISHED': return call('POST', f'{uid}/media_publish', tok, {'creation_id': c['id']})['id']
@@ -155,6 +176,7 @@ def main():
         todo.append(p)
     print(len(todo), 'to send on', cmd)
     if '--go' not in a or not todo: print('Nothing was sent.' + ('' if '--go' in a else ' Add --go to send.')); return
+    if cmd == 'fb' and not wa_live(): raise SystemExit('STOPPED: daanfoundation.in/whatsapp does not open WhatsApp yet (D-111, prompt E-1228-B).')
     pg = page(conf()); tok = pg['access_token']
     if cmd == 'ig' and not pg.get('instagram_business_account'): raise SystemExit('Instagram is not connected to the Page.')
     for p in todo:

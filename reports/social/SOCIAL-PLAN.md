@@ -1,6 +1,12 @@
 # Daan Foundation: Social media plan (shuru 2026-12-19)
 Accounts: Instagram daanfoundationindia (27 Dec 2026 tak: daan_foundation_amroha) + Facebook Page "Daan Foundation". Tool: Meta Business Suite (Chrome me owner ka login). Aur koi account nahi.
 
+## D-111 (owner, 2026-12-28, HAMESHA): har post se website aur WhatsApp
+- **Facebook:** har post me "Get WhatsApp messages" button (Business Suite > Create post > Text ke neeche WhatsApp ka nishan; sirf Facebook) + caption me dabne wala link: daanfoundation.in aur daanfoundation.in/whatsapp. Ek post par ek hi button lagta hai, isliye button = WhatsApp, website = link.
+- **Instagram:** post par button hota hi nahi aur caption ka link dabta nahi. Isliye caption me "Website aur WhatsApp, dono ke link bio me hain"; bio me dono link; story me link sticker.
+- Phone number caption me ab bhi nahi (21 Dec): button aur /whatsapp link number likhe bina pahunchate hain.
+- Haal 28 Dec: button ke liye owner ko number ek baar code se jodna hai (abhi juda nahi). /whatsapp link: prompt E-1228-B. Dono ke baad 28 Dec-5 Jan ki bachi posts ek saath theek karni hain. meta_post.py lines khud jodta hai; API se WhatsApp button lagta hai ya nahi, pata nahi (Meta ke docs me sirf ads ke liye mila): 6 Jan ki test post par dekho, na lage to Facebook Business Suite se.
+
 ## D-107b (owner, 2026-12-27): 2 nayi post + 1 share, roz. Neeche ki kisi line se takraav ho to YE jeetegi
 09:00 nayi post | 13:00 share | 19:00 nayi post. Reel share ab 13:00 par (Mangal, Shani); in dono ke 19:00 par nayi post: Mangal = ration kit ki photo, Shani = ration kit packing/taiyari. Tareeka: skill daan-social.
 Share kaise: Facebook par usi post ka link nayi line ke saath; Instagram par story. Pehli baar 28 Dec ko schedule karke jaanchna ki dono theek dikhte hain.

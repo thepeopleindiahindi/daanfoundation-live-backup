@@ -34,5 +34,7 @@ Comment me likhe daave (saal, ginti) ko jawab me dohrao mat. "View hidden commen
 - Reel: pehle 3 second me kit ya kaam, logo nahi. 15-30 second. Ek drishya 4 second se lamba nahi.
 - Ek post, ek baat, ek nyota.
 
+**Website + WhatsApp har post me (D-111, hamesha):** Facebook = WhatsApp button + daanfoundation.in aur daanfoundation.in/whatsapp caption me; Instagram = "link bio me hain" line. Bina iske post nahi jayegi. Poora tareeka: SOCIAL-PLAN.md, D-111.
+
 ## 5. Somvar ki report owner ko (chhoti)
 1. Followers FB/IG, pichhle hafte se farak  2. Sabse achhi 3, sabse kamzor 3, kyon  3. Log kyon nahi jud rahe: ek mukhya wajah, saboot ke saath  4. Is hafte kya badlenge (1-2 cheez)  5. Comments: kitne jawab, kitne hide, owner ke liye kya  6. Hafte ki post list
