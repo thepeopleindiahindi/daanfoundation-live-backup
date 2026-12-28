@@ -2223,3 +2223,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - (thinking) Owner asked us to link the WhatsApp number to the Facebook Page in Chrome: number entered, code sent; the owner types the code himself and presses Save (not Publish). Not finished yet.
 - Not possible from here: Instagram bio links (phone app only); Search Console (the Google account in this Chrome has no access to daanfoundation.in).
 - Owner tested /whatsapp in Search Console: "Blocked by robots.txt". Expected: it is only a redirect to WhatsApp with noindex, not a page for Google. Our robots.txt does not block it. The page to request is /kaffarah/ (index, follow).
+
+- (thinking) WhatsApp number linked to the Facebook Page (owner entered the code). Verified in a fresh Create post: one click adds "Get WhatsApp messages"; nothing published. On already scheduled posts the button is still disabled, so they keep the text link. Instagram bio: no link field yet (read by API 18:15).
+- Open: owner adds two links in the Instagram app, then we add the bio line to scheduled Instagram posts; Request indexing for /kaffarah/. New Facebook posts from 6 Jan get the button.
