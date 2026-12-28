@@ -47,6 +47,12 @@ Nichod: jaankari wale sawaal par hum pehle page par, par "donation / pay / in in
 | 5 | /donate/ | donate india ~22, online donation india ~39, donations in india ~56 | bahar ke link zaroori |
 | 6 | /rashan-kit-daan/, /garibon-ko-khana-khilana/, /kambal-daan/ | राशन दान, गरीबों को खाना, कंबल दान | Naya lekh NAHI: teeno irade ke page pehle se hain (kambal par owner ka faisla 15 Dec). Inhi ke title me Hindi shabd, SEO Phase me, owner ki haan se |
 
+### Roz ki jaanch, 28 Dec 2026 (8 keyword, koi rok nahi)
+- Pehle 3 me: iftar donation 2, pay kaffarah 2, kaffarah donation 2, iftar meals donation 2, ration kit donation 2, donate iftar 3. AI jawab me naam: 7 of 8.
+- Dhyan: owner ke login wale Chrome me dekha; Search Console ka 3 mahine ka ausat inhi par 35-56 hai. Asli sudhaar 4 Jan ke 28 din wale export se pakka karna.
+- Kaam: "kambal daan" (pehle page par nahi, AI me naam nahi): 27 Dec ko indexing maangi hai; 4 Jan ko dobara dekho. Tab bhi na ho to /kambal-daan/ ke shuru me 2 line ka seedha jawab, owner ki haan se.
+- Kaam: "ration kit" (akela shabd): upar dukaanein aur bechne wale; AI me naam hai. Abhi kuch nahi, "donate ration kit" par zor.
+
 ## Hafte ka hisaab (Google, sab sawaal)
 | Hafta | Click | Dikhe |
 |---|---|---|

@@ -5,14 +5,14 @@ Apne aap banti hai (build_keywords.py); haath se mat badlo. Google = haath se de
 ## 1. Sabse zaroori
 | No | Keyword | Product | Bhasha | Google | AI | Haal | Page | Jaanch ki tareekh |
 |---|---|---|---|---|---|---|---|---|
-| 1 | iftar donation | Ramadan Iftar | English | ~35.33 |  | kamzor (20 ke baad) | /ramadan/ | 2026-12-28 |
-| 2 | pay kaffarah | Kaffarah | English | ~56.42 |  | kamzor (20 ke baad) | /kaffarah/ | 2026-12-28 |
-| 3 | kaffarah donation | Kaffarah | English | ~42.98 |  | kamzor (20 ke baad) | /kaffarah/ | 2026-12-28 |
-| 4 | ration kit | Ration Kit | English | ~8.65 |  | pehla page | /product/ration-kit-donation/ | 2026-12-28 |
-| 5 | iftar meals donation | Ramadan Iftar | English | ~53.24 |  | kamzor (20 ke baad) | /ramadan/ | 2026-12-28 |
-| 6 | kambal daan | Kambal (Blanket) | Hinglish | ~8.93 |  | pehla page | /kambal-daan/ | 2026-12-28 |
-| 7 | donate iftar | Ramadan Iftar | English |  |  | pata nahi | /ramadan/ | 2026-12-28 |
-| 8 | ration kit donation | Ration Kit | English | ~34.55 |  | kamzor (20 ke baad) | /product/ration-kit-donation/ | 2026-12-28 |
+| 1 | iftar donation | Ramadan Iftar | English | 2 | haan | pehla page | /ramadan/ | 2026-12-28 |
+| 2 | pay kaffarah | Kaffarah | English | 2 | haan | pehla page | /kaffarah/ | 2026-12-28 |
+| 3 | kaffarah donation | Kaffarah | English | 2 | haan | pehla page | /kaffarah/ | 2026-12-28 |
+| 4 | ration kit | Ration Kit | English | nahi | haan | nahi | /product/ration-kit-donation/ | 2026-12-28 |
+| 5 | iftar meals donation | Ramadan Iftar | English | 2 | haan | pehla page | /ramadan/ | 2026-12-28 |
+| 6 | kambal daan | Kambal (Blanket) | Hinglish | nahi | nahi | nahi | /kambal-daan/ | 2026-12-28 |
+| 7 | donate iftar | Ramadan Iftar | English | 3 | haan | pehla page | /ramadan/ | 2026-12-28 |
+| 8 | ration kit donation | Ration Kit | English | 2 | haan | pehla page | /product/ration-kit-donation/ | 2026-12-28 |
 | 9 | ration kit for donation | Ration Kit | English | ~4.06 |  | pehla page | /product/ration-kit-donation/ | 2026-12-29 |
 | 10 | food donation ngo | Community Kitchen | English |  |  | pata nahi | /product/community-kitchen/ | 2026-12-29 |
 | 11 | sponsor iftar | Ramadan Iftar | English |  |  | pata nahi | /ramadan/ | 2026-12-29 |
