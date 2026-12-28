@@ -2159,3 +2159,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ## 2026-12-28 (window: thinking)
 - Owner wants the Psychology Desk for Qurbani Easy too: website content, design and messages, without social media; asked for ideas first, he picks the way. Looked at the desk (40 files, about 11,000 words) and the Qurbani Easy folder read-only. Proposal given in chat: universal skill + a separate Qurbani Easy rules file, then a review of the site in batches with no live change before his yes. Nothing created yet.
+- Owner chose the universal way; scope: front pages and product pages only, no blog, guides or backend; he also wants the nightly guard there. Done: skill D:\claude\qubanueasy\.claude\skills\human-desk\ (29 files; no Daan rules inside; facts from the Qurbani Easy Facts Lock), page batches, and a read-only guard plugin with 18 rules.
+- Verified: guard php -l clean (PHP 8.2), 33/33 rule tests, 54 live pages read from the server without writing any file: 3 real findings ("sister initiative" on / and /about/, "instant confirmation" on /bank-details/). Not tested: inside that WordPress (timer, real mail). Nothing installed or changed on qurbanieasy.com; files not committed in that repo (left to its own window).
+- Next: owner opens a Qurbani Easy window and pastes the prompt: guard + batch 1 report.
