@@ -258,11 +258,40 @@ function daan_upd_message( $order, $key ) {
 	return array( 'Your donation has reached those in need', array( $lead, 'Thank you for your kindness. Your contribution has been put to use for people in need.' ) );
 }
 
+/**
+ * D-110b (owner, 2026-12-28): donor mails of a kaffarah or an iftar (Ramadan) donation open with the salaam; every other mail with "Dear".
+ * An order that also holds another cause counts as soon as one line is kaffarah or iftar.
+ */
+function daan_is_salaam_order( $order ) {
+	if ( ! $order instanceof WC_Order ) {
+		return false;
+	}
+	if ( function_exists( 'daan_kf_is_order' ) && daan_kf_is_order( $order ) ) {
+		return true;
+	}
+	$names = array( (string) $order->get_meta( '_daan_donation_cause' ) );
+	foreach ( $order->get_items( array( 'line_item', 'fee' ) ) as $item ) {
+		if ( $item instanceof WC_Order_Item_Product && in_array( (int) $item->get_product_id(), DAAN_UPD_IFTAR_IDS, true ) ) {
+			return true;
+		}
+		$names[] = $item->get_name();
+	}
+	return (bool) preg_match( '/kaff?ara|iftar/i', implode( ' | ', $names ) );
+}
+
+/** First line of a donor mail (plain text; escape it). */
+function daan_mail_greeting( $order ) {
+	$first = trim( (string) $order->get_billing_first_name() );
+	if ( daan_is_salaam_order( $order ) ) {
+		return 'Assalamu alaikum' . ( '' !== $first ? ' ' . $first : '' ) . ',';
+	}
+	return 'Dear ' . ( '' !== $first ? $first : 'Donor' ) . ',';
+}
+
 /** Same design as the execution mail (the site-wide e-mail layout wraps it). */
 function daan_upd_html( $order, $lines ) {
-	$first = trim( $order->get_billing_first_name() );
 	$p     = '<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F2937;margin:0 0 14px;">';
-	$h     = $p . 'Dear ' . esc_html( '' !== $first ? $first : 'Donor' ) . ',</p>';
+	$h     = $p . esc_html( daan_mail_greeting( $order ) ) . '</p>';
 	foreach ( $lines as $l ) {
 		$h .= $p . esc_html( $l ) . '</p>';
 	}

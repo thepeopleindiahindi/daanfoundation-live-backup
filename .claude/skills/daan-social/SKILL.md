@@ -27,7 +27,7 @@ Sabse zyada multiple + shares wali post. Shart: koi daam nahi, "Ramzan ke alawa"
 | Gaali, spam, nafrat, scam link | hide, jawab nahi, log me ginti |
 Comment me likhe daave (saal, ginti) ko jawab me dohrao mat. "View hidden comments" bhi kholo: Facebook achhe comment bhi chhupa deta hai. Phone, pata, payment screenshot nahi maangna.
 
-**Salaam aur daam (D-110, owner 28 Dec 2026, hamesha):** comment, message, caption me "Namaste" ya "Assalamu alaikum" nahi; sirf Hi / Hello / Good morning. Purane daam ya purani baat ka zikr nahi, sirf abhi wala. Post aur comment me daam phir bhi nahi (D-107); niji message me koi kit dena chahe to abhi ka daam likh sakte hain.
+**Salaam aur daam (D-110, owner 28 Dec 2026, hamesha):** comment, message, caption me "Namaste" ya "Assalamu alaikum" nahi; sirf Hi / Hello / Good morning. Likhne wala koi bhi ho, sabko ek jaisa aam jawab (D-110b). Purane daam ya purani baat ka zikr nahi, sirf abhi wala. Post aur comment me daam phir bhi nahi (D-107); niji message me koi kit dena chahe to abhi ka daam likh sakte hain.
 
 ## 4. Likhna
 - Pehli line akeli apne dam par ruke: feed me lagbhag 125 akshar dikhte hain. Salaam/parichay se shuru nahi.

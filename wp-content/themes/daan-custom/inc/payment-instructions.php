@@ -534,6 +534,9 @@ function daan_pay_email_intro( $order ) {
 	if ( 'upq_manual_qr' === $order->get_payment_method() && function_exists( 'upq_email_html' ) ) {
 		return false;
 	}
+	if ( function_exists( 'daan_is_salaam_order' ) && daan_is_salaam_order( $order ) ) { // D-110b
+		echo '<p>' . esc_html( daan_mail_greeting( $order ) ) . '</p>';
+	}
 	echo daan_pay_email_html( $order ); // phpcs:ignore WordPress.Security.EscapeOutput
 	return true;
 }

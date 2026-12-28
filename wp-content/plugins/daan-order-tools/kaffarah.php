@@ -373,9 +373,8 @@ function daan_kf_done_message( $order, $given ) {
 }
 
 function daan_kf_done_html( $order, $lines ) {
-	$first = trim( $order->get_billing_first_name() );
 	$p     = '<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F2937;margin:0 0 14px;">';
-	$h     = $p . 'Dear ' . esc_html( '' !== $first ? $first : 'Donor' ) . ',</p>';
+	$h     = $p . esc_html( daan_mail_greeting( $order ) ) . '</p>';
 	foreach ( $lines as $l ) {
 		$h .= $p . esc_html( $l ) . '</p>';
 	}

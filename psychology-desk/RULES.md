@@ -54,6 +54,7 @@ Koi principle, kitab ya research in niyamon ke khilaf kahe, to niyam jeetega. Ek
 
 ## 8b. Salaam aur purani baat (D-110, owner 2026-12-28, hamesha)
 - Kisi ko bhi "Namaste" ya "Assalamu alaikum" nahi (kisi bhi lipi ya spelling me). Sirf "Hi", "Hello" ya "Good morning" (samay ke hisaab se), ya seedha baat.
+- Apvaad (D-110b): sirf kaffarah aur iftar/Ramzan kit ki donor e-mail "Assalamu alaikum <naam>," se shuru hoti hai. WhatsApp, social media, page aur baaki mail me nahi; social par sabko ek jaisa aam jawab.
 - Purane daam ya purani baat ka zikr nahi ("pehle itna tha", "purani post me"). Sirf abhi ka sach likho.
 
 ## 9. Aakhri faisla owner ka

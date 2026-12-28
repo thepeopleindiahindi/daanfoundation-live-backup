@@ -106,6 +106,10 @@ function daan_email_brand_gettext( $translation, $text ) {
 	if ( 'We have finished processing your order.' === $text && ! empty( $GLOBALS['daan_email_order'] ) ) {
 		return '✅ We have received your payment. Your donation #' . $GLOBALS['daan_email_order']->get_order_number() . ' is confirmed.';
 	}
+	// D-110b: kaffarah and iftar donors are greeted with the salaam.
+	if ( ( 'Hi %s,' === $text || 'Hi,' === $text ) && ! empty( $GLOBALS['daan_email_order'] ) && function_exists( 'daan_is_salaam_order' ) && daan_is_salaam_order( $GLOBALS['daan_email_order'] ) ) {
+		return 'Hi,' === $text ? 'Assalamu alaikum,' : 'Assalamu alaikum %s,';
+	}
 	$map = daan_email_brand_strings();
 	return $map[ $text ] ?? $translation;
 }
@@ -116,6 +120,17 @@ add_action(
 		add_filter( 'gettext_woocommerce', 'daan_email_brand_gettext', 20, 2 );
 	},
 	1,
+	2
+);
+// D-110b: the "cancelled" mail has no greeting line of its own; kaffarah and iftar donors get the salaam there too.
+add_action(
+	'woocommerce_email_header',
+	function ( $heading = '', $email = null ) {
+		if ( $email && 'customer_cancelled_order' === ( $email->id ?? '' ) && function_exists( 'daan_is_salaam_order' ) && daan_is_salaam_order( $email->object ?? null ) ) {
+			echo '<p>' . esc_html( daan_mail_greeting( $email->object ) ) . '</p>';
+		}
+	},
+	99,
 	2
 );
 add_action( 'woocommerce_email_footer', function () { remove_filter( 'gettext_woocommerce', 'daan_email_brand_gettext', 20 ); $GLOBALS['daan_email_order'] = null; }, 99 );

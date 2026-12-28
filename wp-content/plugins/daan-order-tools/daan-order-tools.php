@@ -494,9 +494,8 @@ function daan_ot_exec_is_due( $order ) {
 
 function daan_ot_exec_html( $order ) {
 	$scope = daan_ot_exec_scope( $order );
-	$first = trim( $order->get_billing_first_name() );
 	$p     = '<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F2937;margin:0 0 14px;">';
-	return $p . 'Dear ' . esc_html( '' !== $first ? $first : 'Donor' ) . ',</p>'
+	return $p . esc_html( daan_mail_greeting( $order ) ) . '</p>'
 		. $p . 'Thank you for your donation of ' . wp_kses_post( wc_price( $scope['amount'], array( 'currency' => $order->get_currency() ) ) ) . ' to ' . esc_html( implode( ' and ', $scope['causes'] ) ) . ' (Donation #' . esc_html( $order->get_order_number() ) . ').</p>'
 		. $p . 'Your contribution has been used in our food distribution work, helping provide meals to people in need.</p>'
 		. $p . 'Your support makes a real difference to families in need.</p>'
