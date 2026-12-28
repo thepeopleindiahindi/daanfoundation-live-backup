@@ -422,13 +422,11 @@ function daan_get_page_data( $slug ) {
 					),
 				),
 				array(
-					'type'    => 'text',
-					'heading' => 'Qaza, Fidya and Kaffarah: The Difference',
-					'paragraphs' => array(
-						'Qaza: making up a missed fast later, one day for each day missed (Qur\'an 2:184).',
-						'Fidya: for a person who cannot fast at all because of old age or a lasting illness, as explained above.',
-						'Kaffarah: an expiation for deliberately breaking a Ramadan fast without a valid reason, or for breaking a sworn oath. See our Kaffarah page.',
-					),
+					'type'    => 'shortcode', // E-1228-C: 'text' escapes HTML, so the link needs this type.
+					'code'    => '<div class="prose max-w-none"><h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Qaza, Fidya and Kaffarah: The Difference</h2>'
+						. '<p class="text-gray-700 leading-relaxed mb-3">Qaza: making up a missed fast later, one day for each day missed (Qur&#039;an 2:184).</p>'
+						. '<p class="text-gray-700 leading-relaxed mb-3">Fidya: for a person who cannot fast at all because of old age or a lasting illness, as explained above.</p>'
+						. '<p class="text-gray-700 leading-relaxed mb-3">Kaffarah: an expiation for deliberately breaking a Ramadan fast without a valid reason, or for breaking a sworn oath. For a broken oath, see our <a href="/kaffarah/">Kaffarah page</a>.</p></div>',
 				),
 				array(
 					'type'    => 'notice',

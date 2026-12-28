@@ -558,6 +558,7 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - D-097f LIVE (execution, 2026-12-25, E-1226-N): month claim removed from home, menu, /about/, kit delivery mail and 12 published articles + draft 7523; list docs/handover/E-1226-N-before-after.md. SEO titles kept.
 - D-093v LIVE (execution, 2026-12-25): 6812 canonical = /kaffarah/, out of product-sitemap.xml, URL open and indexable.
 - D-093w LIVE (execution, 2026-12-25, E-1226-O): CSS in e1226f.css (end of file).
+- D-093x LIVE (owner, 2026-12-28, E-1228-C): /kaffarah/ H1 "Pay Kaffarah in India for a Broken Oath (Qasam)"; schema dateModified follows the page's text files; /fidya/ says "For a broken oath, see our Kaffarah page." with a link (our page is not for a broken Ramadan fast). No other kaffarah SEO change before 8 January 2027.
 - D-101c NOT LIVE: old | new in docs/drafts/E-1226-N-terms-old-new.md, waits for the owner's haan.
 - D-098c (owner, 2026-12-25): all donor-path pages (home sections, header/footer/menus, every page linked from them; menu-linked articles first screen only) get the full desk + Convincing review and v2 drafts. Prompt E-1226-P.
 

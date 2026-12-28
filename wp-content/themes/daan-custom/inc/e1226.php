@@ -175,3 +175,28 @@ add_action( 'wp_head', function () {
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n"; // phpcs:ignore
 }, 30 );
+
+/**
+ * E-1228-C: dateModified on /kaffarah/ = the last real change of its text. The text lives in theme files (the post itself is empty),
+ * so it is the newest of those files and the post. Upload or restore them with their old time kept (cp -p) when the text did not change.
+ */
+function daan_kf_modified() {
+	$t = (int) get_post_modified_time( 'U', true, DAAN_KF_PAGE );
+	foreach ( array( 'body', 'v3', 'why2400', 'terms-box' ) as $f ) {
+		$p = __DIR__ . '/d093/kaffarah-' . $f . '.html';
+		$t = file_exists( $p ) ? max( $t, (int) filemtime( $p ) ) : $t;
+	}
+	return $t;
+}
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! is_array( $data ) || ! function_exists( 'daan_kf_view' ) || 'page' !== daan_kf_view() ) {
+		return $data;
+	}
+	$iso = wp_date( 'c', daan_kf_modified() );
+	foreach ( $data as $i => $node ) {
+		if ( is_array( $node ) && array_intersect( (array) ( $node['@type'] ?? array() ), array( 'WebPage', 'Article' ) ) ) {
+			$data[ $i ]['dateModified'] = $iso;
+		}
+	}
+	return $data;
+}, 320 );
