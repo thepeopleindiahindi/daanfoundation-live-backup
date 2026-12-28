@@ -2194,3 +2194,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: live = repo (md5) before and after, php -l clean; 49/49 rendered mails right for one real kaffarah, iftar, ration and other order, nothing sent; kaffarah kt 48/48, kn 52/52, ko privacy ok; TEST orders 8189-8196 trashed, real kaffarah orders and options same; /, /kaffarah/, /donate/, /ramadan/ 200. Alerts stub test: the same one old FAIL ("daily summary"). Desk: quick-check 10/10.
 - Backup: ~/backups-daan/e1228a2/ (files.tgz, payment-instructions.tgz) and d:\claude\daan-backups\e1228a2-2026-12-28\. Rollback: `cd ~/domains/daanfoundation.in/public_html/wp-content && tar xzf ~/backups-daan/e1228a2/files.tgz && tar xzf ~/backups-daan/e1228a2/payment-instructions.tgz`
 - Rule written in CLAUDE.md, decisions.md (D-110b), desk RULES 8b, daan-social skill, memory.
+
+## 2026-12-28 (window: Qurbani Easy banner, closed for good)
+- Done: no change to the Daan site. CorelDRAW QuickCorrect switched off (backup `D:\claude\daan-backups\2026-12-28-coreldraw\`). Booking-name banner project for Qurbani Easy built, locked and moved to `D:\Qurbani Easy\Booking name Banner` (its own CLAUDE.md and LOG.md).
+- Verified: order lookup and final banner checked.
+- Owner actions: open that folder for banners.
+- Open / next: Qurbani Easy website work (customer's chosen date) is with the thinking window; the email change is live, commit handed over to it.
+- Risks / notes: none for Daan.
