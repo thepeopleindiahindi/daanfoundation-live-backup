@@ -2226,3 +2226,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 - (thinking) WhatsApp number linked to the Facebook Page (owner entered the code). Verified in a fresh Create post: one click adds "Get WhatsApp messages"; nothing published. On already scheduled posts the button is still disabled, so they keep the text link. Instagram bio: no link field yet (read by API 18:15).
 - Open: owner adds two links in the Instagram app, then we add the bio line to scheduled Instagram posts; Request indexing for /kaffarah/. New Facebook posts from 6 Jan get the button.
+
+- (thinking) **SITE DOWN for visitors, found 28 Dec about 18:20.** daanfoundation.in points to 91.108.107.19 (Hostinger CDN address): connection times out from the PC and from a second check. The site itself is fine: straight from the server (193.203.184.96) / answers 200. Nothing of ours was changed. Search Console "Indexing request rejected" for the home page fits this (live test could not load the page); not proven.
+- Owner action: Hostinger support or hPanel > Websites > daanfoundation.in > CDN > disable; do NOT change nameservers. A watch runs until the site opens again.
