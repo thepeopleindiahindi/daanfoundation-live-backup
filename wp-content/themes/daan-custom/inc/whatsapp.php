@@ -15,6 +15,28 @@ function daan_whatsapp_url() {
 	return 'https://wa.me/' . DAAN_WHATSAPP_NUMBER . '?text=' . rawurlencode( DAAN_WHATSAPP_TEXT );
 }
 
+/**
+ * Short link for social posts (D-111, owner, 2026-12-28): /whatsapp and /whatsapp/ -> our WhatsApp with a ready text.
+ * 302 on purpose, never cached, noindex. Runs on init, so there is one hop only (no trailing-slash redirect before it).
+ */
+const DAAN_WHATSAPP_POST_TEXT = 'Hello, I saw your post and want to know more about Daan Foundation.';
+
+add_action(
+	'init',
+	function () {
+		$path = strtok( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), '?' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		if ( '/whatsapp' !== $path && '/whatsapp/' !== $path ) {
+			return;
+		}
+		nocache_headers();
+		header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		header( 'X-Robots-Tag: noindex' );
+		wp_redirect( 'https://wa.me/' . DAAN_WHATSAPP_NUMBER . '?text=' . rawurlencode( DAAN_WHATSAPP_POST_TEXT ), 302 ); // phpcs:ignore WordPress.Security.SafeRedirect
+		exit;
+	},
+	0
+);
+
 add_action(
 	'wp_footer',
 	function () {

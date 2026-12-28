@@ -2203,3 +2203,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: open that folder for banners.
 - Open / next: Qurbani Easy website work (customer's chosen date) is with the thinking window; the email change is live, commit handed over to it.
 - Risks / notes: none for Daan.
+
+- E-1228-B (D-111) LIVE: https://daanfoundation.in/whatsapp and /whatsapp/ -> 302, one hop on our side, to wa.me with our number (constant DAAN_WHATSAPP_NUMBER) and the text "Hello, I saw your post and want to know more about Daan Foundation." Code: theme inc/whatsapp.php (init hook), not .htaccess. noindex + no cache headers; no page, menu, sitemap entry or link on the site.
+- Verified: URL was unused (no page, post, term, old slug, redirect or file). curl of both forms, with and without utm: 302, right number and text, twice each, never cached. /, /contact/, /water/, /donate/, /kaffarah/ 200 with no redirect; /whatsapp/x and /whatsappx still 404. php -l clean, md5 live = repo (3a91b5f2). Curl only, no browser, so no Analytics visit. Desk: quick-check 10/10.
+- Backup: ~/backups-daan/e1228b/ and d:\claude\daan-backups\e1228b-2026-12-28\. Rollback: `cp ~/backups-daan/e1228b/whatsapp.php ~/domains/daanfoundation.in/public_html/wp-content/themes/daan-custom/inc/whatsapp.php`
+- Notes: utm tags on this link are not counted in Analytics (the redirect happens before any page loads).
