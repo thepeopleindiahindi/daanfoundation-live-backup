@@ -2242,3 +2242,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open: registry and public DNS still showed the old pair at 18:57; two watches running. After the site opens: check home, /kaffarah/, /donate/, /whatsapp, cron and mail; then Request indexing for /kaffarah/. The 19:00 Facebook post went out on schedule with the site down (owner did not ask to move it).
 
 - Owner: review the site 48 hours after the nameserver change = 30 Dec 2026, about 19:00 (saved in memory with the checklist).
+
+### 28 Dec evening, summary (thinking)
+- Social (D-111): 17 scheduled Facebook posts to 5 Jan carry website + WhatsApp links; WhatsApp number linked to the Page, button goes on every new post from 6 Jan. The 8 shares and the Instagram captions unchanged.
+- Outage: Hostinger moved the server around 24-25 Dec; the domain still pointed to the old address, which stopped answering. Fix at 18:56: GoDaddy nameservers byte/pixel.dns-parking.com. At 19:00 the site was still down, waiting for the registry.
+- Owner still to do: two links in the Instagram bio (phone app); after the review, Request indexing for /kaffarah/.
+- Next: 29 Dec keywords 9-16; 30 Dec about 19:00 site review; 1 Jan monthly date update + PHP error log; 6 Jan next social schedule; 8 Jan kaffarah measure.
