@@ -2269,3 +2269,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1230a/ and d:\claude\daan-backups\e1230a-2026-12-30\. Rollback: `cp -p ~/backups-daan/e1230a/daan-alerts.php ~/domains/daanfoundation.in/public_html/wp-content/plugins/daan-alerts/`
 - Open / next: owner's yes to make the kaffarah mail English only, before Sunday 3 January.
 - Correction to the search result above: the Roman Hindi tagline "Daan — insaan se insaan tak" (D-087, owner's brand line) is also added to the foot of donor e-mails (theme inc/d087.php). So two places are left: the kaffarah mail and the tagline. Not changed; the owner decides.
+
+## 2026-12-30 (window: thinking, scheduled work)
+- Done: site review after the nameserver change, passed about 13:15 (43 hours after it). Keywords 9, 10, 11 saved. Prompt E-1230-B written (Part 1: kaffarah mail in English before 3 January; Part 2: 1 January date update, PHP error log, WP_DEBUG off, MIS check).
+- Verified: three public DNS services give the new address and nameservers; main pages 200; server reaches itself; no late cron; donations came in on 29 and 30 Dec and their mails are recorded as sent. Incoming mail to our own mailbox not tested. Social posts of 28-30 Dec went out on time; followers FB 63, IG 6.
+- Keywords: "ration kit for donation" 2, "food donation ngo" not on page one, "sponsor iftar" 7 (AI names us). No. 12-16 not done: Google pages froze in Chrome, no captcha seen. No check on 29 Dec.
+- Owner actions: paste E-1230-B; Request indexing for /kaffarah/; two links in the Instagram bio; send the English WhatsApp for #8206.
+- Open / next: keywords from 12 on the next day; brand tagline in donor mails stays unless the owner says otherwise.

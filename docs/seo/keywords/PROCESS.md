@@ -53,6 +53,11 @@ Nichod: jaankari wale sawaal par hum pehle page par, par "donation / pay / in in
 - Kaam: "kambal daan" (pehle page par nahi, AI me naam nahi): 27 Dec ko indexing maangi hai; 4 Jan ko dobara dekho. Tab bhi na ho to /kambal-daan/ ke shuru me 2 line ka seedha jawab, owner ki haan se.
 - Kaam: "ration kit" (akela shabd): upar dukaanein aur bechne wale; AI me naam hai. Abhi kuch nahi, "donate ration kit" par zor.
 
+### Roz ki jaanch, 30 Dec 2026 (3 poore, 5 baaki)
+- 9 "ration kit for donation": 2, AI ke dikhne wale hisse me naam nahi (jawab poora khola nahi gaya, agli baar kholna). 10 "food donation ngo": pehle page par nahi, AI me nahi. 11 "sponsor iftar": 7, AI me naam hai.
+- 12 "donate iftar meal": jagah 2 dikhi (home page), AI nahi dekha, isliye save nahi kiya.
+- 12 se 16 agle din: Chrome me Google ke page atak gaye. Captcha nahi dikha. 29 Dec ko jaanch nahi hui.
+
 ## Hafte ka hisaab (Google, sab sawaal)
 | Hafta | Click | Dikhe |
 |---|---|---|
