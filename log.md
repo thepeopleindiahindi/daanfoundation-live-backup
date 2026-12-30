@@ -2372,3 +2372,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Next: next round from 27 Jan; 25 Jan Ramadan reels Roza 1-15. Every Monday: which kind of video the public likes.
 
 - (30 Dec) D-117 (owner): from the round of 27 Jan 2027 no winter video until further order; ration kit 70%, Community Kitchen 25%. Project note docs/projects/social-media/PROJECT.md; list of used files also in the hub folder (SCHEDULE-HO-CHUKI-VIDEOS.md). Numbers read from Business Suite: founder ration reel 484 views, photos median about 43, 13:00 shares 2-15 views, Instagram 2-10. Ration kit videos in the hub are used up; about 34 posts needed for 27 Jan-7 Feb.
+- Owner (30 Dec): New Year video (hub, 2026-12-31_Naya-Saal-2027-Mubarak_69s) ON HOLD; do not schedule until he says so. It says "today is 31 December", so it only fits 31 Dec.

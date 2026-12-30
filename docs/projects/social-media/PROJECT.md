@@ -27,6 +27,9 @@ Status: OPEN since 2026-12-30. Read this before any new schedule. Rules: docs/fi
 ## Every Monday
 Views, 3-second views, shares and follows per kind (story, kitchen clip, photo reel, spoken); tell the owner; the best kind gets more places in the next round.
 
+## On hold
+- 2026-12-31_Naya-Saal-2027-Mubarak_69s: owner said wait (30 Dec); fits only 31 Dec.
+
 ## Not used
 - 2026-12-27_Ration-Kit-Full-4min_Facebook.mp4
 - 2026-12-28_Ration-Kit-Shuruaat_1-Poori-2min_Bina-Music.mp4
