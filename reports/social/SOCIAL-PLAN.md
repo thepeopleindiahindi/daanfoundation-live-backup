@@ -1,6 +1,10 @@
 # Daan Foundation: Social media plan (shuru 2026-12-19)
 Accounts: Instagram daanfoundationindia (27 Dec 2026 tak: daan_foundation_amroha) + Facebook Page "Daan Foundation". Tool: Meta Business Suite (Chrome me owner ka login). Aur koi account nahi.
 
+## D-117 (owner, 2026-12-30): 27 Jan 2027 se agla round
+- Ration kit 70%, Community Kitchen 25%, baaki 5% khula. Sardi (lihaf, kambal, thand) ki koi video NAHI, owner ke agle aadesh tak. 26 Jan tak jo lag chuka hai wo rahega.
+- Project note: docs/projects/social-media/PROJECT.md (kya laga, ank, aage kya chahiye).
+
 ## D-116 (owner, 2026-12-30): 4 post roz. Neeche ki kisi line se takraav ho to YE jeetegi
 - 6 Jan 2027 se: 09:00 kahani (illustration) | 13:00 kitchen ki asli clip | 16:30 asli photo wali reel | 19:00 bolne wali ya ration kit wali. 31 Dec-5 Jan: pehle se lagi 09:00 + 19:00 ke saath 11:00 aur 16:30 par hub ki 2 videos.
 - Lihaf/kambal pehle, kitchen aur ration mila kar. Ration kit ki VIDEO sirf 1 January ke baad (inauguration 1 January).

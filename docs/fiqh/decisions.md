@@ -639,3 +639,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Facebook + Instagram, 4 a day: story/illustrated 09:00, real kitchen clip 13:00, photo reel 16:30, spoken or ration kit 19:00. Quilts first, kitchen and ration mixed. Ration kit videos only after 1 January 2027 (distribution and inauguration on that day).
 - No Ramadan content in this schedule; the Ramadan campaign is launched separately by the owner.
 - The hub videos are uploaded as they are; phone numbers and prices are removed from captions only. Which video went out when: reports/social/HUB-SCHEDULE-2027-01.md.
+
+## D-117 (owner, 2026-12-30): social media focus after 26 January 2027
+- From the next schedule round (27 January 2027) until the owner's next order: no winter video (lihaf, kambal, cold). Winter work returns next year. Winter videos already scheduled up to 26 January stay.
+- Two focuses only: ration kit distribution 70%, Community Kitchen 25%; the remaining 5% is open.
+- Project note: docs/projects/social-media/PROJECT.md. Files already used: reports/social/HUB-SCHEDULE-2027-01.md.
