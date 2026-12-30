@@ -40,3 +40,4 @@
 - 2026-12-27 | Sponsor a Family, new donation page (sample, full review) | donation-page + website-text + button-colour-layout | 8/10
 - 2026-12-27 | Sponsor a Family, live with 1 year promise (8179) | donation-page | 8/10
 - 2026-12-27 | Sponsor a Family: home section and links (E-1227-M) | donation-page, button-colour-layout | 9/10
+| 2026-12-30 | Mail to old kaffarah donors, phase 1 (not sent) | 9/10 | thinking | [file](2026-12-30-old-kaffarah-donors-mail.md) |
