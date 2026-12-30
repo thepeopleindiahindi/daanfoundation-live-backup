@@ -2289,3 +2289,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Backup: ~/backups-daan/e1230c/ and d:\claude\daan-backups\e1230c-2026-12-30\. Rollback: `cp -p ~/backups-daan/e1230c/kaffarah.php ~/domains/daanfoundation.in/public_html/wp-content/plugins/daan-order-tools/ && cd ~/domains/daanfoundation.in/public_html && wp cron event delete daan_kf_10am`
 - Open / next: Saturday 2 January about 10:15: check that 3 mails went (order notes). /kaffarah/ says "Two mails": becomes "Three mails" after the 8 January measurement, with the owner's yes.
 - Risks / notes: a change of day (weather, supply) has no automatic mail; the mail promises we tell the donor, so the team must send it by hand.
+
+- (30 Dec) Draft only, nothing sent: mail to donors of the old one-meal kaffarah, three English versions in docs/drafts/KAFFARAH-OLD-DONORS-MAIL.md. Owner picks one; open: any old kaffarah still not given, roza kaffarah donors, reply to refund requests. Full desk review after the choice.
