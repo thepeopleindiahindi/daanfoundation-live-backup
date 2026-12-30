@@ -58,7 +58,6 @@ function daan_product_cause( $id ) {
 		'community-kitchen'         => 'Community Kitchen',
 		'lihaf-daan'                => 'Lihaf Daan (Winter)',
 		'blanket-daan'              => 'Blanket Daan (Winter)',
-		'zakat'                     => 'Zakat',
 		'sadaqah'                   => 'Sadaqah',
 		'fidyah-kaffarah'           => 'Fidyah & Kaffarah',
 		'where-most-needed'         => 'Where Most Needed',
@@ -74,11 +73,10 @@ function daan_product_links( $id ) {
 		'ramadan-iftar'             => array( '/ramadan/' => 'Donate Iftar This Ramadan' ),
 		'ration-kit-donation'       => $kits,
 		'ration-kit-interest-money' => $kits, // D-058: bank interest closed, no link to it
-		'fitrana-ration-kit'        => $kits + array( '/zakat-al-fitr/' => 'Fitrana (Zakat al-Fitr)' ),
+		'fitrana-ration-kit'        => $kits + array( '/zakat-al-fitr/' => 'Fitrana' ),
 		'community-kitchen'         => array( '/community-kitchen/' => 'Our Community Kitchen' ),
 		'lihaf-daan'                => array( '/winter-appeal/' => 'Blanket donation for the poor: Winter Relief', '/product/blanket-daan/' => 'Blanket Daan (Winter Blanket)' ),
 		'blanket-daan'              => array( '/winter-appeal/' => 'Blanket donation for the poor: Winter Relief', '/product/lihaf-daan/' => 'Lihaf Daan (Winter Quilt), for harsh cold' ),
-		'zakat'                     => array( '/zakat/' => 'Zakat', '/zakat-calculator/' => 'Zakat Calculator' ),
 		'sadaqah'                   => array( '/sadaqah/' => 'Sadaqah' ),
 		'sadaqah-jariyah'           => array( '/sadaqah-jariyah/' => 'Sadaqah Jariyah' ),
 		'fidyah-kaffarah'           => array( '/fidya/' => 'Fidyah', '/kaffarah/' => 'Kaffarah' ),
@@ -194,7 +192,7 @@ add_shortcode( 'daan_fk_update', function () {
 	return function_exists( 'daan_current_work_box' ) ? daan_current_work_box() : '';
 } );
 function daan_fk_update_slugs() {
-	return array( 'kaffara-for-broken-oath-qasam', 'kaffara-missed-ramadan-fast', /* Survey 2026-12-14: not on where-does-your-iftar-donation-go (6967) */ 'how-to-calculate-fidyah-for-sick-person-in-ramadan-2026-fidyah-payment-kaffara-feeding-zakat-donation-sadqah-charity-guide-india', 'looking-for-a-reliable-islamic-charity-ngo-learn-how-to-donate-zakat-online-pay-kaffara-and-support-ramadan-iftaar-meals-in-india-daan-foundation-amroha-helps-you-feed-the-poor-through-sadqah-and' );
+	return array( 'kaffara-for-broken-oath-qasam', 'kaffara-missed-ramadan-fast', /* Survey 2026-12-14: not on where-does-your-iftar-donation-go (6967) */ 'how-to-calculate-fidyah-for-sick-person-in-ramadan-2026-fidyah-payment-kaffara-feeding-zakat-donation-sadqah-charity-guide-india' );
 }
 add_filter( 'the_content', function ( $content ) {
 	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {

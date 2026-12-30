@@ -627,3 +627,10 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ## D-114 (owner, 2026-12-30): mail to donors of the old one-meal kaffarah
 - Donors who gave under the old "Fidyah & Kaffarah" head are told that a kaffarah for a broken oath needs two full meals for each of 10 people; schools of thought may differ, we follow Darul Uloom Deoband, and they should ask their own scholar. Whoever asks gets a refund after sending the payment receipt or screenshot.
 - In phases: phase 1 = payment confirmed AND execution mail sent (20 donors, 23 orders). The owner sees the response, then decides the next phase. Text: docs/drafts/KAFFARAH-OLD-DONORS-MAIL.md. STATUS: phase 1 SENT 2026-12-30, 16:09 to 16:30 IST (20 donors, one mail each, owner's order). Next phase only after the owner has seen the replies.
+
+## D-115 (owner, 2026-12-30): no zakat on the site (E-1230-H)
+- Daan Foundation takes no zakat and does not want the topic on the site: no zakat page, article, title, link, alt text or schema. Overrides D-077 part B, D-082b and the URL rule for these items only.
+- Deleted for good: 5833 /zakat/, 6786 /zakat-calculator/, 6919, 7447, 7448, 7435, 6767, product category 44, tags 58, 71, 80. Product 5921 is in 16 old orders, so it is private, not deleted. The 7 URLs, /product/zakat/, /zakat-2/ and the old long URL of 6767 answer 410 (.htaccess).
+- Kept without zakat: 6768, 6555, /sadaqah/, 6795 (now "Fitrana"; slug /zakat-al-fitr/ stays), 7437, draft 7988. Code that blocks a zakat cause and the guard rules stay.
+- Not changed: /bank-interest/ (5856): its unused Elementor data still has the word; the page does not show it.
+- LIVE 2026-12-30. Backup and rollback: ~/backups-daan/e1230h/rollback.sh.

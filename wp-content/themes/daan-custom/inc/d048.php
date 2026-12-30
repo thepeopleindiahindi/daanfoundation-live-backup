@@ -66,7 +66,7 @@ function daan_d048_button() {
 add_action( 'woocommerce_single_product_summary', function () {
 	if ( daan_d048_is_closed( get_queried_object_id() ) && ! daan_fk_page_open() ) { // D-073: not on /product/fidyah-kaffarah/
 		$daan_slug = get_post_field( 'post_name', get_queried_object_id() );
-		echo '<div class="woocommerce-info">' . esc_html( 'zakat' === $daan_slug ? DAAN_D048_ZAKAT_PAGE_NOTE : ( in_array( $daan_slug, array( 'ration-kit-interest-money', 'bank-interest' ), true ) ? DAAN_D058_NOTE : DAAN_D048_CLOSED_MSG ) ) . '</div>' . daan_d048_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<div class="woocommerce-info">' . esc_html( in_array( $daan_slug, array( 'ration-kit-interest-money', 'bank-interest' ), true ) ? DAAN_D058_NOTE : DAAN_D048_CLOSED_MSG ) . '</div>' . daan_d048_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }, 3 );
 
@@ -150,13 +150,13 @@ add_action( 'woocommerce_email_after_order_table', function ( $order, $sent_to_a
 function daan_d048_notice_html() {
 	return function_exists( 'daan_current_work_box' ) ? daan_current_work_box() : ''; // D-060
 }
-// Zakat posts (title has Zakat) and the Zakat drive post: the notice on top; the rest of the post unchanged.
+// Fidyah article 6768 and the Ramadan 2026 archive 6555: the notice on top; the rest of the post unchanged.
 add_filter( 'the_content', function ( $html ) {
 	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $html;
 	}
 	$id = get_the_ID();
-	if ( preg_match( '/zakat/i', get_the_title( $id ) ) || 'zakat-distribution-drive-2027' === get_post_field( 'post_name', $id ) ) {
+	if ( in_array( (int) $id, array( 6768, 6555 ), true ) ) {
 		return daan_d048_notice_html() . $html;
 	}
 	if ( 'sood-ka-paisa-kahan-de-bank-interest-ration-kit' === get_post_field( 'post_name', $id ) ) { // D-058
@@ -196,21 +196,14 @@ foreach ( array( 'rank_math/frontend/title' => 0, 'rank_math/opengraph/facebook/
 /* ---- D-048 A-7 exception (owner, 2026-12-10): closed Zakat/Fitrana/Fidyah pages say "Information" in title/meta (D-060: no accept/not-accept words). URL, slug and page text unchanged. ---- */
 function daan_d048_closed_seo() {
 	return array(
-		5833 => array( 'Zakat: Information | Daan Foundation', 'What Zakat is, who must give it, the nisab and the 2.5% rate, and who may receive it, explained simply for donors in India.' ),
-		6786 => array( 'Zakat Calculator: Information | Daan Foundation', 'A simple Zakat calculator: add your cash, gold, silver and savings, compare with the nisab and see 2.5% of the eligible amount.' ),
 		6795 => array( 'Fitrana: Information | Daan Foundation', 'What Fitrana (Sadaqat al-Fitr) is, who gives it, when it is due before Eid prayer and how the amount is worked out in India.' ),
-		6919 => array( 'Zakat 2027: Information | Daan Foundation', 'Information about Zakat in 2027: what it is, the nisab, who may receive it and how Zakat is meant to reach people in need.' ),
-		5921 => array( 'Zakat: Information | Daan Foundation', 'What Zakat is, who must give it, the nisab and the 2.5% rate, and who may receive it.' ),
 		7350 => array( 'Fitrana Ration Kit: Information | Daan Foundation', 'What Fitrana (Sadaqat al-Fitr) is and when it is due before Eid prayer.' ),
 		6768 => array( 'How to Calculate Fidyah: Information | Daan Foundation', 'How Fidyah is worked out for a person who cannot fast because of a lasting illness or old age, step by step, with the rule for each missed fast.' ),
-		6767 => array( 'Islamic Charity and Iftar in India | Daan Foundation', 'Islamic charity and iftar in India explained simply: what each kind of giving means, and how iftar reaches fasting people in Amroha.' ),
 		6555 => array( 'Ramadan 2026 Guide (Archive) | Daan Foundation', 'Our archived Ramadan 2026 guide. Our current work is ration kits for families and meals at our Community Kitchen.' ),
-		7435 => array( 'Can Zakat Be Given as a Ration Kit? | Daan Foundation', 'Can Zakat be given as a ration kit? The rule on ownership (tamleek) and what scholars say, explained simply for donors in India.' ),
 		7437 => array( 'Fitrana 2027 in India: Information | Daan Foundation', 'Fitrana 2027 in India: what Sadaqat al-Fitr is, who gives it, when it is due before Eid prayer and how the amount is worked out.' ),
-		7447 => array( 'Giving Zakat Online in India: Information | Daan Foundation', 'How Zakat works and what to check before giving it online in India: eligibility, ownership by the receiver and a clear record.' ),
-		6810 => array( 'Sadaqah: Information | Daan Foundation', 'What Sadaqah is: voluntary charity, given in any amount at any time, and how it differs from Zakat.' ), // D-054
+		6810 => array( 'Sadaqah: Information | Daan Foundation', 'What Sadaqah is: voluntary charity, given in any amount at any time.' ), // D-054
 		6811 => array( 'Sadaqah Jariyah: Information | Daan Foundation', 'What Sadaqah Jariyah is: lasting charity whose benefit continues over time, explained simply.' ), // D-054
-		6787 => array( 'Sadaqah: Information | Daan Foundation', 'What Sadaqah is: voluntary charity, given in any amount at any time, and how it differs from Zakat.' ), // D-054 7c
+		6787 => array( 'Sadaqah: Information | Daan Foundation', 'What Sadaqah is: voluntary charity, given in any amount at any time.' ), // D-054 7c
 		// D-058 (owner 2026-12-14): bank interest closed; pages live as information.
 		5856 => array( 'Bank Interest: Information | Daan Foundation', 'Information about bank interest (riba): why it may not be kept or used, and what scholars say about giving it away without any intention of reward.' ),
 		7349 => array( 'Ration Kit (Interest Money): Information | Daan', 'Information about bank interest (riba) and why it may not be kept or used.' ),

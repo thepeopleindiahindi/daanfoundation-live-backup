@@ -53,7 +53,7 @@ function daan_guard_band_ids() {
 	static $ids = null;
 	if ( null === $ids ) {
 		global $wpdb;
-		$slugs = "'zakat','zakat-calculator','zakat-al-fitr','fitrana','fidya','kaffarah','fidya-and-kaffara','fidyah-kaffarah','sadaqah','sadaqah-jariyah','sadqah','fitrana-ration-kit','eid-gifts','water','education-aid','ramadan','bank-interest','ration-kit-interest-money','sood-ka-paisa-kahan-de-bank-interest-ration-kit'"; // D-058: bank interest pages
+		$slugs = "'zakat-al-fitr','fitrana','fidya','kaffarah','fidya-and-kaffara','fidyah-kaffarah','sadaqah','sadaqah-jariyah','sadqah','fitrana-ration-kit','eid-gifts','water','education-aid','ramadan','bank-interest','ration-kit-interest-money','sood-ka-paisa-kahan-de-bank-interest-ration-kit'"; // D-058: bank interest pages
 		$ids   = array_map( 'intval', $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('page','product','post') AND ( post_name IN ($slugs) OR ( post_type='post' AND post_title REGEXP 'zakat|sadaq|sadqa|fidy|fidya|kaffar|fitra|eid gift' ) )" ) );
 	}
 	return $ids;

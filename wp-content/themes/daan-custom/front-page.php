@@ -422,7 +422,6 @@ var armed=false;function arm(){if(armed)return;armed=true;['scroll','pointerdown
 </section>
 
 
-<!-- D-048: Zakat Calculator trigger removed from the homepage (/zakat-calculator/ stays live, unlinked). -->
 
 <!-- ═══════════════════════════════════════════════════════════════════ -->
 <!-- IMPACT STORIES -->

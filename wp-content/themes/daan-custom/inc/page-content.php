@@ -28,10 +28,7 @@ function daan_get_page_data( $slug ) {
 	$kit_fitrana_url  = function_exists( 'daan_kit_url' ) ? daan_kit_url( 'fitrana' ) : '/donate/';
 
 	// Core texts, the same wording on every page (docs/fiqh/decisions.md D-007 to D-010).
-	$zakat_use   = 'Your Zakat is given only to eligible Muslim recipients, and always in a way that makes them its owner. In our Community Kitchen, meals are not served at a shared table: each person receives a full plate of food, or has their own container filled, and takes it as their own. Zakat is never used for staff salaries, gas, packing, rent, transport or any other running cost.';
-	$zakat_who   = 'Zakat can be given only to a Muslim who is genuinely in need, meaning someone who does not own wealth equal to the Nisab beyond their basic needs, and who is not from the family of the Prophet ﷺ (Sayyid / Banu Hashim). Being a widow, an orphan or elderly does not by itself make a person eligible; they must also be in need.';
 	$kitchen_use = 'In our Community Kitchen, meals are not served at a shared table: each person receives a full meal, about two plates of food, or has their own container filled, and takes it as their own.';
-	$all_welcome = 'Our kitchen serves everyone in need and turns no one away. Meals for those who are not eligible for Zakat are funded from Sadaqah and general donations, never from Zakat. Zakat is kept in a separate account.';
 	// Iftar kit price and items: settings in plugin daan-order-tools (D-012). ₹91 iftar is never the ₹90 Fitrana rate.
 	$iftar_price = '₹' . number_format( function_exists( 'daan_iftar_kit_price' ) ? daan_iftar_kit_price() : 91 );
 	$iftar_items = function_exists( 'daan_iftar_kit_items_text' ) ? daan_iftar_kit_items_text() : 'Veg Biryani (full plate) · 2 Dates · 1 Banana or seasonal fruit · 1 Egg · 1 Soft drink (when a soft drink is not available, an extra egg is given instead — 2 eggs in total)';
@@ -39,7 +36,6 @@ function daan_get_page_data( $slug ) {
 	$iftar_kit   = 'Each Iftar kit is ' . $iftar_price . '. ' . rtrim( $iftar_items, '.' ) . '. Iftar kits are handed out in Amroha after Asr, each given to the person as their own, and people may take them home. We do not provide Sehri. An Iftar kit is not Fidyah or Fitrana.';
 	// D-048 A-3 (owner text, verbatim; price from the setting).
 	$honest_giving = 'Every ' . $iftar_price . ' you give becomes one Iftar kit, meant for a fasting person in need.'; // D-054
-	$iftar_zakat = 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s property. However, we request that you give for Iftar as Sadaqah rather than Zakat. Our Iftar programme is generally funded by Sadaqah, so that it can reach as many fasting people as possible.';
 	$scholar     = 'This page gives general information based on Hanafi fiqh, with reference to rulings of Darul Uloom Deoband. It is not a fatwa. For your own situation, please consult a qualified mufti.';
 
 	// D-053: Lihaf Daan (price and text from the plugin settings).
@@ -194,101 +190,6 @@ function daan_get_page_data( $slug ) {
 			),
 		),
 
-		'zakat' => array(
-			'title'         => 'Give Your Zakat',
-			'subtitle'      => 'Fulfil your sacred obligation. Your Zakat purifies your wealth and transforms lives.',
-			'gradient'      => 'from-orange-600 to-orange-700',
-			'image'         => '/images/hero-p-ration-warehouse-crop.webp',
-			'default_cause' => 'zakat',
-			'sections'      => array(
-				array( // D-048 (owner, 2026-12-09)
-					'type'    => 'notice',
-					'content' => DAAN_D048_ZAKAT_PAGE_NOTE,
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'What is Zakat?',
-					'paragraphs' => array(
-						'Zakat is one of the five pillars of Islam. It is an obligatory act of worship for every sane, adult Muslim who owns wealth equal to or above the Nisab, beyond their basic needs and debts, for one full lunar year. The amount due is 2.5% (one-fortieth) of that wealth. It is not merely a charitable recommendation but a divine commandment that purifies one\'s wealth and blesses what remains.',
-						'The Qur\'an names eight categories of Zakat recipients (Qur\'an 9:60): the poor, the needy, those employed to collect it, those whose hearts are to be reconciled, freeing captives, those in debt, in the cause of Allah, and the stranded traveller. As a charitable trust, Daan Foundation distributes Zakat to the poor and the needy.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'Zakat in the Light of the Qur\'an',
-					'paragraphs' => array(
-						'Allah says in the Qur\'an: "And those in whose wealth there is a known right, for the one who asks and the one who is deprived." (Qur\'an 70:24-25). This verse reminds us that wealth is a trust from Allah, and embedded within it is a right that belongs to those who are in need.',
-						'Allah mentions Zakat together with Salah in many verses of the Qur\'an, showing that caring for those in need is part of worship itself.'
-					)
-				),
-				array(
-					'type'    => 'grid',
-					'heading' => 'How Daan Foundation Uses Zakat',
-					'items'   => array(
-						array( 'icon' => 'utensils', 'title' => 'Community Kitchen', 'desc' => 'A full meal handed to each eligible person as their own' ),
-						array( 'icon' => 'moon', 'title' => 'Iftar Kits', 'desc' => 'Zakat may be given for Iftar kits, because each kit becomes the recipient\'s own; we request Sadaqah for iftar' ),
-						array( 'icon' => 'package', 'title' => 'Ration Kits', 'desc' => 'Kits go to families based on need and are not kept separately by head; which head you give under is your decision (see About this Ration Kit)' ),
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'Community Kitchen & Food Support',
-					'paragraphs' => array(
-						$zakat_use,
-						$all_welcome,
-						'Each meal costs ' . $meal . ', so your Zakat can feed many eligible people. Our Community Kitchen feeds 100–120 people every day, and many more on special days and occasions.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'Nisab — The Threshold for Zakat',
-					'paragraphs' => array(
-						'Zakat becomes due when your wealth reaches the Nisab and a full lunar year passes over it. The Nisab is 87.48 grams of gold or 612.36 grams of silver.',
-						'If you own only gold, with no cash, silver or trade goods at all, the gold Nisab applies. If you own any cash, silver or trade goods, even alongside gold, your combined wealth is measured against the value of 612.36 grams of silver at today\'s price. Please check the current silver rate in your city, or use our Zakat Calculator.'
-					)
-				),
-				array(
-					'type'    => 'text',
-					'heading' => 'What is Fitrana (Zakat al-Fitr)?',
-					'paragraphs' => array(
-						'Sadaqat al-Fitr (Fitrana) is a separate obligation, due on Eid al-Fitr at the end of Ramadan, so that people in need can also celebrate Eid with dignity. Through Daan Foundation, Fitrana is ' . $fitra . ' per person (wheat, the minimum), and we accept it only as complete ration kits.',
-						'Visit our Zakat al-Fitr page to learn who must pay it.'
-					)
-				),
-				array(
-					'type'    => 'notice',
-					'heading' => 'Working Only Within India',
-					'content' => 'Daan Foundation operates exclusively within India, serving communities across the country. Your Zakat stays within India, helping your fellow citizens in need.',
-				),
-				array(
-					'type'    => 'faq',
-					'heading' => 'Frequently Asked Questions',
-					'items'   => array(
-						array( 'q' => 'What is Zakat?', 'a' => 'Zakat is one of the five pillars of Islam. It is a mandatory charitable contribution of 2.5% of a Muslim\'s zakatable wealth above a minimum amount known as the Nisab.' ),
-						array( 'q' => 'Who must pay Zakat?', 'a' => 'Zakat is obligatory for every sane, adult Muslim who owns wealth equal to or above the Nisab, beyond basic needs and debts, for one full lunar year.' ),
-						array( 'q' => 'What is the Nisab?', 'a' => 'The Nisab is 87.48 grams of gold or 612.36 grams of silver. If you own any cash, silver or trade goods, your combined wealth is measured against the value of 612.36 grams of silver.' ),
-						array( 'q' => 'How is Zakat calculated?', 'a' => 'Zakat is calculated as 2.5% of your total zakatable assets minus any debts. Zakatable assets include cash, savings, investments, gold, silver, and business inventory.' ),
-						array( 'q' => 'When should I pay Zakat?', 'a' => 'Zakat is due once a full lunar year has passed since your wealth reached the Nisab. Many Muslims choose to pay during Ramadan.' ),
-						array( 'q' => 'Who can receive Zakat?', 'a' => $zakat_who ),
-						array( 'q' => 'Does any of my Zakat go to running costs?', 'a' => 'No. Zakat is never used for salaries, gas, packing, rent, transport or other running costs. These are met from general donations.' ),
-						array( 'q' => 'Can I give Zakat for Iftar?', 'a' => $iftar_zakat ),
-					),
-				),
-				array(
-					'type'    => 'notice',
-					'heading' => 'Please Note',
-					'content' => $scholar,
-				),
-				array(
-					'type'        => 'cta',
-					'heading'     => 'Ready to Pay Your Zakat?',
-					'description' => 'Fulfil your sacred obligation today and transform lives across India. Your Zakat is a powerful act of worship that brings barakah to your wealth and hope to those in need.',
-					'button_text' => 'Donate',
-					'button_url'  => '/donate/', // D-048
-				),
-			),
-		),
-
 		'sadaqah' => array(
 			'title'         => 'Give Sadaqah',
 			'subtitle'      => 'Voluntary charity given sincerely for the sake of Allah. Every contribution, no matter how small, makes a difference.',
@@ -301,7 +202,7 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'text',
 					'heading' => 'What is Sadaqah?',
 					'paragraphs' => array(
-						'Sadaqah is a voluntary act of charity given purely for the sake of Allah, without any obligation or fixed amount. Unlike Zakat, which is an obligatory pillar of Islam with specific rules and calculations, Sadaqah can be given at any time, in any amount, and in any form — including kind words, a smile, or any act of goodness. The Prophet Muhammad (peace be upon him) said, "Every act of goodness is Sadaqah." (Sahih Muslim 1005)',
+						'Sadaqah is a voluntary act of charity given purely for the sake of Allah, without any obligation or fixed amount. Sadaqah can be given at any time, in any amount, and in any form — including kind words, a smile, or any act of goodness. The Prophet Muhammad (peace be upon him) said, "Every act of goodness is Sadaqah." (Sahih Muslim 1005)',
 						'The beauty of Sadaqah lies in its flexibility and accessibility. Anyone, regardless of their financial circumstances, can give Sadaqah. A kind word to someone who is distressed, helping a neighbour with their chores, or simply smiling at a stranger — all of these are forms of Sadaqah that are beloved to Allah.'
 					)
 				),
@@ -366,9 +267,8 @@ function daan_get_page_data( $slug ) {
 					'type'    => 'faq',
 					'heading' => 'Frequently Asked Questions',
 					'items'   => array(
-						array( 'q' => 'What is the difference between Sadaqah and Zakat?', 'a' => 'Zakat is an obligatory annual charity calculated at 2.5% of wealth, while Sadaqah is voluntary charity that can be given at any time in any amount.' ),
 						array( 'q' => 'What is Sadaqah Jariyah?', 'a' => 'Sadaqah Jariyah is charity whose benefit continues over time, such as a well, a mosque or lasting facilities that keep serving people, so its reward continues even after death. At Daan Foundation, your Sadaqah Jariyah supports the lasting needs of our Community Kitchen, such as utensils, stoves and storage. When these needs are met, it supports the kitchen\'s work of feeding people.' ),
-						array( 'q' => 'Can Sadaqah be given to non-Muslims?', 'a' => 'Yes. Voluntary Sadaqah can help anyone in need. Zakat and Fitrana, however, can be given only to eligible Muslims.' ),
+						array( 'q' => 'Can Sadaqah be given to non-Muslims?', 'a' => 'Yes. Voluntary Sadaqah can help anyone in need. Fitrana, however, can be given only to eligible Muslims.' ),
 						array( 'q' => 'Sadaqah kab de sakte hain?', 'a' => 'At any time and in any amount. Many people give more in Ramadan, but Sadaqah is not limited to any month.' ),
 						array( 'q' => 'Kya chhupa kar sadaqah dena behtar hai?', 'a' => 'Giving openly is good, and giving in secret to the poor is better for you (Qur\'an 2:271).' ),
 						array( 'q' => 'Daan Foundation me sadaqah kahan lagta hai?', 'a' => 'In our Community Kitchen, ration kits for families, the Winter Appeal and Eid gifts.' ),
@@ -1152,7 +1052,7 @@ function daan_get_page_data( $slug ) {
 		),
 
 		'zakat-al-fitr' => array(
-			'title'         => 'Fitrana (Zakat al-Fitr) 2027',
+			'title'         => 'Fitrana 2027',
 			'subtitle'      => 'The charity of Eid al-Fitr, so that everyone can celebrate Eid with dignity.',
 			'gradient'      => 'from-indigo-600 to-purple-700',
 			'image'         => '/images/hero-p-ramadan-iftar.webp',
@@ -1164,9 +1064,9 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'text',
-					'heading' => 'What is Zakat al-Fitr?',
+					'heading' => 'What is Fitrana?',
 					'paragraphs' => array(
-						'Sadaqat al-Fitr (Fitrana) is wajib on every Muslim who, on the morning of Eid al-Fitr, owns wealth equal to the Nisab beyond their basic needs. Unlike Zakat, a full year does not need to pass on this wealth. It is paid for yourself and for your minor children. It purifies the fast and helps people in need celebrate Eid with dignity.',
+						'Sadaqat al-Fitr (Fitrana) is wajib on every Muslim who, on the morning of Eid al-Fitr, owns wealth equal to the Nisab beyond their basic needs. A full year does not need to pass on this wealth. It is paid for yourself and for your minor children. It purifies the fast and helps people in need celebrate Eid with dignity.',
 						'Fitrana can be given from four items (Sahih al-Bukhari 1506, 1508): wheat or wheat flour, half a sa\' (about 1.75 kg) per person; or barley, dates or raisins, one sa\' (about 3.5 kg) per person, according to your means.'
 					)
 				),
@@ -1184,7 +1084,7 @@ function daan_get_page_data( $slug ) {
 				),
 				array(
 					'type'    => 'comparison',
-					'heading' => 'Who Should Pay vs Zakat vs Fitrana',
+					'heading' => 'Who Should Pay, and When Fitrana Is Due',
 					'col1'    => array(
 						'heading' => 'Who Should Pay',
 						'items'   => array(
@@ -1195,12 +1095,12 @@ function daan_get_page_data( $slug ) {
 						)
 					),
 					'col2'    => array(
-						'heading' => 'Zakat vs Fitrana',
+						'heading' => 'About Fitrana',
 						'items'   => array(
-							'Zakat is 2.5% of annual wealth; Fitrana is a fixed amount per person',
-							'Zakat needs a full year on wealth above the Nisab; Fitrana needs only ownership of the Nisab on Eid morning',
-							'Zakat can be given at any time once due; Fitrana is due on Eid al-Fitr',
-							'Zakat purifies wealth; Fitrana purifies the fast and feeds the needy',
+							'Fitrana is a fixed amount per person',
+							'Fitrana needs only ownership of the Nisab on Eid morning',
+							'Fitrana is due on Eid al-Fitr',
+							'Fitrana purifies the fast and feeds the needy',
 						)
 					),
 				),

@@ -879,11 +879,6 @@ function daan_create_donation_products() {
             'price' => 100,
             'cause' => 'Ramadan Iftar',
         ),
-        'zakat' => array(
-            'name'  => 'Zakat',
-            'price' => 1000,
-            'cause' => 'Zakat',
-        ),
         'sadaqah' => array(
             'name'  => 'Sadaqah',
             'price' => 500,

@@ -5,7 +5,7 @@
  * - No WooCommerce related products, upsells or cross-sells anywhere
  *   (product page, cart, checkout).
  * - A theme-styled "Other ways to give" section under each product instead
- *   (Iftar Kit, Ration Kit, Community Kitchen, Zakat, Sadaqah; the current
+ *   (Iftar Kit, Ration Kit, Community Kitchen, Sadaqah; the current
  *   product is left out).
  * - Products without a featured image show no image and no Woo placeholder.
  * - Hidden (exclude-from-search) products and retired 2024 pages are kept out

@@ -122,8 +122,6 @@ function daan_d043_titles() {
 		'page:ramadan'           => 'Iftar Donation India – Sponsor Ramadan 2027 Iftar Kits (' . $i . ')',
 		'page:community-kitchen' => 'Community Kitchen in Amroha: Free Meals, ' . $m . ' a Meal',
 		'post:cooked-meal-or-ration-kit-how-to-help' => 'Cooked Meal (' . $m . ') ya Ration Kit (' . $k . '): Kaise Madad Karein',
-		'post:lillah-sadaqah-zakat-me-farq' => 'Lillah, Sadaqah aur Zakat me Farq (Difference Explained)',
-		'post:how-to-give-zakat-online-india-upi' => 'How to Give Zakat Online in India (UPI) – Step by Step',
 		'post:iftar-ki-dua-roza-kholne-ki-dua' => 'Iftar Ki Dua (Roza Kholne Ki Dua): Arabic, Meaning, Sunnah',
 		'post:fitrana-2027-india-amount' => 'Fitrana 2027 in India: Amount (from ' . $f . ') & How to Give',
 		'post:whats-inside-iftar-kit' => "What's Inside an Iftar Kit (" . $i . ')? Ramadan 2027 Iftar Kit',
@@ -137,7 +135,7 @@ function daan_d043_titles() {
 		'post:how-%e2%82%b955-can-feed-a-hungry-person-for-a-day-a-ground-reality-from-the-daan-foundations-community-kitchen' => 'How ' . $m . ' Feeds a Hungry Person a Full Meal – Amroha Kitchen',
 		'post:reliable-ramadan-iftar-donation-websites' => 'Is a Ramadan Donation Website Genuine? A Checklist',
 		'post:where-does-your-iftar-donation-go' => 'From Payment to Plate: How an Iftar Kit Reaches a Fasting Person',
-		'post:ramadan-2026-iftar-donation-guide-how-to-support-families-in-need' => 'Ramadan 2026 Guide: Zakat, Sadaqah & Families (Archive)',
+		'post:ramadan-2026-iftar-donation-guide-how-to-support-families-in-need' => 'Ramadan 2026 Guide: Sadaqah & Families (Archive)',
 	);
 }
 add_filter( 'rank_math/frontend/title', function ( $t ) {

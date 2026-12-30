@@ -16,7 +16,7 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 	}
 
 	if ( is_front_page() ) {
-		return 'No one should sleep hungry. Daan Foundation provides meals, Zakat, Sadaqah, and emergency relief to vulnerable communities across India.';
+		return 'No one should sleep hungry. Daan Foundation provides meals, Sadaqah, and emergency relief to vulnerable communities across India.';
 	}
 
 	if ( is_home() ) {
@@ -30,7 +30,6 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 			'donate'             => 'Thank you for thinking of someone in need. You can give by UPI from within India, and every confirmed donation gets a receipt by email.',
 			'faq'                => 'Answers to common questions about donating to Daan Foundation: ration kits, the Community Kitchen, UPI and receipts.',
 			'about'              => 'Daan Foundation – Serving Humanity With Compassion Since 2020.',
-			'zakat-calculator'   => "Calculate your Zakat accurately with Daan Foundation's free online Zakat calculator, based on current Nisab and market rates.",
 			'our-work'           => 'See how Daan Foundation works — our impact, history, transparency, and the causes your donations support across India.',
 			'ramadan'            => 'Daan Foundation was born during the blessed month of Ramadan in 2020 through a simple humanitarian effort: providing Iftar meals to people in need.',
 			'winter-appeal'      => 'Warmth for families in need this winter.',
@@ -118,7 +117,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
  * Single source of truth for the /faq/ page's Q&A content -- used by both
  * the visible page-faq.php template and the FAQPage schema below, so the
  * two can never drift out of sync with each other. 14 real Q&A pairs
- * across 3 categories (Zakat, Sadaqah, Fidya & Kaffarah). Note: the audit
+ * across 3 categories (now Sadaqah, Fidya & Kaffarah). Note: the audit
  * that flagged this (S1) said "18 Q&A pairs" -- the page's actual content
  * has always been 14; the schema below matches what's really on the page,
  * not the audit's count.
@@ -275,7 +274,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
  *
  * M9: Rank Math outputs og:type="article" for every non-post URL, including
  * the front page's own og:type slot on some templates and every static
- * Page (Donate, FAQ, Zakat Calculator, ...) -- confirmed live via curl.
+ * Page (Donate, FAQ, ...) -- confirmed live via curl.
  * Only real blog posts should be "article"; everything else is "website".
  *
  * M8: none of the site's Pages have a featured image, and Rank Math has no
@@ -457,10 +456,8 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 	if ( is_singular( 'post' ) ) {
 		$slug   = get_post_field( 'post_name', get_queried_object_id() );
 		$titles = array(
-		'zakat-distribution-drive-2027' => 'Zakat Distribution Drive 2027',
 		'reliable-ramadan-iftar-donation-websites' => 'Reliable Ramadan Iftar Donation Websites',
 		'why-no-one-should-sleep-hungry-daan-foundations-food-mission' => 'Why No One Should Sleep Hungry',
-		'looking-for-a-reliable-islamic-charity-ngo-learn-how-to-donate-zakat-online-pay-kaffara-and-support-ramadan-iftaar-meals-in-india-daan-foundation-amroha-helps-you-feed-the-poor-through-sadqah-and' => 'Islamic Charity NGO for Zakat & Iftar',
 		'how-%e2%82%b955-can-feed-a-hungry-person-for-a-day-a-ground-reality-from-the-daan-foundations-community-kitchen' => 'How ₹55 Feeds a Hungry Person for a Day',
 		'ramadan-2026-iftar-donation-guide-how-to-support-families-in-need' => 'Ramadan 2026 Iftar Donation Guide',
 		'how-to-calculate-fidyah-for-sick-person-in-ramadan-2026-fidyah-payment-kaffara-feeding-zakat-donation-sadqah-charity-guide-india' => 'How to Calculate Fidyah in Ramadan 2026',
@@ -487,7 +484,6 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 		'sadqah' => 'Donate Sadqah Online',
 		'bank-interest' => 'Donate Bank Interest',
 		'fidya-and-kaffara' => 'Donate Fidya & Kaffara',
-		'zakat' => 'Donate Zakat Online',
 		);
 		if ( isset( $titles[ $slug ] ) ) {
 			return $titles[ $slug ] . ' - Daan Foundation';
@@ -501,7 +497,6 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 	if ( is_singular( 'post' ) ) {
 		$slug  = get_post_field( 'post_name', get_queried_object_id() );
 		$descs = array(
-		'zakat-distribution-drive-2027' => 'Daan Foundation\'s Zakat Distribution Drive 2027 channels Zakat directly to eligible families in India, with full transparency on every rupee.',
 		'reliable-ramadan-iftar-donation-websites' => 'Looking for a trustworthy Ramadan donation website? Learn what makes an Iftar platform reliable, and how Daan Foundation reaches fasting families.',
 		'why-no-one-should-sleep-hungry-daan-foundations-food-mission' => 'Daan Foundation\'s food mission: no one should sleep hungry. See how our Community Kitchen and relief work reach vulnerable families across India.',
 		'behind-the-scenes-how-we-cook-1000-meals-a-day' => 'Behind the scenes at our community kitchen: how we plan, cook and serve a hot meal to 100–120 people a day, and what your donation pays for.',
@@ -522,8 +517,8 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 		'bank-details' => 'Donate directly to Daan Foundation via bank transfer or UPI. Find our verified account number, IFSC code, and branch details for secure direct donations.',
 		'appeals' => 'Current emergency appeals from Daan Foundation -- support our Community Kitchen and other urgent relief efforts serving vulnerable families across India.',
 		'donation-confirmation' => 'Your donation to Daan Foundation has been received and is being processed. Thank you for supporting our work with vulnerable communities across India.',
-		'donor-dashboard' => 'View your donation history and account details with Daan Foundation. Track your contributions to Zakat, Sadaqah, and Community Kitchen programs.',
-		'donate-now' => 'Donate now to Daan Foundation. Support Zakat, Sadaqah, and emergency relief for vulnerable families across India -- every rupee reaches those in need.',
+		'donor-dashboard' => 'View your donation history and account details with Daan Foundation. Track your contributions to Sadaqah and Community Kitchen programs.',
+		'donate-now' => 'Donate now to Daan Foundation. Support Sadaqah and emergency relief for vulnerable families across India -- every rupee reaches those in need.',
 		'our-work/why-transparency' => 'Daan Foundation is committed to full financial transparency -- we account for every donation, not a fixed annual report format.',
 		'our-work/serving-with-dignity' => 'Daan Foundation serves every person in need with dignity and respect, ensuring aid is delivered in a way that preserves the recipient\'s self-worth.',
 		'serving-iftar' => 'Daan Foundation\'s Serving Iftar program provides Iftar meals to fasting families in need during Ramadan, funded entirely by individual donations.',
@@ -543,7 +538,6 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 		'sadqah' => 'Give Sadqah online to Daan Foundation. Your voluntary charity provides consistent food and essential support to needy families, with full transparency.',
 		'bank-interest' => 'Donate disallowed bank interest (riba) to Daan Foundation for distribution to those in need, in line with Islamic guidance on handling interest income.',
 		'fidya-and-kaffara' => 'Fidya and Kaffara explained: who gives them, the rules and the amount, simply, for people in India.',
-		'zakat' => 'Donate your Zakat online to Daan Foundation. Your Zakat funds our community kitchens and food distribution programs, reaching families in genuine need.',
 		'education-aid' => 'Donate to Daan Foundation\'s Education Aid program, extending support to deserving children and families with limited access to quality education.',
 		);
 		if ( isset( $descs[ $slug ] ) ) {
@@ -593,7 +587,6 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 		// Quick wins (owner, 2026-11-23, D-038): high impressions, low CTR.
 		'page:home'                          => 'Daan Foundation – Iftar Kits, Ration Kits & Community Kitchen, Amroha',
 		'post:volunteers-speak-serving-food-changed-my-life' => 'Volunteers Speak: Serving Food at Our Community Kitchen',
-		'post:zakat-distribution-drive-2027' => 'Zakat 2027 with Daan Foundation – How Your Zakat Is Used | Amroha',
 		'page:about'                         => 'About Daan Foundation – Community Kitchen in Amroha Since 2020',
 		'post:what-is-a-community-kitchen-and-how-does-it-work-in-india' => 'Community Kitchen Meaning & How It Works in India | Daan Foundation',
 		'post:how-%e2%82%b955-can-feed-a-hungry-person-for-a-day-a-ground-reality-from-the-daan-foundations-community-kitchen' => 'How ' . daan_seo27_money( 'daan_meal_price', 60 ) . ' Feeds a Hungry Person a Full Meal – Amroha Community Kitchen',
@@ -618,7 +611,6 @@ add_filter( 'rank_math/frontend/description', function ( $description ) {
 		// Quick wins (owner, 2026-11-23, D-038).
 		'page:home'                          => 'Daan Foundation (founded 2020) runs a Community Kitchen in Amroha, UP, feeding 100–120 people every day. Donate an Iftar kit (' . $iftar . ') or a ration kit (' . $kit . ') by UPI.',
 		'post:volunteers-speak-serving-food-changed-my-life' => 'Volunteers share, in their own words, what serving food at our Amroha community kitchen means to them, and how you can volunteer or sponsor meals.',
-		'post:zakat-distribution-drive-2027' => 'Zakat with Daan Foundation in 2027: given only to eligible Muslim recipients as their own, never used for running costs. Calculate and give your Zakat.',
 		'page:about'                         => 'Daan Foundation was founded in 2020 in Amroha, UP, by a team with 12–15 years of community service. Our Community Kitchen feeds 100–120 people every day.',
 		'post:what-is-a-community-kitchen-and-how-does-it-work-in-india' => 'Community kitchen meaning: a kitchen that cooks and serves free meals to people in need. See how ours in Amroha feeds 100–120 people every day, ' . daan_seo27_money( 'daan_meal_price', 60 ) . ' a meal.',
 		'post:how-%e2%82%b955-can-feed-a-hungry-person-for-a-day-a-ground-reality-from-the-daan-foundations-community-kitchen' => 'Just ' . daan_seo27_money( 'daan_meal_price', 60 ) . ' feeds one person a full, freshly cooked meal at our Community Kitchen in Amroha, which serves 100–120 people every day.',
