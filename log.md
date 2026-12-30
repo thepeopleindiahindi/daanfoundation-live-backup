@@ -2299,3 +2299,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - (30 Dec) Owner chose version C with changes: C2 in docs/drafts/KAFFARAH-OLD-DONORS-MAIL.md (personal amount/date, "according to some scholars", refund offer). Nothing sent. Read-only count of old Fidyah & Kaffarah donations: 42 completed (Rs 59,671), 118 on hold (Rs 3,21,800), 11 cancelled. Most have no line item: find them by order meta _daan_donation_cause, not by product. Next: owner's yes for a private check sheet, then small batches.
 
 - (30 Dec) Owner: refunds on the old kaffarah will be paid on request; one common mail for paid and unpaid, payment checked only when a refund is asked. Draft C3 in docs/drafts/KAFFARAH-OLD-DONORS-MAIL.md. Nothing sent. Next: owner's OK on the text, full desk review, test mail to the owner, then small batches.
+
+### 2026-12-30 (window: execution) E-1230-D Part 1, final check
+- Done: read-only check of E-1226-A to E-1230-C; table in docs/handover/E-1230-D-final-check.md. Nothing changed live.
+- Verified: 124/124 files and 4 mu-plugins live = repo; 177 pages 200; 9 main pages clean at 375 and 1366; cron times right; 3 January batch 3 orders, 4 kaffarah, 0 unpaid. Not live: only E-1226-L (translator, never built).
+- Problems, not fixed: "could not find your payment" mail greets kaffarah/iftar donors with "Dear" (D-110b); "24/7" claim; two old "Amroha" sentences. Desk: n/a (check only).
+- Owner actions: yes/no on the 4 points in the table file.
+- Open / next: Part 2 on or after 1 January 2027, 09:30; Saturday 2 January check the first 3 Saturday mails.
+- Risks / notes: my test rendering of donor mails probably wrote the "Deprecated" lines of 30-Dec 09:04 UTC in php-errors.log; check them in Part 2 B.
