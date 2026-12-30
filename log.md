@@ -2253,3 +2253,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Orders 28 Dec: only 9 trashed ones, no live order in the database; mail not tested yet. The server itself could not yet reach its own public address at 19:05 (its DNS still old): recheck running, matters for cron.
 
 - (thinking) 19:32: the server reaches its own site again (200). No late wp-cron job, no overdue or newly failed scheduler action. Outage closed; only mail still to be tested at the 30 Dec review.
+
+## 2026-12-30 (window: thinking)
+- Done (owner's direct order): donation #8206 (₹450 lihaf) had been marked "Payment received" by mistake on 29 Dec; the money is not in our account. Now On hold, paid/completed dates cleared, donor e-mail sent ("Please confirm your payment", asks for screenshot or UTR), Telegram message sent with a ready WhatsApp button. The "delivered" donor mail (3/3, due 31 Dec) stops because the order is no longer Completed.
+- Verified before: a change to On hold sends no other donor mail. Backup of the order: server ~/backups-daan/order-8206-20261230/order.json (private, not in git).
+- Owner actions: press the WhatsApp button in Telegram and Send. When the money is found: press "Payment received" on the donation.
+- Risks / notes: the site's own rule cancels an unpaid on-hold UPI donation 6 hours after its second morning digest (about 1 Jan afternoon). Desk: 9/10, QUICK-CHECK.
