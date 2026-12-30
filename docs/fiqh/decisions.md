@@ -621,4 +621,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ## D-113 (owner, 2026-12-30): Saturday 10 AM e-mail to kaffarah donors
 - Every Saturday 10:00 AM IST, donors whose paid kaffarah is due the next day get one kind, informative English e-mail: scheduled for tomorrow (Sunday), number of people and meals, a confirmation follows once it has been given.
 - Only confirmed payments due that Sunday; one mail per order; never sent on Sunday or later. Order mails, Telegram counts and the Sunday 9 PM mail (D-093b) stay.
-- Prompt: docs/drafts/E-1230-C-kaffarah-saturday-mail.md. STATUS: decided, not live yet. "Two mails" on /kaffarah/ to be corrected after 8 January.
+- Prompt: docs/drafts/E-1230-C-kaffarah-saturday-mail.md. STATUS: LIVE 2026-12-30 (E-1230-C, daan_kf_run_10am() in kaffarah.php); first real send Saturday 2 January 2027. "Two mails" on /kaffarah/ to be corrected after 8 January.

@@ -622,6 +622,118 @@ add_action( 'daan_kf_10pm', function () {
 	daan_kf_run_10pm();
 } );
 
+/* ---- D-113 (owner, 2026-12-30): Saturday 10 AM IST, the donor's "scheduled for tomorrow" mail. ---- */
+
+const DAAN_KF_SAT_MAIL  = '_kf_sat_mail';     // order meta: the Sunday (Y-m-d) this mail was sent for
+const DAAN_KF_SAT_STATE = 'daan_kf_sat_mail'; // option: array( sunday => Y-m-d, pending => order ids still to mail, at, sent )
+
+/** @return array( subject, html ). $sunday = Y-m-d, the day after the mail goes. */
+function daan_kf_sat_message( $order, $sunday ) {
+	$no   = $order->get_order_number();
+	$n    = max( 1, daan_kf_qty( $order ) );
+	$d    = DateTimeImmutable::createFromFormat( 'Y-m-d', $sunday, daan_kf_tz() );
+	$date = $d ? $d->format( 'j F Y' ) : $sunday;
+	$wa   = 'https://wa.me/' . ( defined( 'DAAN_WHATSAPP_NUMBER' ) ? DAAN_WHATSAPP_NUMBER : '919528206525' );
+	$font = 'font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F2937;';
+	$p    = '<p style="' . $font . 'margin:0 0 14px;">';
+	$b    = '<p style="' . $font . 'margin:0 0 10px;">';
+	$html = $p . esc_html( daan_mail_greeting( $order ) ) . '</p>'
+		. $p . esc_html( 'Thank you for trusting us with your kaffarah. We are writing to let you know that it is scheduled for tomorrow, Sunday, ' . $date . '.' ) . '</p>'
+		. '<div style="border:1px solid #FED7AA;background:#FFF7ED;border-radius:8px;padding:14px 16px;margin:0 0 18px;">'
+		. $b . '<b>Your kaffarah</b></p>'
+		. $b . '<b>Reference number:</b> ' . esc_html( $no ) . '</p>'
+		. $b . '<b>Number of kaffarah:</b> ' . $n . '</p>'
+		. '<p style="' . $font . 'margin:0;"><b>Tomorrow&#039;s plan:</b> ' . esc_html( '2 full meals each for ' . ( $n * DAAN_KF_PEOPLE ) . ' people in need (' . ( $n * DAAN_KF_MEALS ) . ' meals, ' . daan_kf_food() . ')' ) . '</p></div>'
+		. $p . 'Our team will cook the meals and give them to people in need. You do not need to do anything more.</p>'
+		. $p . 'Once your kaffarah has been given, we will send you another e-mail to confirm it. If weather, supply or any other reason changes the day, we will tell you by e-mail.</p>'
+		. $p . 'If you have a question or need to correct any detail, please reply to this e-mail today, or message us on WhatsApp: <a href="' . esc_url( $wa ) . '" style="color:#047857;">WhatsApp us</a>.</p>'
+		. $p . 'May Allah accept it from you.</p>'
+		. $p . '<a href="' . esc_url( daan_kf_terms_url() ) . '" style="color:#047857;">Kaffarah Terms</a></p>' . $p . 'Team Daan Foundation</p>';
+	return array( 'Your kaffarah is scheduled for tomorrow, Sunday (#' . $no . ')', $html );
+}
+
+/** True when nothing is left to do for this order (sent now, or not to be mailed); false when sending failed. */
+function daan_kf_send_sat( $order, $sunday, &$sent ) {
+	if ( $sunday === $order->get_meta( DAAN_KF_SAT_MAIL ) || $order->get_meta( DAAN_KF_DELIVERED ) || ! is_email( $order->get_billing_email() ) ) {
+		return true;
+	}
+	list( $subject, $html ) = daan_kf_sat_message( $order, $sunday );
+	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
+	if ( ! wp_mail( $order->get_billing_email(), $subject, $html, $headers ) ) {
+		$order->add_order_note( 'Kaffarah "scheduled for tomorrow" e-mail failed; it is tried again every hour until 8 PM today.' );
+		return false;
+	}
+	$order->update_meta_data( DAAN_KF_SAT_MAIL, $sunday );
+	$order->save_meta_data();
+	++$sent;
+	$order->add_order_note( 'Kaffarah "scheduled for tomorrow" e-mail sent for ' . daan_kf_date_text( $sunday ) . '.' );
+	$copy = wp_mail( DAAN_OT_BCC, '[Copy] #' . $order->get_order_number() . ' ' . $subject, $html, $headers );
+	$order->add_order_note( $copy ? 'Copy sent to the Foundation.' : 'Copy to the Foundation failed (donor mail was sent).' );
+	return true;
+}
+
+/**
+ * Saturday 10:00 AM to 8:00 PM IST only. The first run of a Saturday fixes the list (paid, due tomorrow); later runs that day
+ * only retry what failed, so a payment confirmed after it gets no extra mail. $now is for tests. Returns the number sent.
+ */
+function daan_kf_run_10am( $now = 0 ) {
+	global $wpdb;
+	$now = $now ? (int) $now : time();
+	$t   = ( new DateTimeImmutable( '@' . $now ) )->setTimezone( daan_kf_tz() );
+	if ( ! daan_kf_live() || '6' !== $t->format( 'w' ) || $t < $t->setTime( 10, 0 ) || $t > $t->setTime( 20, 0 ) ) {
+		return 0;
+	}
+	if ( ! $wpdb->get_var( "SELECT GET_LOCK('daan_kf_10am', 0)" ) ) { // phpcs:ignore WordPress.DB -- two runs at once must not mail twice
+		return 0;
+	}
+	$sent = 0;
+	try {
+		$sunday = $t->modify( '+1 day' )->format( 'Y-m-d' );
+		$paid   = array();
+		foreach ( daan_kf_sat_count( $sunday )['paid'] as $o ) {
+			$paid[ $o->get_id() ] = $o;
+		}
+		wp_cache_delete( DAAN_KF_SAT_STATE, 'options' );
+		$state = get_option( DAAN_KF_SAT_STATE );
+		if ( ! is_array( $state ) || ( $state['sunday'] ?? '' ) !== $sunday ) {
+			$state = array( 'sunday' => $sunday, 'pending' => array_keys( $paid ), 'at' => $now, 'sent' => 0 );
+		}
+		if ( ! $state['pending'] ) {
+			update_option( DAAN_KF_SAT_STATE, $state, false );
+			return 0;
+		}
+		// The retry is booked before sending, so a run that breaks off is also continued; it is removed when all is sent.
+		$retry = $now + HOUR_IN_SECONDS;
+		$book  = $retry <= $t->setTime( 20, 0 )->getTimestamp();
+		if ( $book ) {
+			wp_schedule_single_event( $retry, 'daan_kf_10am' );
+		}
+		update_option( DAAN_KF_SAT_STATE, $state, false );
+		foreach ( $state['pending'] as $i => $id ) {
+			if ( ! isset( $paid[ $id ] ) || daan_kf_send_sat( $paid[ $id ], $sunday, $sent ) ) {
+				unset( $state['pending'][ $i ] );
+				update_option( DAAN_KF_SAT_STATE, $state, false );
+			}
+		}
+		$state['sent'] += $sent;
+		update_option( DAAN_KF_SAT_STATE, $state, false );
+		if ( $book && ! $state['pending'] ) {
+			wp_unschedule_event( $retry, 'daan_kf_10am' );
+		}
+	} finally {
+		$wpdb->query( "SELECT RELEASE_LOCK('daan_kf_10am')" ); // phpcs:ignore WordPress.DB
+	}
+	return $sent;
+}
+add_action( 'init', function () {
+	if ( ! wp_next_scheduled( 'daan_kf_10am' ) ) {
+		wp_schedule_event( daan_kf_next_at( 10, 0 ), 'daily', 'daan_kf_10am' );
+	}
+} );
+add_action( 'daan_kf_10am', function () {
+	daan_kf_run_10am();
+} );
+
 /* ---- Admin: WooCommerce > Kaffarah ---- */
 
 add_action( 'admin_menu', function () {
