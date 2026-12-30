@@ -630,21 +630,27 @@ add_filter( 'woocommerce_email_classes', function ( $emails ) {
 					'If you have already paid, please send the payment screenshot or UTR on WhatsApp ' . UPQ_WHATSAPP . ' within 24 hours. Otherwise this donation will be cancelled.',
 				);
 			}
-			public function get_content_html() {
+			/** D-110b: salaam for kaffarah and iftar donors, "Dear" for all others (daan-order-tools). */
+			private function greeting() {
+				if ( function_exists( 'daan_mail_greeting' ) ) {
+					return daan_mail_greeting( $this->object );
+				}
 				$name = trim( (string) $this->object->get_billing_first_name() );
+				return 'Dear ' . ( '' !== $name ? $name : 'Donor' ) . ',';
+			}
+			public function get_content_html() {
 				$t    = $this->body_text();
 				$wa   = 'https://wa.me/' . preg_replace( '/[^0-9]/', '', UPQ_WHATSAPP );
 				ob_start();
 				do_action( 'woocommerce_email_header', $this->get_heading(), $this );
-				echo '<p>Dear ' . esc_html( '' !== $name ? $name : 'Donor' ) . ',</p>';
+				echo '<p>' . esc_html( $this->greeting() ) . '</p>';
 				echo '<p>' . esc_html( $t[0] ) . '</p>';
 				echo '<p>' . str_replace( esc_html( UPQ_WHATSAPP ), '<a href="' . esc_url( $wa ) . '">' . esc_html( UPQ_WHATSAPP ) . '</a>', esc_html( $t[1] ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
 				do_action( 'woocommerce_email_footer', $this );
 				return ob_get_clean();
 			}
 			public function get_content_plain() {
-				$name = trim( (string) $this->object->get_billing_first_name() );
-				return 'Dear ' . ( '' !== $name ? $name : 'Donor' ) . ",\n\n" . implode( "\n\n", $this->body_text() ) . "\n";
+				return $this->greeting() . "\n\n" . implode( "\n\n", $this->body_text() ) . "\n";
 			}
 		}
 	}

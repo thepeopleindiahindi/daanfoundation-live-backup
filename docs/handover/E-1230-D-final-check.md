@@ -15,7 +15,7 @@ Nothing was changed on the live site. "Proof" = seen on the live site or server 
 | E-1226-I | live | button opens /donate/?cause=kaffarah&qty=1 | - |
 | E-1226-J | live | ₹1,586, 20 kg; ₹1,536, 18 kg, 10%: 0 on 177 pages | - |
 | E-1226-K | live | donor pages in place | - |
-| E-1226-L | **not live** | no switch or code found on any page | translator: owner yes/no |
+| E-1226-L | **not live** | no switch or code found on any page | dropped by the owner, 30 December (E-1230-E) |
 | E-1226-M | live | "outside Ramadan": 0 | - |
 | E-1226-N | live | no "full month" claim; 6812 canonical to /kaffarah/ | the home line of N is no longer there (home redesigned later) |
 | E-1226-O | live | Terms justified, 16 px sides at 375 | - |
@@ -28,7 +28,7 @@ Nothing was changed on the live site. "Proof" = seen on the live site or server 
 | E-1227-A | live | Terms 1-49, no gap, both pages | Terms 46 / 47.1 mismatch |
 | E-1227-B | live | daan_sizes = yes, Donate button 44 px | - |
 | E-1227-C | live | daan_photos = new, 0 broken photos | photo people 1-8, y1-y10 |
-| E-1227-D | live | most new sentences found; 9 kaffarah pages, /rashan-kit-daan/ and /sponsor-iftar-fasting-person/ keep "Amroha" once by the owner's fixes | old sentence with "Amroha" still on /communal-kitchen-vs-community-kitchen/ and in the fidyah-for-sick-person article; reason not found |
+| E-1227-D | live | most new sentences found; 9 kaffarah pages, /rashan-kit-daan/ and /sponsor-iftar-fasting-person/ keep "Amroha" once by the owner's fixes | - (corrected by E-1230-E: the two "old Amroha sentences" noted here were a matching error; neither is on any page) |
 | E-1227-E | live | cards equally high at 1366 | - |
 | E-1227-F | replaced by G | - | - |
 | E-1227-G | live | daan_home_g = yes | - |
@@ -51,8 +51,8 @@ Nothing was changed on the live site. "Proof" = seen on the live site or server 
 - Donor texts: no Hindi or Roman Hindi except the brand line; team alerts stay Hindi.
 - Limits: recorded texts were matched automatically; those not found were sampled, not all read one by one. No order was placed. Telegram delivery was not tested.
 
-## Problems (not fixed, wait for the owner's yes)
+## Problems (all closed by E-1230-E, 30 December)
 1. "We could not find your payment" mail (plugins/upi-qr-payment/upi-qr-payment.php, about lines 635 and 647) says "Dear <name>," to kaffarah and iftar donors too; D-110b wants "Assalamu alaikum <name>,". Fix: daan_mail_greeting( $order ) in both places.
 2. E-1226-L (translator) was never built. Fix: owner says build or drop.
 3. "24/7" on /islamic-charity-ngo-zakat-iftar-india/ has no proof on record. Fix: remove it, or the owner gives the proof.
-4. Two old "Amroha" sentences (see E-1227-D). Fix: change them to the approved text.
+4. Two old "Amroha" sentences: wrong finding. Checked again on 30 December: /communal-kitchen-vs-community-kitchen/ has only the footer address and the registration line; the fidyah article does not have the sentence either.

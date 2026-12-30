@@ -2313,3 +2313,11 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - (thinking) E-1230-D Part 1 report reviewed: accepted. Checked by us: the greeting fault is real (code read); "24/7" still in 6767; the donor-state claim now has a record (104 completed orders, 7 named states all present, totals only), so it is reworded, not removed; 7614 has no old "Amroha" sentence in its visible text, so that finding is not right. Advice: drop the translator (no SEO value; the owner already made /kaffarah/ English only). Prompt E-1230-E written; the owner's paste is the yes. Desk: 10/10, QUICK-CHECK.
 
 - (30 Dec) Owner's direct order: donation #6711 (Rs 50,000, on hold since 26 Feb 2026, never paid) permanently deleted, not trashed. No mail sent. Private copy on the server: ~/backups-daan/order-6711-20261230/order.json. Old kaffarah mail now has 112 recipients.
+
+### 2026-12-30 (window: execution) E-1230-E, four points of E-1230-D
+- Done: A) "We could not find your payment" mail uses daan_mail_greeting() in HTML and plain, "Dear" as fallback (upi-qr-payment.php). B) translator D-099 dropped, noted in decisions.md. C) post 6767: the "24/7" sentence removed, rest of the paragraph kept. D) posts 6768, 6919, 6967: donor-state sentences replaced by the owner's text.
+- Verified: php -l, md5 live = repo (f7f14f95); mail rendered with mail and HTTP blocked, orders only in memory (no TEST order created, nothing sent): kaffarah and iftar "Assalamu alaikum", ration kit "Dear", no name "Dear Donor", fallback "Dear". Four articles 200, one H1, JSON-LD valid, old sentence 0, new 1, title/meta/canonical/H1 same; /, /kaffarah/, /donate/ 200. Page cache purged. Desk: quick-check 10/10.
+- Not changed, reported: /reliable-ramadan-iftar-donation-websites/ and /donate-iftar-safely-upi/ (donors and volunteers from states); /zakat-distribution-drive-2027/ "Zakat is kept in a separate account, so that donors from Kerala to Kashmir ..." (Kashmir donors not in the 30 December totals given).
+- Correction: the "two old Amroha sentences" of E-1230-D were a matching error; neither is on any page.
+- Owner actions: yes/no for the lines above.
+- Rollback: bash ~/backups-daan/e1230e/rollback.sh (syntax and backup rows checked, not run). PC copy: d:\claude\daan-backups\e1230e-2026-12-30.
