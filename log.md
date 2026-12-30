@@ -2339,3 +2339,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Rollback Part A: bash ~/backups-daan/e1230f/rollback.sh (checked, not run). PC copy: d:\claude\daan-backups\e1230f-2026-12-30.
 
 - (30 Dec) D-114: old kaffarah mail in phases. Phase 1 = 20 donors, 23 orders, Rs 25,601 (payment confirmed + execution mail sent, all November 2026). 16 more donors (19 orders, Rs 45,470) are Completed but never got an execution mail: next phase. Final phase 1 text written, desk 9/10 (checklist email). Nothing sent; waiting for the owner's approval.
+
+- (30 Dec) D-114: TEST of the phase 1 mail sent once, to the owner's address only (sample data, accepted by SMTP). Body: docs/drafts/kaffarah-old-mail-body.php. Sender = the Foundation's Gmail; replies come there. No donor mail sent. Waiting for the owner's approval.
