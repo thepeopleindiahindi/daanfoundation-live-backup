@@ -626,4 +626,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ## D-114 (owner, 2026-12-30): mail to donors of the old one-meal kaffarah
 - Donors who gave under the old "Fidyah & Kaffarah" head are told that a kaffarah for a broken oath needs two full meals for each of 10 people; schools of thought may differ, we follow Darul Uloom Deoband, and they should ask their own scholar. Whoever asks gets a refund after sending the payment receipt or screenshot.
-- In phases: phase 1 = payment confirmed AND execution mail sent (20 donors, 23 orders). The owner sees the response, then decides the next phase. Text: docs/drafts/KAFFARAH-OLD-DONORS-MAIL.md. STATUS: not sent; the text waits for the owner's approval.
+- In phases: phase 1 = payment confirmed AND execution mail sent (20 donors, 23 orders). The owner sees the response, then decides the next phase. Text: docs/drafts/KAFFARAH-OLD-DONORS-MAIL.md. STATUS: phase 1 SENT 2026-12-30, 16:09 to 16:30 IST (20 donors, one mail each, owner's order). Next phase only after the owner has seen the replies.

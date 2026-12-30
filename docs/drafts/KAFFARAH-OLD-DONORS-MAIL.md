@@ -237,3 +237,5 @@ We are sincerely sorry for this. Thank you for your trust, and please write to u
 
 With respect,
 Daan Foundation
+
+STATUS 30 Dec: PHASE 1 SENT to 20 donors, 16:09 to 16:30 IST. The donation number was added to the subject.
