@@ -859,10 +859,11 @@ function daan_al_unpaid_wa_url( $order ) {
 		return '';
 	}
 	$n    = (float) $order->get_total();
-	$name = trim( $order->get_billing_first_name() ) ?: 'Donor';
-	$text = 'Hello ' . $name . ' ji, Daan Foundation se likh rahe hain. Aapne ' . daan_al_cause( $order ) . ' ke liye ₹' . number_format_i18n( $n, floor( $n ) === $n ? 0 : 2 )
-		. ' ka daan shuru kiya tha, lekin payment poora nahi hua. Agar aap ise poora karna chahein, to yeh link hai: ' . $order->get_checkout_order_received_url()
-		. "\nKoi dikkat aayi ho, to isi number par bata dijiye. Dhanyavaad.\nDaan — insaan se insaan tak";
+	$name = trim( $order->get_billing_first_name() );
+	// D-112: donor messages are in simple English.
+	$text = 'Hello' . ( '' !== $name ? ' ' . $name : '' ) . ', this is Daan Foundation. You started a donation of ₹' . number_format_i18n( $n, floor( $n ) === $n ? 0 : 2 )
+		. ' for ' . daan_al_cause( $order ) . ' on our website, but the payment was not completed. If you would like to complete it, here is the link: ' . $order->get_checkout_order_received_url()
+		. "\nIf you had any difficulty, please tell us here and we will help.\nThank you,\nDaan Foundation";
 	return 'https://wa.me/91' . $phone . '?text=' . rawurlencode( $text );
 }
 

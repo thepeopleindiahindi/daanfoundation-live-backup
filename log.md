@@ -2261,3 +2261,10 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Risks / notes: the site's own rule cancels an unpaid on-hold UPI donation 6 hours after its second morning digest (about 1 Jan afternoon). Desk: 9/10, QUICK-CHECK.
 
 - Owner correction, new rule D-112: messages to donors are always in English. A new Telegram message with an English WhatsApp text for #8206 was sent; the earlier Roman Hindi one should not be used. Prompt E-1230-A written for the one live donor text still in Roman Hindi (unpaid-donation WhatsApp button).
+
+## 2026-12-30 (window: execution)
+- Done: E-1230-A (D-112) LIVE. `daan_al_unpaid_wa_url()` in daan-alerts.php: the WhatsApp text of the "Someone tried to donate" alert is now simple English; without a first name it starts "Hello,". Nothing else changed.
+- Verified: live = repo before (ab5b5db7) and after (14113d1c); php -l clean; home 200. Link built and decoded for TEST order 8202 set to on-hold in memory only, with and without a name: both texts right; nothing saved, nothing sent. Desk: quick-check 10/10.
+- Search of daan-alerts, daan-order-tools, upi-qr-payment, theme, WooCommerce mail settings and cart-abandonment templates: one more donor text in Roman Hindi: the Sunday "kaffarah given" e-mail, `daan_kf_done_message()` in kaffarah.php (subject "Aapka kaffarah ada ho gaya / ..." and first paragraph; the English line is already there). Not changed: outside this order. A real donor (8173) is due to get it on Sunday 3 January after 9 PM.
+- Backup: ~/backups-daan/e1230a/ and d:\claude\daan-backups\e1230a-2026-12-30\. Rollback: `cp -p ~/backups-daan/e1230a/daan-alerts.php ~/domains/daanfoundation.in/public_html/wp-content/plugins/daan-alerts/`
+- Open / next: owner's yes to make the kaffarah mail English only, before Sunday 3 January.
