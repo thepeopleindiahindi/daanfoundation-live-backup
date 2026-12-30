@@ -68,3 +68,43 @@ If you need to give it again, you may do so through us or in any other correct w
 We are sorry that we did not know this earlier. May Allah accept your kaffarah and forgive our shortcomings.
 
 Daan Foundation
+
+## Version C2 (owner chose C, 30 Dec; with the owner's changes). NOT SENT
+Fields per donor: <name>, <amount>, <date>. One mail per donor, all their donations listed. Only after the owner confirms: payment received AND meals given.
+Subject: Your kaffarah: what we have learned, and what to ask your scholar
+
+Assalamu alaikum <name>,
+
+On <date> you gave <amount> to Daan Foundation under "Fidyah & Kaffarah", and we are grateful for your trust. If you gave it as a kaffarah for a broken oath, please read this mail. If you gave it for something else, please reply and tell us.
+
+How your kaffarah was given
+We used your donation to feed people in need, one full meal for each person. Those meals have been given.
+
+What we learned
+Some donors told us that in a kaffarah for a broken oath, each person should be fed two times, not once. We asked scholars and found that this is correct. We then stopped taking kaffarah, and started again only after studying the matter properly.
+
+What this means for you
+According to some scholars, including those we asked, something still remains to be done in a kaffarah given this way. To complete it properly, 10 people should each receive two full meals. Allah knows best. Please speak to a scholar you trust. You can ask:
+"I gave a kaffarah for a broken oath, and each poor person was given one full meal. Is it complete, or do I need to give something more?"
+
+How we give kaffarah now
+- The same 10 people each receive two full meals, 20 meals in all.
+- The meals are cooked separately from our Community Kitchen.
+- We send you a mail when your kaffarah has been given.
+This is not a rule we made ourselves. It follows the Qur'an (5:89) and the guidance of Darul Uloom Deoband. The details and fatwa links are here: https://daanfoundation.in/kaffarah/
+
+If you would like a refund
+The mistake was ours too, so we are ready to return your money. If you feel we should refund it, reply to this mail or message us on WhatsApp at +91 95282 06525. Please send your payment receipt or screenshot, showing the date you paid. We will match it with our records and refund you.
+
+We are sorry that we did not know this earlier. May Allah accept your kaffarah and forgive our shortcomings.
+
+Daan Foundation
+
+## Orders found (read-only, 30 Dec; no personal data here)
+- Old product 5922 (Mar 2025 to May 2026): 10 completed Rs 20,600; 17 on hold Rs 1,40,290; 5 cancelled.
+- Own form, fee orders with meta _daan_donation_cause "Fidyah & Kaffarah" (Jul to Nov 2026, 6837-7317): 32 completed Rs 39,071; 101 on hold Rs 1,81,510; 6 cancelled.
+- Together: 42 completed Rs 59,671; 118 on hold Rs 3,21,800; 11 cancelled. May include repeats and tests (6570 looks like a test).
+- Iftar product with a kaffarah note, on hold: 6724, 6726 (same notes as 6693/6694 and 6727, may be repeat attempts).
+- The donor asked in writing for two meals each: 6677 (on hold), 6735 (completed). These need their own mail.
+- Fidyah note: 6505. "60 people" notes: 6727, 6755 (maybe a roza kaffarah).
+- New Rs 2,400 kaffarah, never send: 8173, 8205, 8208.
