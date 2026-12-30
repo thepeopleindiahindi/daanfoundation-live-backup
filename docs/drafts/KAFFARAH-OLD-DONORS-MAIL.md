@@ -156,3 +156,5 @@ Refund section, last line: "Once we have seen your receipt, we will refund you."
 
 Recipients (read-only count): 159 orders after removing our own test 6570; 116 unique e-mails; minus 6677, 6735 (own mail) and 6505 (note says fidya) = 113.
 Orders of Rs 10,000 or more, all on hold, no transaction ID, none from our test e-mails: 6688, 6693, 6694, 6711, 6743, 6942, 7064, 7066 (8 orders, 6 donors, Rs 1,49,590). 6693/6694 and 7064/7066 look like repeat attempts.
+
+Update 30 Dec: 6711 permanently deleted (owner; never paid). Recipients now 112.
