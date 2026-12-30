@@ -2297,3 +2297,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: Saturday 2 January after 10:15, thinking window checks that the 3 mails went.
 
 - (30 Dec) Owner chose version C with changes: C2 in docs/drafts/KAFFARAH-OLD-DONORS-MAIL.md (personal amount/date, "according to some scholars", refund offer). Nothing sent. Read-only count of old Fidyah & Kaffarah donations: 42 completed (Rs 59,671), 118 on hold (Rs 3,21,800), 11 cancelled. Most have no line item: find them by order meta _daan_donation_cause, not by product. Next: owner's yes for a private check sheet, then small batches.
+
+- (30 Dec) Owner: refunds on the old kaffarah will be paid on request; one common mail for paid and unpaid, payment checked only when a refund is asked. Draft C3 in docs/drafts/KAFFARAH-OLD-DONORS-MAIL.md. Nothing sent. Next: owner's OK on the text, full desk review, test mail to the owner, then small batches.
