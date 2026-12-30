@@ -617,3 +617,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Every message that goes to a donor or client (WhatsApp, e-mail, SMS, Messenger, ready texts behind Telegram buttons) is written in simple English. No Hindi, no Roman Hindi. Greeting as in D-110 / D-110b.
 - Hindi / Hinglish is only the working language between the owner and Claude. Social posts and Hindi pages/articles are not changed by this rule.
 - LIVE 2026-12-30 (E-1230-A): the WhatsApp button of the "Someone tried to donate" alert is in English. LIVE 2026-12-30 (E-1230-B): the "kaffarah given" e-mail is in English only (greeting D-110b and dua kept). The brand line "Daan — insaan se insaan tak" stays in the mail footer (owner).
+
+## D-113 (owner, 2026-12-30): Saturday 10 AM e-mail to kaffarah donors
+- Every Saturday 10:00 AM IST, donors whose paid kaffarah is due the next day get one kind, informative English e-mail: scheduled for tomorrow (Sunday), number of people and meals, a confirmation follows once it has been given.
+- Only confirmed payments due that Sunday; one mail per order; never sent on Sunday or later. Order mails, Telegram counts and the Sunday 9 PM mail (D-093b) stay.
+- Prompt: docs/drafts/E-1230-C-kaffarah-saturday-mail.md. STATUS: decided, not live yet. "Two mails" on /kaffarah/ to be corrected after 8 January.
