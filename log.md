@@ -2259,3 +2259,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified before: a change to On hold sends no other donor mail. Backup of the order: server ~/backups-daan/order-8206-20261230/order.json (private, not in git).
 - Owner actions: press the WhatsApp button in Telegram and Send. When the money is found: press "Payment received" on the donation.
 - Risks / notes: the site's own rule cancels an unpaid on-hold UPI donation 6 hours after its second morning digest (about 1 Jan afternoon). Desk: 9/10, QUICK-CHECK.
+
+- Owner correction, new rule D-112: messages to donors are always in English. A new Telegram message with an English WhatsApp text for #8206 was sent; the earlier Roman Hindi one should not be used. Prompt E-1230-A written for the one live donor text still in Roman Hindi (unpaid-donation WhatsApp button).

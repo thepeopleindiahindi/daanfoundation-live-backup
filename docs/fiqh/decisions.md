@@ -612,3 +612,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ## D-111 (owner, 2026-12-28, PERMANENT): every social post leads to the website and WhatsApp
 - Facebook: WhatsApp button on the post plus clickable daanfoundation.in and daanfoundation.in/whatsapp in the caption. Instagram has no button on normal posts: caption line pointing to the two links in the bio. No phone number written in captions. Details: reports/social/SOCIAL-PLAN.md.
+
+## D-112 (owner, 2026-12-30, PERMANENT): messages to donors are in English
+- Every message that goes to a donor or client (WhatsApp, e-mail, SMS, Messenger, ready texts behind Telegram buttons) is written in simple English. No Hindi, no Roman Hindi. Greeting as in D-110 / D-110b.
+- Hindi / Hinglish is only the working language between the owner and Claude. Social posts and Hindi pages/articles are not changed by this rule.
+- Live text still in Roman Hindi: the WhatsApp button of the "Someone tried to donate" alert; prompt docs/drafts/E-1230-A-english-donor-text.md.

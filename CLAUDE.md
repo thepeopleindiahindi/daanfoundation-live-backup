@@ -26,6 +26,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 > **Greeting and old facts (owner, 2026-12-28, PERMANENT, D-110):** never greet anyone with "Namaste" or "Assalamu alaikum" (any script or spelling); use "Hi", "Hello" or "Good morning", or start directly. Never mention an old price or what was before; write only what is true now. Applies to comments, messages, emails, posts and pages. Qur'an/hadith/fatwa words are never changed. **Exception D-110b (owner, 2026-12-28):** donor e-mails of a kaffarah or an iftar (Ramadan kit) donation START with "Assalamu alaikum <name>," (code: `daan_mail_greeting()` in daan-order-tools/donor-updates.php; use it for every new donor mail). Nowhere else; on social media everyone gets the same common reply (Hi / Hello), whoever writes.
 
+> **Donor messages in English (owner, 2026-12-30, PERMANENT, D-112):** every message that goes to a donor or client (WhatsApp, e-mail, SMS, Messenger, ready texts behind Telegram buttons) is in simple English, never Hindi or Roman Hindi. Hindi/Hinglish is only for talking with the owner. Social posts and Hindi pages are not affected.
+
 > **India-level voice (owner, 2026-12-25, PERMANENT, D-103):** write Daan Foundation as an India-level trust ("in India", "families in need in India"), not a one-city NGO. "Amroha" only for the address/contact, legal text, or at most once where the place matters. No invented places.
 
 ## What this repo is
