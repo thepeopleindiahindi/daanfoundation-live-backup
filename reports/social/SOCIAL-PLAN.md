@@ -1,6 +1,16 @@
 # Daan Foundation: Social media plan (shuru 2026-12-19)
 Accounts: Instagram daanfoundationindia (27 Dec 2026 tak: daan_foundation_amroha) + Facebook Page "Daan Foundation". Tool: Meta Business Suite (Chrome me owner ka login). Aur koi account nahi.
 
+## D-116 (owner, 2026-12-30): 4 post roz. Neeche ki kisi line se takraav ho to YE jeetegi
+- 6 Jan 2027 se: 09:00 kahani (illustration) | 13:00 kitchen ki asli clip | 16:30 asli photo wali reel | 19:00 bolne wali ya ration kit wali. 31 Dec-5 Jan: pehle se lagi 09:00 + 19:00 ke saath 11:00 aur 16:30 par hub ki 2 videos.
+- Lihaf/kambal pehle, kitchen aur ration mila kar. Ration kit ki VIDEO sirf 1 January ke baad (inauguration 1 January).
+- Ramzan ka content is schedule me KABHI nahi; owner alag se launch karega.
+- Video wahi upload karni hai jo hub me bani hai; na banana, na katna. Caption se phone number aur daam hatana (D-107, D-111).
+- List kaunsi video kab lagi: reports/social/HUB-SCHEDULE-2027-01.md. Naye schedule se pehle ise padho, koi video dobara na lage.
+- Har Somvar owner ko batana: kis tarah ki video log zyada dekhte hain (kahani / kitchen clip / photo reel / bolne wali).
+- Reel par button sirf Messenger ka hai, WhatsApp ka nahi (30 Dec ko dekha): WhatsApp ka link caption me.
+- Business Suite sirf 29 din aage tak leta hai. Upload ka tareeka: d:/claude/daan-social/2-taiyar/hub-2027-01/TAREEKA.md.
+
 ## D-111 (owner, 2026-12-28, HAMESHA): har post se website aur WhatsApp
 - **Facebook:** har post me "Get WhatsApp messages" button (Business Suite > Create post > Text ke neeche WhatsApp ka nishan; sirf Facebook) + caption me dabne wala link: daanfoundation.in aur daanfoundation.in/whatsapp. Ek post par ek hi button lagta hai, isliye button = WhatsApp, website = link.
 - **Instagram:** post par button hota hi nahi aur caption ka link dabta nahi. Isliye caption me "Website aur WhatsApp, dono ke link bio me hain"; bio me dono link; story me link sticker.

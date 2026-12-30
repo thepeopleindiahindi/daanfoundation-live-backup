@@ -634,3 +634,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Kept without zakat: 6768, 6555, /sadaqah/, 6795 (now "Fitrana"; slug /zakat-al-fitr/ stays), 7437, draft 7988. Code that blocks a zakat cause and the guard rules stay.
 - Not changed: /bank-interest/ (5856): its unused Elementor data still has the word; the page does not show it.
 - LIVE 2026-12-30. Backup and rollback: ~/backups-daan/e1230h/rollback.sh.
+
+## D-116 (owner, 2026-12-30): four posts a day from the social media hub
+- Facebook + Instagram, 4 a day: story/illustrated 09:00, real kitchen clip 13:00, photo reel 16:30, spoken or ration kit 19:00. Quilts first, kitchen and ration mixed. Ration kit videos only after 1 January 2027 (distribution and inauguration on that day).
+- No Ramadan content in this schedule; the Ramadan campaign is launched separately by the owner.
+- The hub videos are uploaded as they are; phone numbers and prices are removed from captions only. Which video went out when: reports/social/HUB-SCHEDULE-2027-01.md.

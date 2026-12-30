@@ -97,6 +97,6 @@ Claude सोमवार को गुरुवार की video का व�
 - G3 "Where Most Needed: how a general gift is used": clashes with /where-most-needed/ (Donate Where Most Needed). New keyword, add a section to that page, or drop?
 - Photos for articles: no true ration-kit photo in photo-store; #94 and other ration articles need one (kit bags, hands only).
 
-- 6 Jan 2027 se pehle: Meta app "Daan Social" + token banana (Claude screen par saath batayega; docs/drafts/META-API-SETUP.md). Iske baad social posts bina Chrome ke lagengi. (owner, 27 Dec 2026)
+- [x] Meta app "Daan Social" + token: ho gaya 27 Dec 2026 (check OK). Baaki: ek test post (haan), Instagram server timer (haan), Instagram app me website link (owner, phone se).
 
-- National level (27 Dec): 10 Jan tak dein: 2020 se kul aankde, Amroha ke bahar ke asli kaam ki photo + mahina + jagah, registration kagaz, trustees ke naam, parivar kaise chunte hain. Instagram ka naam daan_foundation_amroha badalna: haan/na.
+- National level (27 Dec): 10 Jan tak dein: 2020 se kul aankde, Amroha ke bahar ke asli kaam ki photo + mahina + jagah, registration kagaz, trustees ke naam, parivar kaise chunte hain. (Instagram ka naam badal gaya: daanfoundationindia.)

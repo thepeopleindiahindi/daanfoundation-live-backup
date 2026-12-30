@@ -2365,3 +2365,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - (30 Dec) Project "Kaffarah Return" opened (docs/projects/kaffarah-return/PROJECT.md). Remaining 86 donors / 123 orders in 4 batches (25, 25, 25, 11), oldest first; one mail per donor with all orders listed; donors with several e-mail addresses joined, 2 orders of an already mailed donor left out. Verified: dry run of all 4 batches on live orders, no errors. NOTHING SENT. Private list: Kaffarah-Return-Batches.xlsx. Owner: say which batch to send; decide on the two "60 people" donors (6727, 6755) before batch 1.
 
 - (30 Dec) Kaffarah Return, owner's order: a kaffarah for 60 people follows a different rule, so 6727, 6755, 6756 are out of the mailing. Batch 1 is now 23 donors / 35 orders; total 84 donors / 120 orders. Nothing sent.
+
+- (30 Dec) D-116: social media hub scheduled. 96 of 96 videos on Facebook + Instagram, 31 Dec 2026 to 26 Jan 2027 19:00, 4 a day (31 Dec-5 Jan at 11:00 + 16:30 beside the posts already there). Uploaded as they are; captions without phone, price, zakat or greeting words; website + WhatsApp link in every Facebook caption. No Ramadan video. List: reports/social/HUB-SCHEDULE-2027-01.md.
+- Verified: Business Suite Planner, every slot 31 Dec-26 Jan has exactly one Facebook and one Instagram entry, no duplicate. Temporary browser data and video pieces deleted.
+- Left out: Sardi-08 ("नमस्ते" on screen), the 4-minute ration film, old Chup-Ghar, Ramadan folder. Note: end cards of Shuruaat 1-3 and Short-75s show the phone number and Rs 1,586 inside the video.
+- Next: next round from 27 Jan; 25 Jan Ramadan reels Roza 1-15. Every Monday: which kind of video the public likes.
