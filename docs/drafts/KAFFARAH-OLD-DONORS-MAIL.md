@@ -158,3 +158,42 @@ Recipients (read-only count): 159 orders after removing our own test 6570; 116 u
 Orders of Rs 10,000 or more, all on hold, no transaction ID, none from our test e-mails: 6688, 6693, 6694, 6711, 6743, 6942, 7064, 7066 (8 orders, 6 donors, Rs 1,49,590). 6693/6694 and 7064/7066 look like repeat attempts.
 
 Update 30 Dec: 6711 permanently deleted (owner; never paid). Recipients now 112.
+
+## C5 (30 Dec): FULL CURRENT TEXT, replaces C3 + C4. NOT SENT
+Subject: An important update about your kaffarah
+
+Assalamu alaikum <name>,
+
+We hope you are well. On <date> you filled in our donation form for <amount> under "Fidyah & Kaffarah". Since then we have learned something about kaffarah. This is a matter of deen, so we felt it was necessary to inform you.
+
+Some of our older records do not clearly show whether a payment was completed, so we are sending this mail to everyone who filled in the form. If you did not make the payment, please ignore this mail, and we are sorry to have troubled you. If you gave it for something other than a broken oath, please reply and tell us.
+
+If you made the payment
+If you gave this donation, it has already been used to feed people in need, one full meal for each person, as we had promised. You may also have received an update from us about it.
+
+What we have learned since then
+Some donors kindly told us that in a kaffarah for a broken oath, each person should be fed two times, not once. We asked scholars, and they confirmed it. We stopped taking kaffarah, studied the matter properly, and only then started again.
+
+What this means for you
+According to the scholars we asked, something still remains to be done in a kaffarah given with one meal. To complete it properly, 10 people should each receive two full meals.
+
+Different schools of thought may see this matter differently. The guidance we follow is that of Darul Uloom Deoband, as it was the easiest for us to reach and consult. So please do speak once with your own scholar, and follow what they tell you. You can put it this way:
+"I gave a kaffarah for a broken oath, and each poor person was given one full meal. Is it complete, or do I need to give something more?"
+Allah knows best.
+
+How we give kaffarah now
+- The same 10 people each receive two full meals, 20 meals in all.
+- The meals are cooked separately from our Community Kitchen.
+- We send you a mail when your kaffarah has been given.
+You can read the full method, with the Qur'an reference (5:89) and the Deoband fatwa links, here: https://daanfoundation.in/kaffarah/
+
+If you would like your money back
+The meals have been given, but we should have known this earlier, and we take responsibility for that. If you feel we should return your money, we will. Please reply to this mail, or message us on WhatsApp at +91 95282 06525, with:
+- the date and amount of your payment
+- your payment receipt or screenshot
+Once we have seen your receipt, we will refund you.
+
+We are sincerely sorry for this. Thank you for your trust, and please write to us with any question, big or small. May Allah accept your kaffarah, forgive our shortcomings and guide us all to what is right.
+
+With respect,
+Daan Foundation

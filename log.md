@@ -2323,3 +2323,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Rollback: bash ~/backups-daan/e1230e/rollback.sh (syntax and backup rows checked, not run). PC copy: d:\claude\daan-backups\e1230e-2026-12-30.
 
 - (30 Dec) Owner's order: donation #7066 (Rs 12,500, 30 Sep) = payment received, now Completed (paid date kept 30 Sep 2026, so it stays out of the December report); #7064 = repeat, now Cancelled. No donor mail or Telegram; no automatic update mail will follow (over the Rs 9,999 limit). Backup: server ~/backups-daan/orders-7064-7066-20261230/ (private). #7065 (Where Most Needed, Rs 12,500, same donor) still on hold: owner to decide.
+
+- (30 Dec) Old kaffarah mail, C5 = full current text: line added that schools of thought may differ, we consulted Darul Uloom Deoband, donor should ask their own scholar (owner). Nothing sent; waiting for the yes for a test mail to the owner.
