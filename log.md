@@ -2321,3 +2321,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Correction: the "two old Amroha sentences" of E-1230-D were a matching error; neither is on any page.
 - Owner actions: yes/no for the lines above.
 - Rollback: bash ~/backups-daan/e1230e/rollback.sh (syntax and backup rows checked, not run). PC copy: d:\claude\daan-backups\e1230e-2026-12-30.
+
+- (30 Dec) Owner's order: donation #7066 (Rs 12,500, 30 Sep) = payment received, now Completed (paid date kept 30 Sep 2026, so it stays out of the December report); #7064 = repeat, now Cancelled. No donor mail or Telegram; no automatic update mail will follow (over the Rs 9,999 limit). Backup: server ~/backups-daan/orders-7064-7066-20261230/ (private). #7065 (Where Most Needed, Rs 12,500, same donor) still on hold: owner to decide.
