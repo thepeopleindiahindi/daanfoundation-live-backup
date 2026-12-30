@@ -1,3 +1,5 @@
+ON HOLD (owner, 30 Dec 2026): do not run. Owner: Daan Foundation takes no zakat; no work on zakat pages. Waits for his answer, because the pages are still live and indexed.
+
 E-1230-G: apply the zakat/sadaqah list (owner said yes by pasting this)
 
 Source: docs/drafts/E-1230-F-zakat-old-new.md (old => new). Read docs/fiqh/decisions.md first. This order reopens D-077 part B ONLY for the lines in that list. Record it in decisions.md under the next free D number.
