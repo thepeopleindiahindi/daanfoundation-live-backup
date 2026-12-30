@@ -49,9 +49,9 @@ $m1=count($mails); $sent=daan_kf_run_9pm();
 $a2=wc_get_order($a->get_id()); $b2=wc_get_order($b->get_id());
 $t('9pm after button: A sent', $a2->get_meta('_kf_delivered_on')===$lastSun->format('Y-m-d'));
 $t('B (next Sunday) not sent', !$b2->get_meta('_kf_delivered_on'));
-$donor=array_values(array_filter(array_slice($mails,$m1), function($m){ return strpos($m['subject'],'ada ho gaya')!==false && strpos($m['subject'],'[Copy]')===false; }));
+$donor=array_values(array_filter(array_slice($mails,$m1), function($m){ return strpos($m['subject'],'Your kaffarah has been given')!==false && strpos($m['subject'],'[Copy]')===false; }));
 $t('one donor mail', count($donor)===1);
-if($donor){ $txt=wp_strip_all_tags($donor[0]['message']); $t('20 people / 40 diet', strpos($txt,'20 zaroorat-mand')!==false && strpos($txt,'40 diet')!==false); echo "MAIL: ".$donor[0]['subject']."\n".preg_replace('/\s+/',' ',$txt)."\n"; }
+if($donor){ $txt=wp_strip_all_tags($donor[0]['message']); $t('20 people / 40 meals', strpos($txt,'20 people in need')!==false && strpos($txt,'(40 meals')!==false); echo "MAIL: ".$donor[0]['subject']."\n".preg_replace('/\s+/',' ',$txt)."\n"; }
 $t('second run sends nothing', daan_kf_run_9pm()===0);
 // order mail block
 ob_start(); do_action('woocommerce_email_before_order_table',$b2,false,false,null); $blk=ob_get_clean();

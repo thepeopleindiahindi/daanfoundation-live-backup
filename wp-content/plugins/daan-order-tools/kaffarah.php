@@ -353,23 +353,14 @@ add_action( 'woocommerce_email_before_order_table', function ( $order, $sent_to_
 	echo $p . 'Please see our <a href="' . esc_url( daan_kf_terms_url() ) . '" style="color:#047857;">Kaffarah Terms</a>.</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }, 5, 2 );
 
-function daan_kf_weekday_hi( $ymd ) {
-	$days = array( 'Itwar', 'Somwar', 'Mangal', 'Budh', 'Jumeraat', 'Juma', 'Hafta' );
-	$d    = DateTimeImmutable::createFromFormat( 'Y-m-d', $ymd, daan_kf_tz() );
-	return $d ? $days[ (int) $d->format( 'w' ) ] : '';
-}
-
-/** D-093b message. $given = Y-m-d the food was really given (from the staff button). */
+/** D-093b message, in English only (D-112). $given = Y-m-d the food was really given (from the staff button). */
 function daan_kf_done_message( $order, $given ) {
 	$n     = max( 1, daan_kf_qty( $order ) );
 	$d     = DateTimeImmutable::createFromFormat( 'Y-m-d', $given, daan_kf_tz() );
 	$date  = $d ? $d->format( 'j F Y' ) : $given;
-	$today = $given === daan_kf_today();
-	$hi    = 'Aapka kaffarah (reference number ' . $order->get_order_number() . ') ' . ( $today ? 'aaj ' : '' ) . daan_kf_weekday_hi( $given ) . ' ' . $date . ' ko ada kar diya gaya: '
-		. ( $n * DAAN_KF_PEOPLE ) . ' zaroorat-mand logon ko 2-2 waqt ka khana (' . ( $n * DAAN_KF_MEALS ) . ' diet, ' . daan_kf_food() . ') diya gaya. Allah qubool farmaye.';
 	$en    = 'Your kaffarah (reference number ' . $order->get_order_number() . ') was given on ' . ( $d ? $d->format( 'l' ) : '' ) . ', ' . $date . ': '
 		. ( $n * DAAN_KF_PEOPLE ) . ' people in need each received 2 full meals (' . ( $n * DAAN_KF_MEALS ) . ' meals, ' . daan_kf_food() . '). May Allah accept it.';
-	return array( 'Aapka kaffarah ada ho gaya / Your kaffarah has been given (#' . $order->get_order_number() . ')', array( $hi, $en ) );
+	return array( 'Your kaffarah has been given (#' . $order->get_order_number() . ')', array( $en ) );
 }
 
 function daan_kf_done_html( $order, $lines ) {
