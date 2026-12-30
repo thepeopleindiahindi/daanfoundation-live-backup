@@ -166,7 +166,7 @@ Assalamu alaikum <name>,
 
 We hope you are well. On <date> you filled in our donation form for <amount> under "Fidyah & Kaffarah". Since then we have learned something about kaffarah. This is a matter of deen, so we felt it was necessary to inform you.
 
-Some of our older records do not clearly show whether a payment was completed, so we are sending this mail to everyone who filled in the form. If you did not make the payment, please ignore this mail, and we are sorry to have troubled you. If you gave it for something other than a broken oath, please reply and tell us.
+Some of our older records do not clearly show whether a payment was completed, so we are sending this mail to everyone who filled in the form. If you did not make the payment, or it was not a kaffarah for a broken oath, please ignore this mail. You do not need to do anything.
 
 If you made the payment
 If you gave this donation, it has already been used to feed people in need, one full meal for each person, as we had promised. You may also have received an update from us about it.
