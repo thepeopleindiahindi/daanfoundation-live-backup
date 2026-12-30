@@ -2291,3 +2291,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Risks / notes: a change of day (weather, supply) has no automatic mail; the mail promises we tell the donor, so the team must send it by hand.
 
 - (30 Dec) Draft only, nothing sent: mail to donors of the old one-meal kaffarah, three English versions in docs/drafts/KAFFARAH-OLD-DONORS-MAIL.md. Owner picks one; open: any old kaffarah still not given, roza kaffarah donors, reply to refund requests. Full desk review after the choice.
+
+- (thinking) Review of all prompts E-1225-B to E-1230-C against log and live site (30 Dec, about 14:00): none is waiting; E-1227-F was replaced by G. E-1230-C checked by us: code live = repo (87 PHP files compared, no difference), cron 10:00, mail text as ordered, real orders not mailed yet. Left with a date: 1 January work. New prompt E-1230-D = read-only final check today + 1 January part; it replaces Part 2 of E-1230-B.
+- If a kaffarah Sunday changes, the team can tell the donor from the order page: Order notes > "Note to customer" (sends an e-mail).
+- Open / next: Saturday 2 January after 10:15, thinking window checks that the 3 mails went.
