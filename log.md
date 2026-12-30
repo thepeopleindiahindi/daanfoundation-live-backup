@@ -2307,3 +2307,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: yes/no on the 4 points in the table file.
 - Open / next: Part 2 on or after 1 January 2027, 09:30; Saturday 2 January check the first 3 Saturday mails.
 - Risks / notes: my test rendering of donor mails probably wrote the "Deprecated" lines of 30-Dec 09:04 UTC in php-errors.log; check them in Part 2 B.
+
+- (30 Dec) Old kaffarah mail, C4: "if you made the payment" wording; receipt/screenshot accepted for refunds (owner). 113 recipients after removing our test and 3 special cases. Eight orders of Rs 10,000+ checked: all on hold, no payment proof on the site, not our test e-mails. Nothing sent. Waiting for the owner's yes for a test mail to the owner only.

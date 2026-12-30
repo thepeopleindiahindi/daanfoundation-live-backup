@@ -145,3 +145,14 @@ We are sincerely sorry for this. Thank you for your trust, and please write to u
 
 With respect,
 Daan Foundation
+
+## C4 (30 Dec): C3 with these changes. NOT SENT
+Owner: unknown which on-hold donations were paid; a donor's screenshot will be accepted; the mail must say "if you gave". Test orders made from our own e-mails are left out.
+Paragraph 2 replaced by:
+"Some of our older records do not clearly show whether a payment was completed, so we are sending this mail to everyone who filled in the form. If you did not make the payment, please ignore this mail, and we are sorry to have troubled you. If you gave it for something other than a broken oath, please reply and tell us."
+Section "Your donation has been used as promised" becomes "If you made the payment":
+"If you gave this donation, it has already been used to feed people in need, one full meal for each person, as we had promised. You may also have received an update from us about it."
+Refund section, last line: "Once we have seen your receipt, we will refund you."
+
+Recipients (read-only count): 159 orders after removing our own test 6570; 116 unique e-mails; minus 6677, 6735 (own mail) and 6505 (note says fidya) = 113.
+Orders of Rs 10,000 or more, all on hold, no transaction ID, none from our test e-mails: 6688, 6693, 6694, 6711, 6743, 6942, 7064, 7066 (8 orders, 6 donors, Rs 1,49,590). 6693/6694 and 7064/7066 look like repeat attempts.
