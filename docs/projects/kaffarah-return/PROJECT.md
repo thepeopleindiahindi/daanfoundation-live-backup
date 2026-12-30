@@ -8,18 +8,20 @@ Tell every donor of the old one-meal "Fidyah & Kaffarah" head, once, that a kaff
 1. One donor = ONE mail, ever. All the donor's orders are listed in it (date: amount). Never a second mail, never disturb again.
 2. A batch goes only when the owner says so for that batch ("batch 1 ko mail kar do"). One mail a minute, each separate.
 3. Payment is checked only when someone asks for a refund. We accept their screenshot, then match it with the bank.
-4. Donor text in simple English; orders are deleted only after the owner has seen the list and said haan.
+4. A kaffarah for 60 people is outside this project: no mail. Any other order found to be one is taken out too.
+5. Donor text in simple English; orders are deleted only after the owner has seen the list and said haan.
 
 ## Stages
 | Stage | Donors | Orders | Rs | Status |
 |---|---|---|---|---|
 | Phase 1 (paid + execution mail) | 20 | 23 | 25,601 | SENT 2026-12-30, 16:09-16:30, 20/20 |
-| Batch 1 (4 Mar 2025 - 19 Jul 2026) | 25 | 38 | 1,24,340 | READY, not sent |
+| Batch 1 (4 Mar 2025 - 19 Jul 2026) | 23 | 35 | 1,06,340 | READY, not sent |
 | Batch 2 | 25 | 31 | 63,810 | READY, not sent |
 | Batch 3 | 25 | 40 | 82,520 | READY, not sent |
 | Batch 4 (to 29 Oct 2026) | 11 | 14 | 12,950 | READY, not sent |
 
 Batches run by the donor's first order, oldest first. The 16 Completed donors who got no execution mail are inside them.
+Left out, 60-people kaffarah (owner, 2026-12-30: a different rule, never in this mailing): 6727, 6755, 6756.
 Left out: 6 on-hold orders of a phase 1 donor (7004, 7005, 7006, 7052, 7068, 7090); 7074 and 7097 (same phone as #7131, already mailed).
 Joined, different e-mails but one donor: 6928+6930+7036+7088; 7100+7101+7102 (same phone); 7113+7114 (nearly same name and address, 3 minutes apart).
 
@@ -34,7 +36,6 @@ Text: mail-batches.php (paid donors: "we received your donation"; others: "if yo
 D:\claude\daan-backups\kaffarah-list-2026-12-30\ : Kaffarah-Return-Batches.xlsx (4 batches), Charan-1-List.xlsx (phase 1 replies), Purane-Kaffarah-Orders-154.xlsx (owner marks who paid).
 
 ## Open
-- 6727 and 6755+6756 (batch 1): donors asked to feed 60 people, maybe a kaffarah of a fast; the mail speaks of 10 people. Ask the owner before batch 1.
 - 6677, 6735: asked for two meals; need their own mail. 6505: note says fidya.
 - 7065 (Where Most Needed, on hold): cancel or not?
 - 7288 (phase 1): the address looks mistyped, so probably not delivered; the same donor (same phone) got the mail on 7304.
