@@ -2331,3 +2331,9 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - (30 Dec) Old kaffarah count after today's changes: 178 orders in all (4 Mar 2025 to 19 Nov 2026); minus 8 trash, 12 cancelled, 1 own test, 3 special (6505, 6677, 6735) = 154 orders, 112 donors, Rs 3,13,671 (42 completed Rs 71,071; 112 on hold Rs 2,42,600). 26 donors have more than one order. Mail C5 changed (owner): unpaid or not an oath kaffarah = "please ignore this mail", no reply asked. Nothing sent.
 
 - (30 Dec) Private Excel for the owner (personal data, never in git): D:\claude\daan-backups\kaffarah-list-2026-12-30\Purane-Kaffarah-Orders-154.xlsx: 154 orders, completed in green, 112 on hold in yellow with a Haan/Nahi column. Owner checks the payments; "Nahi" orders are then deleted permanently after the owner's yes. The mail waits for this.
+
+### 2026-12-30 (window: execution) E-1230-F, donor line (live) and zakat list (list only)
+- Done: Part A: donor sentence replaced in posts 6910 (/reliable-ramadan-iftar-donation-websites/) and 7018 (/donate-iftar-safely-upi/). Part B: docs/drafts/E-1230-F-zakat-old-new.md, 9 pages plus 4 sentences on other pages; nothing live.
+- Verified: Part A: one hit each, both pages 200, one H1, JSON-LD valid, old 0, new 1, title/meta/canonical/H1/datePublished same, cache purged. The sentence was not in any FAQ schema. Part B: every old sentence matched by script against today's live pages (177 crawled). Desk: quick-check 10/10.
+- Owner actions: yes/no on the Part B list; /zakat-distribution-drive-2027/ needs a new body from the article window rather than single edits.
+- Rollback Part A: bash ~/backups-daan/e1230f/rollback.sh (checked, not run). PC copy: d:\claude\daan-backups\e1230f-2026-12-30.
