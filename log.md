@@ -2309,3 +2309,5 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Risks / notes: my test rendering of donor mails probably wrote the "Deprecated" lines of 30-Dec 09:04 UTC in php-errors.log; check them in Part 2 B.
 
 - (30 Dec) Old kaffarah mail, C4: "if you made the payment" wording; receipt/screenshot accepted for refunds (owner). 113 recipients after removing our test and 3 special cases. Eight orders of Rs 10,000+ checked: all on hold, no payment proof on the site, not our test e-mails. Nothing sent. Waiting for the owner's yes for a test mail to the owner only.
+
+- (thinking) E-1230-D Part 1 report reviewed: accepted. Checked by us: the greeting fault is real (code read); "24/7" still in 6767; the donor-state claim now has a record (104 completed orders, 7 named states all present, totals only), so it is reworded, not removed; 7614 has no old "Amroha" sentence in its visible text, so that finding is not right. Advice: drop the translator (no SEO value; the owner already made /kaffarah/ English only). Prompt E-1230-E written; the owner's paste is the yes. Desk: 10/10, QUICK-CHECK.
