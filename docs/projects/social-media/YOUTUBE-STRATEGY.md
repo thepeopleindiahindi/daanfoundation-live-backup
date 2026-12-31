@@ -63,3 +63,24 @@ Every Monday: stayed to watch, average part watched, new subscribers, from where
 - Owner's haan: first 10 and the start date.
 - The three ration films show the phone number and Rs 1,586 inside the picture (end card): same question as on Facebook.
 - Later: YouTube Nonprofit Program (needs a Google for Nonprofits account).
+
+## Status (31 Dec 2026)
+All first 10 uploaded and scheduled, 19:00 IST, on the Daan channel; title, description and playlist of each read back from Studio and equal to the plan.
+| # | Date | Video id |
+|---|---|---|
+| 1 | 1 Jan | 5e8PeqmmDkc |
+| 2 | 5 Jan | 7b-iE9b4OOg |
+| 3 | 8 Jan | 4jrYPqZJHdY |
+| 4 | 12 Jan | FEY9gciPkHU |
+| 5 | 15 Jan | 0wgwscDX1tE |
+| 6 | 19 Jan | KvbYnYmpzls |
+| 7 | 22 Jan | PMbvGu24iBo |
+| 8 | 26 Jan | Tj3YgfsjLPU |
+| 9 | 29 Jan | MKR_4puZxGQ |
+| 10 | 2 Feb | 88dNp3_YGjM |
+- Playlists made: "राशन किट | Ration Kit", "कम्युनिटी किचन | Community Kitchen".
+- Limits seen in Studio: the 11th upload of the day was refused ("Daily upload limit reached", wait 24 hours or verify); latest schedule date accepted is two years ahead (31 Dec 2028).
+- Website and WhatsApp links in descriptions are NOT clickable until the one-time verification (owner).
+- Video 10: copyright claim on the audio ("Destiny", Pepi). YouTube says no effect on reach, not a strike, only earnings.
+- Round 2 ready, not uploaded (5 Feb to 9 Mar, Tue + Fri): Kahani-08, Ration-01, Khane-Ki-Diary, Kahani-19, Ration-06, Kahani-13, Sirf-Khana, Kahani-11, Booking-4, Kahani-17. Files and plan: d:/claude/daan-social/2-taiyar/youtube-2027-01/r2 (plan.txt, parts), steps in driver-steps.js.
+- After each video goes live: first comment (the question from its text file) and, on Shorts, "Related video" = a long one that is already public.
