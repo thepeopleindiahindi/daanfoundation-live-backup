@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 const DAAN_RC_SWITCH = 'daan_rc_on';
 const DAAN_RC_START  = '2026-04-01 00:00:00';
 const DAAN_RC_CRON   = 'daan_rc_daily';
-const DAAN_RC_MAX    = 200; // receipts in one PDF
+const DAAN_RC_MAX    = 200; // receipts in one PDF of ticked rows or a filter; the year file has no limit
 
 require_once __DIR__ . '/receipts-pdf.php';
 
@@ -476,6 +476,54 @@ function daan_rc_by_ids( $ids ) {
 	return $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM `' . daan_rc_table() . '` WHERE id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ') ORDER BY fy ASC, number ASC', $ids ) ); // phpcs:ignore WordPress.DB
 }
 
+/* ---- The year file: one per financial year, built from the records each time it is opened, never stored ---- */
+
+/** Years with receipts, newest first: fy, n (receipts), last (highest number). */
+function daan_rc_years() {
+	global $wpdb;
+	return $wpdb->get_results( 'SELECT fy, COUNT(*) AS n, MAX(number) AS last FROM `' . daan_rc_table() . '` GROUP BY fy ORDER BY fy DESC' ); // phpcs:ignore WordPress.DB
+}
+
+/**
+ * Receipts of a year in number order, cancelled ones included. With $from and $to: the whole sheets that hold them,
+ * so the sheets are the same as in the year file. A string back = what is wrong with the input.
+ */
+function daan_rc_year_rows( $fy, $from = null, $to = null ) {
+	global $wpdb;
+	$last = 0;
+	foreach ( daan_rc_years() as $y ) {
+		if ( $y->fy === $fy ) {
+			$last = (int) $y->last;
+		}
+	}
+	if ( ! $last ) {
+		return 'There are no receipts for this year.';
+	}
+	if ( null === $from ) {
+		list( $from, $to ) = array( 1, $last );
+	} else {
+		foreach ( array( $from, $to ) as $n ) {
+			if ( ! is_string( $n ) || ! preg_match( '/^\d{1,9}$/', trim( $n ) ) || (int) $n < 1 ) {
+				return 'Please enter two receipt numbers, for example from 1 to ' . $last . '.';
+			}
+		}
+		$from = (int) $from;
+		$to   = (int) $to;
+		if ( $from > $last ) {
+			return "There is no receipt $fy/$from yet. The last receipt is $fy/$last.";
+		}
+		if ( $from > $to ) {
+			return "The first number ($from) is larger than the last number ($to).";
+		}
+		if ( $to > $last ) {
+			return "There is no receipt $fy/$to yet. The last receipt is $fy/$last.";
+		}
+		$from -= 1 - $from % 2; // an even number stands below its odd neighbour
+		$to   += $to % 2;       // and an odd one above its even neighbour, when that exists
+	}
+	return $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM `' . daan_rc_table() . '` WHERE fy = %s AND number BETWEEN %d AND %d ORDER BY number ASC', $fy, $from, $to ) ); // phpcs:ignore WordPress.DB
+}
+
 /** The register for the accountant, to an open stream. */
 function daan_rc_register( $out, $rows ) {
 	fwrite( $out, "\xEF\xBB\xBF" );
@@ -543,6 +591,29 @@ add_action( 'admin_post_daan_rc_pdf', function () {
 	exit;
 } );
 
+add_action( 'admin_post_daan_rc_year', function () {
+	daan_rc_guard();
+	// phpcs:disable WordPress.Security.NonceVerification -- checked in daan_rc_guard().
+	$fy    = daan_rc_filter( $_POST )['fy'];
+	$range = isset( $_POST['rc_from'] ) || isset( $_POST['rc_to'] );
+	$rows  = $range ? daan_rc_year_rows( $fy, wp_unslash( $_POST['rc_from'] ?? '' ), wp_unslash( $_POST['rc_to'] ?? '' ) ) : daan_rc_year_rows( $fy );
+	// phpcs:enable
+	if ( ! is_array( $rows ) || ! $rows ) {
+		wp_die( esc_html( is_string( $rows ) ? $rows : 'No receipts found.' ) . ' Please close this tab and try again.', 'Receipts', array( 'response' => 400 ) );
+	}
+	wp_raise_memory_limit( 'admin' );
+	try {
+		$pdf = daan_rc_pdf( $rows, $fy );
+	} catch ( Throwable $e ) {
+		error_log( 'Daan receipts year file: ' . get_class( $e ) . ' at ' . basename( $e->getFile() ) . ':' . $e->getLine() );
+		wp_die( 'The PDF could not be made. Please try again, or tell the website team.', 'Receipts', array( 'response' => 500 ) );
+	}
+	$part = $range ? '-from-' . (int) $rows[0]->number . '-to-' . (int) end( $rows )->number : '';
+	daan_rc_headers( 'application/pdf', "Daan-Receipts-$fy$part.pdf", true );
+	echo $pdf; // phpcs:ignore WordPress.Security.EscapeOutput
+	exit;
+} );
+
 add_action( 'admin_post_daan_rc_csv', function () {
 	daan_rc_guard();
 	$rows = daan_rc_find( daan_rc_filter( $_POST ), 'ASC' ); // phpcs:ignore WordPress.Security.NonceVerification
@@ -598,6 +669,28 @@ function daan_rc_page() {
 	<div class="wrap">
 		<h1>Receipts</h1>
 		<p>One receipt for every accepted donation. The number starts again at 1 every 1 April. These are the trust's records: they contain personal data, so please keep the files safe.</p>
+		<?php foreach ( daan_rc_years() as $y ) : $id = 'rc-' . $y->fy; ?>
+		<div class="card" style="max-width:760px;margin:0 0 16px;">
+			<h2 style="margin-top:0">Receipts <?php echo esc_html( $y->fy ); ?>: <?php echo (int) $y->n; ?> <?php echo 1 === (int) $y->n ? 'receipt' : 'receipts'; ?>, <?php echo (int) ceil( $y->last / 2 ); ?> <?php echo $y->last < 3 ? 'sheet' : 'sheets'; ?>, last receipt <?php echo esc_html( $y->fy . '/' . $y->last ); ?></h2>
+			<form method="post" target="_blank" action="<?php echo $post; // phpcs:ignore ?>">
+				<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'daan_rc' ) ); ?>">
+				<input type="hidden" name="rc_fy" value="<?php echo esc_attr( $y->fy ); ?>">
+				<p><button class="button button-primary" name="action" value="daan_rc_year">Open year file</button></p>
+			</form>
+			<form method="post" target="_blank" action="<?php echo $post; // phpcs:ignore ?>">
+				<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'daan_rc' ) ); ?>">
+				<input type="hidden" name="rc_fy" value="<?php echo esc_attr( $y->fy ); ?>">
+				<p style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px;">
+					<label for="<?php echo esc_attr( $id ); ?>-a">Print receipts from</label>
+					<input type="number" id="<?php echo esc_attr( $id ); ?>-a" name="rc_from" min="1" max="<?php echo (int) $y->last; ?>" required style="width:90px">
+					<label for="<?php echo esc_attr( $id ); ?>-b">to</label>
+					<input type="number" id="<?php echo esc_attr( $id ); ?>-b" name="rc_to" min="1" max="<?php echo (int) $y->last; ?>" value="<?php echo (int) $y->last; ?>" required style="width:90px">
+					<button class="button" name="action" value="daan_rc_year">Print these</button>
+				</p>
+				<p class="description" style="margin-top:0">Already printed up to 78? Enter 79 as the first number.</p>
+			</form>
+		</div>
+		<?php endforeach; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=daan-receipts' ) ); ?>">
 			<?php wp_nonce_field( 'daan_rc' ); ?>
 			<p style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -613,7 +706,7 @@ function daan_rc_page() {
 				<button class="button" formaction="<?php echo $post; // phpcs:ignore ?>" name="action" value="daan_rc_csv">Download register (CSV)</button>
 				<input type="hidden" name="rc_what" value="">
 			</p>
-			<p><strong><?php echo (int) $sum->n; ?></strong> receipts, valid total <strong><?php echo esc_html( daan_rc_money( $sum->total ) ); ?></strong>. At most <?php echo (int) DAAN_RC_MAX; ?> receipts in one PDF.</p>
+			<p><strong><?php echo (int) $sum->n; ?></strong> receipts, valid total <strong><?php echo esc_html( daan_rc_money( $sum->total ) ); ?></strong>. At most <?php echo (int) DAAN_RC_MAX; ?> receipts in one PDF of ticked rows or the filter.</p>
 			<div style="overflow-x:auto;">
 			<table class="widefat striped">
 				<thead><tr><td class="check-column"><input type="checkbox" aria-label="Tick all rows" onclick="this.closest('table').querySelectorAll('tbody input[type=checkbox]').forEach(b=>{b.checked=this.checked})"></td><th>Receipt no.</th><th>Donation made</th><th>Payment accepted</th><th>Order</th><th>Name</th><th style="text-align:right">Amount</th><th>UTR</th><th>Cause</th><th>Status</th><th></th></tr></thead>
