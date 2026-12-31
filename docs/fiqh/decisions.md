@@ -657,4 +657,5 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Start 1 April 2026: the 78 donations already accepted this financial year get 1 to 78 in order of acceptance and are printed; the next is 79 (owner). Numbers start again at 1 every 1 April (financial year, India time). Shown with the year: 2026-27/1.
 - Every receipt shows date and time (India time) of the donation and of the acceptance, and the UTR, for matching with the bank statement (owner).
 - Every receipt carries a declaration that Daan Foundation has received the donation, and the line that it is computer-generated and needs no signature (owner). No signature line.
+- One receipt file per financial year that grows by itself: 1, 2, 3 ... two per A4, odd above, even below; a new file from 1 April (owner). Prompt docs/drafts/E-1231-C-receipt-year-file.md, not live yet.
 - Prompt: docs/drafts/E-1231-B-receipt-records.md. STATUS: LIVE since 2026-12-31 (plugins/daan-order-tools/receipts.php, receipts-pdf.php). 1 to 78 made; next 2026-27/79. A number is never reused and the table wp_daan_receipts is never deleted, also not by the rollback.

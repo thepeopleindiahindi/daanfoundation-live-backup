@@ -2428,3 +2428,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ## 2026-12-31 (window: thinking, night)
 - E-1231-B checked read-only: 78 records in the database = 78 accepted orders, numbers 1 to 78 without gap, total Rs 1,09,422 in the register; print PDF 39 A4 pages, 78 declarations and no-signature lines, no "Signatory"; receipts list asks for login; library folder not on the web. Sample looked at. Passed. Open: next accepted donation must get 2026-27/79; 8 keywords from no. 17.
+- Sample receipt opened on the owner's screen; he is still looking at the layout. His order: one receipt file per financial year that grows by itself. Prompt E-1231-C written (docs/drafts/E-1231-C-receipt-year-file.md). Nothing live changed.
