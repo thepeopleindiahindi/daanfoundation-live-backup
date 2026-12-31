@@ -2375,3 +2375,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner (30 Dec): New Year video (hub, 2026-12-31_Naya-Saal-2027-Mubarak_69s) ON HOLD; do not schedule until he says so. It says "today is 31 December", so it only fits 31 Dec.
 - Day-end check (30 Dec, 19:50): every prompt up to E-1230-H is live, replaced (E-1227-F, E-1230-G) or cancelled (E-1226-L); only E-1230-D Part 2 waits for 1 January, 09:30. The 3 unused plugins (D-090) are gone. /, /donate/, /kaffarah/, ration kit page 200; checkout answers; error log shows only old-function notices in its last lines. Keywords 12-16 not done today, move to 31 Dec. Updates available: elementor, woocommerce (not touched).
 - Keywords 12-16 done after all on the owner's word (30 Dec evening, no captcha): donate iftar meal 2 + AI names us first; donate kaffarah 3 + AI names us; ramzan ration kit, food donation in india, donations in india not on page one, not in AI. All 8 of the day saved; from 31 Dec start at no. 17. Session closed.
+
+## 2026-12-31 (window: thinking)
+- Done: research for the owner, nothing changed or installed: (1) tools and settings for reach on Facebook, Instagram, YouTube; (2) WhatsApp messages from a sheet through Claude Code. Result and prepared steps: docs/projects/social-media/REACH-AND-WHATSAPP-PREP.md.
+- Verified: Instagram Account Status shows no limits on reach; account public, sharing on, website embeds off. Facebook 63 followers, Instagram 7, YouTube 1 (0 videos). First hub reel went out today 11:01 on Facebook.
+- Open / next: owner's haan for the Instagram name + embeds, YouTube uploads, and the WhatsApp way (official API with a separate number, or one-press links).
