@@ -9,7 +9,7 @@ Tell every donor of the old one-meal "Fidyah & Kaffarah" head, once, that a kaff
 2. A batch goes only when the owner says so for that batch ("batch 1 ko mail kar do"). One mail a minute, each separate.
 3. Payment is checked only when someone asks for a refund. We accept their screenshot, then match it with the bank.
 4. A kaffarah for 60 people is outside this project: no mail. Any other order found to be one is taken out too.
-5. Donor text in simple English; orders are deleted only after the owner has seen the list and said haan.
+5. Donor text in simple English (exception by the owner, 2026-12-31: the question for the scholar is given in English and in Roman Hindi); orders are deleted only after the owner has seen the list and said haan.
 
 ## Stages
 | Stage | Donors | Orders | Rs | Status |

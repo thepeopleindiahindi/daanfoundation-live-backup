@@ -33,8 +33,8 @@ function daan_kf_batch_mail( $name, $gifts, $sure ) {
 	. $p( 'Some donors kindly told us that in a kaffarah for a broken oath, each person should be fed two times, not once. We asked scholars, and they confirmed it. We stopped taking kaffarah, studied the matter properly, and only then started again.' )
 	. $h( 'What this means for you' )
 	. $p( 'According to the scholars we asked, something still remains to be done in a kaffarah given with one meal. To complete it properly, 10 people should each receive two full meals.' )
-	. $p( 'Different schools of thought may see this matter differently. The guidance we follow is that of Darul Uloom Deoband, as it was the easiest for us to reach and consult. So please do speak once with your own scholar, and follow what they tell you. You can put it this way:' )
-	. '<p style="' . $s . 'margin:0 0 14px;padding:12px 16px;background:#FFF7ED;border-left:4px solid #EA580C;">"I gave a kaffarah for a broken oath, and each poor person was given one full meal. Is it complete, or do I need to give something more?"</p>'
+	. $p( 'Different schools of thought may see this matter differently. The guidance we follow is that of Darul Uloom Deoband, as it was the easiest for us to reach and consult. So please do speak once with your own scholar, and follow what they tell you. You can ask in either of these ways:' )
+	. '<p style="' . $s . 'margin:0 0 14px;padding:12px 16px;background:#FFF7ED;border-left:4px solid #EA580C;"><strong>In English:</strong><br>"I gave a kaffarah for a broken oath, and each poor person was given one full meal. Is it complete, or do I need to give something more?"<br><br><strong>In Roman Hindi:</strong><br>"Maine qasam todne ka kaffara diya tha, aur har gareeb ko ek waqt ka pura khana khilaya gaya. Kya mera kaffara ada ho gaya, ya mujhe kuch aur dena hoga?"</p>'
 	. $p( 'Allah knows best.' )
 	. $h( 'How we give kaffarah now' )
 	. $u( array( 'The same 10 people each receive two full meals, 20 meals in all.', 'The meals are cooked separately from our Community Kitchen.', 'We send you a mail when your kaffarah has been given.' ) )

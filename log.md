@@ -2385,3 +2385,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Owner actions: haan for the YouTube plan; phone verification in Studio.
 - Owner: YouTube = two videos a week (aim is presence; no repeats on YouTube). Plan changed: Tuesday + Friday 19:00, first 10 from 1 Jan to 2 Feb (7 ration, 3 kitchen). Waits for his haan on the start and on the phone number/price inside 3 ration films. Instagram brand setting: pros and cons given, he decides.
 - Owner: Instagram brand settings stay ON (both). Monthly check on the 1st, first 1 Feb 2027: which product/brand used our posts and what came of it. Social priority: followers and likes first. No setting changed. Still open: start of the YouTube uploads.
+- (31 Dec) Kaffarah Return: the question for the scholar in the batch mail is now in English and Roman Hindi (owner's order). Batch 1 text shown to the owner. Nothing sent. Desk: score 9/10, checklist email.
