@@ -644,3 +644,6 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - From the next schedule round (27 January 2027) until the owner's next order: no winter video (lihaf, kambal, cold). Winter work returns next year. Winter videos already scheduled up to 26 January stay.
 - Two focuses only: ration kit distribution 70%, Community Kitchen 25%; the remaining 5% is open.
 - Project note: docs/projects/social-media/PROJECT.md. Files already used: reports/social/HUB-SCHEDULE-2027-01.md.
+
+## D-118 (owner, 2026-12-31, PERMANENT): social media moved out of this project
+- All Daan social media work (Facebook, Instagram, YouTube) is done in `D:/Vedio Editing Project/Daan-Foundation-Social-Media-Strategy/`; start there with HANDOVER-2026-12-31.md. This project does the website, donor mails, orders, SEO and articles. D-107, D-110, D-111, D-116 and D-117 stay valid there.

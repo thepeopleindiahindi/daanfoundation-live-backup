@@ -1,8 +1,9 @@
 ---
 name: daan-social
-description: Run Daan Foundation's Instagram and Facebook - weekly audit, choosing the daily share, comment triage, hooks and captions, Monday review. Use for any social media work on Daan (Monday posts, "kaunsi post chali", comments, followers, reels, captions).
+description: MOVED (D-118) - social media is done in the Video Editing project, do not use here. Formerly - Run Daan Foundation's Instagram and Facebook - weekly audit, choosing the daily share, comment triage, hooks and captions, Monday review. Use for any social media work on Daan (Monday posts, "kaunsi post chali", comments, followers, reels, captions).
 ---
 # daan-social
+**Hat gaya (31 Dec 2026, D-118): social media ka kaam ab `D:/Vedio Editing Project/Daan-Foundation-Social-Media-Strategy/` me hota hai. Yahan se kuch post ya schedule mat karo.**
 Hamari apni skill. Tareeke github.com/Jakeschincariol/instagram-agent-skill (MIT) ko padh kar liye, Daan ke niyamon me dhaale; unka koi code install nahi. Niyam: reports/social/SOCIAL-PLAN.md (D-107, a, b) aur psychology-desk/checklists/social-post.md. Takraav ho to wahi jeetenge.
 
 ## 1. Audit (har Somvar, posts likhne se PEHLE)

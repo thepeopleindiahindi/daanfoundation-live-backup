@@ -30,6 +30,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 > **India-level voice (owner, 2026-12-25, PERMANENT, D-103):** write Daan Foundation as an India-level trust ("in India", "families in need in India"), not a one-city NGO. "Amroha" only for the address/contact, legal text, or at most once where the place matters. No invented places.
 
+> **Social media has moved (owner, 2026-12-31, PERMANENT, D-118):** no social media work in this project any more (Facebook, Instagram, YouTube: posting, scheduling, captions, comments, reports). It is done in `D:/Vedio Editing Project/Daan-Foundation-Social-Media-Strategy/` (start: HANDOVER-2026-12-31.md). If the owner asks for social work here, give a prompt for that window.
+
 ## What this repo is
 
 The website for Daan Foundation (daanfoundation.in), an India-based nonprofit. It is currently **three overlapping things in one tree**, at different stages of a migration:

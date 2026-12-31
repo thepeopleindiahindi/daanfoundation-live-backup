@@ -1,5 +1,5 @@
 # SOCIAL MEDIA HUB (project note)
-Status: OPEN since 2026-12-30. Read this before any new schedule. Rules: docs/fiqh/decisions.md D-116, D-117. Method: d:/claude/daan-social/2-taiyar/hub-2027-01/TAREEKA.md.
+Status: MOVED on 2026-12-31 (D-118) to `D:/Vedio Editing Project/Daan-Foundation-Social-Media-Strategy/`; not updated here any more. Opened 2026-12-30. Read this before any new schedule. Rules: docs/fiqh/decisions.md D-116, D-117. Method: d:/claude/daan-social/2-taiyar/hub-2027-01/TAREEKA.md.
 
 ## Uploaded so far
 - 96 videos, Facebook + Instagram, 31 Dec 2026 to 26 Jan 2027 19:00. Checked in the Planner: every slot once per network.
