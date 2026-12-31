@@ -2409,3 +2409,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Test orders 8235 (/donate/) and 8236 (checkout): Cancelled. One Telegram message went out for each; a team member pressed "Payment NOT received" on both, so the "could not find your payment" mail went to our own inbox. No address in Telegram.
 - Not possible: the Store API (block checkout, not used on the site) checks house and street but has no district field. Privacy Policy already names "postal address": not changed. Terms do not contradict. Guard script does not check form fields: not changed.
 - Notes: /kaffarah/ leads to /donate/; ration kit, community kitchen and Sponsor a Family lead to the checkout. District allows digits (North 24 Parganas). Backup ~/backups-daan/e1231a and d:\claude\daan-backups\e1231a-2026-12-31. Rollback (syntax checked, not run): bash ~/backups-daan/e1231a/rollback.sh. Desk: QUICK-CHECK 10/10.
+
+## 2026-12-31 (window: thinking, evening)
+- Owner's order: receipt records with own number and PDF, two per A4 (D-120). Read-only check: 105 completed orders, 78 of them paid since 1 April 2026, 34 with a street address line; no PDF library on the server; the donor's web receipt uses the order number as receipt number. Prompt E-1231-B written (docs/drafts/E-1231-B-receipt-records.md). Nothing live changed.
+- E-1231-A (full address) is live according to the execution window's log. Open: today's 8 keywords (from no. 17); owner's answer on the 78 earlier donations.

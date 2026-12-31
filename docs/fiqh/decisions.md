@@ -651,3 +651,8 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 ## D-119 (owner, 2026-12-31): full donor address on the donation forms
 - Every donor gives a full address on /donate/ and on the checkout: house/flat and building, street/mohalla/colony, landmark (optional), city/town/village, district, state, PIN. Names, mobile, email and the optional PAN stay as they are.
 - The address is not sent to Telegram, reports or Google. Prompt: docs/drafts/E-1231-A-full-donor-address.md. STATUS: LIVE since 2026-12-31 (E-1231-A). Labels, rules, messages and the address format: plugins/daan-order-tools/address.php. District also accepts digits ("North 24 Parganas"). The receipt page still shows only city, state and PIN. Rollback: bash ~/backups-daan/e1231a/rollback.sh
+
+## D-120 (owner, 2026-12-31): receipt records for the trust's accounts
+- Every donation whose payment is accepted gets one receipt record: own receipt number (separate from the order number), name, full address and order details, printable as PDF, two receipts per A4 sheet (a single one in the upper half). A payment that is not accepted gets no record.
+- Numbers start at 1 with the first payment accepted after go-live and start again at 1 every 1 April (financial year, India time). Shown with the year: 2026-27/1.
+- Prompt: docs/drafts/E-1231-B-receipt-records.md. STATUS: prompt written, not live yet. Open question to the owner: earlier paid donations of this financial year.
