@@ -742,6 +742,7 @@ function daan_generate_donation_receipt_page() {
                     'date'       => $created ? $created->date_i18n( 'F j, Y' ) : '',
                     'payment_id' => '',
                     'order_id'   => $order->get_order_number(),
+                    'receipt_no' => function_exists( 'daan_rc_for' ) && daan_rc_for( $order->get_id() ) ? daan_rc_no( daan_rc_for( $order->get_id() ) ) : '', // D-120
                     'txn_type'   => $order->get_payment_method_title() ?: 'Bank Transfer / UPI',
                 );
             }
@@ -794,6 +795,7 @@ function daan_generate_donation_receipt_page() {
     $donor_payment_id = $record['payment_id'];
     $donor_order_id   = $record['order_id'];
     $txn_type         = $record['txn_type'];
+    $receipt_no       = $record['receipt_no'] ?? '';
 
     $amount_display = '₹' . number_format( (float) $donor_amount, 2 );
     $address_line   = trim(
@@ -819,8 +821,6 @@ body{font-family:'Open Sans',Arial,sans-serif;color:#111111;background:#F3F4F6;m
 .content td{padding:8px 12px;border-bottom:1px solid #E5E7EB;overflow-wrap:anywhere}
 .content td:first-child{font-weight:600;width:40%;color:#666666}
 .footer{margin-top:30px;padding-top:20px;border-top:1px solid #E5E7EB;font-size:13px;color:#666666}
-.stamp{text-align:right;margin-top:30px}
-.stamp img{width:120px}
 @media print{body{margin:0;padding:0;background:#fff}.receipt{border:none}.no-print{display:none}}
 </style></head>
 <body>
@@ -848,21 +848,20 @@ body{font-family:'Open Sans',Arial,sans-serif;color:#111111;background:#F3F4F6;m
 <?php if ( $donor_payment_id ) : ?>
 <tr><td>Payment ID</td><td><?php echo esc_html( $donor_payment_id ); ?></td></tr>
 <?php endif; ?>
-<tr><td>Donation / Receipt No</td><td><?php echo esc_html( $donor_order_id ); ?></td></tr>
+<?php if ( '' !== $receipt_no ) : ?>
+<tr><td>Receipt No.</td><td><?php echo esc_html( $receipt_no ); ?></td></tr>
+<?php endif; ?>
+<tr><td>Donation No.</td><td><?php echo esc_html( $donor_order_id ); ?></td></tr>
 <tr><td>Payment method</td><td><?php echo esc_html( $txn_type ); ?></td></tr>
 </table>
 </div>
 
 <div class="footer">
-<p>This is a computer-generated receipt and does not require a physical signature.</p>
+<p>Declaration: Daan Foundation hereby declares that it has received the donation stated above from the donor named above.</p>
+<p>This is a computer-generated receipt and does not require a signature.</p>
 <p>For verification, please contact: <strong>daanfoundationindia@gmail.com</strong></p>
 <?php if ( function_exists( 'daan_d048_receipt_line' ) && daan_d048_receipt_line( $donor_cause ) ) : ?><p><?php echo esc_html( daan_d048_receipt_line( $donor_cause ) ); ?></p><?php endif; ?>
 <p style="margin-top:12px;"><em>Note: Daan Foundation is not registered under Section 80G; this donation is not eligible for tax deduction.</em></p>
-</div>
-
-<div class="stamp">
-<p style="margin:0;">Authorised Signatory</p>
-<p style="margin:0;">Daan Foundation</p>
 </div>
 </div>
 

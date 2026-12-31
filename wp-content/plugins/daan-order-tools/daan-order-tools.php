@@ -1863,3 +1863,4 @@ require_once __DIR__ . '/donor-updates.php';
 require_once __DIR__ . '/test-orders.php'; // D-095a / E-1225-G test orders
 require_once __DIR__ . '/kaffarah.php'; // D-093 / D-093b
 require_once __DIR__ . '/mis.php'; // D-095 monthly closing
+require_once __DIR__ . '/receipts.php'; // D-120 receipt records
