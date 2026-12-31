@@ -2425,3 +2425,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Not possible: no real customer login exists, so the 403 was tested in code only. Old causes stay on the receipts as given (Zakat 2, Bank Interest 1, Sadaqah 5).
 - Notes: mPDF 8.4.0 is outside the web folder (~/domains/daanfoundation.in/daan-lib; docs/pdf-lib/README.md). Backup ~/backups-daan/e1231b and d:/claude/daan-backups/e1231b-2026-12-31. Rollback (syntax checked, not run): bash ~/backups-daan/e1231b/rollback.sh (table stays). Do NOT run the e1231a rollback alone now: it would also undo parts of E-1231-B.
 - Open: check that the next real accepted donation gets 2026-27/79. Desk: score 10/10, checklist QUICK-CHECK.
+
+## 2026-12-31 (window: thinking, night)
+- E-1231-B checked read-only: 78 records in the database = 78 accepted orders, numbers 1 to 78 without gap, total Rs 1,09,422 in the register; print PDF 39 A4 pages, 78 declarations and no-signature lines, no "Signatory"; receipts list asks for login; library folder not on the web. Sample looked at. Passed. Open: next accepted donation must get 2026-27/79; 8 keywords from no. 17.
