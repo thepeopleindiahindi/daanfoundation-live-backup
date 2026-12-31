@@ -15,7 +15,7 @@ Tell every donor of the old one-meal "Fidyah & Kaffarah" head, once, that a kaff
 | Stage | Donors | Orders | Rs | Status |
 |---|---|---|---|---|
 | Phase 1 (paid + execution mail) | 20 | 23 | 25,601 | SENT 2026-12-30, 16:09-16:30, 20/20 |
-| Batch 1 (4 Mar 2025 - 19 Jul 2026) | 23 | 35 | 1,06,340 | READY, not sent |
+| Batch 1 (4 Mar 2025 - 19 Jul 2026) | 23 | 35 | 1,06,340 | SENT 2026-12-31, 13:11-13:35, 23/23 |
 | Batch 2 | 25 | 31 | 63,810 | READY, not sent |
 | Batch 3 | 25 | 40 | 82,520 | READY, not sent |
 | Batch 4 (to 29 Oct 2026) | 11 | 14 | 12,950 | READY, not sent |
@@ -43,3 +43,6 @@ D:\claude\daan-backups\kaffarah-list-2026-12-30\ : Kaffarah-Return-Batches.xlsx 
 
 ## Close the project when
 All batches are sent, every reply is answered, every refund is paid and noted, and the owner says "close".
+
+## Next step
+Batch 2: the owner said on 2026-12-31 "tomorrow" (1 Jan 2027). Remind them, first tell the replies and bounces so far, send only on their word.
