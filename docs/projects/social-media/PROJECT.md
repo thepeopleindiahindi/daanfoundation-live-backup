@@ -47,6 +47,7 @@ Views, 3-second views, shares and follows per kind (story, kitchen clip, photo r
 
 ## Meta Business Suite: what we learned (31 Dec 2026)
 - The reel composer shows a pasted caption but does not save it. After scheduling, add it through Content > Scheduled > post details > Edit, then reload the list and read it back.
+- State 31 Dec: captions of hub nos. 2-96 repaired and read back on Facebook and Instagram; music not changed yet.
 - Editing the caption of a Facebook reel removes a song that was added in the composer. Instagram does not accept the composer's songs at all.
 - So a song must be inside the video file before upload.
 - Captions of videos with our own Kevin MacLeod / Shane Ivers music must keep the credit lines.
