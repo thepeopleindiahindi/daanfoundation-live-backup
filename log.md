@@ -2390,4 +2390,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Verified: all 10 "Scheduled" in Studio with the planned dates; title, description and playlist of each read back and equal to the plan; two checked from outside, not public yet. Copyright check clean except video 10: audio claim ("Destiny", Pepi), no effect on reach, no strike.
 - 11th upload refused: daily limit, wait 24 hours or verify. Round 2 (10 videos, 5 Feb to 9 Mar) packed in daan-social/2-taiyar/youtube-2027-01/r2.
 - Owner actions: phone verification in Studio (clickable links, own thumbnails, more uploads a day).
-- Next: 1 Jan after 13:00 upload round 2; after 19:00 first comment on video 1. Risk: price and phone number are still inside the picture of three ration films. Desk: score 9/10, checklist social post.
+- Next: 1 Jan after 13:00 upload round 2; after 19:00 first comment on video 1. Risk: price and phone number are still inside the picture of three ration films. Desk: texts 9/10, QUICK-CHECK pass. OPEN, RULES 6: phone number shows inside video 1 (goes public 1 Jan 19:00) and price/phone in other ration films; owner to say yes or swap before then.
