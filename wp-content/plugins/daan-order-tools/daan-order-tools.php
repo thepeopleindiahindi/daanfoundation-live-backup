@@ -44,7 +44,13 @@ add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
 }, 9999 );
 
 // Printed by action, not as a checkout field, so the Checkout Field Editor plugin cannot drop it.
-add_action( 'woocommerce_after_checkout_billing_form', function ( $checkout ) {
+// D-119: address.php prints it above the address; the action below is the fallback. Printed once.
+function daan_ot_pan_field( $checkout ) {
+	static $done = false;
+	if ( $done ) {
+		return;
+	}
+	$done = true;
 	woocommerce_form_field(
 		'daan_pan',
 		array(
@@ -54,10 +60,12 @@ add_action( 'woocommerce_after_checkout_billing_form', function ( $checkout ) {
 			'maxlength'         => 10,
 			'description'       => DAAN_OT_PAN_HELP,
 			'custom_attributes' => array( 'autocomplete' => 'off' ),
+			'priority'          => 36,
 		),
 		$checkout->get_value( 'daan_pan' )
 	);
-} );
+}
+add_action( 'woocommerce_after_checkout_billing_form', 'daan_ot_pan_field' );
 
 add_filter( 'woocommerce_checkout_posted_data', function ( $data ) {
 	$mobile = daan_ot_normalize_mobile( $data['billing_phone'] ?? '' );
@@ -158,7 +166,7 @@ add_filter( 'woocommerce_rest_prepare_shop_order_object', function ( $response )
 			array_filter(
 				$response->data['meta_data'],
 				function ( $meta ) {
-					return DAAN_OT_PAN_META !== $meta->key;
+					return ! in_array( $meta->key, array( DAAN_OT_PAN_META, DAAN_ADDR_LANDMARK, DAAN_ADDR_DISTRICT ), true ); // D-119
 				}
 			)
 		);
@@ -315,7 +323,7 @@ function daan_ot_export_download() {
 /** Writes the CSV to an open stream, page by page. */
 function daan_ot_export_write( $out, $query, $include_pan ) {
 	fwrite( $out, "\xEF\xBB\xBF" ); // BOM, so Excel reads Hindi/Urdu names correctly.
-	$header = array( 'Order ID', 'Order number', 'Date', 'Status', 'Amount', 'Currency', 'Items / cause', 'Frequency', 'First name', 'Last name', 'Email', 'Mobile', 'Address 1', 'Address 2', 'City', 'State', 'Pincode', 'Country', 'Payment method', 'Transaction ID', 'Customer note' );
+	$header = array( 'Order ID', 'Order number', 'Date', 'Status', 'Amount', 'Currency', 'Items / cause', 'Frequency', 'First name', 'Last name', 'Email', 'Mobile', 'Address 1', 'Address 2', 'City', 'Landmark', 'District', 'State', 'Pincode', 'Country', 'Payment method', 'Transaction ID', 'Customer note' );
 	if ( $include_pan ) {
 		$header[] = 'PAN';
 	}
@@ -346,6 +354,8 @@ function daan_ot_export_write( $out, $query, $include_pan ) {
 				$order->get_billing_address_1(),
 				$order->get_billing_address_2(),
 				$order->get_billing_city(),
+				$order->get_meta( DAAN_ADDR_LANDMARK ),
+				$order->get_meta( DAAN_ADDR_DISTRICT ),
 				$order->get_billing_state(),
 				$order->get_billing_postcode(),
 				$order->get_billing_country(),
@@ -1848,6 +1858,7 @@ add_filter( 'elementor/frontend/the_content', function ( $content ) {
 } );
 
 // D-042 donor update emails (2026-11-27).
+require_once __DIR__ . '/address.php'; // D-119 full donor address
 require_once __DIR__ . '/donor-updates.php';
 require_once __DIR__ . '/test-orders.php'; // D-095a / E-1225-G test orders
 require_once __DIR__ . '/kaffarah.php'; // D-093 / D-093b

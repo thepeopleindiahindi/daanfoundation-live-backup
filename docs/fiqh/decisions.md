@@ -650,4 +650,4 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ## D-119 (owner, 2026-12-31): full donor address on the donation forms
 - Every donor gives a full address on /donate/ and on the checkout: house/flat and building, street/mohalla/colony, landmark (optional), city/town/village, district, state, PIN. Names, mobile, email and the optional PAN stay as they are.
-- The address is not sent to Telegram, reports or Google. Prompt: docs/drafts/E-1231-A-full-donor-address.md. STATUS: prompt written, not live yet.
+- The address is not sent to Telegram, reports or Google. Prompt: docs/drafts/E-1231-A-full-donor-address.md. STATUS: LIVE since 2026-12-31 (E-1231-A). Labels, rules, messages and the address format: plugins/daan-order-tools/address.php. District also accepts digits ("North 24 Parganas"). The receipt page still shows only city, state and PIN. Rollback: bash ~/backups-daan/e1231a/rollback.sh

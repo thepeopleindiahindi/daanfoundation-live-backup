@@ -341,7 +341,7 @@ function daan_place_order() {
     $last_name      = sanitize_text_field( $_POST['last_name'] ?? '' );
     $email          = sanitize_email( $_POST['email'] ?? '' );
     $phone          = sanitize_text_field( $_POST['phone'] ?? '' );
-    $city           = sanitize_text_field( $_POST['city'] ?? '' );
+    $city           = sanitize_text_field( wp_unslash( $_POST['city'] ?? '' ) );
     $state          = sanitize_text_field( $_POST['state'] ?? '' );
     $pincode        = sanitize_text_field( $_POST['pincode'] ?? '' );
     $frequency      = sanitize_text_field( $_POST['frequency'] ?? 'one-time' );
@@ -396,15 +396,28 @@ function daan_place_order() {
     if ( ! in_array( $frequency, array( 'one-time', 'monthly' ), true ) ) {
         wp_send_json_error( array( 'message' => 'Please choose one-time or monthly.' ) );
     }
+    // D-119: full address (rules and messages in daan-order-tools/address.php). 'field' lets the form show the message in place.
+    $addr = array( 'house' => '', 'street' => '', 'landmark' => '', 'district' => '' );
+    if ( function_exists( 'daan_addr_errors' ) ) {
+        if ( ! isset( $_POST['house'], $_POST['street'], $_POST['district'] ) ) { // a tab opened before the form changed
+            wp_send_json_error( array( 'message' => 'This page has expired. Please refresh the page and try again.' ) );
+        }
+        foreach ( $addr as $k => $v ) {
+            $addr[ $k ] = daan_addr_clean( wp_unslash( $_POST[ $k ] ?? '' ) );
+        }
+        foreach ( daan_addr_errors( $addr ) as $k => $message ) {
+            wp_send_json_error( array( 'message' => $message, 'field' => $k ) ); // the first wrong field
+        }
+    }
     if ( ! preg_match( "/^[\\p{L}\\p{M}][\\p{L}\\p{M} .,'&()-]{1,99}$/u", $city ) ) {
-        wp_send_json_error( array( 'message' => 'Please enter a valid city.' ) );
+        wp_send_json_error( array( 'message' => 'Please enter a valid city.', 'field' => 'city' ) );
     }
     // D-046: India only. State saved as its WooCommerce code; PIN must be 6 digits and fit the state.
     if ( function_exists( 'daan_in_address_error' ) ) {
         $pincode = preg_replace( '/\s+/', '', $pincode );
         $in_err  = daan_in_address_error( 'IN', $state, $pincode );
         if ( $in_err ) {
-            wp_send_json_error( array( 'message' => $in_err ) );
+            wp_send_json_error( array( 'message' => $in_err, 'field' => DAAN_IN_STATE_ERROR === $in_err ? 'state' : 'pincode' ) );
         }
         $state = daan_in_state_code( $state );
     }
@@ -457,12 +470,17 @@ function daan_place_order() {
         'last_name'  => $last_name,
         'email'      => $email,
         'phone'      => $phone,
+        'address_1'  => $addr['house'],
+        'address_2'  => $addr['street'],
         'city'       => $city,
         'state'      => $state,
         'postcode'   => $pincode,
         'country'    => 'IN',
     );
     $order->set_address( $address, 'billing' );
+    if ( function_exists( 'daan_addr_save' ) ) {
+        daan_addr_save( $order, $addr['landmark'], $addr['district'] );
+    }
 
     $saved_cause = $cause;
     if ( $kit_type ) {

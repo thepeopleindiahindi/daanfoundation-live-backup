@@ -148,8 +148,9 @@ add_filter( 'woocommerce_checkout_posted_data', function ( $data ) {
 
 add_action( 'woocommerce_after_checkout_validation', function ( $data, $errors ) {
 	$err = daan_in_address_error( $data['billing_country'] ?? '', $data['billing_state'] ?? '', $data['billing_postcode'] ?? '' );
-	if ( $err ) {
-		$errors->add( 'daan_india_only', $err );
+	if ( $err && ! in_array( $err, $errors->get_error_messages(), true ) ) { // An empty field already has this message (D-119).
+		$ids = array( DAAN_IN_STATE_ERROR => 'billing_state', DAAN_IN_PIN_ERROR => 'billing_postcode', DAAN_IN_PIN_STATE_ERR => 'billing_postcode' );
+		$errors->add( 'daan_india_only', $err, isset( $ids[ $err ] ) ? array( 'id' => $ids[ $err ] ) : '' );
 	}
 }, 20, 2 );
 

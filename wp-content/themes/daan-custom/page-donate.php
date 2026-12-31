@@ -36,6 +36,25 @@ if ( $kf ) {
     $fk_link_held = false;
 }
 $kf_t = $kf ? daan_kfd_texts() : array();
+/** D-119: one address field of step 2. */
+function daan_donate_addr_field( $key, $autocomplete ) {
+	if ( ! function_exists( 'daan_addr_fields' ) ) {
+		return;
+	}
+	$f  = daan_addr_fields()[ $key ];
+	$id = 'donor-' . $key;
+	printf(
+		'<div><label for="%1$s" style="%6$s">%2$s</label><input type="text" id="%1$s" maxlength="%3$d" placeholder="%4$s" autocomplete="%5$s" aria-describedby="%1$s-error" style="%7$s"><div id="%1$s-error" role="alert" style="display:none;color:#B91C1C;font-size:0.875rem;margin-top:6px;"></div></div>' . "\n",
+		esc_attr( $id ),
+		esc_html( $f['label'] . ( 'landmark' === $key ? ' (Optional)' : ' *' ) ),
+		(int) $f['max'],
+		esc_attr( $f['placeholder'] ),
+		esc_attr( $autocomplete ),
+		'display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;',
+		'width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;'
+	);
+}
+
 get_header();
 ?>
 
@@ -159,16 +178,19 @@ get_header();
 				<div>
 					<label for="donor-firstname" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">First Name *</label>
 					<input type="text" id="donor-firstname" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
+					<div id="donor-firstname-error" role="alert" style="display:none;color:#B91C1C;font-size:0.875rem;margin-top:6px;"></div>
 				</div>
 				<div>
 					<label for="donor-lastname" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Last Name *</label>
 					<input type="text" id="donor-lastname" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
+					<div id="donor-lastname-error" role="alert" style="display:none;color:#B91C1C;font-size:0.875rem;margin-top:6px;"></div>
 				</div>
 			</div>
 
 			<div style="margin-bottom:16px;">
 				<label for="donor-email" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">Email Address *</label>
 				<input type="email" id="donor-email" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
+				<div id="donor-email-error" role="alert" style="display:none;color:#B91C1C;font-size:0.875rem;margin-top:6px;"></div>
 			</div>
 
 			<div style="margin-bottom:16px;">
@@ -184,14 +206,23 @@ get_header();
 				<p id="donor-pan-help" style="font-size:0.8125rem;color:#64748B;margin:6px 0 0;">PAN is not required. Daan Foundation is not registered under Section 80G.</p>
 			</div>
 
-			<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+			<?php // D-119: full address; labels, examples and messages come from daan-order-tools/address.php. ?>
+			<style>.daan-addr-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:24px}.daan-addr-grid>div{min-width:0}@media(min-width:640px){.daan-addr-grid{grid-template-columns:1fr 1fr}}</style>
+			<h3 style="font-size:1.125rem;font-weight:700;color:#111827;margin:24px 0 4px;"><?php echo esc_html( defined( 'DAAN_ADDR_TITLE' ) ? DAAN_ADDR_TITLE : 'Your Address' ); ?></h3>
+			<?php if ( defined( 'DAAN_ADDR_NOTE' ) ) : ?><p style="margin:0 0 16px;font-size:0.875rem;line-height:1.5;color:#475569;"><?php echo esc_html( DAAN_ADDR_NOTE ); ?></p><?php endif; ?>
+			<div class="daan-addr-grid">
+				<?php daan_donate_addr_field( 'house', 'address-line1' ); ?>
+				<?php daan_donate_addr_field( 'street', 'address-line2' ); ?>
+				<?php daan_donate_addr_field( 'landmark', 'off' ); ?>
 				<div>
-					<label for="donor-city" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">City / Town *</label>
-					<input type="text" id="donor-city" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
+					<label for="donor-city" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">City / Town / Village *</label>
+					<input type="text" id="donor-city" autocomplete="address-level2" aria-describedby="donor-city-error" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
+					<div id="donor-city-error" role="alert" style="display:none;color:#B91C1C;font-size:0.875rem;margin-top:6px;"></div>
 				</div>
+				<?php daan_donate_addr_field( 'district', 'off' ); ?>
 				<div>
 					<label for="donor-state" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">State *</label>
-					<select id="donor-state" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;background:#fff;transition:border-color 0.2s;">
+					<select id="donor-state" autocomplete="address-level1" aria-describedby="donor-state-error" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;background:#fff;transition:border-color 0.2s;">
 						<option value="">Select State</option>
 						<option value="Andhra Pradesh">Andhra Pradesh</option>
 						<option value="Arunachal Pradesh">Arunachal Pradesh</option>
@@ -230,12 +261,13 @@ get_header();
 						<option value="Lakshadweep">Lakshadweep</option>
 						<option value="Puducherry">Puducherry</option>
 					</select>
+					<div id="donor-state-error" role="alert" style="display:none;color:#B91C1C;font-size:0.875rem;margin-top:6px;"></div>
 				</div>
-			</div>
-
-			<div style="margin-bottom:24px;">
-				<label for="donor-pincode" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">PIN code *</label>
-				<input type="text" id="donor-pincode" maxlength="6" inputmode="numeric" pattern="[1-9][0-9]{5}" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
+				<div>
+					<label for="donor-pincode" style="display:block;font-size:0.875rem;font-weight:600;color:#334155;margin-bottom:6px;">PIN code *</label>
+					<input type="text" id="donor-pincode" maxlength="6" inputmode="numeric" pattern="[1-9][0-9]{5}" autocomplete="postal-code" aria-describedby="donor-pincode-error" style="width:100%;border-radius:12px;border:2px solid #E2E8F0;padding:12px 16px;font-size:1rem;color:#111;transition:border-color 0.2s;">
+					<div id="donor-pincode-error" role="alert" style="display:none;color:#B91C1C;font-size:0.875rem;margin-top:6px;"></div>
+				</div>
 			</div>
 
 			<?php echo $kf ? daan_kfd_note_html() : ''; // D-093t. phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -456,30 +488,53 @@ get_header();
 		document.getElementById(inputId).style.borderColor = text ? '#B91C1C' : '#E2E8F0';
 	}
 
+	// D-119: address fields (field => error message) and their values.
+	var ADDR = <?php echo wp_json_encode( (object) ( function_exists( 'daan_addr_fields' ) ? wp_list_pluck( daan_addr_fields(), 'error' ) : array() ) ); ?>;
+	function addrValue(k) { return document.getElementById('donor-' + k).value.trim().replace(/\s+/g, ' '); }
+	function focusField(el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center' }); }
+
 	window.validateAndGoToStep3 = function() {
 		var phone = document.getElementById('donor-phone').value.replace(/[\s\-().]/g, '');
 		var pan = document.getElementById('donor-pan').value.trim().toUpperCase();
 		var phoneOk = /^(?:\+91|0091|91|0)?[6-9]\d{9}$/.test(phone);
 		var panOk = !pan || /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan);
-		showFieldError('donor-phone-error', 'donor-phone', phoneOk ? '' : 'Please enter a valid 10-digit Indian mobile number.');
-		showFieldError('donor-pan-error', 'donor-pan', panOk ? '' : 'Please enter a valid PAN, for example ABCDE1234F, or leave this field empty.');
 		var first = document.getElementById('donor-firstname').value.trim();
 		var last = document.getElementById('donor-lastname').value.trim();
 		var email = document.getElementById('donor-email').value.trim();
 		var city = document.getElementById('donor-city').value.trim();
 		var state = document.getElementById('donor-state').value;
 		var pincode = document.getElementById('donor-pincode').value.trim();
-		if (!first || !last) { alert('Please enter your full name.'); return; }
-		if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
-		if (!city) { alert('Please enter your city.'); return; }
-		if (!state) { alert('Please select your state.'); return; }
-		if (!/^[1-9]\d{5}$/.test(pincode)) { alert('Please enter a valid 6-digit Indian PIN code.'); return; }
 		var daanPinMap = <?php echo wp_json_encode( function_exists( 'daan_in_pin_map' ) ? daan_in_pin_map() : array() ); ?>;
 		var daanStateCode = <?php echo wp_json_encode( function_exists( 'daan_in_state_code' ) ? array_filter( array_combine( $daan_state_names = array( 'Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry' ), array_map( 'daan_in_state_code', $daan_state_names ) ) ) : array() ); ?>;
 		var pinStates = daanPinMap[pincode.slice(0, 2)];
-		if (pinStates && daanStateCode[state] && pinStates.indexOf(daanStateCode[state]) === -1) { alert('This PIN code does not match the selected state. Please check both.'); return; }
-		if (!phoneOk) { document.getElementById('donor-phone').focus(); return; }
-		if (!panOk) { document.getElementById('donor-pan').focus(); return; }
+		// Every message stands under its field; the first wrong field gets the focus (order = order on the page).
+		var checks = [
+			['firstname', first, 'Please enter your first name.'],
+			['lastname', last, 'Please enter your last name.'],
+			['email', email && email.includes('@'), 'Please enter a valid email address.'],
+			['phone', phoneOk, 'Please enter a valid 10-digit Indian mobile number.'],
+			['pan', panOk, 'Please enter a valid PAN, for example ABCDE1234F, or leave this field empty.']
+		];
+		Object.keys(ADDR).forEach(function(k) {
+			var v = addrValue(k), n = v.length;
+			var ok = k === 'landmark' ? n <= 100
+				: k === 'house' ? n <= 100 && /[\p{L}\p{N}]/u.test(v)
+				: k === 'street' ? n >= 3 && n <= 150 && /[\p{L}\p{N}]/u.test(v)
+				: n <= 60 && /^[\p{L}\p{N}][\p{L}\p{M}\p{N}\u200C\u200D .,'&()\/-]+$/u.test(v) && /\p{L}/u.test(v);
+			checks.push([k, ok, ADDR[k]]);
+		});
+		checks.push(['city', /^[\p{L}\p{M}][\p{L}\p{M} .,'&()-]{1,99}$/u.test(city), city ? 'Please enter a valid city.' : 'Please enter your city, town or village.']);
+		checks.push(['state', state, 'Please select your state.']);
+		var pinOk = /^[1-9]\d{5}$/.test(pincode);
+		var pinFits = !(pinStates && daanStateCode[state] && pinStates.indexOf(daanStateCode[state]) === -1);
+		checks.push(['pincode', pinOk && pinFits, pinOk ? 'This PIN code does not match the selected state. Please check both.' : 'Please enter a valid 6-digit Indian PIN code.']);
+		var wrong = null;
+		checks.forEach(function(c) {
+			var el = document.getElementById('donor-' + c[0]);
+			showFieldError('donor-' + c[0] + '-error', 'donor-' + c[0], c[1] ? '' : c[2]);
+			if (!c[1] && (!wrong || (el.compareDocumentPosition(wrong) & Node.DOCUMENT_POSITION_FOLLOWING))) { wrong = el; }
+		});
+		if (wrong) { focusField(wrong); return; }
 		goToStep(3);
 	};
 
@@ -530,6 +585,7 @@ get_header();
 		formData.append('email', email);
 		formData.append('phone', phone);
 		formData.append('pan', document.getElementById('donor-pan').value.trim());
+		Object.keys(ADDR).forEach(function(k) { formData.append(k, addrValue(k)); });
 		formData.append('city', city);
 		formData.append('state', state);
 		formData.append('pincode', pincode);
@@ -557,7 +613,14 @@ get_header();
 			if (data.success && data.data && data.data.redirect_url) {
 				window.location.href = data.data.redirect_url;
 			} else {
-				alert(data.data && data.data.message ? data.data.message : 'Failed to place donation. Please try again.');
+				var bad = data.data && data.data.field ? document.getElementById('donor-' + data.data.field) : null;
+				if (bad) { // the server refused one address field: show the message there
+					goToStep(2);
+					showFieldError('donor-' + data.data.field + '-error', bad.id, data.data.message);
+					focusField(bad);
+				} else {
+					alert(data.data && data.data.message ? data.data.message : 'Failed to place donation. Please try again.');
+				}
 				processing.style.display = 'none';
 				btn.disabled = false;
 				btn.textContent = confirmLabel();
