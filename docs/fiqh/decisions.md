@@ -656,4 +656,5 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - Every donation whose payment is accepted gets one receipt record: own receipt number (separate from the order number), name, full address and order details, printable as PDF, two receipts per A4 sheet (a single one in the upper half). A payment that is not accepted gets no record.
 - Start 1 April 2026: the 78 donations already accepted this financial year get 1 to 78 in order of acceptance and are printed; the next is 79 (owner). Numbers start again at 1 every 1 April (financial year, India time). Shown with the year: 2026-27/1.
 - Every receipt shows date and time (India time) of the donation and of the acceptance, and the UTR, for matching with the bank statement (owner).
+- Every receipt carries a declaration that Daan Foundation has received the donation, and the line that it is computer-generated and needs no signature (owner). No signature line.
 - Prompt: docs/drafts/E-1231-B-receipt-records.md. STATUS: prompt written, not live yet.
