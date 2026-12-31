@@ -2415,3 +2415,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - E-1231-A (full address) is live according to the execution window's log. Open: today's 8 keywords (from no. 17); owner's answer on the 78 earlier donations.
 - Owner added: date and time on every receipt, for matching with the bank statement. In the prompt (A8) and D-120.
 - E-1231-A report checked by the thinking window, read-only: all address fields on live /donate/ and checkout, 5 files live = repo, test orders 8235/8236 cancelled and marked as test, no new PHP log line. Passed. E-1231-B (receipts) not started yet; waits for the owner: numbers from 1 today, or the 78 earlier donations first.
+- Owner decided: receipts from 1 April 2026; the 78 accepted donations get 1 to 78 and are printed, next is 79. Read-only count: 78 orders, Rs 1,09,422, no test, no refund; 71 without house/street, 8 without mobile, 0 with a UTR. Prompt E-1231-B (section G) and D-120 changed.
