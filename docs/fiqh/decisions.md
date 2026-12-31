@@ -647,3 +647,7 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 
 ## D-118 (owner, 2026-12-31, PERMANENT): social media moved out of this project
 - All Daan social media work (Facebook, Instagram, YouTube) is done in `D:/Vedio Editing Project/Daan-Foundation-Social-Media-Strategy/`; start there with HANDOVER-2026-12-31.md. This project does the website, donor mails, orders, SEO and articles. D-107, D-110, D-111, D-116 and D-117 stay valid there.
+
+## D-119 (owner, 2026-12-31): full donor address on the donation forms
+- Every donor gives a full address on /donate/ and on the checkout: house/flat and building, street/mohalla/colony, landmark (optional), city/town/village, district, state, PIN. Names, mobile, email and the optional PAN stay as they are.
+- The address is not sent to Telegram, reports or Google. Prompt: docs/drafts/E-1231-A-full-donor-address.md. STATUS: prompt written, not live yet.
