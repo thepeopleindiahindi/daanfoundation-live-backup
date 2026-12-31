@@ -44,3 +44,9 @@ Views, 3-second views, shares and follows per kind (story, kitchen clip, photo r
 - 2026-12-31_Naya-Saal-2027-Mubarak_69s_Bina-Music.mp4
 - 2026-12-31_Naya-Saal-2027-Mubarak_69s_Music.mp4
 - 30-Asli-Tasveerein/Sardi-08_Lihaf-Ki-Chitthi.mp4
+
+## Meta Business Suite: what we learned (31 Dec 2026)
+- The reel composer shows a pasted caption but does not save it. After scheduling, add it through Content > Scheduled > post details > Edit, then reload the list and read it back.
+- Editing the caption of a Facebook reel removes a song that was added in the composer. Instagram does not accept the composer's songs at all.
+- So a song must be inside the video file before upload.
+- Captions of videos with our own Kevin MacLeod / Shane Ivers music must keep the credit lines.
