@@ -24,6 +24,12 @@ Status: OPEN since 2026-12-30. Read this before any new schedule. Rules: docs/fi
 - Facebook photos: median about 43 views; best 166-193 (27 Dec question, 26 Dec packing, 28 Dec rice).
 - Shares at 13:00: 2-15 views. Instagram: 2-10 views per post.
 
+## Priority (owner, 31 Dec 2026)
+Followers and likes first, to become a big Page; everything else after that.
+
+## 1st of every month, from 1 Feb 2027
+Instagram: which brand or product used our posts, what came of it; report to the owner. Both brand settings (Sharing and reuse) stay ON until he decides.
+
 ## Every Monday
 Views, 3-second views, shares and follows per kind (story, kitchen clip, photo reel, spoken); tell the owner; the best kind gets more places in the next round.
 
