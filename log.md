@@ -2442,3 +2442,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: owner's order: Qur'an and hadith references for and against feeding people (charge: "you make people used to free food"). Saved in docs/fiqh/research/khana-khilana-hawale-2027-01-01.md. Research only; nothing on the site, no decision recorded.
 - Verified: verses and hadith texts read one by one from online text databases; 5 Deoband fatwas read on a copy site, not on the original pages.
 - Open / next: no direct Deoband fatwa found on an open daily kitchen without a need check; owner may ask Mufti sahab.
+
+### 2027-01-01 (window: execution, Kaffarah Return)
+- Done: Batch 2 SENT on the owner's order, 18:59 to 19:25 IST, 25 of 25 donors, 31 orders, 0 failed. Desk: score 9/10, checklist email (same text as Batch 1).
+- Verified: server log ALLDONE; all 31 order flags set. Marked in PROJECT.md and the private Excel file.
+- Open / next: Batch 3 (25 donors) and Batch 4 (11), only on the owner's word. Owner: check the Gmail inbox and WhatsApp for replies, refund requests and bounces.
