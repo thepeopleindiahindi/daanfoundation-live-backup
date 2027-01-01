@@ -2437,3 +2437,8 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - PC: D:/claude/daan-receipts/2026-27/Daan-Receipts-2026-27.pdf replaces receipts-2026-27-1-to-78.pdf (removed as ordered); the register CSV stays.
 - Rollback (syntax checked, not run): bash ~/backups-daan/e1231c/rollback.sh. Backup also in d:/claude/daan-backups/e1231c-2026-12-31. Desk: score 10/10, checklist QUICK-CHECK.
 - Open: the next real accepted donation must get 2026-27/79 and stand alone on sheet 40.
+
+## 2027-01-01 (window: thinking)
+- Done: owner's order: Qur'an and hadith references for and against feeding people (charge: "you make people used to free food"). Saved in docs/fiqh/research/khana-khilana-hawale-2027-01-01.md. Research only; nothing on the site, no decision recorded.
+- Verified: verses and hadith texts read one by one from online text databases; 5 Deoband fatwas read on a copy site, not on the original pages.
+- Open / next: no direct Deoband fatwa found on an open daily kitchen without a need check; owner may ask Mufti sahab.
