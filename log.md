@@ -2450,3 +2450,7 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 
 ## 2027-01-02 (window: thinking)
 - Owner: the Telegram message "Someone tried to donate" comes too late. Read-only check: 20 minutes wait by design + cron every 15 minutes = 21 to 35 minutes (10 alerts since 22 Dec; 7 of them later accepted as paid; none was sent after acceptance). Decision D-121: drop it, the instant card stays. Prompt E-0102-A written. Nothing live changed.
+
+## 2027-01-02 (window: execution, Kaffarah Return)
+- Done: first refund recorded: orders 6940 + 6941, Rs 590, paid by the owner on 1 Jan 2027, donor confirmed receipt. Noted in PROJECT.md and the private Excel file. Order status on the website not changed.
+- Open / next: Batch 3 on the owner's word; owner to say whether refunded orders are marked "Refunded" on the website.

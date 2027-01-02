@@ -41,8 +41,15 @@ D:\claude\daan-backups\kaffarah-list-2026-12-30\ : Kaffarah-Return-Batches.xlsx 
 - 7288 (phase 1): the address looks mistyped, so probably not delivered; the same donor (same phone) got the mail on 7304.
 - Replies and bounces: daanfoundationindia@gmail.com and WhatsApp. None recorded yet.
 
+## Refunds and replies
+| Orders | Group | Asked | Refund Rs | Status |
+|---|---|---|---|---|
+| 6940 + 6941 | Batch 2 | 2027-01-01, with 2 receipts | 590 | PAID by the owner 2027-01-01; donor confirmed receipt. CLOSED, write nothing more |
+
+Total refunded: Rs 590 (1 donor, 2 orders).
+
 ## Close the project when
 All batches are sent, every reply is answered, every refund is paid and noted, and the owner says "close".
 
 ## Next step
-Batch 3, only on the owner's word. The owner counts phase 1 as the first group, so "4th group" = Batch 3 and "5th" = Batch 4. First ask for replies, refund requests and bounces so far (none reported by 1 Jan).
+Batch 3, only on the owner's word. The owner counts phase 1 as the first group, so "4th group" = Batch 3 and "5th" = Batch 4. First ask for replies, refund requests and bounces so far (see the table "Refunds and replies").
