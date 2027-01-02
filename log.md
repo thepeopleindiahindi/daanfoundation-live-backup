@@ -2455,3 +2455,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: first refund recorded: orders 6940 + 6941, Rs 590, paid by the owner on 1 Jan 2027, donor confirmed receipt. Noted in PROJECT.md and the private Excel file. Order status on the website not changed.
 - Open / next: Batch 3 on the owner's word; owner to say whether refunded orders are marked "Refunded" on the website.
 - Kaffarah Return: the labels "In English" / "In Roman Hindi" removed from the batch mail; both questions stay (owner). Batch 3 dry run done, NOT sent; waits for the owner's yes on time. Desk: score 9/10, checklist email.
+- E-0102-A interim report: change is live, 40-minute test on order 8259 still running; final report awaited.
