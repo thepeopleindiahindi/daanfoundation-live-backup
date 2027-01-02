@@ -17,7 +17,7 @@ Tell every donor of the old one-meal "Fidyah & Kaffarah" head, once, that a kaff
 | Phase 1 (paid + execution mail) | 20 | 23 | 25,601 | SENT 2026-12-30, 16:09-16:30, 20/20 |
 | Batch 1 (4 Mar 2025 - 19 Jul 2026) | 23 | 35 | 1,06,340 | SENT 2026-12-31, 13:11-13:35, 23/23 |
 | Batch 2 | 25 | 31 | 63,810 | SENT 2027-01-01, 18:59-19:25, 25/25 |
-| Batch 3 | 25 | 40 | 82,520 | READY, not sent |
+| Batch 3 | 25 | 40 | 82,520 | SENT 2027-01-02, 12:15-12:41, 25/25 |
 | Batch 4 (to 29 Oct 2026) | 11 | 14 | 12,950 | READY, not sent |
 
 Batches run by the donor's first order, oldest first. The 16 Completed donors who got no execution mail are inside them.
@@ -52,4 +52,4 @@ Total refunded: Rs 590 (1 donor, 2 orders).
 All batches are sent, every reply is answered, every refund is paid and noted, and the owner says "close".
 
 ## Next step
-Batch 3, only on the owner's word. The owner counts phase 1 as the first group, so "4th group" = Batch 3 and "5th" = Batch 4. First ask for replies, refund requests and bounces so far (see the table "Refunds and replies").
+Batch 4 (last, 11 donors), only on the owner's word. The owner counts phase 1 as the first group, so "4th group" = Batch 3 and "5th" = Batch 4. First ask for replies, refund requests and bounces so far (see the table "Refunds and replies").

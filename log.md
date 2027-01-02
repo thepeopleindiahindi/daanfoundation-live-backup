@@ -2456,3 +2456,4 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Open / next: Batch 3 on the owner's word; owner to say whether refunded orders are marked "Refunded" on the website.
 - Kaffarah Return: the labels "In English" / "In Roman Hindi" removed from the batch mail; both questions stay (owner). Batch 3 dry run done, NOT sent; waits for the owner's yes on time. Desk: score 9/10, checklist email.
 - E-0102-A interim report: change is live, 40-minute test on order 8259 still running; final report awaited.
+- Kaffarah Return: Batch 3 SENT on the owner's order, 12:15 to 12:41 IST, 25 of 25 donors, 40 orders, 0 failed; all 40 order flags checked. Next: Batch 4 (11 donors, the last one), only on the owner's word.
