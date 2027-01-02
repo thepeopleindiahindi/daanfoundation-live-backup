@@ -660,3 +660,7 @@ Status: **live** = site par lag chuka · **hold** = jaan-boojh kar roka gaya · 
 - One receipt file per financial year that grows by itself: 1, 2, 3 ... two per A4, odd above, even below; a new file from 1 April (owner). Prompt docs/drafts/E-1231-C-receipt-year-file.md, not live yet.
 - Prompt: docs/drafts/E-1231-B-receipt-records.md. STATUS: LIVE since 2026-12-31 (plugins/daan-order-tools/receipts.php, receipts-pdf.php). 1 to 78 made; next 2026-27/79. A number is never reused and the table wp_daan_receipts is never deleted, also not by the rollback.
 - One receipt file per financial year that grows by itself (owner, 31 Dec 2026): WooCommerce > Receipts > "Open year file". Odd numbers always in the upper half, even ones in the lower half (sheet 40 = 79 and 80); "Print receipts from ... to ..." gives the same whole sheets. Built on opening, not stored. LIVE since 2026-12-31 (E-1231-C).
+
+## D-121 (owner, 2027-01-02): no late "Someone tried to donate" message (replaces D-088)
+- A Telegram message about a donation comes on time or not at all. The donation card that arrives at once stays; the separate message after 20 minutes is dropped (it came 21 to 35 minutes late, and 7 of 10 were for donors who had paid).
+- Prompt: docs/drafts/E-0102-A-telegram-tried-alert.md. STATUS: prompt written, not live yet.

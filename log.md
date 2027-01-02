@@ -2447,3 +2447,6 @@ One entry per day, appended at the end of each working day (rule in CLAUDE.md). 
 - Done: Batch 2 SENT on the owner's order, 18:59 to 19:25 IST, 25 of 25 donors, 31 orders, 0 failed. Desk: score 9/10, checklist email (same text as Batch 1).
 - Verified: server log ALLDONE; all 31 order flags set. Marked in PROJECT.md and the private Excel file.
 - Open / next: Batch 3 (25 donors) and Batch 4 (11), only on the owner's word. Owner: check the Gmail inbox and WhatsApp for replies, refund requests and bounces.
+
+## 2027-01-02 (window: thinking)
+- Owner: the Telegram message "Someone tried to donate" comes too late. Read-only check: 20 minutes wait by design + cron every 15 minutes = 21 to 35 minutes (10 alerts since 22 Dec; 7 of them later accepted as paid; none was sent after acceptance). Decision D-121: drop it, the instant card stays. Prompt E-0102-A written. Nothing live changed.
