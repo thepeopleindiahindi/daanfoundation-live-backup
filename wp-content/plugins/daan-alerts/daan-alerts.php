@@ -238,7 +238,7 @@ function daan_al_card( $order, $ask = '' ) {
 		daan_al_h( daan_al_cause( $order ) ),
 		daan_al_h( daan_al_name( $order ) ) . ( $phone ? ' · +91' . $phone : '' ),
 		daan_al_h( $order->get_payment_method_title() ) . ' · ' . daan_al_h( wp_date( 'j M, g:i A', $order->get_date_created()->getTimestamp() ) ),
-		'<b>' . daan_al_h( $status ) . '</b>',
+		'<b>' . daan_al_h( 'Payment pending' === $status ? 'Payment pending: check the bank before you accept' : $status ) . '</b>',
 	);
 	$last = $order->get_meta( '_upq_last_action' );
 	if ( is_array( $last ) && ! empty( $last['by'] ) ) {
@@ -826,31 +826,15 @@ add_action( 'admin_post_daan_al', function () {
 	exit;
 } );
 
-/* ---- D-088: "Someone tried to donate" (20 minutes, no payment), with one WhatsApp reminder by hand ---- */
+/* ---- D-121 (replaces D-088): no late "Someone tried to donate" message; the card that comes at once is the message ---- */
 
-const DAAN_AL_UNPAID_AFTER = 20 * MINUTE_IN_SECONDS;
-const DAAN_AL_UNPAID_META  = '_daan_al_unpaid_at'; // order meta: the alert was sent (max once)
-const DAAN_AL_WA_META      = '_daan_al_wa_at';     // order meta: the WhatsApp reminder was opened
+const DAAN_AL_WA_META = '_daan_al_wa_at'; // order meta: the WhatsApp reminder was opened
 
-/** Started on /donate/, still waiting, nobody has reported or checked a payment. */
-function daan_al_unpaid_due( $order ) {
-	return daan_al_in_scope( $order ) && $order->has_status( array( 'pending', 'on-hold' ) )
-		&& 'custom_form' === $order->get_meta( '_daan_donation_type' )
-		&& ! $order->get_meta( '_daan_utr' ) && ! $order->get_meta( '_upq_pay_not_received_at' ) && ! $order->get_meta( '_upq_last_action' )
-		&& ! $order->get_meta( DAAN_AL_UNPAID_META );
-}
+/** Does nothing: an action left over from before 2 January 2027 must do no harm. */
+function daan_al_unpaid() {}
+add_action( 'daan_al_unpaid', 'daan_al_unpaid', 10, 0 );
 
-add_action( 'woocommerce_order_status_on-hold', daan_al_safe( function ( $order_id ) {
-	$args = array( (int) $order_id, 1 );
-	if ( function_exists( 'as_schedule_single_action' ) && ! as_has_scheduled_action( 'daan_al_unpaid', $args, 'daan-alerts' ) ) {
-		as_schedule_single_action( time() + DAAN_AL_UNPAID_AFTER, 'daan_al_unpaid', $args, 'daan-alerts' );
-	}
-} ), 100, 1 );
-
-function daan_al_wa_link( $order ) {
-	$p = $order->get_id() . '.' . ( time() + DAAN_AL_EXPIRY );
-	return add_query_arg( 'k', $p . '.' . daan_al_sig( 'wa|' . $p ), rest_url( 'daan-alerts/v1/wa' ) );
-}
+/* The WhatsApp links in the old messages keep working until they expire (30 days). */
 
 /** The ready text for the donor; a team member presses Send in WhatsApp. */
 function daan_al_unpaid_wa_url( $order ) {
@@ -866,37 +850,6 @@ function daan_al_unpaid_wa_url( $order ) {
 		. "\nIf you had any difficulty, please tell us here and we will help.\nThank you,\nDaan Foundation";
 	return 'https://wa.me/91' . $phone . '?text=' . rawurlencode( $text );
 }
-
-function daan_al_unpaid( $order_id, $attempt = 1 ) {
-	if ( ! daan_al_tg_on() || '' === daan_al_chat() || ! daan_al_lock( 'u' . $order_id ) ) {
-		return;
-	}
-	$ok = true;
-	try {
-		$order = wc_get_order( $order_id ); // read inside the lock
-		if ( ! daan_al_unpaid_due( $order ) ) {
-			return;
-		}
-		$phone = daan_al_phone( $order );
-		$text  = "⏳ <b>Someone tried to donate</b>\n"
-			. daan_al_h( trim( $order->get_billing_first_name() ) ?: 'Donor' ) . ' · <b>' . daan_al_h( daan_al_amount( $order ) ) . '</b> · ' . daan_al_h( daan_al_cause( $order ) ) . "\n"
-			. 'Started ' . daan_al_h( wp_date( 'j M, g:i A', $order->get_date_created()->getTimestamp() ) ) . ( $phone ? ' · phone ending ' . substr( $phone, -4 ) : '' ) . "\n"
-			. "No payment yet after 20 minutes.\n"
-			. '<a href="' . esc_url( $order->get_edit_order_url() ) . '">Donation #' . daan_al_h( $order->get_order_number() ) . '</a>';
-		$rows  = $phone ? array( array( array( 'text' => '💬 WhatsApp', 'url' => daan_al_wa_link( $order ) ) ) ) : array();
-		$ok    = ! empty( daan_al_say( $text, $rows )['ok'] );
-		if ( $ok ) {
-			$order->update_meta_data( DAAN_AL_UNPAID_META, time() );
-			$order->save_meta_data();
-		}
-	} finally {
-		daan_al_unlock( 'u' . $order_id );
-	}
-	if ( ! $ok && $attempt < 3 && function_exists( 'as_schedule_single_action' ) ) {
-		as_schedule_single_action( time() + 300, 'daan_al_unpaid', array( (int) $order_id, $attempt + 1 ), 'daan-alerts' );
-	}
-}
-add_action( 'daan_al_unpaid', daan_al_safe( 'daan_al_unpaid' ), 10, 2 );
 
 /** WhatsApp button: first open writes an order note and opens WhatsApp; later opens warn first. */
 function daan_al_wa_open() {
